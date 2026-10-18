@@ -6,6 +6,7 @@ using ProjectMilan.Pipelines;
 using ProjectMilan.Utility;
 using ProjectMilan_ExtraContent.Redemption;
 using ProjectMilan_ExtraContent.Redemption.Levels.CrossGenV.Audio;
+using ProjectMilan_ExtraContent.Reinforcements;
 using ProjectMilan_ExtraContent.Rejects;
 using ProjectMilan_ExtraContent.Settings;
 using ProjectMilan_ExtraContent.Shared;
@@ -69,26 +70,39 @@ namespace ProjectMilan_ExtraContent
                 // Cleanup Rejection.
                 if (Settings.RunRejectionPipeline)
                 {
-                    if (Directory.Exists(Settings.OutputModPathREJ))
+                    if (Directory.Exists(Settings.OutputModPathREJECTS))
                     {
-                        Utilities.DeleteFilesAndFoldersRecursively(Settings.OutputModPathREJ, deleteDirectoryItself: false);
+                        Utilities.DeleteFilesAndFoldersRecursively(Settings.OutputModPathREJECTS, deleteDirectoryItself: false);
                     }
                     else
                     {
-                        Directory.CreateDirectory(Settings.OutputModPathREJ);
+                        Directory.CreateDirectory(Settings.OutputModPathREJECTS);
                     }
                 }
 
                 // Cleanup Redemption.
                 if (Settings.RunRedemptionPipeline)
                 {
-                    if (Directory.Exists(Settings.OutputModPathRED))
+                    if (Directory.Exists(Settings.OutputModPathREDEMPTION))
                     {
-                        Utilities.DeleteFilesAndFoldersRecursively(Settings.OutputModPathRED, deleteDirectoryItself: false);
+                        Utilities.DeleteFilesAndFoldersRecursively(Settings.OutputModPathREDEMPTION, deleteDirectoryItself: false);
                     }
                     else
                     {
-                        Directory.CreateDirectory(Settings.OutputModPathRED);
+                        Directory.CreateDirectory(Settings.OutputModPathREDEMPTION);
+                    }
+                }
+
+                // Cleanup Reinforcements.
+                if (Settings.RunReinforcementsPipeline)
+                {
+                    if (Directory.Exists(Settings.OutputModPathREINFORCEMENTS))
+                    {
+                        Utilities.DeleteFilesAndFoldersRecursively(Settings.OutputModPathREINFORCEMENTS, deleteDirectoryItself: false);
+                    }
+                    else
+                    {
+                        Directory.CreateDirectory(Settings.OutputModPathREINFORCEMENTS);
                     }
                 }
             }
@@ -147,6 +161,7 @@ namespace ProjectMilan_ExtraContent
 
             // if statements are here because we don't want to change output paths unless necessary.
             var contentBuilt = false;
+
             if (Settings.RunRejectionPipeline)
             {
                 RunPipeline(Settings.RunRejectionPipeline, RejectsPipeline.RunPipelineEC, @"Rejection");
@@ -155,8 +170,15 @@ namespace ProjectMilan_ExtraContent
 
             if (Settings.RunRedemptionPipeline)
             {
-                MilanPipelinesShared.OutputModPath = Settings.OutputModPathRED;
+                MilanPipelinesShared.OutputModPath = Settings.OutputModPathREDEMPTION;
                 RunPipeline(Settings.RunRedemptionPipeline, RedemptionPipeline.RunPipelineEC, @"Redemption");
+                contentBuilt = true;
+            }
+
+            if (Settings.RunReinforcementsPipeline)
+            {
+                MilanPipelinesShared.OutputModPath = Settings.OutputModPathREINFORCEMENTS;
+                RunPipeline(Settings.RunReinforcementsPipeline, ReinforcementsPipeline.RunPipelineEC, @"Reinforcements");
                 contentBuilt = true;
             }
 
@@ -213,13 +235,13 @@ namespace ProjectMilan_ExtraContent
         {
             if (Program.Settings.RunRejectionPipeline)
             {
-                if (Program.Settings.OutputModPathREJ == null || !Directory.Exists(Program.Settings.OutputModPathREJ))
+                if (Program.Settings.OutputModPathREJECTS == null || !Directory.Exists(Program.Settings.OutputModPathREJECTS))
                 {
                     MilanLog.Error(@"You must specify an output path for REJECTION content in your settings class.");
                     Environment.Exit(1);
                     return;
                 }
-                var moddescCheck = Path.Combine(Settings.OutputModPathREJ, "..", "moddesc.ini");
+                var moddescCheck = Path.Combine(Settings.OutputModPathREJECTS, "..", "moddesc.ini");
                 if (!File.Exists(moddescCheck))
                 {
                     MilanLog.Error($"Must point your settings at your mod library version of the Rejects DLC development folder ({MilanShared.REJECTS_DLC_NAME})!");
@@ -229,16 +251,32 @@ namespace ProjectMilan_ExtraContent
 
             if (Program.Settings.RunRedemptionPipeline)
             {
-                if (Program.Settings.OutputModPathRED == null || !Directory.Exists(Program.Settings.OutputModPathRED))
+                if (Program.Settings.OutputModPathREDEMPTION == null || !Directory.Exists(Program.Settings.OutputModPathREDEMPTION))
                 {
                     MilanLog.Error(@"You must specify an output path for REDEMPTION content in your settings class.");
                     Environment.Exit(1);
                     return;
                 }
-                var moddescCheck = Path.Combine(Settings.OutputModPathRED, "..", "moddesc.ini");
+                var moddescCheck = Path.Combine(Settings.OutputModPathREDEMPTION, "..", "moddesc.ini");
                 if (!File.Exists(moddescCheck))
                 {
                     MilanLog.Error($"Must point your settings at your mod library version of the Redemption DLC development folder ({MilanShared.REDEMPTION_DLC_NAME})!");
+                    Environment.Exit(1);
+                }
+            }
+
+            if (Program.Settings.RunReinforcementsPipeline)
+            {
+                if (Program.Settings.OutputModPathREINFORCEMENTS == null || !Directory.Exists(Program.Settings.OutputModPathREINFORCEMENTS))
+                {
+                    MilanLog.Error(@"You must specify an output path for REINFORCEMENTS content in your settings class.");
+                    Environment.Exit(1);
+                    return;
+                }
+                var moddescCheck = Path.Combine(Settings.OutputModPathREINFORCEMENTS, "..", "moddesc.ini");
+                if (!File.Exists(moddescCheck))
+                {
+                    MilanLog.Error($"Must point your settings at your mod library version of the Reinforcements DLC development folder ({MilanShared.REINFORCEMENTS_DLC_NAME})!");
                     Environment.Exit(1);
                 }
             }

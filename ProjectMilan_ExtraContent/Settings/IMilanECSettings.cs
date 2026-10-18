@@ -12,11 +12,15 @@
         /// <summary>
         /// The base output folder for Rejects. Should be a standalone mod.
         /// </summary>
-        public string OutputModPathREJ { get; set; }
+        public string OutputModPathREJECTS { get; set; }
         /// <summary>
         /// The base output folder for Redemption. Should be a standalone mod.
         /// </summary>
-        public string OutputModPathRED { get; set; }
+        public string OutputModPathREDEMPTION { get; set; }
+        /// <summary>
+        /// The base output folder for Reinforcements (character pack). Should be a standalone mod.
+        /// </summary>
+        public string OutputModPathREINFORCEMENTS { get; set; }
 
         #region CONTENT PIPELINES
         /// <summary>
@@ -28,6 +32,11 @@
         /// If the Redemption map pack extra content pipeline should be run
         /// </summary>
         bool RunRedemptionPipeline { get; set; }
+
+        /// <summary>
+        /// If the Reinforcements character pack extra content pipeline should be run
+        /// </summary>
+        bool RunReinforcementsPipeline { get; set; }
         #endregion
 
         #region Content optimization and fixing

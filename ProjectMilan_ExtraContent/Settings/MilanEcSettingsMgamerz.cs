@@ -7,7 +7,7 @@ namespace ProjectMilan_ExtraContent.Settings
     {
         private string _outputModPathREJ;
 
-        public string OutputModPathREJ
+        public string OutputModPathREJECTS
         {
             get
             {
@@ -31,7 +31,7 @@ namespace ProjectMilan_ExtraContent.Settings
 
         private string _outputModPathRED;
 
-        public string OutputModPathRED
+        public string OutputModPathREDEMPTION
         {
             get
             {
@@ -53,8 +53,33 @@ namespace ProjectMilan_ExtraContent.Settings
             }
         }
 
+        private string _outputModPathREINFORCEMENTS;
+
+        public string OutputModPathREINFORCEMENTS
+        {
+            get
+            {
+                if (_outputModPathREINFORCEMENTS != null)
+                    return _outputModPathREINFORCEMENTS;
+                var networkedPath = $@"Z:\ModLibrary\LMP\Project Milan R3\{MilanShared.REINFORCEMENTS_DLC_NAME}";
+                if (Directory.Exists(networkedPath))
+                {
+                    _outputModPathREINFORCEMENTS = networkedPath;
+                    return _outputModPathREINFORCEMENTS;
+                }
+
+                _outputModPathREINFORCEMENTS = $@"E:\LocalModLibrary\LMP\Project Milan R3\{MilanShared.REINFORCEMENTS_DLC_NAME}";
+                return _outputModPathREINFORCEMENTS;
+            }
+            set
+            {
+                _outputModPathREINFORCEMENTS = value;
+            }
+        }
+
         public bool RunRejectionPipeline { get; set; } = false;
         public bool RunRedemptionPipeline { get; set; } = true;
+        public bool RunReinforcementsPipeline { get; set; } = false;
 
 
         public bool RunAudioPipeline { get; set; } = false;

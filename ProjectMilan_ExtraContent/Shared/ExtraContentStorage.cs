@@ -29,7 +29,8 @@ namespace ProjectMilan_ExtraContent.Shared
     {
         None, // Invalid.
         Rejects,
-        Redemption
+        Redemption,
+        Reinforcements,
     }
 
     internal static class ExtraContentStorage
@@ -54,13 +55,18 @@ namespace ProjectMilan_ExtraContent.Shared
             {
                 case EExtraContent.Rejects:
                     MilanLog.Information($@"Preparing Rejects content", customPrefix: LOG_CATEGORY);
-                    MilanPipelinesShared.OutputModPath = Program.Settings.OutputModPathREJ;
+                    MilanPipelinesShared.OutputModPath = Program.Settings.OutputModPathREJECTS;
                     MilanPipelinesShared.TLKStartIndex = 1000000;
                     break;
                 case EExtraContent.Redemption:
                     MilanLog.Information($@"Preparing Redemption content", customPrefix: LOG_CATEGORY);
-                    MilanPipelinesShared.OutputModPath = Program.Settings.OutputModPathRED;
+                    MilanPipelinesShared.OutputModPath = Program.Settings.OutputModPathREDEMPTION;
                     MilanPipelinesShared.TLKStartIndex = 1002000;
+                    break;
+                case EExtraContent.Reinforcements:
+                    MilanLog.Information($@"Preparing Reinforcements content", customPrefix: LOG_CATEGORY);
+                    MilanPipelinesShared.OutputModPath = Program.Settings.OutputModPathREINFORCEMENTS;
+                    MilanPipelinesShared.TLKStartIndex = 1004000;
                     break;
                 default:
                     MilanLog.Fatal($@"Unknown content type {content}", customPrefix: LOG_CATEGORY);

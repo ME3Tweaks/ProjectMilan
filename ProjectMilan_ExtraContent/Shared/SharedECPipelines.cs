@@ -130,6 +130,7 @@ namespace ProjectMilan_ExtraContent.Shared
         {
             EExtraContent.Rejects => MilanShared.REJECTS_DLC_NAME,
             EExtraContent.Redemption => MilanShared.REDEMPTION_DLC_NAME,
+            EExtraContent.Reinforcements => MilanShared.REINFORCEMENTS_DLC_NAME,
             _ => throw new Exception($"Unknown content: {content}")
         };
 
@@ -143,6 +144,7 @@ namespace ProjectMilan_ExtraContent.Shared
         {
             EExtraContent.Rejects => 12556,
             EExtraContent.Redemption => 12557,
+            EExtraContent.Reinforcements => 12558,
             _ => 0,
         };
 
@@ -156,6 +158,7 @@ namespace ProjectMilan_ExtraContent.Shared
             // Random.
             EExtraContent.Rejects => 46578962,
             EExtraContent.Redemption => 58765561,
+            EExtraContent.Reinforcements => 63417219,
             _ => 0,
         };
 

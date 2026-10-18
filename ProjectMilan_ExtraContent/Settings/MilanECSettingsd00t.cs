@@ -6,10 +6,12 @@ namespace ProjectMilan_ExtraContent.Settings
     // Settings for d00t's system build
     internal class MilanECSettingsd00t : IMilanECSettings
     {
-        public string OutputModPathREJ { get; set; } = @$"E:\Milan\_Library\LMP\Milan\{MilanShared.REJECTS_DLC_NAME}";
-        public string OutputModPathRED { get; set; } = @$"E:\Milan\_Library\LMP\Milan\{MilanShared.REDEMPTION_DLC_NAME}";
+        public string OutputModPathREJECTS { get; set; } = @$"E:\Milan\_Library\LMP\Milan\{MilanShared.REJECTS_DLC_NAME}";
+        public string OutputModPathREDEMPTION { get; set; } = @$"E:\Milan\_Library\LMP\Milan\{MilanShared.REDEMPTION_DLC_NAME}";
+        public string OutputModPathREINFORCEMENTS { get; set; } = @$"E:\Milan\_Library\LMP\Project Milan - Reinforcements Pack\{MilanShared.REINFORCEMENTS_DLC_NAME}";
         public bool RunRejectionPipeline { get; set; } = false;
         public bool RunRedemptionPipeline { get; set; } = false;
+        public bool RunReinforcementsPipeline { get; set; } = true;
 
         public bool RunAudioPipeline { get; set; } = true;
         public bool RunTexturePipeline { get; set; } = true;
