@@ -1,11 +1,15 @@
-﻿using ProjectMilan_ExtraContent.Shared;
+using ProjectMilan_ExtraContent.Reinforcements.Kits;
+using ProjectMilan.Utility;
+using LegendaryExplorerCore.Packages;
+using ProjectMilan_ExtraContent.Reinforcements.Common;
+using ProjectMilan_ExtraContent.Shared;
 using ProjectMilanCore;
 
 namespace ProjectMilan_ExtraContent.Reinforcements
 {
     internal class ReinforcementsParams
     {
-
+        public required PackageCache Cache { get; set; }
     };
 
     public static class ReinforcementsPipeline
@@ -21,12 +25,10 @@ namespace ProjectMilan_ExtraContent.Reinforcements
 
             RunPipeline();
 
-            // In EC we should move textures to TFC as well as compact them
             MilanShared.MoveTexturesToTFC("Textures", MilanShared.REINFORCEMENTS_DLC_NAME, false, @"MILANEC-TFC");
-            ExtraContentStorage.CompactTFC(EExtraContent.Reinforcements, false); // Pull textures
+            ExtraContentStorage.CompactTFC(EExtraContent.Reinforcements, false);
             ExtraContentStorage.CompactAFC(EExtraContent.Reinforcements);
 
-            // Convert the licensee version on packages.
             MilanLicensee.RunPipeline(MilanPipelinesShared.OutputModPath);
 
             ExtraContentStorage.SaveContent();
@@ -38,13 +40,100 @@ namespace ProjectMilan_ExtraContent.Reinforcements
         public static void RunPipeline()
         {
             Directory.CreateDirectory(CookedPCFolder);
-            InternalRunPipeline(new ReinforcementsParams());
+
+            using MilanPackageCache cache = new () { DebugName = "Reinforcements source cache" };
+            InternalRunPipeline(new ReinforcementsParams() { Cache = cache });
+
             MilanPipelinesShared.CommitConfigBundle();
         }
 
         private static void InternalRunPipeline(ReinforcementsParams @params)
         {
-
+            KitBuild.WithLE3Base(new KitBuildParams() {
+                KitName = "VanguardProthean",
+                KitClass = EKitClass.Vanguard,
+                ClassNameRef = 90000200,
+                ClassDescRef = 90000201,
+                ClassPrimaryDescRef = 90000202,
+                ClassSecondaryDescRef = 90000203,
+                BloodColor = new (105, 105, 2, 100),  // TODO: Adjust later.
+                PowerClasses = [
+                    new ()
+                    {
+                        Package = "CookedPCConsole/Kits/Asari_Sentinel_MP.pcc",
+                        Export = "SFXGameContentDLC_Shared.SFXPowerCustomActionMP_AnnihilationSphere_Shared",
+                        Origin = ESourceExportOrigin.Milan,
+                    },
+                    new ()
+                    {
+                        Package = "CookedPCConsole/Kits/TurianFemale_Vanguard_MP.pcc",
+                        Export = "SFXGameContentDLC_CON_MP5.SFXPowerCustomActionMP_BioticFocus",
+                        Origin = ESourceExportOrigin.Milan,
+                    },
+                    new ()
+                    {
+                        Package = "CookedPCConsole/Kits/AsariCommando_Adept_MP.pcc",
+                        Export = "SFXGameMPContent.SFXPowerCustomActionMP_Reave",
+                        Origin = ESourceExportOrigin.Milan,
+                    },
+                    new ()
+                    {
+                        Package = "CookedPCConsole/Kits/Collector_Adept_MP.pcc",
+                        Export = "SFXGameContentDLC_CON_MP5.SFXPowerCustomActionMP_CollectorPassive",
+                        Origin = ESourceExportOrigin.Milan,
+                    },
+                    new ()
+                    {
+                        Package = "CookedPCConsole/Kits/Collector_Adept_MP.pcc",
+                        Export = "SFXGameContentDLC_CON_MP5.SFXPowerCustomActionMP_ProtheanMeleePassive",
+                        Origin = ESourceExportOrigin.Milan,
+                    },
+                ],
+                DefaultWeapons = [
+                    new ()
+                    {
+                        Package = "CookedPCConsole/SFXWeapon_AssaultRifle_Avenger.pcc",
+                        Export = "SFXGameContent.SFXWeapon_AssaultRifle_Avenger",
+                        Origin = ESourceExportOrigin.LE3,
+                    },
+                    new ()
+                    {
+                        Package = "CookedPCConsole/SFXWeapon_Pistol_Predator.pcc",
+                        Export = "SFXGameContent.SFXWeapon_Pistol_Predator",
+                        Origin = ESourceExportOrigin.LE3,
+                    },
+                ],
+                CustomActionsSource = new ()
+                {
+                    Package = "CookedPCConsole/Kits/Asari_Adept_MP.pcc",
+                    Export = "SFXGameMPContent.Default__SFXCharacterClassMP_Adept_Asari",
+                    Origin = ESourceExportOrigin.Milan,
+                },
+                CustomActionOverrides = new ()
+                {
+                    [58] = new ()
+                    {
+                        Package = "CookedPCConsole/Kits/Collector_Adept_MP.pcc",
+                        Export = "SFXGameContentDLC_CON_MP5.SFXCustomAction_ProtheanMeleeOne",
+                        Origin = ESourceExportOrigin.Milan,
+                    },
+                },
+                MaxHealth = 500,
+                MaxShields = 750,
+                ShieldsKind = EShieldsKind.Barrier,
+                SFXPawnArchetype = new()
+                {
+                    Package = "CookedPCConsole/BioH_Prothean_00.pcc",
+                    Export = "TheWorld.PersistentLevel.SFXPawn_Prothean_1",
+                    Origin = ESourceExportOrigin.LE3,
+                },
+                SFXStuntActorArchetype = new()
+                {
+                    Package = "CookedPCConsole/BioH_Prothean_00.pcc",
+                    Export = "Char_Henchmen.Archetypes.Prothean.VariantA.ProtheanA_Conversation",
+                    Origin = ESourceExportOrigin.LE3,
+                },
+            }, @params.Cache);
         }
     }
 }
