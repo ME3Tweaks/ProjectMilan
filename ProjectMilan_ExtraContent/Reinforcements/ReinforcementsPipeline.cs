@@ -28,13 +28,15 @@ namespace ProjectMilan_ExtraContent.Reinforcements
 
             RunPipeline();
 
+            SharedECPipelines.MergeConfig(EExtraContent.Reinforcements);
+            MilanPipelinesShared.LoadConfigBundle();
+
             MilanShared.MoveTexturesToTFC("Textures", MilanShared.REINFORCEMENTS_DLC_NAME, false, @"MILANEC-TFC");
             ExtraContentStorage.CompactTFC(EExtraContent.Reinforcements, false);
             ExtraContentStorage.CompactAFC(EExtraContent.Reinforcements);
 
             MilanLicensee.RunPipeline(MilanPipelinesShared.OutputModPath);
-
-            ExtraContentStorage.SaveContent();
+            ExtraContentStorage.SaveContent(mergeStaticTLK: true);
         }
 
         /// <summary>
@@ -53,92 +55,6 @@ namespace ProjectMilan_ExtraContent.Reinforcements
         private static void InternalRunPipeline(ReinforcementsParams @params)
         {
             Execute(@params, new VanguardProtheanKitBuildPipeline());
-
-            //KitBuild.WithLE3Base(new KitBuildParams() {
-            //    KitName = "VanguardProthean",
-            //    KitClass = EKitClass.Vanguard,
-            //    ClassNameRef = 90000200,
-            //    ClassDescRef = 90000201,
-            //    ClassPrimaryDescRef = 90000202,
-            //    ClassSecondaryDescRef = 90000203,
-            //    BloodColor = new (105, 105, 2, 100),  // TODO: Adjust later.
-            //    PowerClasses = [
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/Kits/Asari_Sentinel_MP.pcc",
-            //            Export = "SFXGameContentDLC_Shared.SFXPowerCustomActionMP_AnnihilationSphere_Shared",
-            //            Origin = ESourceExportOrigin.Milan,
-            //        },
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/Kits/TurianFemale_Vanguard_MP.pcc",
-            //            Export = "SFXGameContentDLC_CON_MP5.SFXPowerCustomActionMP_BioticFocus",
-            //            Origin = ESourceExportOrigin.Milan,
-            //        },
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/Kits/AsariCommando_Adept_MP.pcc",
-            //            Export = "SFXGameMPContent.SFXPowerCustomActionMP_Reave",
-            //            Origin = ESourceExportOrigin.Milan,
-            //        },
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/Kits/Collector_Adept_MP.pcc",
-            //            Export = "SFXGameContentDLC_CON_MP5.SFXPowerCustomActionMP_CollectorPassive",
-            //            Origin = ESourceExportOrigin.Milan,
-            //        },
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/Kits/Collector_Adept_MP.pcc",
-            //            Export = "SFXGameContentDLC_CON_MP5.SFXPowerCustomActionMP_ProtheanMeleePassive",
-            //            Origin = ESourceExportOrigin.Milan,
-            //        },
-            //    ],
-            //    DefaultWeapons = [
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/SFXWeapon_AssaultRifle_Avenger.pcc",
-            //            Export = "SFXGameContent.SFXWeapon_AssaultRifle_Avenger",
-            //            Origin = ESourceExportOrigin.LE3,
-            //        },
-            //        new ()
-            //        {
-            //            Package = "CookedPCConsole/SFXWeapon_Pistol_Predator.pcc",
-            //            Export = "SFXGameContent.SFXWeapon_Pistol_Predator",
-            //            Origin = ESourceExportOrigin.LE3,
-            //        },
-            //    ],
-            //    CustomActionsSource = new ()
-            //    {
-            //        Package = "CookedPCConsole/Kits/Asari_Adept_MP.pcc",
-            //        Export = "SFXGameMPContent.Default__SFXCharacterClassMP_Adept_Asari",
-            //        Origin = ESourceExportOrigin.Milan,
-            //    },
-            //    CustomActionOverrides = new ()
-            //    {
-            //        [58] = new ()
-            //        {
-            //            Package = "CookedPCConsole/Kits/Collector_Adept_MP.pcc",
-            //            Export = "SFXGameContentDLC_CON_MP5.SFXCustomAction_ProtheanMeleeOne",
-            //            Origin = ESourceExportOrigin.Milan,
-            //        },
-            //    },
-            //    MaxHealth = 500,
-            //    MaxShields = 750,
-            //    ShieldsKind = EShieldsKind.Barrier,
-            //    SFXPawnArchetype = new()
-            //    {
-            //        Package = "CookedPCConsole/BioH_Prothean_00.pcc",
-            //        Export = "TheWorld.PersistentLevel.SFXPawn_Prothean_1",
-            //        Origin = ESourceExportOrigin.LE3,
-            //    },
-            //    SFXStuntActorArchetype = new()
-            //    {
-            //        Package = "CookedPCConsole/BioH_Prothean_00.pcc",
-            //        Export = "Char_Henchmen.Archetypes.Prothean.VariantA.ProtheanA_Conversation",
-            //        Origin = ESourceExportOrigin.LE3,
-            //    },
-            //}, @params.Cache);
         }
 
         private static void Execute(ReinforcementsParams @params, KitBuildPipeline pipeline)

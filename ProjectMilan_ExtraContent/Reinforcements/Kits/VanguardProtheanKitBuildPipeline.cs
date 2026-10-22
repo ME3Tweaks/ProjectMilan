@@ -3,11 +3,14 @@ using LegendaryExplorerCore.Helpers;
 using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.Unreal;
+using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.UnrealScript;
 using LegendaryExplorerCore.UnrealScript.Compiling.Errors;
 
 using ProjectMilan;
+
 using ProjectMilan_ExtraContent.Reinforcements.Common;
+
 using ProjectMilanCore;
 
 namespace ProjectMilan_ExtraContent.Reinforcements.Kits
@@ -48,6 +51,8 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Kits
             CreateCharacterClass();
             CreateStuntActorArchetype();
             CreatePawnArchetype();
+
+            // TODO: Post-fix a bunch of shit.
 
             CurrentFilePackage = null;
             CurrentCache = null;
@@ -105,12 +110,140 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Kits
 
         private void CreateStuntActorArchetype()
         {
+            IMEPackage sourcePackage = OpenPackage(@"CookedPCConsole/BioH_Prothean_00.pcc", ESourceExportOrigin.LE3, MEGame.LE3)!;
+            ExportEntry sourceArchetype = sourcePackage.FindExport(@"Char_Henchmen.Archetypes.Prothean.VariantA.ProtheanA_Conversation")!;
 
+            RelinkerOptionsPackage relinkerOptions = new (CurrentCache!)
+            {
+                TargetGameDonorDB = MilanShared.LE3ObjectDB,
+                DestinationCustomImportFileResolver = MilanShared.LE3PackageResolver,
+            };
+
+            EntryImporter.ImportAndRelinkEntries(
+                EntryImporter.PortingOption.CloneAllDependencies,
+                sourceEntry: sourceArchetype,
+                destPcc: CurrentFilePackage,
+                targetLinkEntry: _archetypePackageExport!,
+                shouldRelink: true,
+                rop: relinkerOptions,
+                out IEntry uiWorldEntry);
+
+            if (uiWorldEntry is ExportEntry uiWorldExport)
+            {
+                ExportEntry prevArchetypeExport = (uiWorldExport.Archetype as ExportEntry)!;
+
+                uiWorldExport.ObjectName = new NameReference($"{Metadata.KitName}_UIWorld");
+                uiWorldExport.WriteProperty(new NameProperty("MPLobbyPawn", "Tag"));
+
+                foreach (ExportEntry child in uiWorldExport.GetChildren<ExportEntry>())
+                    child.CondenseArchetypes(removeArchetypeLink: false);
+                uiWorldExport.CondenseArchetypes(removeArchetypeLink: false);
+
+                EntryPruner.TrashEntryAndDescendants(prevArchetypeExport);
+            }
+
+            MilanLog.Information($"CreateStuntActorArchetype - ported {sourceArchetype.InstancedFullPath} as {uiWorldEntry.InstancedFullPath}");
         }
 
         private void CreatePawnArchetype()
         {
+            IMEPackage sourcePackage = OpenPackage(@"CookedPCConsole/BioH_Prothean_00.pcc", ESourceExportOrigin.LE3, MEGame.LE3)!;
+            ExportEntry sourceArchetype = sourcePackage.FindExport(@"Char_Henchmen.Archetypes.Prothean.VariantA.ProtheanA_Combat")!;
+            ExportEntry sourcePawnArchetype = sourcePackage.FindExport(@"SFXGameContent.Default__SFXPawn_Prothean")!;
 
+            RelinkerOptionsPackage relinkerOptions = new (CurrentCache!)
+            {
+                TargetGameDonorDB = MilanShared.LE3ObjectDB,
+                DestinationCustomImportFileResolver = MilanShared.LE3PackageResolver,
+                PortExportsAsImportsWhenPossible = false,
+            };
+
+            ExportEntry pawnExport = CurrentFilePackage.CreateExport(Metadata.KitName, PawnClassName, _archetypePackageExport, indexed: false);
+            pawnExport.AddToObjectReferencer();
+
+            void portPropertyValue(Property sourceProperty)
+            {
+                var knownExports = new HashSet<IEntry>(CurrentFilePackage!.Exports);
+
+                Relinker.RelinkPropertyCollection(
+                    sourcePcc: sourcePackage,
+                    destinationPcc: CurrentFilePackage,
+                    props: [sourceProperty],
+                    rop: relinkerOptions,
+                    out _);
+
+                foreach (ExportEntry clonedExport in CurrentFilePackage.Exports
+                    .Where(e => !knownExports.Contains(e))
+                    .Where(e => e.ClassName is not "Class" and not "Package"))
+                {
+                    clonedExport.idxLink = pawnExport.UIndex;
+                }
+
+                pawnExport.WriteProperty(sourceProperty);
+            }
+
+            void portProperty(ExportEntry sourceExport, string propertyName)
+                => portPropertyValue(sourceExport.GetProperties().Single(p => p.Name == propertyName));
+
+            {
+                ExportEntry customizationInstance = CurrentFilePackage.CreateExport("SFXCustomizationInstance_PlayerMP", "SFXCustomizationInstance_PlayerMP", pawnExport);
+                pawnExport.WriteProperty(new ObjectProperty(customizationInstance, "CustomizationMP"));
+
+                pawnExport.WriteProperty(new StrProperty($"{_contentPackageExport!.ObjectName}.{CharacterClassName}", "PlayerClassName"));
+
+                if (sourcePawnArchetype.GetProperties().Single(p => p.Name == "CombatVocVariants") is ArrayPropertyBase combatVocVariants
+                    && combatVocVariants.Cast<Property>().Single() is ObjectProperty firstCombatVocVariant
+                    && firstCombatVocVariant.Value > 0)
+                {
+                    ObjectProperty playerCombatVoc = new(firstCombatVocVariant.Value, "PlayerCombatVoc");
+                    portPropertyValue(playerCombatVoc);
+                    pawnExport.WriteProperty(new ObjectProperty(playerCombatVoc.Value, "GenericPlayerCombatVoc"));
+                }
+
+                ExportEntry playerClass = _contentPackageExport!.GetChildren<ExportEntry>().Single(e => e.ObjectName == CharacterClassName);
+                pawnExport.WriteProperty(new ObjectProperty(playerClass, "PlayerClass"));
+
+                ExportEntry uiWorldArchetype = _archetypePackageExport!.GetChildren<ExportEntry>().Single(e => e.ObjectName == $"{Metadata.KitName}_UIWorld");
+                pawnExport.WriteProperty(new ObjectProperty(uiWorldArchetype, "UIWorldArchetype"));
+
+                portProperty(sourceArchetype, "FootstepForceFeedback");
+
+                List<IntProperty> guid = [new(0), new(0), new(0), new(0)];
+                pawnExport.WriteProperty(new StructProperty("Guid", props: [.. guid], "MyGuid", isImmutable: true));
+
+                portProperty(sourceArchetype, "HeadMesh");
+                portProperty(sourceArchetype, "m_oHairMesh");
+                portProperty(sourceArchetype, "m_oHeadGearMesh");
+                portProperty(sourceArchetype, "LightEnvironment");
+                portProperty(sourceArchetype, "Mesh");
+                portProperty(sourceArchetype, "CylinderComponent");
+                portProperty(sourceArchetype, "Modules");
+
+                {
+                    var modulesArrayProperty = pawnExport.GetProperty<ArrayProperty<ObjectProperty>>("Modules")!;
+
+                    ExportEntry markerModule = CurrentFilePackage.CreateExport(
+                        name: "SFXModule_MarkerObjective0",
+                        className: "SFXModule_MarkerPlayer",
+                        parent: pawnExport,
+                        cache: CurrentCache);
+
+                    ExportEntry markerModuleArchetype = CurrentFilePackage!
+                        .Exports.Single(e => e.ObjectName == $"Default__{PawnClassName}")
+                        .GetChildren<ExportEntry>().Single(e => e.ObjectName == "SFXModule_MarkerObjective0");
+
+                    markerModule.Archetype = markerModuleArchetype;
+
+                    modulesArrayProperty.Add(new ObjectProperty(markerModule));
+                    pawnExport.WriteProperty(modulesArrayProperty);
+                }
+
+                pawnExport.WriteProperty(new NameProperty(PawnClassName, "Tag"));
+                pawnExport.WriteProperty(new FloatProperty(0, "CreationTime"));
+
+                portProperty(sourceArchetype, "CollisionComponent");
+                portProperty(sourceArchetype, "WeaponAnimSpecs");
+            }
         }
     }
 }
