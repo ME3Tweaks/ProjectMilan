@@ -1,28 +1,12 @@
 using LegendaryExplorerCore.Packages;
-using ProjectMilan_ExtraContent.Reinforcements.Common;
 using ProjectMilanCore;
 
-namespace ProjectMilan_ExtraContent.Reinforcements.Kits
+namespace ProjectMilan_ExtraContent.Reinforcements.Common
 {
-    public enum EKitClass
-    {
-        Adept,
-        Soldier,
-        Engineer,
-        Sentinel,
-        Infiltrator,
-        Vanguard,
-    }
+    // EVERYTHING IN THIS FILE IS DEPRECATED AND SHOULD NOT BE USED FOR ANYTHING OTHER THAN IMPLEMENTATION REFERENCE!
+    // REMOVE THIS ONCE THE KitBuildPipeline TYPES HAVE BEEN IMPLEMENTATION!
 
-    public enum EShieldsKind
-    {
-        Shields,
-        Barrier,
-    }
-
-    public record struct KitBloodColor(byte R, byte G, byte B, byte A);
-
-    public record KitBuildParams
+    file record KitBuildParams
     {
         public required string KitName { get; set; }
         public required EKitClass KitClass { get; set; }
@@ -51,7 +35,7 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Kits
         public required SourceExportPath SFXStuntActorArchetype { get; set; }
     }
 
-    internal record BuildContext
+    file record BuildContext
     {
         public required IMEPackage Package { get; set; }
         public required PackageCache Cache { get; set; }
@@ -59,24 +43,8 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Kits
         public ExportEntry? ArchetypePackageExport { get; set; } = null;
     }
 
-    public static class KitBuild
+    file static class KitBuild
     {
-        public static void WithLE3Base(in KitBuildParams @params, PackageCache cache)
-        {
-            var outPath = Path.Combine(Program.Settings.OutputModPathREINFORCEMENTS, @"CookedPCConsole");
-            Directory.CreateDirectory(outPath);
-
-            var outPackagePath = Path.Combine(outPath, @params.KitName + ".pcc");
-            var outPackage = MEPackageHandler.CreateAndOpenPackage(outPackagePath, MEGame.LE3);
-
-            outPackage.LECLTagData.ImportHintFiles.Add(MilanShared.MP_STARTUP_FILENAME);
-            outPackage.LECLTagData.IsPostLoadFile = false;
-
-            BuildKitPackage(@params, new BuildContext { Package = outPackage, Cache = cache });
-
-            outPackage.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
-        }
-
         internal static void BuildKitPackage(in KitBuildParams @params, in BuildContext context)
         {
             context.ContentPackageExport = context.Package.CreatePackageExport($"SFXGameContent{MilanShared.REINFORCEMENTS_DLC_NAME}");

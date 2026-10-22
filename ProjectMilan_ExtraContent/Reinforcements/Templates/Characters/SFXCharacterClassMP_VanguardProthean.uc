@@ -1,0 +1,236 @@
+﻿Class SFXCharacterClassMP_VanguardProthean extends SFXCharacterClass_ContentMP
+    editinlinenew
+    config(Game);
+
+defaultproperties
+{
+    Begin Object Class=SFXLoadoutData Name=MyLoadout0
+        Weapons = (
+            Class'SFXWeapon_Shotgun_Katana',
+            Class'SFXWeapon_SMG_Shuriken'
+        )
+        ShieldLoadouts = (
+            {
+                Shields = Class'SFXShield_Biotic_Player',
+                ShieldLevelRange = {X = 0.0, Y = 0.0},
+                MaxShields = {X = 750.0, Y = 750.0}
+            }
+        )
+    End Object
+    className = "Vanguard"
+    MappedPowers = ()
+    SquadScreenPowerOrder = (
+        Class'SFXPowerCustomActionMP_AnnihilationSphere_Shared',
+        Class'SFXPowerCustomActionMP_BioticFocus',
+        Class'SFXPowerCustomActionMP_Reave',
+        Class'SFXPowerCustomActionMP_CollectorPassive',
+        Class'SFXPowerCustomActionMP_ProtheanMeleePassive'
+    )
+    StartingPowerRanks = ({PowerClass = Class'SFXPowerCustomActionMP_AnnihilationSphere_Shared', Rank = 1.0})
+    AutoLevelUpInfo = ()
+    Loadout = MyLoadout0
+    BioticStrength = 1.0
+    CombatStrength = 1.0
+    srClassName = 90000200
+    srClassDesc = 90000201
+    srClassPrimaryDesc = 90000202
+    srClassSecondaryDesc = 90000203
+    BloodColor = {B = 255, G = 255, R = 255, A = 255}
+    RichPresenceContextStringIndex = 5
+    ClassType = ECharacterClass.ClassType_Vanguard
+    CustomActionClasses = (
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_Revive', 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_Reload', 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_ActivateWeaponFlashlight', 
+        Class'SFXCustomAction_MantleLookAt', 
+        Class'SFXCustomAction_CoverSlipLookAt', 
+        Class'SFXCustomAction_StdCoverSlipLookAt', 
+        Class'SFXCustomAction_SwatTurnLookAt', 
+        Class'SFXCustomAction_StdSwatTurnLookAt', 
+        Class'SFXCustomAction_PickupRetrieveObject', 
+        Class'SFXCustomAction_DisarmObject', 
+        Class'SFXCustomAction_OmniWave', 
+        Class'SFXCustomAction_GapJump', 
+        Class'SFXCustomAction_StandingGapJump', 
+        Class'SFXCustomAction_JumpDown', 
+        Class'SFXCustomAction_PlayerMantleOverCover', 
+        None, 
+        Class'SFXCustomAction_PlayerMantleUp', 
+        None, 
+        None, 
+        Class'SFXCustomAction_PlayerCoverSlipLeft', 
+        Class'SFXCustomAction_PlayerCoverSlipLeftStanding', 
+        Class'SFXCustomAction_PlayerCoverSlipRight', 
+        Class'SFXCustomAction_PlayerCoverSlipRightStanding', 
+        None, 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_SwatTurn_Left', 
+        Class'SFXCustomAction_SwatTurn_Right', 
+        Class'SFXCustomAction_PlayerLadderClimbUp', 
+        Class'SFXCustomAction_PlayerLadderClimbDown', 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_AsariEvadeLeft', 
+        Class'SFXCustomAction_AsariEvadeRight', 
+        Class'SFXCustomAction_AsariEvadeForward', 
+        Class'SFXCustomAction_AsariEvadeBackward', 
+        Class'SFXCustomAction_AsariPunch', 
+        Class'SFXCustomAction_MantleMelee', 
+        None, 
+        None, 
+        Class'SFXCustomAction_AdeptSyncCoverGrab', 
+        Class'SFXCustomAction_SyncCoverMelee', 
+        Class'SFXCustomAction_StdCoverMeleeLeft', 
+        Class'SFXCustomAction_StdCoverMeleeRight', 
+        Class'SFXCustomAction_CoverMeleeRight', 
+        Class'SFXCustomAction_CoverMeleeLeft', 
+        Class'SFXCustomAction_HvyStdCoverMeleeLeft', 
+        Class'SFXCustomAction_HvyStdCoverMeleeRight', 
+        Class'SFXCustomAction_HvyCoverMeleeRight', 
+        Class'SFXCustomAction_HvyCoverMeleeLeft', 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_RifleMeleeOne', 
+        Class'SFXCustomAction_RifleMeleeTwo', 
+        Class'SFXCustomAction_RifleMeleeThree', 
+        Class'SFXCustomAction_PistolMeleeOne', 
+        Class'SFXCustomAction_PistolMeleeTwo', 
+        Class'SFXCustomAction_PistolMeleeThree', 
+        Class'SFXCustomAction_PlayerStandardImpact', 
+        None, 
+        Class'SFXCustomAction_PlayerStandardImpactForward', 
+        Class'SFXCustomAction_PlayerStandardImpactLeft', 
+        Class'SFXCustomAction_PlayerStandardImpactRight', 
+        None, 
+        Class'SFXCustomAction_PlayerStaggerMP', 
+        None, 
+        Class'SFXCustomAction_KnockbackImpactForward', 
+        Class'SFXCustomAction_MeleedLeft', 
+        Class'SFXCustomAction_MeleedRight', 
+        Class'SFXCustomAction_KnockbackImpact', 
+        Class'SFXCustomAction_KnockbackImpactForward', 
+        Class'SFXCustomAction_KnockbackImpactLeft', 
+        Class'SFXCustomAction_KnockbackImpactRight', 
+        Class'SFXCustomAction_PlayerMeleed', 
+        Class'SFXCustomAction_MeleedForward', 
+        Class'SFXCustomAction_MeleedLeft', 
+        Class'SFXCustomAction_MeleedRight', 
+        None, 
+        Class'SFXCustomAction_FlinchLight', 
+        Class'SFXCustomAction_FlinchHeavy', 
+        Class'SFXCustomAction_PlayerOnFire', 
+        Class'SFXCustomAction_PlayerOnFire', 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        None, 
+        Class'SFXCustomAction_ExplosionBack', 
+        Class'SFXCustomAction_ExplosionForward', 
+        Class'SFXCustomAction_ExplosionLeft', 
+        Class'SFXCustomAction_ExplosionRight', 
+        Class'SFXCustomAction_ShieldFace'
+    )
+    PowerCustomActionClasses = (
+        None,
+        Class'SFXPowerCustomActionMP_Reave',  // 1
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        Class'SFXPowerCustomActionMP_BioticFocus',  // 13
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        Class'SFXPowerCustomActionMP_AnnihilationSphere_Shared',  // 38
+        None,
+        None,
+        None,
+        Class'SFXPowerCustomActionMP_CollectorPassive',      // 42
+        Class'SFXPowerCustomActionMP_ProtheanMeleePassive',  // 43
+        None, 
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        None,
+        Class'SFXPowerCustomActionMP_Consumable_Rocket',      // 66
+        Class'SFXPowerCustomActionMP_Consumable_Revive',
+        Class'SFXPowerCustomActionMP_Consumable_Shield',
+        Class'SFXPowerCustomActionMP_Consumable_Ammo',
+        Class'SFXPowerCustomActionMP_ConsumableAmmoPower'
+    )
+}

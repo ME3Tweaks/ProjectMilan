@@ -19,6 +19,14 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
         /// </summary>
         public static string MilanContentRoot { get; set; }
 
+        public static string? GetPath(string package, ESourceExportOrigin origin) => origin switch
+        {
+            ESourceExportOrigin.LE3 => ResolveLE3Path(package),
+            ESourceExportOrigin.Milan => ResolveMilanPath(package),
+            ESourceExportOrigin.Pipeline => ResolvePipelinePath(package),
+            _ => throw new ArgumentException("invalid origin", nameof(origin)),
+        };
+
         /// <summary>
         /// Resolves a source export path to the export it names,
         /// supplying the containing package from <paramref name="cache"/>.
@@ -271,7 +279,7 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
 
         #region Package opening
 
-        private static IMEPackage? OpenPackage(string path, MEGame destinationGame, PackageCache cache)
+        public static IMEPackage? OpenPackage(string path, MEGame destinationGame, PackageCache cache)
         {
             return cache.GetCachedPackage(path, true, p => OpenStampedPackage(p, destinationGame));
         }

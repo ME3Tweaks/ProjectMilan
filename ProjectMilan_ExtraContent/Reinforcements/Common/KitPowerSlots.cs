@@ -1,7 +1,6 @@
 using System.Collections.Frozen;
-using ProjectMilan_ExtraContent.Reinforcements.Common;
 
-namespace ProjectMilan_ExtraContent.Reinforcements.Kits
+namespace ProjectMilan_ExtraContent.Reinforcements.Common
 {
     /// <summary>
     /// Maps <c>PowerCustomActionClasses</c> slots to the power classes that can occupy them.
