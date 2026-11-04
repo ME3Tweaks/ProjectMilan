@@ -6,7 +6,7 @@
 		</Section>
 		<Section name="sfxgame.sfxsavemanagermp">
 			<Property name="mpkits">
-				<Value type="3">(KitName="VanguardProthean",BaseMPClassName="Vanguard",srDisplayName=90000200,bLockedByDefault=false,ArchetypeRef="BioChar_DLC_MOD_PMR4_Players.VanguardProthean",KitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",SmallKitTextureRef="",LockedKitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",srDefaultName=788575,PowerIconResource="GUI_SF_DLC5_PowerIcons.DLC5_PowerIcons",PowerIconIndex1=154,PowerIconIndex2=151,PowerIconIndex3=119,srPowerName1=747126,srPowerName2=794248,srPowerName3=314878, bUseSkinTone=false, bUseEmissive=false, MaxNewUnlockLevel=1)</Value>
+				<Value type="3">(KitName="VanguardProthean",BaseMPClassName="Vanguard",srDisplayName=90000200,bLockedByDefault=false,ArchetypeRef="BioChar_DLC_MOD_PMR4_Players.VanguardProthean",KitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",SmallKitTextureRef="",LockedKitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",srDefaultName=788575,PowerIconResource="GUI_SF_DLC5_PowerIcons.DLC5_PowerIcons",PowerIconIndex1=154,PowerIconIndex2=151,PowerIconIndex3=119,srPowerName1=747126,srPowerName2=794248,srPowerName3=314878, bUseSkinTone=true, bUseEmissive=false, MaxNewUnlockLevel=6)</Value>
 			</Property>
 		</Section>
 	</Sections>

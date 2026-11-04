@@ -54,23 +54,25 @@ namespace ProjectMilan_ExtraContent.Reinforcements
 
         private static void InternalRunPipeline(ReinforcementsParams @params)
         {
-            Execute(@params, new VanguardProtheanKitBuildPipeline());
-        }
+            VanguardProtheanKitBuildPipeline pipeline = new();
 
-        private static void Execute(ReinforcementsParams @params, KitBuildPipeline pipeline)
-        {
-            var outPath = Path.Combine(Program.Settings.OutputModPathREINFORCEMENTS, @"CookedPCConsole");
-            Directory.CreateDirectory(outPath);
+            {
+                var outPath = Path.Combine(Program.Settings.OutputModPathREINFORCEMENTS, @"CookedPCConsole");
+                Directory.CreateDirectory(outPath);
 
-            var outPackagePath = Path.Combine(outPath, pipeline.Metadata.KitName + ".pcc");
-            var outPackage = MEPackageHandler.CreateAndOpenPackage(outPackagePath, MEGame.LE3);
+                var outPackagePath = Path.Combine(outPath, pipeline.Metadata.KitName + ".pcc");
+                var outPackage = MEPackageHandler.CreateAndOpenPackage(outPackagePath, MEGame.LE3);
 
-            outPackage.LECLTagData.ImportHintFiles.Add(MilanShared.MP_STARTUP_FILENAME);
-            outPackage.LECLTagData.IsPostLoadFile = false;
+                outPackage.LECLTagData.ImportHintFiles.Add(MilanShared.MP_STARTUP_FILENAME);
+                outPackage.LECLTagData.IsPostLoadFile = false;
 
-            pipeline.Execute(outPackage, @params.Cache);
+                pipeline.Execute(outPackage, @params.Cache);
 
-            outPackage.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
+                outPackage.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
+            }
+
+            KitImageUtils.RegisterKitImage(pipeline.Metadata.KitName);
+            KitImageUtils.SavePackage();
         }
     }
 }

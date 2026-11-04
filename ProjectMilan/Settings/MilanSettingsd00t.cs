@@ -6,8 +6,8 @@ namespace ProjectMilan.Settings
     // Settings for d00t's system build
     internal class MilanSettingsd00t : IMilanSettings
     {
-        public string OutputModPath { get; set; } = @$"E:\Milan\_Library\LMP\Project Milan\{MilanShared.DLC_NAME}";
-        public string InputSyncPath { get; set; } = @"E:\Milan\_Library\LMP\Project Milan\MilanSync";
+        public string OutputModPath { get; set; } = @$"E:\Milan\_Library\LMP\Legendary Edition Multiplayer Dev\{MilanShared.DLC_NAME}";
+        public string InputSyncPath { get; set; } = @"E:\Milan\_Library\LMP\Legendary Edition Multiplayer Dev\MilanSync";
         public string TextureSyncFolder { get; set; } = null;
 
         public bool RunMPCommonPipeline { get; set; } = true;
@@ -18,7 +18,9 @@ namespace ProjectMilan.Settings
         public bool RunWeaponsPipeline { get; set; } = true;
         public bool RunRejectionPipeline { get; set; }
         public bool RunRedemptionPipeline { get; set; }
+        public bool RunAssetFixPipeline { get; set; } = false;
         public bool RunConformancePipeline { get; set; } = false;
+        public bool RunSlashPipeline { get; set; } = false;
         public bool IsStaticLightingBuild { get; set; }
         public bool ProductionBuild { get; set; } = false;
         public string MilanUDKPath { get; set; } = @"C:\Software\UDK\UDK-2015-01-MILAN";

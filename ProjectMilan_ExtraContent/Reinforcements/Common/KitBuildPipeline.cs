@@ -1,6 +1,6 @@
 using LegendaryExplorerCore.Packages;
-using LegendaryExplorerCore.UnrealScript;
-using LegendaryExplorerCore.UnrealScript.Lexing;
+
+using ProjectMilan;
 
 using ProjectMilanCore;
 
@@ -42,7 +42,32 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
         protected IMEPackage? CurrentFilePackage { get; set; }
         protected PackageCache? CurrentCache { get; set; }
 
-        public abstract void Execute(IMEPackage package, PackageCache cache);
+        public void Execute(IMEPackage package, PackageCache cache)
+        {
+            CurrentFilePackage = package;
+            CurrentCache = cache;
+
+            try
+            {
+                ExecuteKit();
+                InstallLocalShaderCache();
+            }
+            finally
+            {
+                CurrentFilePackage = null;
+                CurrentCache = null;
+            }
+        }
+
+        /// <summary>
+        /// Kit-specific build steps.
+        /// Current package and cache are available through
+        /// <see cref="CurrentFilePackage"/> and <see cref="CurrentCache"/>.
+        /// </summary>
+        protected abstract void ExecuteKit();
+
+        protected static string GetTemplateDirectory(string category) =>
+            Path.Combine(MilanShared.ExtraContentPipelineRoot, "Reinforcements", "Templates", category);
 
         protected IMEPackage? OpenPackage(string path, ESourceExportOrigin origin, MEGame game)
         {
@@ -54,9 +79,33 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
             return null;
         }
 
-        protected static string GetTemplateDirectory(string category) =>
-            Path.Combine(MilanShared.ExtraContentPipelineRoot, "Reinforcements", "Templates", category);
+        protected void DeduplicateInstancedFullPaths()
+        {
+            if (CurrentFilePackage is not null)
+            {
+                var duplicatePaths = CurrentFilePackage.Exports
+                    .Where(e => e.ClassName is not "Package")
+                    .GroupBy(e => e.InstancedFullPath, StringComparer.OrdinalIgnoreCase)
+                    .Where(g => g.Count() > 1);
 
-        // TODO: ...
+                foreach (var duplicates in duplicatePaths)
+                {
+                    foreach (ExportEntry duplicate in duplicates.Skip(1))
+                    {
+                        string oldPath = duplicate.InstancedFullPath;
+                        duplicate.ObjectName = CurrentFilePackage.GetNextIndexedName(duplicate.ObjectName.Instanced);
+                        MilanLog.Warning($"DeduplicateInstancedFullPaths - '{oldPath}' renamed to '{duplicate.InstancedFullPath}'.");
+                    }
+                }
+            }
+        }
+
+        protected virtual void InstallLocalShaderCache()
+        {
+            if (CurrentFilePackage is not null)
+            {
+                KitShaderCacheBuilder.InstallRefShaderMaps(CurrentFilePackage);
+            }
+        }
     }
 }

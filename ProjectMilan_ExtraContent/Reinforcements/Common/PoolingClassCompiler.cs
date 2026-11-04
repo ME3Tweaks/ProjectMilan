@@ -1,4 +1,5 @@
-﻿using LegendaryExplorerCore.Gammtek.Extensions;
+using LegendaryExplorerCore.Gammtek.Extensions;
+using LegendaryExplorerCore.GameFilesystem;
 using LegendaryExplorerCore.Helpers;
 using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
@@ -24,12 +25,21 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
             _cache = cache;
         }
 
+        public PoolingClassCompiler(IMEPackage filePackage, PackageCache cache, IEnumerable<IMEPackage> sources)
+            : this(filePackage, cache)
+        {
+            foreach (IMEPackage source in sources)
+            {
+                AddSourcePackage(source);
+            }
+        }
+
         public void AddSourcePackage(IMEPackage package) => _sourcePackages.Add(package);
         public void ClearSourcePackages() => _sourcePackages.Clear();
 
         public MessageLog Compile(string @class, string code, ExportEntry targetExport, IEnumerable<string>? extraClassRefs = null)
         {
-            List<string> classReferences = GatherClassReferences(code).ToList();
+            List<string> classReferences = [.. GatherClassReferences(code)];
             if (extraClassRefs is not null) classReferences.AddRange(extraClassRefs);
 
             foreach (string classReference in classReferences)
@@ -40,37 +50,49 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
                     continue;
                 }
 
-                IMEPackage? provider = null;
                 IEntry? sourceEntry = null;
+                IMEPackage? sourceEntryPackage = null;
 
                 foreach (IMEPackage sourcePackage in _sourcePackages)
                 {
-                    sourceEntry =
-                        (IEntry?)sourcePackage.Exports.FirstOrDefault(e => e.ObjectName == classReference)
-                            ?? sourcePackage.Imports.FirstOrDefault(i => i.ObjectName == classReference);
-
-                    if (sourceEntry is null)
+                    ExportEntry? exportedClass = sourcePackage.Exports.FirstOrDefault(e => e.ObjectName == classReference);
+                    if (exportedClass is not null)
                     {
-                        continue;
+                        sourceEntry = exportedClass;
+                        sourceEntryPackage = sourcePackage;
+                        break;
                     }
-
-                    provider = sourcePackage;
-                    break;
                 }
 
-                if (sourceEntry is null || provider is null)
+                if (sourceEntry is null)
                 {
-                    MilanLog.Warning($"PoolingClassCompiler - no source package provides '{classReference}'; it will not be linked.");
+                    foreach (IMEPackage sourcePackage in _sourcePackages)
+                    {
+                        ImportEntry? importedClass = sourcePackage.Imports.FirstOrDefault(i => i.ObjectName == classReference);
+                        if (importedClass is not null)
+                        {
+                            sourceEntry = importedClass;
+                            sourceEntryPackage = sourcePackage;
+                            break;
+                        }
+                    }
+                }
+
+                if (sourceEntry is null || sourceEntryPackage is null)
+                {
+                    MilanLog.Warning($"PoolingClassCompiler - no source package provides '{classReference}', so it will not be linked.");
                     continue;
                 }
 
-                MilanLog.Information($"PoolingClassCompiler - relinking '{classReference}' from {provider.FileNameNoExtension} as {(sourceEntry is ExportEntry ? "export" : "import")}.");
+                MilanLog.Information($"PoolingClassCompiler - relinking '{classReference}'" +
+                    $" from {sourceEntryPackage.FileNameNoExtension}" +
+                    $" as {(sourceEntry is ExportEntry ? "export" : "import")}.");
 
                 RelinkerOptionsPackage relinkerOptions = new (_cache)
                 {
                     TargetGameDonorDB = MilanShared.LE3ObjectDB,
                     DestinationCustomImportFileResolver = MilanShared.LE3PackageResolver,
-                    PortExportsAsImportsWhenPossible = false,
+                    PortExportsAsImportsWhenPossible = true,
                 };
 
                 switch (sourceEntry)
@@ -104,11 +126,10 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
                     case ImportEntry sourceImport:
                         {
                             string importContainerName = sourceImport.ParentInstancedFullPath ?? string.Empty;
-                            int separator = importContainerName.IndexOf('.');
 
-                            if (separator >= 0)
+                            if (importContainerName.Contains('.'))
                             {
-                                importContainerName = importContainerName[..separator];
+                                importContainerName = importContainerName[..importContainerName.IndexOf('.')];
                             }
 
                             if (string.IsNullOrWhiteSpace(importContainerName))
@@ -116,9 +137,59 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
                                 importContainerName = targetExport.ObjectName.Instanced;
                             }
 
+                            IEntry? resolvedImport = null;
+
+                            try
+                            {
+                                resolvedImport = EntryImporter.ResolveImport(sourceImport, _cache, fileResolver: MilanShared.LE3PackageResolver);
+                            }
+                            catch (Exception ex)
+                            {
+                                MilanLog.Warning($"PoolingClassCompiler - could not resolve import '{sourceImport.InstancedFullPath}': {ex.Message}");
+                            }
+
+                            if (resolvedImport is ExportEntry resolvedClass)
+                            {
+                                RelinkerOptionsPackage cloneOptions = new(_cache)
+                                {
+                                    TargetGameDonorDB = MilanShared.LE3ObjectDB,
+                                    DestinationCustomImportFileResolver = MilanShared.LE3PackageResolver,
+                                    PortExportsAsImportsWhenPossible = false,
+                                };
+
+                                try
+                                {
+                                    string cloneContainerName = resolvedClass.Parent is ExportEntry { ClassName: "Package" } resolvedParent
+                                        ? resolvedParent.ObjectName.Instanced
+                                        : importContainerName;
+
+                                    EntryImporter.ImportAndRelinkEntries(
+                                        EntryImporter.PortingOption.CloneAllDependencies,
+                                        sourceEntry: resolvedClass,
+                                        destPcc: _targetFilePackage,
+                                        targetLinkEntry: GetClassContainer(cloneContainerName),
+                                        shouldRelink: true,
+                                        rop: cloneOptions,
+                                        out IEntry clonedImportClass);
+
+                                    if (clonedImportClass is ExportEntry clonedClassExport
+                                        && clonedClassExport.GetDefaults() is ExportEntry clonedDefaults
+                                        && clonedDefaults.idxLink != clonedClassExport.idxLink)
+                                    {
+                                        clonedDefaults.idxLink = clonedClassExport.idxLink;
+                                    }
+
+                                    break;
+                                }
+                                catch (Exception ex)
+                                {
+                                    MilanLog.Warning($"PoolingClassCompiler - could not clone '{resolvedClass.InstancedFullPath}', porting as import: {ex.Message}");
+                                }
+                            }
+
                             EntryImporter.GetOrAddCrossImportOrPackage(
-                                sourceImport.InstancedFullPath,
-                                sourcePcc: provider,
+                                importFullNameInstanced: sourceImport.InstancedFullPath,
+                                sourcePcc: sourceEntryPackage,
                                 destinationPCC: _targetFilePackage,
                                 rop: relinkerOptions,
                                 forcedLink: GetClassContainer(importContainerName).UIndex);
@@ -137,13 +208,45 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Common
         UnrealScriptOptionsPackage ScriptOptions => new ()
         {
             Cache = _cache,
+            GamePathOverride = LMPGameRootPath,
             MissingObjectResolver = MilanShared.MissingObjectResolver,
             GetVTableFromDonor = MilanShared.GetVTableFromDonor,
             CustomFileResolver = (fileName, cache) =>
-                fileName.CaseInsensitiveEquals(MilanShared.MP_STARTUP_FILENAME)
-                    ? MilanShared.GetMPCommonPackage()
-                    : MilanShared.LE3PackageResolver(fileName, cache),
+            {
+                if (fileName.CaseInsensitiveEquals(MilanShared.MP_STARTUP_FILENAME))
+                {
+                    return MilanShared.GetMPCommonPackage();
+                }
+
+                if (LE3BaseFileNames.Contains(fileName))
+                {
+                    return null;
+                }
+
+                return MilanShared.LE3PackageResolver(fileName, cache);
+            },
         };
+
+        private static readonly HashSet<string> LE3BaseFileNames =
+            new(FileLib.BaseFileNames(MEGame.LE3), StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Game root of the LMP install, which is the base game the compiled content actually runs against.
+        /// Falls back to the LE3 SP install if LMP is not configured.
+        /// </summary>
+        private static string LMPGameRootPath
+        {
+            get
+            {
+                string? lmpRoot = MEDirectories.GetDefaultGamePath(MEGame.LMP);
+                if (!string.IsNullOrEmpty(lmpRoot) && File.Exists(Path.Combine(MEDirectories.GetCookedPath(MEGame.LMP), "SFXGame.pcc")))
+                {
+                    return lmpRoot;
+                }
+
+                return MEDirectories.GetDefaultGamePath(MEGame.LE3);
+            }
+        }
 
         ExportEntry GetClassContainer(string name)
         {

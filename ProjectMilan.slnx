@@ -278,10 +278,12 @@
   <Project Path="RedemptionMapTool/RedemptionMapTool.csproj" Id="2fae0277-39f4-482d-8167-6da191f38d11">
     <BuildType Solution="ShippingDebug|*" Project="Release" />
     <BuildType Solution="ShippingRelease|*" Project="Release" />
-    <BuildType Solution="WinAzureRelease|*" Project="Release" />
-    <BuildType Solution="WinAzureTest|*" Project="Debug" />
-    <BuildType Solution="WinDebug|*" Project="Debug" />
-    <BuildType Solution="WinRelease|*" Project="Release" />
+    <BuildType Solution="Debug|x64" Project="WinDebug" />
+    <BuildType Solution="Release|x64" Project="WinRelease" />
+    <BuildType Solution="WinAzureRelease|*" Project="WinRelease" />
+    <BuildType Solution="WinAzureTest|*" Project="WinDebug" />
+    <BuildType Solution="WinDebug|*" Project="WinDebug" />
+    <BuildType Solution="WinRelease|*" Project="WinRelease" />
     <Platform Project="x64" />
   </Project>
   <Project Path="ShaderCompare/ShaderCompare.csproj">
@@ -295,10 +297,12 @@
   <Project Path="ShaderResearchTool/ShaderResearchTool.csproj">
     <BuildType Solution="ShippingDebug|*" Project="Release" />
     <BuildType Solution="ShippingRelease|*" Project="Release" />
-    <BuildType Solution="WinAzureRelease|*" Project="Release" />
-    <BuildType Solution="WinAzureTest|*" Project="Debug" />
-    <BuildType Solution="WinDebug|*" Project="Debug" />
-    <BuildType Solution="WinRelease|*" Project="Release" />
+    <BuildType Solution="Debug|x64" Project="WinDebug" />
+    <BuildType Solution="Release|x64" Project="WinRelease" />
+    <BuildType Solution="WinAzureRelease|*" Project="WinRelease" />
+    <BuildType Solution="WinAzureTest|*" Project="WinDebug" />
+    <BuildType Solution="WinDebug|*" Project="WinDebug" />
+    <BuildType Solution="WinRelease|*" Project="WinRelease" />
     <Platform Project="x64" />
   </Project>
   <Project Path="UDKLevelSelect/UDKLevelSelect.csproj">
