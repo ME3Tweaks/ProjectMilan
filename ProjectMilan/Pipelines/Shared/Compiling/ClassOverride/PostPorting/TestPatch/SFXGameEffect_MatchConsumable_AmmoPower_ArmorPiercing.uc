@@ -62,6 +62,13 @@ public function OnApplied()
     }
     foreach InvManager.InventoryActors(Class'SFXWeapon', Weapon)
     {
+        // MILAN CHANGE - 11/28/2026 - Mgamerz
+        // Heavy weapons do not get ammo bonuses
+        if (SFXHeavyWeapon(Weapon) != None)
+        {
+            continue;
+        }
+        // END MILAN CHANGE
         Manager = Weapon.GetModule(Class'SFXModule_GameEffectManager');
         if (Manager == None)
         {
