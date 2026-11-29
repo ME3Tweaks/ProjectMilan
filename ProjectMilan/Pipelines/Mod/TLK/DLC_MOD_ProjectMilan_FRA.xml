@@ -304,6 +304,8 @@ Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
     
 	
+	<!-- new HUD string for the quantity of medi-gel consumables available to be shown while downed. -->
+	<String id="49875982">Médi-gel disponible : &lt;CUSTOM0&gt;</String>
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>
