@@ -81,14 +81,12 @@ private final function int GetMedigelCount()
 }
 public final function string GetMedigelText()
 {
-    ClearCustomTokens();
-    SetCustomToken(0, string(GetMedigelCount()));
-    return string(srMedigelCount);
+    return string(srMedigelCount) $ ": " $GetMedigelCount();
 }
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.
 defaultproperties
 {
-    // new string with Milan: "Medi-gel available: #"
-    srMedigelCount = $49875982
+    // vanilla string "Medi-Gel" used as the disaply name for the revive consumable, and already localized
+    srMedigelCount = $661168
 }
