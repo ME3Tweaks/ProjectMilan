@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using LegendaryExplorerCore.Coalesced;
 using LegendaryExplorerCore.Packages;
 using ProjectMilanCore.Utility;
 using ProjectMilanCore;
@@ -79,6 +80,7 @@ namespace ProjectMilan.Pipelines.Store
                 bannerDescription = MilanPipelinesShared.AssignTLK(BannerCardDescription);
             }
             catalog.CommitBannerConfig(game, MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine"), MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerType, bannerDescription, bannerImages);
+            MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine").GetOrAddSection("sfxgame.sfxengine").AddEntry(new CoalesceProperty("sfxuniqueids", new CoalesceValue(StoreCards.PromotionPointCard, CoalesceParseAction.AddUnique)));
             StoreDirectBuy.Commit(catalog, MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerDescription, builtImages, dynamicObjects);
             foreach (var warning in warnings)
             {

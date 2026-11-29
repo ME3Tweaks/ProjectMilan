@@ -128,6 +128,11 @@ namespace ProjectMilan.Pipelines.Store
                 {
                     continue;
                 }
+                // Exclude all pools explictly not allowed for direct buy
+                if (card.Pools.Any(p => p.Pool.ExcludeFromDirectBuy))
+                {
+                    continue;
+                }
                 // Buying these would empty their reward pack
                 if (IsPackExclusive(catalog, card))
                 {

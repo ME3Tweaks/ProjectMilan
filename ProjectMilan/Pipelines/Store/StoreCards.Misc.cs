@@ -1,9 +1,21 @@
+using LegendaryExplorerCore.Packages;
+using ProjectMilanCore;
 using ProjectMilanCore.Config.Store;
+using ProjectMilanCore.Utility;
 
 namespace ProjectMilan.Pipelines.Store
 {
     public static partial class StoreCards
     {
+        internal const string PromotionPointCard = "MPPromotionPoint";
+
+        private static readonly LocalizedString PromotionPointName = new() {
+            [MELocalization.INT] = "Promotion Point",
+        };
+        private static readonly LocalizedString PromotionPointDescription = new() {
+            [MELocalization.INT] = "A point for promoting teams to the front lines. What could it be for...?",
+        };
+
         /// <summary>
         /// Equipment, capacity upgrades, respec and credits.
         /// </summary>
@@ -13,6 +25,15 @@ namespace ProjectMilan.Pipelines.Store
             {
                 UniqueName = "MPCredits", Kind = ReinforcementKind.Credits, Rarity = CardRarity.Rare,
                 GUIName = 720016, GUIDescription = 720018, GUIType = "bonus", GUITextureRef = "GUI_MPImages.Cards.Credits",
+            },
+            // Class promotion reward
+            new()
+            {
+                UniqueName = PromotionPointCard, Kind = ReinforcementKind.PermanentUpgrade, Rarity = CardRarity.Rare,
+                GUIName = MilanPipelinesShared.AssignTLK(PromotionPointName), GUIDescription = MilanPipelinesShared.AssignTLK(PromotionPointDescription),
+                GUIType = "bonus", GUITextureRef = "MilanStore.Cards.PromotionPoint",
+                PlayerVariableIds = [(int)MilanPlayerVariable.Card_PromotionPoint], // Stores how many you have
+                Pools = [new(StorePools.PromotionPoint)],
             },
             new()
             {
