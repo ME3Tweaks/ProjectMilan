@@ -103,6 +103,10 @@ namespace ProjectMilan.Pipelines.Store
         /// Class promotion reward point
         /// </summary>
         public static readonly StorePool PromotionPoint = new("promotionpoint") { ExcludeFromDirectBuy = true };
+        /// <summary>
+        /// Class promotion reward credits
+        /// </summary>
+        public static readonly StorePool PromotionCredits = new("promotioncredits");
         public static readonly StorePool Respec = new("respec");
         /// <summary>
         /// Fallback when a silver pack runs dry

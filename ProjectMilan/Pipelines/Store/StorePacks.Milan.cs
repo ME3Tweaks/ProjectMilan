@@ -231,6 +231,53 @@ public static partial class StorePacks
         ],
     };
 
+    /// <summary>
+    /// Pack awarded on class promotion. Read by SFXGUI_MPSelectKit_DLC from config.
+    /// </summary>
+    internal const string ClassPromotionPack = "classpromotion";
+
+    private static readonly LocalizedString ClassPromotionPackTitle = new()
+    {
+        [MELocalization.INT] = "Promotion Reward",
+    };
+
+    private static readonly LocalizedString ClassPromotionPackDescription = new()
+    {
+        [MELocalization.INT] = "Awarded for promoting a team to the front lines.",
+    };
+
+    /// <summary>
+    /// Unlisted pack awarded on class promotion
+    /// </summary>
+    private static StorePackEntry ClassPromotionRewardPack() => new()
+    {
+        ID = (int)MilanStorePackId.ClassPromotion,
+        PackName = ClassPromotionPack,
+        TitleStrRefId = MilanPipelinesShared.AssignTLK(ClassPromotionPackTitle),
+        DescriptionStrRefId = MilanPipelinesShared.AssignTLK(ClassPromotionPackDescription),
+        Unlisted = true,
+        Image = AchievementBannerDefinition.PlaceholderPackImage, // TODO pack artwork
+        RevealIntroTextureRef = "GUI_MPImages.Creates.box4",
+        RevealIntroHoloTextureRef = "GUI_MPImages.Creates.box4Holo",
+        RevealIntroSound = "MPRevealCrate4",
+        Contents = [
+            // Guaranteed ultra rare
+            Slot(1, StorePools.GoldBackup, (StorePools.GoldUltraRare, 0.6f), (StorePools.UltraRareChar, 0.4f)),
+            Slot(StorePools.PromotionCredits),
+            Slot(StorePools.PromotionPoint),
+            // 85% rare, 15% ultra rare, 2 rolls
+            Slot(2, StorePools.GoldBackup,
+                (StorePools.GoldWeapon, 0.35f), 
+                (StorePools.GoldChar, 0.25f), 
+                (StorePools.GoldGear, 0.15f), 
+                (StorePools.GoldMod, 0.05f), 
+                (StorePools.RareBanner, 0.05f),
+                (StorePools.GoldUltraRare, 0.08f), 
+                (StorePools.UltraRareChar, 0.06f), 
+                (StorePools.UltraRareBanner, 0.01f)),
+        ],
+    };
+
     private static IReadOnlyList<StorePackEntry> GetMilanPacks() =>
     [
         // Evaluated during registration because titles/descriptions assign TLK entries.
@@ -240,5 +287,6 @@ public static partial class StorePacks
         SaveMassEffectPack(),
         BigBadSbectreBack(),
         BigBadEquibmentBack(),
+        ClassPromotionRewardPack(),
     ];
 }

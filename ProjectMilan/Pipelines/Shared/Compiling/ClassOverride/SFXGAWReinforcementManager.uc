@@ -432,6 +432,17 @@ public final function PurchaseItemWithCredits(int ItemId, delegate<SFXSaveManage
         MPSaveManager.SaveRecords(FALSE, OnPurchaseItemWithCreditsFinished);
     }
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Load the last awarded cards list with stuff we're going to award the player
+public final function int AwardPackForReveal(string PackName)
+{
+    LastAwardedCards.Length = 0;
+    AwardedCards.Length = 0;
+    GiveCardPack(PackName);
+    UpdateLastAwardedCards();
+    return LastAwardedCards.Length;
+}
+// END MILAN CHANGE
 public function ReloadPlayerSettingsComplete(byte LocalUserNum, bool bWasSuccessful)
 {
     local string refreshedBaseKey;

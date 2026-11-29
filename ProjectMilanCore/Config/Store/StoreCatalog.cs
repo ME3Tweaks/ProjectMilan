@@ -119,6 +119,8 @@ namespace ProjectMilanCore.Config.Store
                     errors.Add($"Store pack {pack.PackName} has a PerPlayerMax but no PlayerVariableId to store its purchase count in");
                 if (pack.UnlockInfo != null && pack.PerPlayerMax != 1)
                     errors.Add($"Store pack {pack.PackName} is unlocked by an achievement but isn't limited to one per player");
+                if (pack.Unlisted && (pack.CreditCost != 0 || pack.PerPlayerMax != null || pack.OfferId != null || pack.UnlockInfo != null))
+                    errors.Add($"Store pack {pack.PackName} is unlisted, so it can't have a credit cost, PerPlayerMax, OfferId or UnlockInfo");
                 if (string.IsNullOrWhiteSpace(pack.Image))
                     errors.Add($"Store pack {pack.PackName} has no image");
                 if (pack.Contents.Count == 0)
@@ -273,7 +275,8 @@ namespace ProjectMilanCore.Config.Store
                 parts.Add($"OfferId={entry.OfferId}");
             if (entry.ExpirationTime != null)
                 parts.Add($"ExpirationTime={entry.ExpirationTime}");
-            parts.Add($"CreditCost={entry.CreditCost}");
+            // GetStoreItems skips negative costs
+            parts.Add($"CreditCost={(entry.Unlisted ? -1 : entry.CreditCost)}");
             if (entry.PromoStrRefId != null)
                 parts.Add($"srPromoString={entry.PromoStrRefId}");
             if (entry.PerPlayerMax != null)

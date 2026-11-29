@@ -25,13 +25,15 @@ namespace ProjectMilan.Pipelines.Store
             {
                 UniqueName = "MPCredits", Kind = ReinforcementKind.Credits, Rarity = CardRarity.Rare,
                 GUIName = 720016, GUIDescription = 720018, GUIType = "bonus", GUITextureRef = "GUI_MPImages.Cards.Credits",
+                // Awards PVIncrementBonus credits
+                Pools = [new(StorePools.PromotionCredits) { PVIncrementBonus = 250_000 }],
             },
             // Class promotion reward
             new()
             {
                 UniqueName = PromotionPointCard, Kind = ReinforcementKind.PermanentUpgrade, Rarity = CardRarity.Rare,
                 GUIName = MilanPipelinesShared.AssignTLK(PromotionPointName), GUIDescription = MilanPipelinesShared.AssignTLK(PromotionPointDescription),
-                GUIType = "bonus", GUITextureRef = "MilanStore.Cards.PromotionPoint",
+                GUIType = "bonus", GUITextureRef = "Cards.PromotionPoint",
                 PlayerVariableIds = [(int)MilanPlayerVariable.Card_PromotionPoint], // Stores how many you have
                 Pools = [new(StorePools.PromotionPoint)],
             },

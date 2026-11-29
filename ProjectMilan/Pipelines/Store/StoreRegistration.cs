@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using LegendaryExplorerCore.Coalesced;
 using LegendaryExplorerCore.Packages;
@@ -36,6 +37,13 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Odblokowuje ten baner do użycia w lobby trybu wieloosobowego.",
             [MELocalization.RUS] = "Открывает данный баннер для использования в многопользовательстком лобби.",
             [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore",
+        };
+
+        private static readonly LocalizedString PromotionSaveFailed = new() {
+            [MELocalization.INT] = "Your promotion rewards could not be saved. Try again?",
+        };
+        private static readonly LocalizedString PromotionSaveRetry = new() {
+            [MELocalization.INT] = "Retry",
         };
 
         /// <param name="builtImages">Images ImagePackageBuilder built, to check the packs that use them.</param>
@@ -81,12 +89,23 @@ namespace ProjectMilan.Pipelines.Store
             }
             catalog.CommitBannerConfig(game, MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine"), MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerType, bannerDescription, bannerImages);
             MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine").GetOrAddSection("sfxgame.sfxengine").AddEntry(new CoalesceProperty("sfxuniqueids", new CoalesceValue(StoreCards.PromotionPointCard, CoalesceParseAction.AddUnique)));
+            // Class promotion reward pack
+            var selectKit = MilanPipelinesShared.ConfigBundle.GetAsset("BioUI").GetOrAddSection("sfxgamempcontentdlc_shared_mp.sfxgui_mpselectkit_dlc");
+            SetSelectKitValue(selectKit, "promotionrewardpack", StorePacks.ClassPromotionPack);
+            SetSelectKitValue(selectKit, "srpromotionsavefailed", MilanPipelinesShared.AssignTLK(PromotionSaveFailed).ToString(CultureInfo.InvariantCulture));
+            SetSelectKitValue(selectKit, "srpromotionretry", MilanPipelinesShared.AssignTLK(PromotionSaveRetry).ToString(CultureInfo.InvariantCulture));
             StoreDirectBuy.Commit(catalog, MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerDescription, builtImages, dynamicObjects);
             foreach (var warning in warnings)
             {
                 MilanLog.Warning(warning, customPrefix: LOG_CATEGORY);
             }
             MilanLog.Information($"Registered {catalog.Cards.Count} store cards and {catalog.Packs.Count} store packs", customPrefix: LOG_CATEGORY);
+        }
+
+        private static void SetSelectKitValue(CoalesceSection section, string propertyName, string value)
+        {
+            section.Remove(propertyName);
+            section.AddEntry(new CoalesceProperty(propertyName, new CoalesceValue(value, CoalesceParseAction.New)));
         }
 
         [GeneratedRegex("ObjectName\\s*=\\s*\"([^\"]+)\"", RegexOptions.IgnoreCase)]

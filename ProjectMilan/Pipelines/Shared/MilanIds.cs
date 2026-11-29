@@ -154,6 +154,10 @@ public enum MilanStorePackId
     Promo_ME1Randomizer = 712,
     Promo_LE2Randomizer = 713,
     Promo_Pinnacle = 714,
+    /// <summary>
+    /// Pack ID for class promotion. This gets consumed as soon as it's awarded to you
+    /// </summary>
+    ClassPromotion = 715,
 }
 
 /// <summary>

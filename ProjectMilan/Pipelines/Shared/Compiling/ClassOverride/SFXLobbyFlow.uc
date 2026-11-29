@@ -231,6 +231,20 @@ public final function OnCloseRevealScreen()
 {
     ShowStoreScreen(FALSE, FALSE);
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Entrypoint for the promotions screen to the card reveal system
+public final function ShowPromotionRevealScreen()
+{
+    bManuallyRevealingReinforcements = FALSE;
+    HideSelectKitScreen();
+    GetPC().ShowReinforcementsRevealScreeen(OnClosePromotionRevealScreen);
+}
+// Return delegate for back to character select
+public final function OnClosePromotionRevealScreen()
+{
+    ShowMPSelectKitScreen();
+}
+// END MILAN CHANGE
 public function OnMatchSettingsChanged()
 {
     RefreshLobbyStatusBars();
