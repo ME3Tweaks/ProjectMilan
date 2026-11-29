@@ -82,6 +82,10 @@ var bool EndlessWave;
 var transient bool bEndRushTriggered;
 var config bool DisplayObjectivesForAllEnemies;
 var transient bool bWaveIsOver;
+// MILAN CHANGE - 11/24/2026 - Mgamerz
+// Player count difficulty tiering - slots
+var transient array<int> PendingBonusEnemyIndices;
+// END MILAN CHANGE
 
 public final function int GetPlayerCount()
 {
@@ -277,6 +281,13 @@ public function FinishWave()
         NumSpawnedEnemiesByType.Remove(0, NumSpawnedEnemiesByType.Length);
         NumSpawnedEnemiesByType.Length = EnemyList.Length;
     }
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    if (PendingBonusEnemyIndices.Length > 0)
+    {
+        LogInternal("[SCALING] Wave ended with" @ PendingBonusEnemyIndices.Length @ "bonus enemies unspawned", );
+        PendingBonusEnemyIndices.Length = 0;
+    }
+    // END MILAN CHANGE
     Super.FinishWave();
 }
 
@@ -502,6 +513,8 @@ public final function int ChooseEnemyToSpawn()
     local int MinCount;
     local array<int> ValidChoices;
     local array<EnemyWaveInfo> EnemiesToSpawn;
+    local array<int> BonusChoices;
+    local bool bMinCountForced;
     
     Index = -1;
     if (CurrentSquadIndex != -1)
@@ -534,6 +547,7 @@ public final function int ChooseEnemyToSpawn()
                     {
                         ValidChoices.Length = 1;
                         ValidChoices[0] = EnemyIndex;
+                        bMinCountForced = TRUE;
                         break;
                         continue;
                     }
@@ -541,6 +555,23 @@ public final function int ChooseEnemyToSpawn()
                 }
             }
         }
+        // MILAN CHANGE - 11/24/2026 - Mgamerz
+        // When respawning, if we need to spawn another enemy to scale up, choose that instead
+        if (!bMinCountForced && PendingBonusEnemyIndices.Length > 0)
+        {
+            for (i = 0; i < ValidChoices.Length; i++)
+            {
+                if (PendingBonusEnemyIndices.Find(ValidChoices[i]) != -1)
+                {
+                    BonusChoices.AddItem(ValidChoices[i]);
+                }
+            }
+            if (BonusChoices.Length > 0)
+            {
+                ValidChoices = BonusChoices;
+            }
+        }
+        // END MILAN CHANGE
         if (ValidChoices.Length > 0)
         {
             Index = ValidChoices[Rand(ValidChoices.Length)];
@@ -769,6 +800,7 @@ public final function SpawnEnemy(int Index)
     local Class<AIController> ControllerClass;
     local Pawn Enemy;
     local SFXAI_Core AI;
+    local int BonusIndex;
     
     if (Index < 0 || Index >= EnemyList.Length)
     {
@@ -812,6 +844,14 @@ public final function SpawnEnemy(int Index)
     UpdateObjectiveStatus();
     AliveEnemiesByType[Index]++;
     NumSpawnedEnemiesByType[Index]++;
+    // MILAN CHANGE - 11/25/2026 - Mgamerz
+    // Spawning a bonus enemy removes the bonus index for spawn
+    BonusIndex = PendingBonusEnemyIndices.Find(Index);
+    if (BonusIndex != -1)
+    {
+        PendingBonusEnemyIndices.Remove(BonusIndex, 1);
+    }
+    // END MILAN CHANGE
     AI.SetTeam(1);
     if (EnemySquad != None)
     {
