@@ -625,7 +625,12 @@ public function SpawnDummyPawn(string KitArchetype)
     DummyPawn.Squad = OriginalPawn.Squad;
     DummyPawn.SetPhysics(0);
     DummyPawn.AutoLevelUpInfo = DummyPawn.PlayerClass.default.AutoLevelUpInfo;
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    // Fresh profiles have no selected character yet
+    if (CharacterRecord != None)
+    {
     DummyPawn.SetMPAppearanceVariables(CharacterRecord.Tint1ID, CharacterRecord.Tint2ID, CharacterRecord.PatternID, CharacterRecord.PatternColorID, CharacterRecord.PhongID, CharacterRecord.EmissiveID, CharacterRecord.SkinToneID);
+    }
     if (oPC.Pawn != None)
     {
         oPC.Pawn.PlayerReplicationInfo = None;
