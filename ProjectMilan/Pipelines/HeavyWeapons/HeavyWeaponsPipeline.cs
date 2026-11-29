@@ -1,3 +1,4 @@
+using System.Globalization;
 using LegendaryExplorerCore.Coalesced;
 using LegendaryExplorerCore.Helpers;
 using LegendaryExplorerCore.Packages;
@@ -48,15 +49,17 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.ITA] = "Nessuna",
             [MELocalization.POL] = "Brak",
         };
-        // Might consider seeing if this can be done via config instead.
+        // Bonuses for the 'No heavy weapon' option
+        private const float NoneMovementBonus = 0.10f;
+        private const float NoneAmmoBonus = 0.35f;
         private static readonly LocalizedString NoneDescription = new() {
-            [MELocalization.INT] = "No heavy weapon equipped. Grants +5% movement speed and +10% reserve ammo capacity.",
-            [MELocalization.DEU] = "Keine schwere Waffe ausgerüstet. Gewährt +5 % Bewegungsgeschwindigkeit und +10 % Reservemunitionskapazität.",
-            [MELocalization.ESN] = "No hay arma pesada. Otorga +5% a la velozidad de movimiento y +10% capazidad de munición de reserva.",
-            [MELocalization.FRA] = "Aucune arme lourde équippée. Accorde +5 % de vitesse de mouvement et +10 % de capacité de munitions de réserve.",
-            [MELocalization.POL] = "Brak ciężkiej broni. Zapewnia +5% prędkości ruchu oraz +10% pojemności zapasu amunicji.",
-            [MELocalization.RUS] = "Без тяжёлого оружия. Дает +5% к скорости передвижения и +10% к боезапасу.",
-            [MELocalization.ITA] = "Nessuna arma pesante equipaggiata. Conferisce +5% alla velocità di movimento e +10% alla capacità delle munizioni di riserva.",
+            [MELocalization.INT] = "No heavy weapon equipped. Grants +%movementbonus%% movement speed and +%ammobonus%% reserve ammo capacity.",
+            [MELocalization.DEU] = "Keine schwere Waffe ausgerüstet. Gewährt +%movementbonus% % Bewegungsgeschwindigkeit und +%ammobonus% % Reservemunitionskapazität.",
+            [MELocalization.ESN] = "No hay arma pesada. Otorga +%movementbonus%% a la velozidad de movimiento y +%ammobonus%% capazidad de munición de reserva.",
+            [MELocalization.FRA] = "Aucune arme lourde équippée. Accorde +%movementbonus% % de vitesse de mouvement et +%ammobonus% % de capacité de munitions de réserve.",
+            [MELocalization.POL] = "Brak ciężkiej broni. Zapewnia +%movementbonus%% prędkości ruchu oraz +%ammobonus%% pojemności zapasu amunicji.",
+            [MELocalization.RUS] = "Без тяжёлого оружия. Дает +%movementbonus%% к скорости передвижения и +%ammobonus%% к боезапасу.",
+            [MELocalization.ITA] = "Nessuna arma pesante equipaggiata. Conferisce +%movementbonus%% alla velocità di movimento e +%ammobonus%% alla capacità delle munizioni di riserva.",
         };
         private static readonly LocalizedString CategoryName = new() {
             [MELocalization.INT] = "Heavy Weapons",
@@ -375,6 +378,9 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             HeavyWeaponCatalogRegistration.Register(catalog,
                 MilanPipelinesShared.AssignTLK(CategoryName),
                 MilanPipelinesShared.AssignTLK(HiddenCategoryName));
+            var catalogSection = MilanPipelinesShared.ConfigBundle.GetAsset("BioGame").GetOrAddSection(HeavyWeaponCatalogRegistration.SectionName);
+            SetConfigValue(catalogSection, "noweaponmovementbonus", NoneMovementBonus.ToString(CultureInfo.InvariantCulture));
+            SetConfigValue(catalogSection, "noweaponammobonus", NoneAmmoBonus.ToString(CultureInfo.InvariantCulture));
             MilanShared.RefreshMilanFiles = true;
             MilanPipelinesShared.CommitConfigBundle();
         }

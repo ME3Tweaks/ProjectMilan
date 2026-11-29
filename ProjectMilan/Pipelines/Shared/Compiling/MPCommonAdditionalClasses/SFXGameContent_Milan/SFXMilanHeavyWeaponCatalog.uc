@@ -23,6 +23,9 @@ var config stringref HiddenLabel;
 var config stringref HiddenDescriptionSuffix;
 var config stringref AmmoName;
 var config stringref AmmoDescription;
+// No heavy weapon bonuses
+var config float NoWeaponMovementBonus;
+var config float NoWeaponAmmoBonus;
 
 public static final function int FindIndex(int Id)
 {
@@ -52,6 +55,25 @@ public static final function bool IsUnlocked(int Id)
 public static final function int NormalizeOwnedId(int Id)
 {
     return IsUnlocked(Id) ? Id : 0;
+}
+// The weapon UI doesn't support tokens for weapon descriptions so we have to manually do it
+public static final function string FormatNoWeaponDescription(string Text)
+{
+    Text = Repl(Text, "%movementbonus%", PercentText(default.NoWeaponMovementBonus));
+    Text = Repl(Text, "%ammobonus%", PercentText(default.NoWeaponAmmoBonus));
+    return Text;
+}
+private static final function string PercentText(float Fraction)
+{
+    local int Tenths;
+    local int Whole;
+    Tenths = Round(Fraction * 1000.0);
+    Whole = Tenths / 10;
+    if (Tenths == Whole * 10)
+    {
+        return string(Whole);
+    }
+    return string(Whole) $ "." $ string(Tenths - Whole * 10);
 }
 // HeavyWeapons regenerates this body from the validated UI catalog.
 public static final function class<SFXHeavyWeapon> ResolveClass(int Id)

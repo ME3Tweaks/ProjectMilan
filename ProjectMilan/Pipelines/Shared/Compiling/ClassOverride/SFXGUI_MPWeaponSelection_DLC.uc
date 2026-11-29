@@ -159,6 +159,10 @@ private final function string HeavyDescription(HeavyWeaponEntry Entry)
 {
     local string Text;
     Text = UIStrRef(Entry.Description);
+    if (Entry.bNoWeapon)
+    {
+        Text = Class'SFXMilanHeavyWeaponCatalog'.static.FormatNoWeaponDescription(Text);
+    }
     if (Entry.bHidden)
     {
         Text $= "\n\n" $ UIStrRef(Class'SFXMilanHeavyWeaponCatalog'.default.HiddenDescriptionSuffix);
