@@ -242,9 +242,7 @@ Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
     
-	
-	<!-- new HUD string for the quantity of medi-gel consumables available to be shown while downed. -->
-	<String id="49875982">使用可能なメディ ジェル：&lt;CUSTOM0&gt;</String>
+
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>
