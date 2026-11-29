@@ -5,12 +5,18 @@ Class SFXWeapon_Heavy_ConsumableFirestorm extends SFXWeapon_Heavy_Flamethrower_P
     config(Weapon);
 
 // Afterburn, fire priming and heat stagger
-struct FirestormHeat
+struct FirestormHeat 
 {
     var BioPawn Target;
     var float Heat;
     var float LastHitTime;
     var bool bLoggedStaggerFailure;
+};
+// Burning ground left by the flame
+struct FirestormGroundFire 
+{
+    var Object.Vector FireLocation;
+    var byte Id;
 };
 
 var transient SFXPowerCustomActionMP_Consumable_Rocket Power;
@@ -29,11 +35,35 @@ var config float StaggerHeat;
 var config float LargeStaggerHeat;
 var config float HeatHitWindow;
 var config float HeatDecayPerSecond;
+var config int RoundsPerShot;
+var config float ConeInterval;
+var transient float LastConeTime;
+var transient int ConeShots;
+var repnotify FirestormGroundFire GroundFires[6];
+var transient float GroundFireExpiry[6];
+var transient byte NextGroundFireId;
+var transient float LastGroundFireTime;
+var transient Object.Guid GroundFireGuids[6];
+var transient byte ShownGroundFireIds[6];
+var RvrClientEffectInterface CE_GroundFire;
+var Name GroundBurnCategory;
+var Name GroundFireCategory;
+var config float GroundFireRadius;
+var config float GroundFireDuration;
+var config float GroundFireSpawnInterval;
+var config float GroundFireSpacing;
+var config float GroundFireDropHeight;
+var config float GroundFireTickInterval;
+var config int GroundFireGlobalMax;
+var config float GroundFireDamagePerSecond;
+var config float GroundBurnDamagePerSecond;
+var config float GroundBurnDuration;
+var config float GroundFlinchCooldown;
 
 private final simulated function SFXPowerCustomActionMP_Consumable_Rocket GetAmmoPower()
 {
     local SFXPawn_Player Player;
-
+    
     if (Power == None && (Role == ENetRole.ROLE_Authority || Instigator != None && Instigator.IsLocallyControlled()))
     {
         Player = SFXPawn_Player(Instigator);
@@ -51,6 +81,8 @@ public simulated function InitializeWeapon()
 }
 public simulated function FireAmmunition()
 {
+    local int Index;
+    
     if (!HasAmmo(CurrentFireMode))
     {
         return;
@@ -61,15 +93,28 @@ public simulated function FireAmmunition()
         {
             return;
         }
+        for (Index = 1; Index < RoundsPerShot; Index++)
+        {
+            Power.AcceptScaledShot(Self);
+        }
     }
     else if (GetAmmoPower() != None)
     {
         Power.PredictScaledShot(Self);
+        for (Index = 1; Index < RoundsPerShot && HasAmmo(CurrentFireMode); Index++)
+        {
+            Power.PredictScaledShot(Self);
+        }
     }
     Super.FireAmmunition();
     if (Role == ENetRole.ROLE_Authority)
     {
-        FireCone();
+        ConeShots++;
+        if (WorldInfo.TimeSeconds - LastConeTime >= ConeInterval)
+        {
+            FireCone();
+        }
+        TrySpawnGroundFire();
     }
     if (Role == ENetRole.ROLE_Authority && Instigator != None && !Instigator.IsLocallyControlled())
     {
@@ -154,7 +199,7 @@ public final reliable client function ClientConfirmScaledShots(int AcceptedShots
 public reliable server function ServerCurrentWeapon(Weapon ClientCurrentWeapon)
 {
     local SFXPlayerInventoryManager PlayerInv;
-
+    
     if (ClientCurrentWeapon != None && Instigator != None && Instigator.Weapon != ClientCurrentWeapon)
     {
         PlayerInv = SFXPlayerInventoryManager(InvManager);
@@ -179,7 +224,7 @@ public simulated function PlayNoAmmoEffects()
 public simulated function ProcessInstantHit_Internal(byte FiringMode, Actor.ImpactInfo Impact, optional int NumHits)
 {
     local BioPawn Target;
-
+    
     if (Role == ENetRole.ROLE_Authority)
     {
         Target = GetBurnTarget(Impact.HitActor);
@@ -198,7 +243,7 @@ public simulated function float GetFireModeBaseDamage()
 {
     if (bConeHitting)
     {
-        return Super.GetFireModeBaseDamage() * ConeDamageScale;
+        return Super.GetFireModeBaseDamage() * ConeDamageScale * float(ConeShots);
     }
     return Super.GetFireModeBaseDamage();
 }
@@ -218,9 +263,11 @@ private final function FireCone()
     local float ConeWidth;
     local int Index;
     local Actor.ImpactInfo Impact;
-
-    if (Instigator == None || MaxConeTargets <= 0 || ConeHalfAngle <= 0.0)
+    
+    LastConeTime = WorldInfo.TimeSeconds;
+    if (Instigator == None || MaxConeTargets <= 0 || ConeHalfAngle <= 0.0 || ConeShots <= 0)
     {
+        ConeShots = 0;
         return;
     }
     Start = Instigator.GetWeaponStartTraceLocation();
@@ -269,11 +316,12 @@ private final function FireCone()
         ProcessInstantHit_Internal(CurrentFireMode, Impact);
     }
     bConeHitting = FALSE;
+    ConeShots = 0;
 }
 private final function BioPawn GetBurnTarget(Actor HitActor)
 {
     local BioPawn Target;
-
+    
     Target = BioPawn(HitActor);
     if (Target == None || Instigator == None || Target.IsDead() || !Target.IsHostile(Instigator))
     {
@@ -288,7 +336,7 @@ private final function AddHeat(BioPawn Target, Object.Vector HitDirection)
     local float Now;
     local float Elapsed;
     local float Threshold;
-
+    
     Now = WorldInfo.TimeSeconds;
     for (Index = HeatTargets.Length - 1; Index >= 0; Index--)
     {
@@ -329,7 +377,7 @@ private final function AddHeat(BioPawn Target, Object.Vector HitDirection)
 private final function bool Stagger(BioPawn Target, Vector HitDirection)
 {
     local SFXCustomActionTypes.EReactionTypes Reaction;
-
+    
     if (Target.bUseLargeReactions)
     {
         Reaction = EReactionTypes.Reaction_Heavy;
@@ -348,33 +396,15 @@ private final function bool Stagger(BioPawn Target, Vector HitDirection)
 private final function Burn(BioPawn Target)
 {
     local SFXModule_GameEffectManager Manager;
-    local SFXGameEffect_FireDamageOverTime BurnEffect;
     local SFXGameEffect_PowerCombo_Fire Prime;
-
-    Manager = Target.GetModule(Class'SFXModule_GameEffectManager');
-    if (Manager == None)
+    
+    ApplyBurn(Target, BurnCategory, BurnDamagePerSecond, BurnDuration);
+    if (GetAmmoPower() == None)
     {
         return;
     }
-    if (!Target.HasAnyShieldResistance())
-    {
-        BurnEffect = SFXGameEffect_FireDamageOverTime(Manager.GetFirstEffectOfTypeAndCategory(Class'SFXGameEffect_FireDamageOverTime', BurnCategory));
-        if (BurnEffect != None)
-        {
-            BurnEffect.CurrentTime = 0.0;
-            BurnEffect.Duration = BurnDuration;
-        }
-        else
-        {
-            BurnEffect = SFXGameEffect_FireDamageOverTime(Manager.CreateEffect(Class'SFXGameEffect_FireDamageOverTime', BurnCategory, BurnDuration, 1, BurnDamagePerSecond, Instigator.Controller));
-            if (BurnEffect != None)
-            {
-                BurnEffect.bCanCauseCombo = FALSE;
-                BurnEffect.OnApplied();
-            }
-        }
-    }
-    if (GetAmmoPower() == None)
+    Manager = Target.GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None)
     {
         return;
     }
@@ -387,9 +417,283 @@ private final function Burn(BioPawn Target)
     Power.Rank = PrimeRank;
     Power.AddComboEffect(Target, Class'SFXGameEffect_PowerCombo_Fire', PrimeDuration);
 }
+// Fire DoT, refreshed while burning
+private final function ApplyBurn(BioPawn Target, Name Category, float DamagePerSecond, float BurnTime)
+{
+    local SFXModule_GameEffectManager Manager;
+    local SFXGameEffect_FireDamageOverTime BurnEffect;
+    
+    Manager = Target.GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None || Target.HasAnyShieldResistance())
+    {
+        return;
+    }
+    BurnEffect = SFXGameEffect_FireDamageOverTime(Manager.GetFirstEffectOfTypeAndCategory(Class'SFXGameEffect_FireDamageOverTime', Category));
+    if (BurnEffect != None)
+    {
+        BurnEffect.CurrentTime = 0.0;
+        BurnEffect.Duration = BurnTime;
+        return;
+    }
+    BurnEffect = SFXGameEffect_FireDamageOverTime(Manager.CreateEffect(Class'SFXGameEffect_FireDamageOverTime', Category, BurnTime, 1, DamagePerSecond, Instigator.Controller));
+    if (BurnEffect != None)
+    {
+        BurnEffect.bCanCauseCombo = FALSE;
+        BurnEffect.OnApplied();
+    }
+}
+// Attempts to spawn ground fire at the beam end. Drops it to the ground. 
+// If fire exists already exists, it gets timer refreshed for performance
+private final function TrySpawnGroundFire()
+{
+    local Object.Vector FireLocation;
+    local int Index;
+    local int Slot;
+    local int Oldest;
+    local int ActiveCount;
+    local float Now;
+    
+    Now = WorldInfo.TimeSeconds;
+    if (GroundFireDuration <= 0.0 || Now - LastGroundFireTime < GroundFireSpawnInterval || !FindGroundFireLocation(FireLocation))
+    {
+        return;
+    }
+    LastGroundFireTime = Now;
+    Slot = -1;
+    Oldest = -1;
+    for (Index = 0; Index < 6; Index++)
+    {
+        if (int(GroundFires[Index].Id) == 0)
+        {
+            if (Slot == -1)
+            {
+                Slot = Index;
+            }
+            continue;
+        }
+        if (VSize(GroundFires[Index].FireLocation - FireLocation) <= GroundFireSpacing)
+        {
+            GroundFireExpiry[Index] = Now + GroundFireDuration;
+            return;
+        }
+        ActiveCount++;
+        if (Oldest == -1 || GroundFireExpiry[Index] < GroundFireExpiry[Oldest])
+        {
+            Oldest = Index;
+        }
+    }
+    // Recycle patches if we get too many
+    if (Slot == -1 || ActiveCount > 0 && CountServerGroundFires() >= GroundFireGlobalMax)
+    {
+        Slot = Oldest;
+    }
+    NextGroundFireId++;
+    if (int(NextGroundFireId) == 0)
+    {
+        NextGroundFireId = 1;
+    }
+    GroundFires[Slot].FireLocation = FireLocation;
+    GroundFires[Slot].Id = NextGroundFireId;
+    GroundFireExpiry[Slot] = Now + GroundFireDuration;
+    if (!IsTimerActive('TickGroundFires'))
+    {
+        SetTimer(GroundFireTickInterval, TRUE, 'TickGroundFires', );
+    }
+    UpdateGroundFireEffects();
+}
+// Helper method to locate where to put fire on the ground
+private final function bool FindGroundFireLocation(out Object.Vector FireLocation)
+{
+    local Actor HitActor;
+    local Object.Vector Start;
+    local Object.Vector Aim;
+    local Object.Vector Probe;
+    local Object.Vector HitLocation;
+    local Object.Vector HitNormal;
+    
+    if (Instigator == None)
+    {
+        return FALSE;
+    }
+    Start = Instigator.GetWeaponStartTraceLocation();
+    Aim = Vector(GetAdjustedAim(Start));
+    Probe = Start + Aim * TraceRange;
+    HitActor = Trace(HitLocation, HitNormal, Probe, Start, TRUE, , , );
+    if (Pawn(HitActor) != None)
+    {
+        Probe = HitActor.Location;
+    }
+    else if (HitActor != None)
+    {
+        Probe = HitLocation - Aim * 50.0;
+    }
+    if (Trace(HitLocation, HitNormal, Probe - vect(0.0, 0.0, 1.0) * GroundFireDropHeight, Probe, FALSE, , , ) == None || HitNormal.Z < 0.699999988)
+    {
+        return FALSE;
+    }
+    FireLocation = HitLocation;
+    return TRUE;
+}
+private final function int CountServerGroundFires()
+{
+    local SFXWeapon_Heavy_ConsumableFirestorm Firestorm;
+    local int Index;
+    local int Count;
+    
+    foreach DynamicActors(Class'SFXWeapon_Heavy_ConsumableFirestorm', Firestorm, )
+    {
+        for (Index = 0; Index < 6; Index++)
+        {
+            if (int(Firestorm.GroundFires[Index].Id) != 0)
+            {
+                Count++;
+            }
+        }
+    }
+    return Count;
+}
+public function TickGroundFires()
+{
+    local BioPawn Target;
+    local array<BioPawn> Targets;
+    local int Index;
+    local bool bChanged;
+    local bool bActive;
+    local float Now;
+    
+    Now = WorldInfo.TimeSeconds;
+    for (Index = 0; Index < 6; Index++)
+    {
+        if (int(GroundFires[Index].Id) == 0)
+        {
+            continue;
+        }
+        if (Now >= GroundFireExpiry[Index])
+        {
+            GroundFires[Index].Id = 0;
+            bChanged = TRUE;
+            continue;
+        }
+        bActive = TRUE;
+        foreach VisibleCollidingActors(Class'BioPawn', Target, GroundFireRadius, GroundFires[Index].FireLocation + vect(0.0, 0.0, 32.0), , , , , )
+        {
+            if (GetBurnTarget(Target) != None && Targets.Find(Target) == -1)
+            {
+                Targets.AddItem(Target);
+            }
+        }
+    }
+    if (bChanged)
+    {
+        UpdateGroundFireEffects();
+    }
+    if (!bActive)
+    {
+        ClearTimer('TickGroundFires');
+        return;
+    }
+    for (Index = 0; Index < Targets.Length; Index++)
+    {
+        ApplyGroundFire(Targets[Index]);
+    }
+}
+// Applies ground fire damage and DoT to the given target
+private final function ApplyGroundFire(BioPawn Target)
+{
+    local SFXModule_GameEffectManager Manager;
+    local SFXGameEffect_FirestormGroundFire Marker;
+    
+    if (Instigator == None)
+    {
+        return;
+    }
+    Target.TakeDamage(GroundFireDamagePerSecond * GroundFireTickInterval, Instigator.Controller, Target.Location, vect(0.0, 0.0, 0.0), Class'SFXDamageType_FirestormGround', , Self);
+    if (Target.IsDead())
+    {
+        return;
+    }
+    ApplyBurn(Target, GroundBurnCategory, GroundBurnDamagePerSecond, GroundBurnDuration);
+    Manager = Target.GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None)
+    {
+        return;
+    }
+    Marker = SFXGameEffect_FirestormGroundFire(Manager.GetFirstEffectOfTypeAndCategory(Class'SFXGameEffect_FirestormGroundFire', GroundFireCategory));
+    if (Marker != None)
+    {
+        Marker.CurrentTime = 0.0;
+    }
+    else
+    {
+        Marker = SFXGameEffect_FirestormGroundFire(Manager.CreateAndApplyEffect(Class'SFXGameEffect_FirestormGroundFire', GroundFireCategory, GroundFireTickInterval * 2.5, 1, 0.0, Instigator.Controller));
+        if (Marker == None)
+        {
+            return;
+        }
+    }
+    if (Target.bUseLargeReactions || WorldInfo.TimeSeconds < Marker.NextFlinchTime)
+    {
+        return;
+    }
+    if (Target.RequestReaction(EReactionTypes.Reaction_Light, Instigator.Controller, Normal(Target.Location - Instigator.Location)))
+    {
+        Target.ReplicateAnimatedReaction(Target.CurrentCustomAction);
+        Marker.NextFlinchTime = WorldInfo.TimeSeconds + GroundFlinchCooldown;
+    }
+}
+// Replicated fire ground effect updating
+public simulated function UpdateGroundFireEffects()
+{
+    local Object.Vector Params;
+    local Object.Vector FireNormal;
+    local int Index;
+    
+    Params.Y = 1.0;
+    FireNormal.X = 1.0;
+    for (Index = 0; Index < 6; Index++)
+    {
+        if (int(GroundFires[Index].Id) == int(ShownGroundFireIds[Index]))
+        {
+            continue;
+        }
+        if (int(ShownGroundFireIds[Index]) != 0)
+        {
+            Class'RvrClientEffectManager'.static.GetClientEffectManager().@Stop(CE_GroundFire, GroundFireGuids[Index], TRUE);
+        }
+        if (int(GroundFires[Index].Id) != 0)
+        {
+            GroundFireGuids[Index] = Class'RvrClientEffectManager'.static.GetClientEffectManager().StartAtLocation(CE_GroundFire, GroundFires[Index].FireLocation, FireNormal, Params, Instigator);
+        }
+        ShownGroundFireIds[Index] = GroundFires[Index].Id;
+    }
+}
+public event simulated function ReplicatedEvent(Name VarName)
+{
+    if (VarName == 'GroundFires')
+    {
+        UpdateGroundFireEffects();
+        return;
+    }
+    Super.ReplicatedEvent(VarName);
+}
+public event simulated function Destroyed()
+{
+    local int Index;
+    
+    for (Index = 0; Index < 6; Index++)
+    {
+        if (int(ShownGroundFireIds[Index]) != 0)
+        {
+            Class'RvrClientEffectManager'.static.GetClientEffectManager().@Stop(CE_GroundFire, GroundFireGuids[Index], TRUE);
+            ShownGroundFireIds[Index] = 0;
+        }
+    }
+    ClearTimer('TickGroundFires');
+    Super.Destroyed();
+}
 
 // Override state so you don't slow down when using it
-state WeaponFiring
+state WeaponFiring 
 {
     public simulated function BeginState(Name PreviousStateName)
     {
@@ -399,13 +703,24 @@ state WeaponFiring
     }
     public simulated function EndState(Name NextStateName)
     {
+        // Don't lose the shots since the last cone
+        if (Role == ENetRole.ROLE_Authority && ConeShots > 0)
+        {
+            FireCone();
+        }
         SteamMuzzle.SetActive(FALSE);
         WeaponPlayWwiseEvent(PowerDownSound1);
         Super(SFXWeapon).EndState(NextStateName);
     }
-
+    
     stop;
 };
+
+replication
+{
+    if (Role == ENetRole.ROLE_Authority && bNetDirty)
+        GroundFires;
+}
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.
 defaultproperties
@@ -422,11 +737,27 @@ defaultproperties
     PrimeRank = 6.0
     StaggerHeat = 2.0
     LargeStaggerHeat = 4.0
-    HeatHitWindow = 0.25
+    HeatHitWindow = 0.600000024
     HeatDecayPerSecond = 1.0
     ConeHalfAngle = 15.0
     MaxConeTargets = 4
     ConeDamageScale = 1.0
+    RoundsPerShot = 2
+    ConeInterval = 0.5
+    CE_GroundFire = RvrClientEffect'BioVFX_C_NapalmGrenade.VCFX.Grenade_Imp_fire_ground_VCFX'
+    GroundBurnCategory = 'FirestormGround'
+    GroundFireCategory = 'FirestormGroundFire'
+    GroundFireRadius = 200.0
+    GroundFireDuration = 5.0
+    GroundFireSpawnInterval = 0.349999994
+    GroundFireSpacing = 150.0
+    GroundFireDropHeight = 400.0
+    GroundFireTickInterval = 0.25
+    GroundFireGlobalMax = 24
+    GroundFireDamagePerSecond = 75.0
+    GroundBurnDamagePerSecond = 50.0
+    GroundBurnDuration = 1.5
+    GroundFlinchCooldown = 4.0
     bWeaponCanBeReloaded = FALSE
     bQuickSwitchEligible = FALSE
     Mesh = WeaponMesh

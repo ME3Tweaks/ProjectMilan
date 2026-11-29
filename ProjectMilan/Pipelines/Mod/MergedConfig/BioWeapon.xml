@@ -2155,9 +2155,9 @@
 			<Property name="combodetonationrank" type="0">4.0</Property>
 		</Section>
 		<Section name="sfxgamecontent.sfxdamagetype_grenade">
-			<!-- Stagger through shields -->
+			<!-- Knockback through shields, large enemies get their stagger -->
 			<Property name="hitreactions">
-				<Value type="3">(BodyPart="",Reaction=Reaction_ReactionHeavy,ReactionChance=1.0,bIgnoreShields=true)</Value>
+				<Value type="3">(BodyPart="",Reaction=Reaction_Heavy,ReactionChance=1.0,bIgnoreShields=true)</Value>
 				<Value type="3">(BodyPart="",Reaction=Reaction_DeathHeavy,ReactionChance=1.0)</Value>
 			</Property>
 		</Section>
@@ -2171,8 +2171,8 @@
 			<!-- Stagger times for normal and larger enemies -->
 			<Property name="staggerheat" type="0">1.5</Property>
 			<Property name="largestaggerheat" type="0">2.0</Property>
-			<!-- Window gap time -->
-			<Property name="heathitwindow" type="0">0.25</Property>
+			<!-- Window gap time. Must cover coneinterval or cone-only targets never heat up -->
+			<Property name="heathitwindow" type="0">0.6</Property>
 			<!-- Heat lost per second out of the flame -->
 			<Property name="heatdecaypersecond" type="0">1.0</Property>
 			<!-- Firing cone for secondary damage -->
@@ -2180,6 +2180,33 @@
 			<Property name="maxconetargets" type="0">5</Property>
 			<!-- Damage scale for cone -->
 			<Property name="conedamagescale" type="0">1.0</Property>
+			<!-- Seconds between cone hits -->
+			<Property name="coneinterval" type="0">0.45</Property>
+			<!-- Rounds spent per shot. We spend 2 per shot so we can evenly divide by 100 without super high RPM -->
+			<Property name="roundspershot" type="0">2</Property>
+			<!-- Burning ground patches -->
+			<Property name="groundfireradius" type="0">200.0</Property>
+			<Property name="groundfireduration" type="0">8.0</Property>
+			<Property name="groundfirespawninterval" type="0">0.35</Property>
+			<!-- Spraying within this distance refreshes a patch instead of adding one -->
+			<Property name="groundfirespacing" type="0">150.0</Property>
+			<Property name="groundfiredropheight" type="0">400.0</Property>
+			<Property name="groundfiretickinterval" type="0">0.25</Property>
+			<!-- Patch cap across every Firestorm in the match -->
+			<Property name="groundfireglobalmax" type="0">16</Property>
+			<!-- AOE tick, hits shields-->
+			<Property name="groundfiredamagepersecond" type="0">125.0</Property>
+			<!-- DoT on unshielded enemies -->
+			<Property name="groundburndamagepersecond" type="0">75.0</Property>
+			<Property name="groundburnduration" type="0">1.5</Property>
+			<!-- Mook flinch while standing in fire -->
+			<Property name="groundflinchcooldown" type="0">4.0</Property>
+		</Section>
+		<!-- Clear hit reactions so it doesn't inherit from firestorm -->
+		<Section name="sfxgamecontent_milan.sfxdamagetype_firestormground">
+			<Property name="hitreactions">
+				<Value type="1">null</Value>
+			</Property>
 		</Section>
 		<Section name="sfxgamecontent.sfxweapon_heavy_grenadelauncher">
 			<Property name="accfireinterpspeed" type="0">(X=3.0f,Y=3.0f)</Property>
@@ -2401,8 +2428,9 @@
 			<Property name="damage" type="2">(X=22000,Y=22000)</Property>
 		</Section>
 		<!-- 11/26/2026 - Buff from 72 to 100 -->
+		<!-- 11/28/2026 - Debuff to 83 per shot at 2 rounds per shot (42 per round), augmented by ground fire -->
 		<Section name="sfxgamecontent_milan.sfxweapon_heavy_consumablefirestorm">
-			<Property name="damage" type="2">(X=100,Y=100)</Property>
+			<Property name="damage" type="2">(X=84,Y=84)</Property>
 		</Section>
 	</Sections>
 </CoalesceAsset>

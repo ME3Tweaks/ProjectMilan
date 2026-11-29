@@ -1,4 +1,3 @@
-using System.Globalization;
 using LegendaryExplorerCore.Coalesced;
 using LegendaryExplorerCore.Helpers;
 using LegendaryExplorerCore.Packages;
@@ -10,6 +9,8 @@ using ProjectMilan.Pipelines.Startups;
 using ProjectMilanCore;
 using ProjectMilanCore.Config;
 using ProjectMilanCore.Utility;
+using System.Globalization;
+using System.IO.Packaging;
 
 namespace ProjectMilan.Pipelines.HeavyWeapons
 {
@@ -40,7 +41,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
         /// </summary>
         private const string IconPackage = "MilanHeavyWeapons";
 
-        private static readonly LocalizedString NoneName = new() {
+        private static readonly LocalizedString NoneName = new()
+        {
             [MELocalization.INT] = "None",
             [MELocalization.DEU] = "Keine",
             [MELocalization.ESN] = "Ninguno",
@@ -52,7 +54,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
         // Bonuses for the 'No heavy weapon' option
         private const float NoneMovementBonus = 0.10f;
         private const float NoneAmmoBonus = 0.35f;
-        private static readonly LocalizedString NoneDescription = new() {
+        private static readonly LocalizedString NoneDescription = new()
+        {
             [MELocalization.INT] = "No heavy weapon equipped. Grants +%movementbonus%% movement speed and +%ammobonus%% reserve ammo capacity.",
             [MELocalization.DEU] = "Keine schwere Waffe ausgerüstet. Gewährt +%movementbonus% % Bewegungsgeschwindigkeit und +%ammobonus% % Reservemunitionskapazität.",
             [MELocalization.ESN] = "No hay arma pesada. Otorga +%movementbonus%% a la velozidad de movimiento y +%ammobonus%% capazidad de munición de reserva.",
@@ -61,7 +64,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.RUS] = "Без тяжёлого оружия. Дает +%movementbonus%% к скорости передвижения и +%ammobonus%% к боезапасу.",
             [MELocalization.ITA] = "Nessuna arma pesante equipaggiata. Conferisce +%movementbonus%% alla velocità di movimento e +%ammobonus%% alla capacità delle munizioni di riserva.",
         };
-        private static readonly LocalizedString CategoryName = new() {
+        private static readonly LocalizedString CategoryName = new()
+        {
             [MELocalization.INT] = "Heavy Weapons",
             [MELocalization.DEU] = "Schwere Waffen",
             [MELocalization.ESN] = "Armas pesadas",
@@ -70,7 +74,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.RUS] = "Тяжелое Оружие",
             [MELocalization.ITA] = "Armi pesanti",
         };
-        private static readonly LocalizedString HiddenCategoryName = new() {
+        private static readonly LocalizedString HiddenCategoryName = new()
+        {
             [MELocalization.INT] = "Hidden",
             [MELocalization.DEU] = "Verborgen",
             [MELocalization.ESN] = "Oculto",
@@ -274,7 +279,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             if (!hasConsumable)
             {
                 // Add consumable class
-                
+
             }
 
             CompilePreparedClasses(package, consumableClasses);
@@ -412,7 +417,16 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             var supporting = package.Exports.Where(x => x.IsClass && !consumables.Contains(x)).Select(supportClass => (Class: supportClass, Path: Path.Combine(supportFolder, supportClass.ObjectName.Name + ".uc")));
             var sources = supporting.Concat(consumables.Select(weaponClass => (Class: weaponClass, Path: Path.Combine(SourceFolder, "Classes", weaponClass.ObjectName.Name + ".uc"))))
                 .Where(source => File.Exists(source.Path)).ToList();
-            if (sources.Count == 0)
+
+            // Support sources with no class in the package yet are new classes
+            List<string> newSources = [];
+            if (Directory.Exists(supportFolder))
+            {
+                var supportUcs = Directory.GetFiles(supportFolder, "*.uc");
+                newSources = supportUcs.Where(path => !package.Exports.Any(x => x.IsClass && x.ObjectName.Name.Equals(Path.GetFileNameWithoutExtension(path), StringComparison.OrdinalIgnoreCase))).ToList();
+            }
+
+            if (sources.Count == 0 && newSources.Count == 0)
             {
                 return;
             }
@@ -425,6 +439,31 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 MissingObjectResolver = MilanShared.MissingObjectResolver,
             };
             using var library = new FileLib(package);
+            // Port in new dependency classes first
+            if (newSources.Count > 0)
+            {
+                var parent = consumables.FirstOrDefault()?.Parent ?? throw new InvalidOperationException($"{package.FileNameNoExtension} has new classes but no consumable weapon to place them next to");
+                foreach (var sourcePath in newSources)
+                {
+                    var className = Path.GetFileNameWithoutExtension(sourcePath);
+                    if (!(library.IsInitialized ? library.ReInitializeFile(options) : library.Initialize(options)))
+                    {
+                        throw new InvalidOperationException($"Cannot initialize {package.FileNameNoExtension}: {string.Join(Environment.NewLine, library.InitializationLog.AllErrors)}");
+                    }
+                    var (_, log) = UnrealScriptCompiler.CompileClass(package, File.ReadAllText(sourcePath), library, options, parent: parent);
+                    if (log.HasErrors)
+                    {
+                        throw new InvalidOperationException($"Cannot create {className} in {package.FileNameNoExtension}: {string.Join(Environment.NewLine, log.AllErrors)}");
+                    }
+                    var created = package.FindExport($"{parent.InstancedFullPath}.{className}");
+                    if (created is not { IsClass: true })
+                    {
+                        throw new InvalidOperationException($"{sourcePath} failed to create class {parent.InstancedFullPath}.{className}");
+                    }
+                    created.AddToObjectReferencer();
+                    MilanLog.Information($"Created {created.InstancedFullPath} from {Path.GetFileName(sourcePath)}", customPrefix: LOG_CATEGORY);
+                }
+            }
             foreach (var (weaponClass, sourcePath) in sources)
             {
                 // Earlier compiles leave the binary cache stale
