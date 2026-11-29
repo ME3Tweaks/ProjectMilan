@@ -18,6 +18,7 @@ using ProjectMilan.Pipelines.HeavyWeapons;
 using ProjectMilan.Pipelines.Init;
 using ProjectMilan.Pipelines.Kits;
 using ProjectMilan.Pipelines.Levels;
+using ProjectMilan.Pipelines.Credits;
 using ProjectMilan.Pipelines.LoadScreenHints;
 using ProjectMilan.Pipelines.Mod;
 using ProjectMilan.Pipelines.Mod.BaseDelta;
@@ -118,6 +119,7 @@ namespace ProjectMilan
             (ECheckpointStage.NonStartup, "NonStartup", () => Settings.RunNonStartupPipeline),
             (ECheckpointStage.EntryMenu, "EntryMenu", () => true),
             (ECheckpointStage.LoadScreenHints, "LoadScreenHints", () => true), // Always runs
+            (ECheckpointStage.Credits, "Credits", () => true), // Always runs
             (ECheckpointStage.Kits, "Kits", () => ShouldRunKitsPipeline),
             (ECheckpointStage.Weapons, "Weapons", () => ShouldRunWeaponsPipeline),
             (ECheckpointStage.HeavyWeapons, "HeavyWeapons", () => true), // Always runs
@@ -194,7 +196,7 @@ namespace ProjectMilan
         /// checkpoints are never shipped, and a full rebuild is exactly the cost they exist to avoid. A change to one
         /// of those pipelines just makes a checkpoint taken at or after it stale - retake it.
         /// </summary>
-        public const int MIN_CHECKPOINT_VERSION = 37;
+        public const int MIN_CHECKPOINT_VERSION = 38;
         /// <summary>
         /// Prefix used for the console window title, so the current status is visible at a glance.
         /// </summary>
@@ -786,6 +788,7 @@ namespace ProjectMilan
             RunPipeline(ECheckpointStage.NonStartup, Settings.RunNonStartupPipeline, NonStartupPipeline.RunPipeline, "NonStartup"); // Ports packages that are not kits, levels, BIOP_MP_COMMON, etc. Things like images, objectives
             RunPipeline(ECheckpointStage.EntryMenu, true, EntryMenuPipeline.RunPipeline, "EntryMenu");
             RunPipeline(ECheckpointStage.LoadScreenHints, true, LoadScreenHintsPipeline.RunPipeline, "LoadScreenHints"); // Replaces the random load screen tips in the DLC config
+            RunPipeline(ECheckpointStage.Credits, true, CreditsPipeline.RunPipeline, "Credits"); // Our credits, shown ahead of the original game's by SFXGUI_Credits_Milan
             // goto end;
 
             // Content build pipelines

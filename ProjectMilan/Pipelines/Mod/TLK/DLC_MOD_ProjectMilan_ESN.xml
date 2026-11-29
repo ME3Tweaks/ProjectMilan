@@ -208,67 +208,6 @@ Duración: &lt;CUSTOM3&gt; segundos
     <String id="49875943">Desplazamiento de campo de visión</String> <!-- Reserved for description -->
     <String id="49875944">Desplazamiento de campo de visión zoom</String> <!-- Reserved for description -->
     <!-- FOV END -->
-	<!-- Credits begin: flashing credits at the start of BaseConfig/BioCredits.xml. Title, then names (one per line). -->
-	<String id="49875945">Multijugador de Edición Legendaria</String>
-	<String id="49875946">Presentada a usted por ME3Tweaks</String>
-	<String id="49875947">Líder del proyecto</String>
-	<String id="49875948">Mgamerz</String>
-	<String id="49875949">Texturas</String>
-	<String id="49875950">Audemus
-starkgate
-Stumpy</String>
-	<String id="49875951">Modelado</String>
-	<String id="49875952">Stumpy
-naNuke
-clericofshadows</String>
-	<String id="49875953">Audio</String>
-	<String id="49875954">HenBagle</String>
-	<String id="49875955">Interfaz de usuario</String>
-	<String id="49875956">DropTheSquid
-Stumpy
-Mgamerz</String>
-	<String id="49875957">Técnico</String>
-	<String id="49875958">SirCxyrtyx
-DropTheSquid
-Stumpy
-naNuke
-HenBagle
-Benefactor
-Kinkojiro
-Mgamerz
-Scottina
-d00t</String>
-	<String id="49875959">Infraestructura</String>
-	<String id="49875960">d00t
-Mgamerz
-Stumpy</String>
-	<String id="49875961">Ingeniería inversa</String>
-	<String id="49875962">d00t
-Mgamerz
-SirCxyrtyx</String>
-	<String id="49875963">Playtesting</String>
-	<String id="49875964">Ody
-Synthian
-beccatoria
-RedLightningN7S
-Herobrine24</String>
-	<String id="49875965">Localización - Ruso</String>
-	<String id="49875966">ArcViolon</String>
-	<String id="49875967">Localización - Español</String>
-	<String id="49875968">Stumpy</String>
-	<String id="49875969">Localización - Alemán</String>
-	<String id="49875970">Herobrine24</String>
-	<String id="49875971">Localización - Polaco</String>
-	<String id="49875972">Rey</String>
-	<String id="49875973">Localización - Italiano</String>
-	<String id="49875974">Krozt</String>
-	<String id="49875975">Localización - Japonés</String>
-	<String id="49875976">N/A</String>
-	<String id="49875977">Localización - Francés</String>
-	<String id="49875978">Loadingue</String>
-	<String id="49875979">MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)</String>
-	<String id="49875980">EyeSpy</String>
-	<!-- Credits end -->
     
 	<!-- TLK changes -->
 	<String id="49875981">Chat de texto</String>

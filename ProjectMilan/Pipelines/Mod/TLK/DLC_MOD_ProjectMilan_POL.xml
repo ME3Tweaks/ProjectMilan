@@ -201,67 +201,6 @@
     <String id="49875943">Offset pola widzenia</String> <!-- Reserved for description -->
     <String id="49875944">Offset powiększonego pola widzenia</String> <!-- Reserved for description -->
     <!-- FOV END -->
-	<!-- Credits begin: flashing credits at the start of BaseConfig/BioCredits.xml. Title, then names (one per line). -->
-	<String id="49875945">Tryb wieloosobowy Edycji Legendarnej</String>
-	<String id="49875946">Zrealizowane przez ME3Tweaks</String>
-	<String id="49875947">Kierownik projektu</String>
-	<String id="49875948">Mgamerz</String>
-	<String id="49875949">Tekstury</String>
-	<String id="49875950">Audemus
-starkgate
-Stumpy</String>
-	<String id="49875951">Modelowanie 3D</String>
-	<String id="49875952">Stumpy
-naNuke
-clericofshadows</String>
-	<String id="49875953">Dźwięk</String>
-	<String id="49875954">HenBagle</String>
-	<String id="49875955">Interfejs użytkownika</String>
-	<String id="49875956">DropTheSquid
-Stumpy
-Mgamerz</String>
-	<String id="49875957">Prace techniczne</String>
-	<String id="49875958">SirCxyrtyx
-DropTheSquid
-Stumpy
-naNuke
-HenBagle
-Benefactor
-Kinkojiro
-Mgamerz
-Scottina
-d00t</String>
-	<String id="49875959">Infrastruktura</String>
-	<String id="49875960">d00t
-Mgamerz
-Stumpy</String>
-	<String id="49875961">Inżynieria wsteczna</String>
-	<String id="49875962">d00t
-Mgamerz
-SirCxyrtyx</String>
-	<String id="49875963">Testy rozgrywki</String>
-	<String id="49875964">Ody
-Synthian
-beccatoria
-RedLightningN7S
-Herobrine24</String>
-	<String id="49875965">Tłumaczenie na rosyjski</String>
-	<String id="49875966">ArcViolon</String>
-	<String id="49875967">Tłumaczenie na hiszpański</String>
-	<String id="49875968">Stumpy</String>
-	<String id="49875969">Tłumaczenie na niemiecki</String>
-	<String id="49875970">Herobrine24</String>
-	<String id="49875971">Tłumaczenie na polski</String>
-	<String id="49875972">Rey</String>
-	<String id="49875973">Tłumaczenie na włoski</String>
-	<String id="49875974">Krozt</String>
-	<String id="49875975">Tłumaczenie na japoński</String>
-	<String id="49875976">N/A</String>
-	<String id="49875977">Tłumaczenie na francuski</String>
-	<String id="49875978">Loadingue</String>
-	<String id="49875979">MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)</String>
-	<String id="49875980">EyeSpy</String>
-	<!-- Credits end -->
     
 	<!-- TLK changes -->
 	<String id="49875981">Czat tekstowy</String>

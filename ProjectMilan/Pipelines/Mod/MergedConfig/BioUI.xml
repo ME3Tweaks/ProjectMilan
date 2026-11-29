@@ -219,6 +219,9 @@
 				<Value type="3">(Tag=MilanDownedDistance,\tZOrder=33,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanDownedDistance",\tGFxResource="GUI_DesignUI_Counter_Milan.DesignUI_Counter")</Value>
 				<!-- MILAN CHANGE - Mgamerz - 11/17/2026 Text entry box - custom instance so another dialog can go over the top of it -->
 				<Value type="3">(Tag=MilanTextEntry,\tZOrder=365,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanTextEntryBox",\tGFxResource="GUI_SF_MessageBox_Milan.MessageBox")</Value>
+				<!-- MILAN CHANGE - 11/29/2026 - Mgamerz - Credits subclass that shows our credits ahead of the original -->
+				<Value type="4">(Tag=Credits,\t\tZOrder=300,\tMovieClass="SFXGame.SFXGUI_Credits",\t\t\tGFxResource="GUI_SF_Credits.Credits")</Value>
+				<Value type="3">(Tag=Credits,\t\tZOrder=300,\tMovieClass="SFXGameContent_Milan.SFXGUI_Credits_Milan",\t\t\tGFxResource="GUI_SF_Credits.Credits")</Value>
 				<!-- END MILAN -->
 			</Property>
 		</Section>
