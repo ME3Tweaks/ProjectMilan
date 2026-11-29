@@ -129,6 +129,9 @@ public enum MilanPlayerVariable
 
     // New gear cards (GearPipeline)
     Card_GearRegen = 820,
+
+    // Class promotion reward points balance
+    Card_PromotionPoint = 821,
 }
 
 /// <summary>
