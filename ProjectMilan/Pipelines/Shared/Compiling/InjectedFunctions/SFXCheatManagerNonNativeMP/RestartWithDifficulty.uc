@@ -6,6 +6,12 @@ public exec function RestartWithDifficulty(string Difficulty)
     local int NewDifficulty;
     local SFXGRIMP GRIMP;
     
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    if (!CanUseCheat(GetFuncName()))
+    {
+        return;
+    }
+    // END MILAN CHANGE
     switch (Locs(Difficulty))
     {
         case "bronze":

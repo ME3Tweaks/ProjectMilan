@@ -213,12 +213,18 @@ namespace ProjectMilan.Pipelines.Startups
             {
                 MilanShared.LogFailedFileLibInit(fl, "Failed to initialize MPCommon FileLib for function overrides!", LOG_CATEGORY);
             }
+            var overriddenClasses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var file in MilanShared.GetAllFunctionOverrides())
             {
                 var className = Directory.GetParent(file).Name;
                 var classToUpdate = pcc.Exports.FirstOrDefault(x => x.ObjectName == className && x.IsClass);
                 if (classToUpdate != null)
                 {
+                    // 11/28/2026 - Stale FileLib binary cache would revert this class's earlier overrides
+                    if (!overriddenClasses.Add(className))
+                    {
+                        fl.ReInitializeFile(usop);
+                    }
                     MilanShared.CompileFunctionOverride(pcc, classToUpdate, file, fl, usop, LOG_CATEGORY);
                 }
             }

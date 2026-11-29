@@ -5,6 +5,7 @@
 // Fix controller vibration not working due to ME3 PC-specific build assuming no controller support
 // 10/23/2026 ClientSetMaterialActorParam, for SFXGameContent_Milan.SFXSeqAct_SetMaterialParam
 // 10/31/2026 Don't kick in photo mode, don't kick in public when you're the only player
+// 11/28/2026 IsCheatAllowed, DispatchCommand whitelist
 Class SFXPlayerControllerMP extends SFXPlayerController
     config(Game);
 
@@ -616,6 +617,50 @@ public simulated function MPBotsClearUsed()
         BioCheatManagerNonNative(CheatManager).MPBotsClearUsedLast();
     }
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Gameplay cheats only in private and friends games
+public final simulated function bool IsCheatAllowed()
+{
+    if (SFXGRIMP(WorldInfo.GRI) != None)
+    {
+        return SFXGRIMP(WorldInfo.GRI).PrivacySetting != 0;
+    }
+    if (SFXGRIMP_Lobby(WorldInfo.GRI) != None)
+    {
+        return SFXGRIMP_Lobby(WorldInfo.GRI).PrivacySetting != 0;
+    }
+    return FALSE;
+}
+// Only the commands cheats forward to the host, no command chaining
+public reliable server function DispatchCommand(string CommandString)
+{
+    local int SpaceIdx;
+    local string CommandName;
+    
+    if (InStr(CommandString, "|", , , ) != -1 || InStr(CommandString, Chr(10), , , ) != -1 || InStr(CommandString, Chr(13), , , ) != -1)
+    {
+        LogInternal("DispatchCommand rejected:" @ CommandString, );
+        return;
+    }
+    SpaceIdx = InStr(CommandString, " ", , , );
+    CommandName = SpaceIdx == -1 ? CommandString : Left(CommandString, SpaceIdx);
+    switch (Locs(CommandName))
+    {
+        case "god":
+        case "min1health":
+        case "setlocation":
+        case "respawn":
+        case "enablepowercooldown":
+        case "giveitem":
+        case "giveweapon":
+            ConsoleCommand(CommandString);
+            break;
+        default:
+            LogInternal("DispatchCommand rejected:" @ CommandString, );
+            break;
+    }
+}
+// END MILAN CHANGE
 public function OnGameConnectionLost()
 {
     Super.OnGameConnectionLost();
