@@ -278,6 +278,10 @@ private final function bool FindOfferCard(int OfferIndex, out SFXGAWReinforcemen
             {
                 continue;
             }
+            if (!bMatchVersion && Pool.CardList[EntryIndex].MaxCount > 0 && Pool.CardList[EntryIndex].MaxCount < GetOfferRank(OfferIndex))
+            {
+                continue;
+            }
             Reinforcement = Pool;
             CardIndex = EntryIndex;
             return TRUE;

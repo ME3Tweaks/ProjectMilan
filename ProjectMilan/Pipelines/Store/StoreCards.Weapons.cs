@@ -228,49 +228,49 @@ namespace ProjectMilan.Pipelines.Store
                 UniqueName = "SFXGameContent.SFXWeapon_Pistol_Scorpion", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 551025, GUIDescription = 551027, GUICategory = CardGUICategory.Pistol, GUIType = "pistol", GUITextureRef = "GUI_Icons.Weapons.pst_scorpion_256x128",
                 PlayerVariableIds = [26],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContent.SFXWeapon_SniperRifle_Javelin", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 551047, GUIDescription = 551049, GUICategory = CardGUICategory.SniperRifle, GUIType = "sniper", GUITextureRef = "GUI_Icons.Weapons.snp_javelin_256x128",
                 PlayerVariableIds = [11],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContent.SFXWeapon_AssaultRifle_Saber", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 676841, GUIDescription = 676842, GUICategory = CardGUICategory.AssaultRifle, GUIType = "assault", GUITextureRef = "GUI_Icons.Weapons.asl_saber_256x128",
                 PlayerVariableIds = [135],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContent.SFXWeapon_Pistol_Talon", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 551031, GUIDescription = 551033, GUICategory = CardGUICategory.Pistol, GUIType = "pistol", GUITextureRef = "GUI_Icons.Weapons.pst_talon_256x128",
                 PlayerVariableIds = [22],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContent.SFXWeapon_SniperRifle_BlackWidow", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 692577, GUIDescription = 707215, GUICategory = CardGUICategory.SniperRifle, GUIType = "sniper", GUITextureRef = "GUI_Icons.Weapons.snp_blackwidow_256x128",
                 PlayerVariableIds = [136],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContent.SFXWeapon_Pistol_Ivory", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 704673, GUIDescription = 707217, GUICategory = CardGUICategory.Pistol, GUIType = "pistol", GUITextureRef = "GUI_Icons.Weapons.pst_ivory_256x128",
                 PlayerVariableIds = [138],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContent.SFXWeapon_Shotgun_Striker", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 709355, GUIDescription = 707213, GUICategory = CardGUICategory.Shotgun, GUIType = "shotgun", GUITextureRef = "GUI_Icons.Weapons.bls_striker_256x128",
                 PlayerVariableIds = [137],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
@@ -389,14 +389,14 @@ namespace ProjectMilan.Pipelines.Store
                 UniqueName = "SFXGameContentDLC_CON_MP2.SFXWeapon_AssaultRifle_Cerberus", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 731643, GUIDescription = 731644, GUICategory = CardGUICategory.AssaultRifle, GUIType = "assault", GUITextureRef = "GUI_MPImages_MP2.asl_cerberus_256x128",
                 PlayerVariableIds = [286],
-                Pools = [new(StorePools.ConMP2Gun), new(StorePools.NewUltraRare) { MaxCount = 1 }, new(StorePools.GoldUltraRare)],
+                Pools = [new(StorePools.ConMP2Gun), new(StorePools.GoldUltraRare)],
             },
             new()
             {
                 UniqueName = "SFXGameContentDLC_CON_MP2.SFXWeapon_AssaultRifle_Prothean_MP", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 727492, GUIDescription = 727493, GUICategory = CardGUICategory.AssaultRifle, GUIType = "assault", GUITextureRef = "GUI_PR_Images.asl_prothean_256x128",
                 PlayerVariableIds = [358],
-                Pools = [new(StorePools.ConMP2Gun), new(StorePools.NewUltraRare) { MaxCount = 1 }, new(StorePools.GoldUltraRare)],
+                Pools = [new(StorePools.ConMP2Gun), new(StorePools.GoldUltraRare)],
             },
             new()
             {
@@ -424,7 +424,7 @@ namespace ProjectMilan.Pipelines.Store
                 UniqueName = "SFXGameContent.SFXWeapon_SniperRifle_Indra", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 573103, GUIDescription = 573120, GUICategory = CardGUICategory.SniperRifle, GUIType = "sniper", GUITextureRef = "GUI_Icons.Weapons.snp_indra_256x128",
                 PlayerVariableIds = [369],
-                Pools = [new(StorePools.GoldUltraRare), new(StorePools.NewUltraRare) { MaxCount = 1 }],
+                Pools = [new(StorePools.GoldUltraRare)],
             },
             new()
             {
@@ -459,7 +459,7 @@ namespace ProjectMilan.Pipelines.Store
                 UniqueName = "SFXGameContentDLC_CON_MP3.SFXWeapon_AssaultRifle_LMG", Kind = ReinforcementKind.InventoryUnlock, Rarity = CardRarity.UltraRare, MaxCount = 10,
                 GUIName = 744335, GUIDescription = 744336, GUICategory = CardGUICategory.AssaultRifle, GUIType = "assault", GUITextureRef = "GUI_MPImages_MP3.asl_N7LMG_256x128",
                 PlayerVariableIds = [468],
-                Pools = [new(StorePools.ConMP3Gun), new(StorePools.NewUltraRare) { MaxCount = 1 }, new(StorePools.GoldUltraRare)],
+                Pools = [new(StorePools.ConMP3Gun), new(StorePools.GoldUltraRare)],
             },
             new()
             {
