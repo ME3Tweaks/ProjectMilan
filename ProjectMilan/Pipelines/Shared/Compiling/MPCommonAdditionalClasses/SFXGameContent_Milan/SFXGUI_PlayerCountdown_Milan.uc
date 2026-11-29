@@ -4,6 +4,9 @@
 Class SFXGUI_PlayerCountdown_Milan extends SFXGUI_PlayerCountdown
     config(UI);
 
+// added 11/28/2026 so we can display the medigel count on the dying screen
+var config stringref srMedigelCount;
+
 // Functions
 public event function OnStart()
 {
@@ -55,8 +58,37 @@ private final function ASPlayOtherPlayerRevive()
 {
     ActionScriptVoid("PlayOtherPlayerRevive");
 }
+// MILAN CHNAGE DropTheSquid 11/28/2026
+// added so we can get and display the number of available medigel consumables.
+// This matches the logic used on the dpad and hotkey display of up to 2 (assuming you have that many available) minus the ones used this match. 
+private final function int GetMedigelCount()
+{
+    local BioPawn PlayerPawn;
+    local SFXPowerCustomActionMP_Consumable RevivePower;
+
+    PlayerPawn = BioPawn(GetPC().Pawn);
+    if (PlayerPawn == None || PlayerPawn.PowerManager == None)
+    {
+        return 0;
+    }
+    // this has to be in BIOP_MP_Common; it is a MP specific class
+    RevivePower = SFXPowerCustomActionMP_Consumable(PlayerPawn.PowerManager.GetPower('Consumable_Revive'));
+    if (RevivePower == None)
+    {
+        return 0;
+    }
+    return RevivePower.GetChargeCount();
+}
+public final function string GetMedigelText()
+{
+    ClearCustomTokens();
+    SetCustomToken(0, string(GetMedigelCount()));
+    return string(srMedigelCount);
+}
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.
 defaultproperties
 {
+    // new string with Milan: "Medi-gel available: #"
+    srMedigelCount = $49875982
 }
