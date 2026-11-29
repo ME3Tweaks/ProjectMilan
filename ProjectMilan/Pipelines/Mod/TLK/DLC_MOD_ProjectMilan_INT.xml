@@ -315,6 +315,10 @@ Select your search preference:</String>
 	<!-- GUI visibility: Nearest teammate option -->
 	<String id="49876001">Nearest teammate distance</String>
 	<String id="49876002">Show the distance to the nearest living teammate while you are downed.</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">The enemy has deployed reinforcements</String>
+	<String id="49876004">The enemy grows stronger</String>
+	<String id="49876005">The enemy grows weaker</String>
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Increase all headshot damage by {Evolve_HeadshotBonus%p}%.
 Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</String>
