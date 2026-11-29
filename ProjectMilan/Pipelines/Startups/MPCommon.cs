@@ -220,7 +220,6 @@ namespace ProjectMilan.Pipelines.Startups
                 var classToUpdate = pcc.Exports.FirstOrDefault(x => x.ObjectName == className && x.IsClass);
                 if (classToUpdate != null)
                 {
-                    // 11/28/2026 - Stale FileLib binary cache would revert this class's earlier overrides
                     if (!overriddenClasses.Add(className))
                     {
                         fl.ReInitializeFile(usop);
