@@ -1555,7 +1555,7 @@ class screens.MPNewLobby.MPNewLobby extends com.SFXScreen
     function ToggleVoteToKickSelectedPlayer()
     {
         var bHasVotedToKickPlayerInSlot = Boolean(flash.external.ExternalInterface.call("HasVotedToKickPlayerInSlot",this.GetSelectedPlayerSlot()));
-        flash.external.ExternalInterface.call("VoteToKickPlayerInSlot",this.GetSelectedPlayerSlot(),!HasVotedToKickPlayerInSlot);
+        flash.external.ExternalInterface.call("VoteToKickPlayerInSlot",this.GetSelectedPlayerSlot(),!bHasVotedToKickPlayerInSlot);
         this.RefreshButtonLegend();
     }
 
