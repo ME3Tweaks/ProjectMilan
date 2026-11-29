@@ -15,6 +15,10 @@ var config array<name> DetonatedCombos;
 var config float ComboDetonationRank;
 var transient float TimeAlive;
 // END MILAN CHANGE
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Impact detonation
+var config float ImpactArmDistance;
+// END MILAN CHANGE
 
 public simulated function Recycle()
 {
@@ -54,7 +58,36 @@ public event singular simulated function Touch(Actor Other, PrimitiveComponent O
 public function DelayedExplosion()
 {
     Explode(location, vect(0.0, 0.0, 0.0));
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    // Don't keep flying after a direct hit
+    if (IsShuttingDown() == FALSE)
+    {
+        ShutDown();
+    }
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Explode on walls and floors
+public event function HitWall(Object.Vector HitNormal, Actor Wall, PrimitiveComponent WallComp)
+{
+    if (bShuttingDown || bClientPredictionActive)
+    {
+        return;
+    }
+    if (Instigator != None && VSizeSq(location - Instigator.location) < ImpactArmDistance * ImpactArmDistance)
+    {
+        Super.HitWall(HitNormal, Wall, WallComp);
+        return;
+    }
+    ImpactedActor = Wall;
+    Explode(location, HitNormal);
+    ImpactedActor = None;
+    if (IsShuttingDown() == FALSE)
+    {
+        ShutDown();
+    }
+}
+// END MILAN CHANGE
 public function FuseDone()
 {
     if (IsShuttingDown() == FALSE)
@@ -275,8 +308,9 @@ defaultproperties
     ProjectileSpeedMax = 2000.0
     RotationsPerSecond = 4.0
     // MILAN CHANGE - 11/25/2026 - Mgamerz
-    ProximityRadius = 250.0
-    ProximityArmTime = 0.150000006
+    ProximityRadius = 75.0
+    ProximityArmTime = 0.0500000007
+    ImpactArmDistance = 300.0
     AmmoBulletsPerSecond = 1.0
     DetonatedCombos = ('SFXGameEffect_PowerCombo_Electric', 'SFXGameEffect_PowerCombo_Fire', 'SFXGameEffect_PowerCombo_Cryo')
     ComboDetonationRank = 4.0

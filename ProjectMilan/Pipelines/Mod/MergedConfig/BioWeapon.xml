@@ -2143,8 +2143,11 @@
 			<Property name="zoomrecoil" type="0">(X=1,Y=1)</Property>
 		</Section>
 		<Section name="sfxgamecontent.sfxprojectile_grenade">
-			<Property name="proximityradius" type="0">250.0</Property>
-			<Property name="proximityarmtime" type="0">0.15</Property>
+			<!-- Small so shots can be aimed into a group instead of popping on the first enemy -->
+			<Property name="proximityradius" type="0">75.0</Property>
+			<Property name="proximityarmtime" type="0">0.05</Property>
+			<!-- Walls and floors closer than this to the shooter still bounce -->
+			<Property name="impactarmdistance" type="0">300.0</Property>
 			<!-- Ammo power procs roll as a weapon firing this many shots per second -->
 			<Property name="ammobulletspersecond" type="0">1.0</Property>
 			<!-- Trigger detonations -->
