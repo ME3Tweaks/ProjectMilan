@@ -631,7 +631,7 @@ public final simulated function bool IsCheatAllowed()
     }
     return FALSE;
 }
-// Only the commands cheats forward to the host, no command chaining
+
 public reliable server function DispatchCommand(string CommandString)
 {
     local int SpaceIdx;
@@ -639,7 +639,6 @@ public reliable server function DispatchCommand(string CommandString)
     
     if (InStr(CommandString, "|", , , ) != -1 || InStr(CommandString, Chr(10), , , ) != -1 || InStr(CommandString, Chr(13), , , ) != -1)
     {
-        LogInternal("DispatchCommand rejected:" @ CommandString, );
         return;
     }
     SpaceIdx = InStr(CommandString, " ", , , );

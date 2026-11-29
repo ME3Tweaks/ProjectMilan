@@ -515,7 +515,7 @@ namespace ProjectMilan
 
         lec:
             // Initialize LEC
-            LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.Error($"Error saving package: {x}"), Log.Logger, objectDBsToLoad: [MEGame.ME3, MEGame.LE3]);
+            LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.ErrorWithSummary($"Error saving package: {x}"), Log.Logger, objectDBsToLoad: [MEGame.ME3, MEGame.LE3]);
             MEPackageHandler.GlobalSharedCacheEnabled = false; // Do not use package cache
 
 #if DEBUG
