@@ -134,6 +134,7 @@ public event function HandleButtonRefresh(bool usingGamepad)
         return;
     }
     ASRefreshButtonHelp(usingGamepad);
+    ASRecalcListScrollBar();
 }
 
 private final function bool IsNewAction()
@@ -849,6 +850,11 @@ private final function CenterItemImage()
 public function ASRefreshButtonHelp(bool usingGamepad)
 {
     ActionScriptVoid("StoreStage.RefreshButtonHelp");
+}
+
+public function ASRecalcListScrollBar()
+{
+    ActionScriptVoid("StoreStage.storeInventory.StoreVListHolder.recalcScrollbarVisibility");
 }
 
 public function ASInitializationFinished()
