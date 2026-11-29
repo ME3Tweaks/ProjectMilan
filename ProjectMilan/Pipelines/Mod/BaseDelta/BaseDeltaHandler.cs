@@ -73,12 +73,20 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// <returns></returns>
         internal static string GetVanillaPath()
         {
+            return LE3Directory.GetCookedPCPath(rootPathOverride: GetVanillaGameRoot());
+        }
+
+        /// <summary>
+        /// Game root to source vanilla files from - backup if present, else the LE3 install
+        /// </summary>
+        internal static string GetVanillaGameRoot()
+        {
             var backupPath = ME3TweaksBackups.GetGameBackupPath(MEGame.LE3);
-            if (backupPath != null && !Directory.Exists(backupPath))
+            if (backupPath != null && Directory.Exists(backupPath))
             {
-                backupPath = null;
+                return backupPath;
             }
-            return LE3Directory.GetCookedPCPath(rootPathOverride: backupPath);
+            return LE3Directory.DefaultGamePath;
         }
 
         private static bool restoringFromCheckpoint;
@@ -307,8 +315,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         {
             if (highestMountedFiles == null)
             {
-                // Get's game root path - hack to get it from backup
-                highestMountedFiles = MELoadedFiles.GetFilesLoadedInGame(MEGame.LE3, forceReload: true, gameRootOverride: GetVanillaPath(), includeModDLC: false);
+                highestMountedFiles = MELoadedFiles.GetFilesLoadedInGame(MEGame.LE3, forceReload: true, gameRootOverride: GetVanillaGameRoot(), includeModDLC: false);
             }
             return highestMountedFiles;
         }
