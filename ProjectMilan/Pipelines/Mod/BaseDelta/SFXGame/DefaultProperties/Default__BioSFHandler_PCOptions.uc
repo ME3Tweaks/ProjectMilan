@@ -6,6 +6,7 @@
 // As described in MILAN-BUG-0001
 // Change: Omni-key split - Use/Cover/Storm (Shared_Action) is split into PC_Use, PC_Cover and PC_Sprint (Storm / Evade) 
 // Requires MilanHost to handle multiple binds to one key and intercept it as a single chain
+// Change: GameMode_Dying remaps prolong life to PC_Use rather than hardcoded Spacebar
 defaultproperties
 {
     AliasMap = ({
@@ -225,7 +226,8 @@ defaultproperties
                            }, 
                  KeysLocName[0] = "", 
                  KeysLocName[1] = "", 
-                 Subordinates = (),
+                 Subordinates = ({bAllGameModes = FALSE, Alias = "PC_ProlongLife", GameMode = EGameModes.GameMode_Dying}
+                                 ),
                  Name = $229512,
                  bCategory = FALSE,
                  Alias = "PC_Use",
