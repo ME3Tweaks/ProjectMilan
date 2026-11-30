@@ -33,6 +33,11 @@ namespace ProjectMilan.Pipelines.Credits
         public float DelayTime { get; init; } = 1.0f;
 
         /// <summary>
+        /// Columns to split the names into, up to 3
+        /// </summary>
+        public int Columns { get; init; } = 1;
+
+        /// <summary>
         /// Creates a Milan Credit from a localized title and an optional list of non-localized names
         /// </summary>
         /// <param name="title"></param>
@@ -64,7 +69,8 @@ namespace ProjectMilan.Pipelines.Credits
             var names = Names == null ? "" : MilanPipelinesShared.AssignTLK(Names).ToString(CultureInfo.InvariantCulture);
             var timing = StartTime > 0 ? $"StartTime={StartTime.ToString(CultureInfo.InvariantCulture)}"
                 : $"DelayTime={DelayTime.ToString(CultureInfo.InvariantCulture)}";
-            return $"(Type=CREDIT_Flashing, Title={title}, Names={names}, {timing})";
+            var columns = Columns > 1 ? $", Columns={Columns}" : "";
+            return $"(Type=CREDIT_Flashing, Title={title}, Names={names}, {timing}{columns})";
         }
     }
 
@@ -298,16 +304,16 @@ namespace ProjectMilan.Pipelines.Credits
             new(ModelingTitle, "Stumpy", "naNuke", "clericofshadows"),
             new(AudioTitle, "HenBagle"),
             new(UserInterfaceTitle, "DropTheSquid", "Stumpy", "Mgamerz"),
-            new(TechnicalTitle, "SirCxyrtyx", "DropTheSquid", "Stumpy", "naNuke", "HenBagle", "Benefactor", "Kinkojiro", "Mgamerz", "Scottina", "d00t"),
+            new(TechnicalTitle, "SirCxyrtyx", "DropTheSquid", "Stumpy", "naNuke", "HenBagle", "Benefactor", "Kinkojiro", "Mgamerz", "Scottina", "d00t") { Columns = 2 },
             new(InfrastructureTitle, "d00t", "Mgamerz", "Stumpy"),
             new(ReverseEngineeringTitle, "d00t", "Mgamerz", "SirCxyrtyx"),
-            new(PlaytestingTitle, "Ody", "Synthian", "beccatoria", "RedLightningN7S", "Herobrine24"),
+            new(PlaytestingTitle, "Ody", "Synthian", "beccatoria", "RedLightningN7S", "Herobrine24", "Aznitrous", "Dolphin", "Khaar", "Jenya", "Bibet", "Padme4000", "Voingous") { Columns = 2 },
             new(LocalizationRussianTitle, "ArcViolon"),
             new(LocalizationSpanishTitle, "Stumpy"),
             new(LocalizationGermanTitle, "Herobrine24"),
             new(LocalizationPolishTitle, "Rey"),
             new(LocalizationItalianTitle, "Krozt"),
-            new(LocalizationJapaneseTitle, "N/A"),
+            new(LocalizationJapaneseTitle, ""),
             new(LocalizationFrenchTitle, "Loadingue"),
             new(UnofficialPatchTitle, "EyeSpy"),
         ];
