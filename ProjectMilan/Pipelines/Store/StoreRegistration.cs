@@ -28,6 +28,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Baner",
             [MELocalization.RUS] = "Баннер",
             [MELocalization.ITA] = "Banner",
+            [MELocalization.JPN] = "バナー",
         };
         private static readonly LocalizedString BannerCardDescription = new() {
             [MELocalization.INT] = "Unlocks this banner for use in the multiplayer lobby.",
@@ -37,6 +38,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Odblokowuje ten baner do użycia w lobby trybu wieloosobowego.",
             [MELocalization.RUS] = "Открывает данный баннер для использования в многопользовательстком лобби.",
             [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore",
+            [MELocalization.JPN] = "このバナーをアンロックし、マルチプレイヤーのロビーで使えるようにする",
         };
 
         private static readonly LocalizedString PromotionSaveFailed = new() {

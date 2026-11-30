@@ -68,6 +68,7 @@ public static partial class StorePacks
         [MELocalization.POL] = "Pakiet legendarny",
         [MELocalization.ITA] = "Pack Leggendario",
         [MELocalization.RUS] = "Легендарный Пак",
+        [MELocalization.JPN] = "レジェンダリー パック",
     };
 
     private static readonly LocalizedString LegendaryBannerPackDescription = new() {
@@ -78,6 +79,7 @@ public static partial class StorePacks
         [MELocalization.POL] = "Legendarny sztandar dla legendarnych obrońców galaktyki.",
         [MELocalization.RUS] = "Легендарный баннер для легендарных защитников галактики.",
         [MELocalization.ITA] = "Un banner leggendario per i leggendari difensori della galassia",
+        [MELocalization.JPN] = "銀河の伝説的な守護者にふさわしい、伝説のバナー。",
     };
 
     /// <summary>
@@ -110,6 +112,7 @@ public static partial class StorePacks
         [MELocalization.POL] = "Pakiet Ratujmy Mass Effect",
         [MELocalization.ITA] = "Pack Save Mass Effect",
         [MELocalization.RUS] = "Пак \"Спасение Mass Effect\"",
+        [MELocalization.JPN] = "Save Mass Effect パック",
     };
 
     private static readonly LocalizedString SaveMassEffectPackDescription = new()
@@ -121,6 +124,7 @@ public static partial class StorePacks
         [MELocalization.POL] = "Zawiera baner Ratujmy Mass Effect.",
         [MELocalization.ITA] = "Contiene il banner Save Mass Effect",
         [MELocalization.RUS] = "Содержит баннер \"Спасение Mass Effect\"",
+        [MELocalization.JPN] = "「Save Mass Effect」バナーが含まれる。",
     };
 
     /// <summary>
@@ -161,6 +165,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Przemyt z czarnego rynku",
             [MELocalization.RUS] = "Груз \"Черный Рынок\"",
             [MELocalization.ITA] = "Consegna del mercato nero",
+            [MELocalization.JPN] = "闇市場の積荷",
         }),
         DescriptionStrRefId = MilanPipelinesShared.AssignTLK(new()
         {
@@ -171,6 +176,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Tajemnicza, ogromna dostawa najwyższej klasy wyposażenia, elitarnych agentów i ciężkiej broni, która prawdopodobnie całkowicie przeobrazi twój ekwipunek. Zawiera 100 przedmiotów.",
             [MELocalization.RUS] = "Загадочный, невероятно масштабный груз: первоклассное снаряжение, элитные оперативники и мощное вооружение — всё это способно полностью преобразить ваш арсенал. Включает 100 предметов.",
             [MELocalization.ITA] = "Una misteriosa consegna colossale di equipaggiamento di alto livello, agenti elite e armamenti di grande potenza. Probabilmente rivoluzionerà il tuo equipaggiamento. Include 100 articoli.",
+            [MELocalization.JPN] = "上位の装備や精鋭のオペレイティブ、強力な兵器を詰め込んだ謎めいた巨大な積荷。装備構成をがらりと変えてくれるだろう。100 個のアイテムが含まれる。",
         }),
         CreditCost = 1_400_000,
         Image = "Packs.grindbreakerBG",
@@ -208,6 +214,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Przesyłka Widm",
             [MELocalization.RUS] = "Груз \"Спектр\"",
             [MELocalization.ITA] = "Consegna degli Spettri",
+            [MELocalization.JPN] = "スペクターの積荷",
         }),
         DescriptionStrRefId = MilanPipelinesShared.AssignTLK(new()
         {
@@ -218,6 +225,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Wyposażenie dla całego plutonu dostarczane bezpośrednio pod Twoje drzwi. Zawiera 200 losowych przedmiotów - od środków zaopatrzenia po rzadkie przedmioty.",
             [MELocalization.RUS] = "Снаряжение целого взвода — прямо к вашему порогу. В комплекте 200 случайных предметов: от припасов до редких находок.",
             [MELocalization.ITA] = "Una consegna di equipaggiamento degna di un plotone direttamente alla tua porta. Include 200 oggetti casuali che vanno dalle munizioni agli oggetti rari.",
+            [MELocalization.JPN] = "1 小隊分の装備をお手元に直送。物資から希少レベルまで、ランダムな 200 個のアイテムが含まれる。",
         }),
         CreditCost = 400_000,
         Image = "Packs.grindbreakerequipmentBG",

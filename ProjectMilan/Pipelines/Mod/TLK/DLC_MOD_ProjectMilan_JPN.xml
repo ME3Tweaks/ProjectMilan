@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+    <String id="326824">アルヴナ</String>
 	<!-- Project Milan Strings -->
     <String id="49875622">Project Milan DLC</String>
     <String id="49875623">DLC_MOD_ProjectMilan</String>
-    <String id="49875624">en-us</String>
+    <String id="49875624">ja-jp</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
-    <String id="49875626">Zoom Snap</String>
-    <String id="49875627">Snaps your crosshairs onto an enemy when you start aiming.</String>
-    <String id="49875628">Zoom Snap: Enabled</String>
-    <String id="49875629">Zoom Snap: Disabled</String>
-    <String id="49875630">Adhesion</String>
-    <String id="49875631">Also known as rotational aim assist, adhesion helps with tracking a target by moving the reticle so it remains on the target's center of mass.</String>
-    <String id="49875632">Dampening</String>
-    <String id="49875633">Also known as friction, responsible for slowing your camera when the reticle goes near an enemy.</String>
-    <String id="49875634">0% (Disabled)</String>
+    <String id="49875626">ズーム スナップ</String>
+    <String id="49875627">武器を構えたとき、照準を敵に素早く合わせます</String>
+    <String id="49875628">ズーム スナップ：有効</String>
+    <String id="49875629">ズーム スナップ：無効</String>
+    <String id="49875630">照準の吸着</String>
+    <String id="49875631">回転式の照準補助とも呼ばれ、照準をターゲットの重心にとどめるように動かして追跡を補助します</String>
+    <String id="49875632">照準の減速</String>
+    <String id="49875633">フリクションとも呼ばれ、照準が敵に近づいたときにカメラの動きを遅くします</String>
+    <String id="49875634">0% (無効)</String>
     <String id="49875635">10%</String>
     <String id="49875636">20%</String>
     <String id="49875637">30%</String>
@@ -49,112 +49,113 @@
     <String id="49875664">300%</String>
     <!--AAT entries end-->
     <!-- New Settings TLKs begin -->
-    <String id="49875680">Controller</String>
-    <String id="49875681">Adjust controller input options</String>
-    <String id="49875683">Adjust mouse input options</String>
+    <String id="49875680">コントローラー</String>
+    <String id="49875681">コントローラーの入力オプションを変更します</String>
+    <String id="49875683">マウスの入力オプションを変更します</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
-    <String id="49875700">Invite Code: {0}</String>
-    <String id="49875701">Invite Code: {0} (join link copied)</String>
-    <String id="49875702">Invite code unavailable (matchmaker not connected)</String>
-    <String id="49875703">This invite is no longer valid. The host may have left, or the lobby has closed.</String>
-    <String id="49875704">This lobby is full.</String>
-    <String id="49875705">This lobby is not accepting players right now. It may be changing hosts or finishing a match. Try again shortly.</String>
-    <String id="49875706">The host is running a different version of the game. You both need the same version to play together.</String>
-    <String id="49875707">Too many joins from your network are in progress. Wait a minute and try again.</String>
-    <String id="49875708">The matchmaking server is busy. Try again later.</String>
-    <String id="49875709">Could not reach the matchmaking server. Check your connection and try again.</String>
-    <String id="49875710">Could not join this lobby ({0}).</String>
-    <String id="49875711">Could not reach the host of this lobby. Try again shortly.</String>
-    <String id="49875712">Could not connect to the matchmaking server at {0}. Try again later.</String>
-    <String id="49875713">Cannot join this lobby: matchmaking is turned off.</String>
-    <String id="49875714">Another player is the new host. Rejoining...</String>
-    <String id="49875715">Lost the connection to the host. Looking for a new host...</String>
-    <String id="49875716">Invites are disabled when the lobby size set to 1</String>
-    <String id="49875717">Only the host can invite players to a private lobby.</String>
-    <String id="49875718">The matchmaking server's password is missing or wrong. Check it in Options &gt; Network.</String>
-    <String id="49875719">Quick match is unavailable when matchmaking is off.</String>
-    <String id="49875720">Quick match is unavailable because the matchmaking server is unavailable.</String>
+    <String id="49875700">招待コード：{0}</String>
+    <String id="49875701">招待コード：{0} (参加リンクをコピーしました)</String>
+    <String id="49875702">招待コードを取得できません (マッチメイキング サーバーに未接続)</String>
+    <String id="49875703">この招待は無効になりました。ホストが退出したか、ロビーが閉じられた可能性があります</String>
+    <String id="49875704">このロビーは満員です</String>
+    <String id="49875705">このロビーは現在、プレイヤーを受け付けていません。ホストの交代中か、マッチの終了処理中の可能性があります。しばらくしてからもう一度お試しください</String>
+    <String id="49875706">ホストのゲームのバージョンが異なります。一緒にプレイするには、同じバージョンが必要です</String>
+    <String id="49875707">お使いのネットワークから多数の参加処理が進行中です。少し待ってから、もう一度お試しください</String>
+    <String id="49875708">マッチメイキング サーバーが混み合っています。後でもう一度お試しください</String>
+    <String id="49875709">マッチメイキング サーバーに接続できませんでした。接続を確認して、もう一度お試しください</String>
+    <String id="49875710">このロビーに参加できませんでした ({0})</String>
+    <String id="49875711">このロビーのホストに接続できませんでした。しばらくしてからもう一度お試しください</String>
+    <String id="49875712">{0} のマッチメイキング サーバーに接続できませんでした。後でもう一度お試しください</String>
+    <String id="49875713">このロビーに参加できません：マッチメイキングがオフになっています</String>
+    <String id="49875714">別のプレイヤーが新しいホストになりました。再参加しています...</String>
+    <String id="49875715">ホストとの接続が切れました。新しいホストを探しています...</String>
+    <String id="49875716">ロビーの人数が 1 人に設定されているときは、招待できません</String>
+    <String id="49875717">プライベート ロビーにプレイヤーを招待できるのは、ホストだけです</String>
+    <String id="49875718">マッチメイキング サーバーのパスワードが未入力か、間違っています。「オプション」&gt;「ネットワーク」で確認してください</String>
+    <String id="49875719">マッチメイキングがオフのときは、クイック マッチを利用できません</String>
+    <String id="49875720">マッチメイキング サーバーを利用できないため、クイック マッチを利用できません</String>
+    <String id="49875721">Legendary Edition Multiplayer {0} が公開されています。アップデートすると、より多くのプレイヤーが見つかります</String>
     <!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
-    <String id="49875740">Network</String>
-    <String id="49875741">Choose the name other players see and how this game finds matches.</String>
-    <String id="49875742">Profile Name</String>
-    <String id="49875744">Server Address</String>
-    <String id="49875745">Server Password</String>
-    <String id="49875746">Enter a profile name.</String>
-    <String id="49875747">The server address must start with http:// or https://.</String>
-    <String id="49875748">Your multiplayer settings could not be saved.</String>
-    <String id="49875749">Change your profile name and matchmaking server.</String>
-    <String id="49875750">Matchmaking Server</String>
-    <String id="49875752">Custom</String>
-    <String id="49875753">The server password can only use letters, numbers and symbols, with no spaces.</String>
-    <String id="49875754">These settings can only be changed from the multiplayer menu, not from a lobby or a match.</String>
+    <String id="49875740">ネットワーク</String>
+    <String id="49875741">他のプレイヤーに表示される名前と、マッチの検索方法を選択します</String>
+    <String id="49875742">プロフィール名</String>
+    <String id="49875744">サーバー アドレス</String>
+    <String id="49875745">サーバー パスワード</String>
+    <String id="49875746">プロフィール名を入力してください</String>
+    <String id="49875747">サーバー アドレスは http:// または https:// で始める必要があります</String>
+    <String id="49875748">マルチプレイヤーの設定を保存できませんでした</String>
+    <String id="49875749">プロフィール名とマッチメイキング サーバーを変更します</String>
+    <String id="49875750">マッチメイキング サーバー</String>
+    <String id="49875752">カスタム</String>
+    <String id="49875753">サーバー パスワードに使えるのは、スペースを除く英数字と記号だけです</String>
+    <String id="49875754">これらの設定はマルチプレイヤー メニューでのみ変更でき、ロビーやマッチ中には変更できません</String>
     <!-- Multiplayer Settings TLKs end -->
     <!-- In-match pause menu: localizable column labels, ping units, and controls. -->
-    <String id="49875760">NAME</String>
-    <String id="49875761">SCORE</String>
+    <String id="49875760">名前</String>
+    <String id="49875761">スコア</String>
     <String id="49875762">PING</String>
-    <String id="49875763">Host</String>
+    <String id="49875763">ホスト</String>
 	<!-- milliseconds -->
     <String id="49875764">ms</String>
 	<!-- Unused in V1 - Pause Menu kick system -->
-    <String id="49875765">X: Vote to kick</String>
-    <String id="49875766">X: Remove vote</String>
-    <String id="49875767">Invite Player</String>
-    <String id="49875768">Up/Down: Scroll</String>
-    <String id="49875769">Y: Invite Player</String>
+    <String id="49875765">X：キックに投票</String>
+    <String id="49875766">X：投票を取り消す</String>
+    <String id="49875767">プレイヤーを招待</String>
+    <String id="49875768">上/下：スクロール</String>
+    <String id="49875769">Y：プレイヤーを招待</String>
     <!-- Spectator controls and the entry point for the future MP photo mode. -->
-    <String id="49875770">[spectator:Shared_ViewPrevPlayer] / [spectator:Shared_ViewNextPlayer]: Change player   [spectator:Shared_SpectatorPhotoMode]: Photo Mode</String>
-    <String id="49875771">[XBoxB_Btn_LB] / [XBoxB_Btn_RB]: Change player   [XBoxB_Btn_X]: Photo Mode</String>
+    <String id="49875770">[spectator:Shared_ViewPrevPlayer] / [spectator:Shared_ViewNextPlayer]：プレイヤーを切り替え   [spectator:Shared_SpectatorPhotoMode]：フォトモード</String>
+    <String id="49875771">[XBoxB_Btn_LB] / [XBoxB_Btn_RB]：プレイヤーを切り替え   [XBoxB_Btn_X]：フォトモード</String>
     <!-- Was a placeholder -->
 	<!--<String id="49875772">Photo mode is not available yet.</String>-->
     <!-- Multiplayer Photo Mode player selector. -->
-    <String id="49875780">Followed Player</String>
-    <String id="49875781">No players available</String>
-    <String id="49875782">Downed</String>
-    <String id="49875783">Follow</String>
-    <String id="49875784">Player Markers</String>
-    <String id="49875785">Free Camera Speed</String>
-    <String id="49875786">Free Turn Smoothing</String>
-    <String id="49875787">Camera Collision</String>
-    <String id="49875791">Photo Overlays</String>
-    <String id="49875792">Hint Popups</String>
-    <String id="49875793">Grenade Indicators</String>
-    <String id="49875794">Movement Smoothing</String>
-    <String id="49875795">Player Outlines</String>
+    <String id="49875780">追従中のプレイヤー</String>
+    <String id="49875781">プレイヤーがいません</String>
+    <String id="49875782">戦闘不能</String>
+    <String id="49875783">追従</String>
+    <String id="49875784">プレイヤー マーカー</String>
+    <String id="49875785">フリー カメラの速度</String>
+    <String id="49875786">フリー旋回のスムージング</String>
+    <String id="49875787">カメラの衝突判定</String>
+    <String id="49875791">フォトモードのオーバーレイ</String>
+    <String id="49875792">ヒントのポップアップ</String>
+    <String id="49875793">グレネード インジケーター</String>
+    <String id="49875794">移動のスムージング</String>
+    <String id="49875795">プレイヤーの輪郭表示</String>
 	<!-- Banner selection page title -->
-    <String id="49875800">Select Banner</String>
-    <String id="49875801">Select lobby card banner</String>
-    <String id="49875805">Equipped</String>
-    <String id="49875806">Loading image...</String>
-    <String id="49875807">Image unavailable</String>
-    <String id="49875808">Unable to equip this banner.</String>
+    <String id="49875800">バナーを選択</String>
+    <String id="49875801">ロビー カードのバナーを選択</String>
+    <String id="49875805">装備中</String>
+    <String id="49875806">画像をロードしています...</String>
+    <String id="49875807">画像を表示できません</String>
+    <String id="49875808">このバナーは装備できません</String>
 	<!-- String shown in multiplayer menu instead of leaderboards -->
-	<String id="49875811">Banners</String>
+	<String id="49875811">バナー</String>
 	<!-- MP accessibility screen effects -->
-    <String id="49875812">Accessibility</String>
-    <String id="49875813">Adjust accessibility options.</String>
-    <String id="49875814">Screen effects</String>
-    <String id="49875815">Adjust the intensity of ability screen effects.</String>
-    <String id="49875816">Geth Vision</String>
-    <String id="49875817">Adjust the brightness and color fringing of Geth Vision, including the Geth Scanner gear effect.</String>
-    <String id="49875818">Blood Lust</String>
-    <String id="49875819">Adjust the intensity of the screen overlay during Blood Lust.</String>
-    <String id="49875820">Adjust the intensity of the screen overlay during Repair Matrix.</String>
-    <String id="49875821">Krogan Rage</String>
-    <String id="49875822">Adjust the intensity of the screen overlay during Krogan Rage.</String>
-    <String id="49875823">Reduced</String>
-    <String id="49875824">Use the original strength of this screen effect.</String>
-    <String id="49875825">Use a less intense version of this screen effect.</String>
-    <String id="49875826">Hide the screen effect. The ability and its gameplay bonuses remain active.</String>
+    <String id="49875812">アクセシビリティ</String>
+    <String id="49875813">アクセシビリティのオプションを変更します</String>
+    <String id="49875814">画面効果</String>
+    <String id="49875815">アビリティの画面効果の強さを調整します</String>
+    <String id="49875816">ゲス ビジョン</String>
+    <String id="49875817">ゲス スキャナー ギアの効果を含め、ゲス ビジョンの明るさと色のにじみを調整します</String>
+    <String id="49875818">ブラッドラスト</String>
+    <String id="49875819">ブラッドラスト中の画面オーバーレイの強さを調整します</String>
+    <String id="49875820">リペア マトリクス中の画面オーバーレイの強さを調整します</String>
+    <String id="49875821">クローガン レイジ</String>
+    <String id="49875822">クローガン レイジ中の画面オーバーレイの強さを調整します</String>
+    <String id="49875823">弱</String>
+    <String id="49875824">この画面効果を本来の強さで表示します</String>
+    <String id="49875825">この画面効果を弱めて表示します</String>
+    <String id="49875826">画面効果を非表示にします。アビリティとそのボーナスは有効なままです</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
-    <String id="49875827">Apply polonium rounds for one mission. Repeated hits stack damage and refresh the duration.
-Damage per Hit: &lt;CUSTOM0&gt;% of weapon damage
-Duration: &lt;CUSTOM3&gt; seconds</String>
-	<String id="49875828">Earned by obtaining the Legendary Edition achievement.</String>
+    <String id="49875827">1 回のミッションに、ポロニウム弾を適用。命中を重ねるとダメージが蓄積し、持続時間も更新される
+命中ごとのダメージ：武器ダメージの &lt;CUSTOM0&gt;％
+持続時間：&lt;CUSTOM3&gt; 秒</String>
+	<String id="49875828">Legendary Edition の該当する実績を獲得すると入手できる。</String>
 	<!-- Team Betrayal system -->
-	<String id="49875829">{0} attempted to betray the team</String>
+	<String id="49875829">{0} がチームを裏切ろうとした</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -198,24 +199,24 @@ Duration: &lt;CUSTOM3&gt; seconds</String>
     <String id="49875938">90°</String>
     <String id="49875939">95°</String>
     <String id="49875940">100°</String>
-    <String id="49875941">Field of View offset</String>
-    <String id="49875942">Zoomed Field of View offset</String>
-    <String id="49875943">Field of View offset</String> <!-- Reserved for description -->
-    <String id="49875944">Zoomed Field of View offset</String> <!-- Reserved for description -->
+    <String id="49875941">視野角オフセット</String>
+    <String id="49875942">ズーム時の視野角オフセット</String>
+    <String id="49875943">視野角オフセット</String> <!-- Reserved for description -->
+    <String id="49875944">ズーム時の視野角オフセット</String> <!-- Reserved for description -->
     <!-- FOV END -->
     
 	<!-- TLK changes -->
-	<String id="49875981">テキストチャット</String>
+	<String id="49875981">テキスト チャット</String>
 	<!-- Tactical Scan rank 5A description - add shield gate -->
-    <String id="733112">Increase all headshot damage by {Evolve_HeadshotBonus%p}%.
-Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</String>
+    <String id="733112">すべてのヘッドショット ダメージが{Evolve_HeadshotBonus%p}％上昇
+ターゲットのシールド ゲートの効果が{Evolve_ShieldGateReduction%p}％低下</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->
-    <String id="699890">A high-energy weapon used by Reaper troops to destroy armored vehicles, the Blackstar attacks enemies at the atomic level. Localized fission and fusion reactions destroy nearly anything in the blast radius.</String>
-    <String id="699888">Area-effect weapon that tears, burns, and irradiates an enemy's atoms.</String>
+    <String id="699890">リーパー軍が、装甲車を攻撃するために使用する高エネルギー兵器ブラックスターは、核兵器レベルのダメージを与えることができる。攻撃範囲内のあらゆるものを分裂融合反応により破壊する</String>
+    <String id="699888">敵を原子レベルで、炎上、照射、切断するエリア攻撃兵器</String>
 
 	<!-- Cobra - New description and short card description -->
-	<String id="661351">The battle-tested Cobra Missile Launcher fires a single high-powered rocket, clearing a small area of enemies. Earlier variants required a brief charge before firing, but battlefield improvements during the war eliminated the firing delay, saving countless lives in dire moments.</String>
-	<String id="661167">A fast missile launcher useful for taking out hardened targets.</String>
+	<String id="661351">実戦で鍛え上げられたコブラ ミサイル ランチャーは、威力の高い単発ロケットを発射し、狭い範囲の敵を一掃する。初期型は発射前に短いチャージが必要だったが、戦時中の現場での改良で発射の遅れがなくなり、危機的な場面で数え切れないほどの命を救ってきた</String>
+	<String id="661167">装甲状態のターゲットに有効な高速のミサイル ランチャー</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:
@@ -242,6 +243,191 @@ Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
     
+
+	<!-- Language-only entries begin -->
+	<!-- 11/29/2026 - Ported ME3 strings missing from the Japanese source TLKs. Translated by Akazonae36 -->
+	<String id="727586">追加ボイス</String>
+	<String id="747339">敵に偵察ドローンを奪われた。取り戻して再起動しろ</String>
+	<String id="747340">敵艦隊の情報を積んだ偵察ドローンが、このエリアに不時着した</String>
+	<String id="747341">敵の技術をスキャンしたドローンが地上にある。確保して、データをアップロードしろ</String>
+	<String id="747342">エージェントが 1 人脱出できなかったが、情報はドローンに託していった。アップロードを始めろ</String>
+	<String id="747343">味方のドローンが敵の手に落ちた。暗号を破られる前に、データをアップロードしろ</String>
+	<String id="747344">このエリアにドローンが墜落した。部隊の配置データを積んでいる。今すぐアップロードさせろ</String>
+	<String id="747345">船が地上に墜落し、無事だったのはドローンだけだ。起動させろ</String>
+	<String id="747346">スパイ ドローンが墜落した。援護して、アップロード地点まで運べ</String>
+	<String id="747347">N7 の任務が失敗したが、ドローンは無事だった。データを回収して脱出しろ</String>
+	<String id="747348">ここでドローンの信号が途絶えた。敵に解析される前に、データを回収しろ</String>
+	<String id="747350">ドローンを起動しろ</String>
+	<String id="747351">ドローンを動かせ</String>
+	<String id="747352">目標に取りかかれ</String>
+	<String id="747353">ドローンの起動には味方が必要だ</String>
+	<String id="747354">集中しろ。ドローンのところへ向かえ</String>
+	<String id="747356">よくやった。オムニツールで起動状態を保つため、そばを離れるな</String>
+	<String id="747357">いいぞ。離れると、ドローンがまた停止する</String>
+	<String id="747358">ドローンが君を味方と認識した。動かし続けるため、そばを離れるな</String>
+	<String id="747359">ドローンが起動した。そばについて護衛しろ</String>
+	<String id="747360">第 1 目標達成。次はドローンのそばを離れるな</String>
+	<String id="747362">離れすぎだ。そばにいろ</String>
+	<String id="747363">ドローンが停止した。そばに味方が必要だ</String>
+	<String id="747364">ドローンから離れるな。防御のために停止してしまう</String>
+	<String id="747365">ドローンの接続が切れた。戻れ</String>
+	<String id="747366">ドローンが停止した。もう一度近づけ</String>
+	<String id="747368">ドローンのそばにいないと、一歩も進まないぞ</String>
+	<String id="747369">君がいなければ、ドローンは動かない</String>
+	<String id="747370">ドローンこそが任務だ。戻れ</String>
+	<String id="747371">誰かドローンのところへ行け！</String>
+	<String id="747372">ドローンが動かなければ、任務は失敗だ</String>
+	<String id="747374">あと半分だ</String>
+	<String id="747375">その調子だ。アップロード地点は近いぞ</String>
+	<String id="747376">半分まで来た。担当区域を警戒しろ</String>
+	<String id="747377">アップロード地点に近づいている。進路を確保しろ！</String>
+	<String id="747378">半分まで来た。その調子で続けろ</String>
+	<String id="747380">もうすぐだ！</String>
+	<String id="747381">あと数メートルだ！</String>
+	<String id="747382">あと少しだ！離れるな！</String>
+	<String id="747383">ドローンはもうすぐ到着する！</String>
+	<String id="747384">止まるな、もう少しだ！</String>
+	<String id="747385">やり遂げろ！</String>
+	<String id="747387">敵がドローンを無線でハッキングしようとしている。今すぐ運べ！</String>
+	<String id="747388">皆、今しかないぞ！</String>
+	<String id="747389">もう時間がない！何としても成功させろ！</String>
+	<String id="747390">片付けろ。今すぐだ！</String>
+	<String id="747391">今やらなきゃ、二度とできないぞ！</String>
+	<String id="747392">あと数秒だ！やれ！</String>
+	<String id="747394">アップロードを確認中... 問題ない。よくやった</String>
+	<String id="747395">必要なものは手に入った</String>
+	<String id="747396">任務完了</String>
+	<String id="747397">成功だ。皆、よくやった</String>
+	<String id="747398">データを完全に受信した。よくやった</String>
+	<String id="747400">時間切れだ。脱出の準備を</String>
+	<String id="747401">任務中止。脱出の準備を</String>
+	<String id="747402">駄目だ、間に合わない。脱出の準備を</String>
+	<String id="747403">作戦中止。脱出の準備を</String>
+	<String id="747404">作戦は中止だ、脱出しろ</String>
+	<String id="747406">部隊メンバーがやられた</String>
+	<String id="747407">部隊メンバーがピンチだ</String>
+	<String id="747408">部隊メンバーが負傷した</String>
+	<String id="747409">部隊メンバーとの交信がダウン</String>
+	<String id="747410">部隊メンバーと連絡がつかない</String>
+	<String id="747411">部隊メンバーが危険だ</String>
+	<String id="747412">部隊メンバーがオフライン</String>
+	<String id="747413">部隊メンバーが死んだ</String>
+	<String id="747415">物資を投下中</String>
+	<String id="747416">物資を投下した</String>
+	<String id="747417">再補給中</String>
+	<String id="747418">地上で再補給せよ</String>
+	<String id="747419">物資を投下する</String>
+	<String id="747420">物資を投下した</String>
+	<String id="747421">物資を投下、回収しろ</String>
+	<String id="747422">物資を回収しろ</String>
+	<String id="747423">目標地点に物資を投下</String>
+	<String id="747424">目標地点で再補給せよ</String>
+	<String id="747426">よし</String>
+	<String id="747427">再補給、完了</String>
+	<String id="747428">再補給、成功</String>
+	<String id="747429">物資を回収した</String>
+	<String id="747430">皆に配れ</String>
+	<String id="747431">物資と弾薬を補充せよ</String>
+	<String id="747432">資源は在庫切れだ</String>
+	<String id="747433">物資は在庫切れだ</String>
+	<String id="747434">回収完了</String>
+	<String id="747435">回収成功</String>
+	<String id="757804">マスエフェクト 3：マルチプレイヤー拡張パック &amp; ライブ チーム</String>
+	<String id="757805">ライブ プロデューサー</String>
+	<String id="757806">音声収録プロデューサー</String>
+	<String id="757807">音声収録ディレクター</String>
+	<String id="757808">DLC 品質保証</String>
+	<String id="757809">ライブ チーム品質保証</String>
+	<String id="757941">DLC プロデューサー</String>
+	<String id="757959">外部パートナー</String>
+	<String id="765393">リーパーは真っ先に我々を襲った。何の前触れもなく</String>
+	<String id="765394">銀河の他の種族が最後の戦いに向けて力を結集する中...</String>
+	<String id="765395">我々の一部はここに残った...</String>
+	<String id="765396">戦線を守るために</String>
+	<String id="765397">残された地球の自由を守るために</String>
+	<String id="765398">たとえ命が尽きようとも</String>
+	<String id="765399">いよいよ今日がその日だ。積み重ねてきた訓練も... 払ってきた犠牲も、すべてはこのためにある</String>
+	<String id="765400">君たちは精鋭だ。地球の未来そのものだ</String>
+	<String id="765401">艦隊は集結しつつあるが、戻ってくるまでは... 我々だけで戦うしかない</String>
+	<String id="765402">リーパーが地球を襲ったのは、我々が脅威だと知っていたからだ</String>
+	<String id="765403">だが、奴らはまだ何もわかっていない</String>
+	<String id="765404">地球は我々のものだ</String>
+	<String id="765405">それでも欲しいというなら...</String>
+	<String id="765406">我々を倒してから奪ってみろ！</String>
+	<String id="766399">(ベルリン)</String>
+	<String id="766400">(パリ)</String>
+	<String id="766401">(ミラノ)</String>
+	<String id="766402">(ハンブルク)</String>
+	<String id="766435">通知：悪天候警報が発令中です</String>
+	<String id="766436">通知：暴風警報が発令中です</String>
+	<String id="766437">通知：異常気象警報。屋内にとどまってください</String>
+	<String id="766438">注意：コア温度が許容量の 50％に到達</String>
+	<String id="766439">注意：リアクター コアの熱量が許容量の 50％に到達</String>
+	<String id="766440">警告：リアクター コアの排熱が必要です</String>
+	<String id="766441">警告：リアクター コアの排熱が直ちに必要です</String>
+	<String id="766442">警報：まもなくコアの排熱を開始。直ちにこのエリアから退避してください</String>
+	<String id="766443">警報：排熱処理を開始しました。直ちにコアから退避してください</String>
+	<String id="766444">通知：コアの排熱が完了しました</String>
+	<String id="766445">通知：コアの排熱処理が完了しました</String>
+	<String id="766446">警告：ラボが汚染されました。封鎖処理を実施中です</String>
+	<String id="766447">警告：ラボの安全性が損なわれました</String>
+	<String id="766448">警告：汚染を検知。直ちに避難を開始してください</String>
+	<String id="766449">通知：ラボの安全性が回復しました</String>
+	<String id="766450">通知：汚染は除去されました</String>
+	<String id="778861">我々は戻ってきた</String>
+	<String id="778862">有機生命体の群れが結集し、我々の優位を認めようとしない</String>
+	<String id="778863">数を頼みに我々の進撃を食い止めようと、無駄なあがきを続けている</String>
+	<String id="778864">だが我々は、奴らに進化をもたらすハービンジャー...</String>
+	<String id="778865">これまでのサイクルと同じく、奴らは抵抗するだろう...</String>
+	<String id="778866">そして我々が圧倒する</String>
+	<String id="778867">結末は避けられない</String>
+	<String id="778868">さもなくば、滅びるのみ</String>
+	<String id="778994">そして今こそ、奴らは我々の優越のすべてを思い知る</String>
+	<String id="778995">奴らは屈し、進化する...</String>
+	<String id="784927">音声収録プロデューサー/ディレクター</String>
+	<String id="787249">プロデューサー</String>
+	<String id="787250">リード デザイナー</String>
+	<String id="787251">アート ディレクター</String>
+	<String id="787252">アート &amp; アニメーション</String>
+	<String id="787253">シネマティック アニメーター</String>
+	<String id="787254">インゲーム アニメーター</String>
+	<String id="787255">追加アニメーター</String>
+	<String id="787256">テクニカル アーティスト</String>
+	<String id="787257">追加テクニカル アーティスト</String>
+	<String id="787258">キャラクター アーティスト</String>
+	<String id="787259">コンセプト アーティスト</String>
+	<String id="787260">GUI アーティスト</String>
+	<String id="787261">追加 GUI アーティスト</String>
+	<String id="787262">レベル アーティスト</String>
+	<String id="787263">追加レベル アーティスト</String>
+	<String id="787264">ビジュアル エフェクト アーティスト</String>
+	<String id="787265">オーディオ、ローカライズ、外部リソース</String>
+	<String id="787266">オーディオ デザイン</String>
+	<String id="787267">アシスタント外部プロデューサー</String>
+	<String id="787268">ローカライズ プロジェクト マネージャー</String>
+	<String id="787269">アシスタント ローカライズ プロジェクト マネージャー</String>
+	<String id="787270">デザイン</String>
+	<String id="787271">シネマティック デザイナー</String>
+	<String id="787272">レベル デザイナー</String>
+	<String id="787273">ライター</String>
+	<String id="787274">編集</String>
+	<String id="787275">ゲームプレイ デザイナー</String>
+	<String id="787276">追加デザイン</String>
+	<String id="787277">プロダクション</String>
+	<String id="787278">プロジェクト マネージャー</String>
+	<String id="787279">プロデューサー</String>
+	<String id="787280">スタジオ運営</String>
+	<String id="787281">プログラミング</String>
+	<String id="787282">プログラマー</String>
+	<String id="787283">品質保証</String>
+	<String id="787284">追加品質保証</String>
+	<String id="787285">キャスト</String>
+	<String id="787286">ローカライズ</String>
+	<String id="787287">音声収録</String>
+	<String id="787288">コンポジット</String>
+	<String id="787289">オリジナル サウンドトラック</String>
+	<String id="787290">- リード</String>
+	<!-- Language-only entries end -->
 
 	<!--Male entries section end-->
     <!--Female entries section begin-->

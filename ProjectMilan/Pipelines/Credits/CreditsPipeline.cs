@@ -103,6 +103,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Presentato da ME3Tweaks",
             [MELocalization.POL] = "Zrealizowane przez ME3Tweaks",
             [MELocalization.RUS] = "Сделано для вас командой ME3Tweaks",
+            [MELocalization.JPN] = "制作：ME3Tweaks",
         };
 
         private static readonly LocalizedString ProjectLeadTitle = new()
@@ -114,6 +115,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Capo del progetto",
             [MELocalization.POL] = "Kierownik projektu",
             [MELocalization.RUS] = "Руководитель Проекта",
+            [MELocalization.JPN] = "プロジェクト リード",
         };
 
         private static readonly LocalizedString TexturesTitle = new()
@@ -125,6 +127,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Texture",
             [MELocalization.POL] = "Tekstury",
             [MELocalization.RUS] = "Текстуры",
+            [MELocalization.JPN] = "テクスチャ",
         };
 
         private static readonly LocalizedString ModelingTitle = new()
@@ -136,6 +139,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Modelli",
             [MELocalization.POL] = "Modelowanie 3D",
             [MELocalization.RUS] = "Модели",
+            [MELocalization.JPN] = "モデリング",
         };
 
         private static readonly LocalizedString AudioTitle = new()
@@ -147,6 +151,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Audio",
             [MELocalization.POL] = "Dźwięk",
             [MELocalization.RUS] = "Аудио",
+            [MELocalization.JPN] = "オーディオ",
         };
 
         private static readonly LocalizedString UserInterfaceTitle = new()
@@ -158,6 +163,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Interfaccia utente",
             [MELocalization.POL] = "Interfejs użytkownika",
             [MELocalization.RUS] = "Пользовательский интерфейс",
+            [MELocalization.JPN] = "ユーザー インターフェイス",
         };
 
         private static readonly LocalizedString TechnicalTitle = new()
@@ -169,6 +175,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Comparto tecnico",
             [MELocalization.POL] = "Prace techniczne",
             [MELocalization.RUS] = "Техническая помощь",
+            [MELocalization.JPN] = "技術",
         };
 
         private static readonly LocalizedString InfrastructureTitle = new()
@@ -180,6 +187,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Infrastruttura",
             [MELocalization.POL] = "Infrastruktura",
             [MELocalization.RUS] = "Инфрастуктура",
+            [MELocalization.JPN] = "インフラ",
         };
 
         private static readonly LocalizedString ReverseEngineeringTitle = new()
@@ -191,6 +199,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Reverse engineering",
             [MELocalization.POL] = "Inżynieria wsteczna",
             [MELocalization.RUS] = "Реверс-инженеринг",
+            [MELocalization.JPN] = "リバースエンジニアリング",
         };
 
         private static readonly LocalizedString PlaytestingTitle = new()
@@ -202,6 +211,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Playtesting",
             [MELocalization.POL] = "Testy rozgrywki",
             [MELocalization.RUS] = "Тестирование",
+            [MELocalization.JPN] = "プレイテスト",
         };
 
         private static readonly LocalizedString LocalizationRussianTitle = new()
@@ -213,6 +223,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Russo",
             [MELocalization.POL] = "Tłumaczenie na rosyjski",
             [MELocalization.RUS] = "Локализация - Русский",
+            [MELocalization.JPN] = "ローカライズ - ロシア語",
         };
 
         private static readonly LocalizedString LocalizationSpanishTitle = new()
@@ -224,6 +235,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Spagnolo",
             [MELocalization.POL] = "Tłumaczenie na hiszpański",
             [MELocalization.RUS] = "Локализация - Испанский",
+            [MELocalization.JPN] = "ローカライズ - スペイン語",
         };
 
         private static readonly LocalizedString LocalizationGermanTitle = new()
@@ -235,6 +247,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Tedesco",
             [MELocalization.POL] = "Tłumaczenie na niemiecki",
             [MELocalization.RUS] = "Локализация - Немецкий",
+            [MELocalization.JPN] = "ローカライズ - ドイツ語",
         };
 
         private static readonly LocalizedString LocalizationPolishTitle = new()
@@ -246,6 +259,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Polacco",
             [MELocalization.POL] = "Tłumaczenie na polski",
             [MELocalization.RUS] = "Локализация - Польский",
+            [MELocalization.JPN] = "ローカライズ - ポーランド語",
         };
 
         private static readonly LocalizedString LocalizationItalianTitle = new()
@@ -257,6 +271,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Italiano",
             [MELocalization.POL] = "Tłumaczenie na włoski",
             [MELocalization.RUS] = "Локализация - Итальянский",
+            [MELocalization.JPN] = "ローカライズ - イタリア語",
         };
 
         private static readonly LocalizedString LocalizationJapaneseTitle = new()
@@ -268,6 +283,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Giapponese",
             [MELocalization.POL] = "Tłumaczenie na japoński",
             [MELocalization.RUS] = "Локализация - Японский",
+            [MELocalization.JPN] = "ローカライズ - 日本語",
         };
 
         private static readonly LocalizedString LocalizationFrenchTitle = new()
@@ -279,6 +295,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Localizzazione - Francese",
             [MELocalization.POL] = "Tłumaczenie na francuski",
             [MELocalization.RUS] = "Локализация - Французский",
+            [MELocalization.JPN] = "ローカライズ - フランス語",
         };
 
         private static readonly LocalizedString UnofficialPatchTitle = new()
@@ -313,7 +330,7 @@ namespace ProjectMilan.Pipelines.Credits
             new(LocalizationGermanTitle, "Herobrine24"),
             new(LocalizationPolishTitle, "Rey"),
             new(LocalizationItalianTitle, "Krozt"),
-            new(LocalizationJapaneseTitle, ""),
+            new(LocalizationJapaneseTitle, "Akazonae36"),
             new(LocalizationFrenchTitle, "Loadingue"),
             new(UnofficialPatchTitle, "EyeSpy"),
         ];

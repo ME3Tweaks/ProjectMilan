@@ -50,6 +50,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.RUS] = "Отсутствует",
             [MELocalization.ITA] = "Nessuna",
             [MELocalization.POL] = "Brak",
+            [MELocalization.JPN] = "なし",
         };
         // Bonuses for the 'No heavy weapon' option
         private const float NoneMovementBonus = 0.10f;
@@ -63,6 +64,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.POL] = "Brak ciężkiej broni. Zapewnia +%movementbonus%% prędkości ruchu oraz +%ammobonus%% pojemności zapasu amunicji.",
             [MELocalization.RUS] = "Без тяжёлого оружия. Дает +%movementbonus%% к скорости передвижения и +%ammobonus%% к боезапасу.",
             [MELocalization.ITA] = "Nessuna arma pesante equipaggiata. Conferisce +%movementbonus%% alla velocità di movimento e +%ammobonus%% alla capacità delle munizioni di riserva.",
+            [MELocalization.JPN] = "ヘビー ウェポンを装備しない。移動速度 +%movementbonus%％、予備弾薬の容量 +%ammobonus%％のボーナスを得る",
         };
         private static readonly LocalizedString CategoryName = new()
         {
@@ -73,6 +75,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.POL] = "Broń ciężka",
             [MELocalization.RUS] = "Тяжелое Оружие",
             [MELocalization.ITA] = "Armi pesanti",
+            [MELocalization.JPN] = "ヘビー ウェポン",
         };
         private static readonly LocalizedString HiddenCategoryName = new()
         {
@@ -83,6 +86,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.POL] = "Ukryte",
             [MELocalization.RUS] = "Скрытое",
             [MELocalization.ITA] = "Nascoste",
+            [MELocalization.JPN] = "非表示",
         };
 
         internal static readonly List<HeavyWeaponEntry> HeavyWeapons =
@@ -103,6 +107,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.POL] = "M-490 Blackstorm (ukryty)",
                     [MELocalization.RUS] = "M-490 Буря (Скрытое)",
                     [MELocalization.ITA] = "M-490 Blackstorm (nascosta)",
+                    [MELocalization.JPN] = "M-490 ブラックストーム (非表示)",
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Blackstorm,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_BlackstormHidden,
@@ -119,6 +124,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.POL] = "M-490 Blackstorm",
                     [MELocalization.RUS] = "M-490 Буря",
                     [MELocalization.ITA] = "M-490 Blackstorm",
+                    [MELocalization.JPN] = "M-490 ブラックストーム",
                 },
                 Description = 361363,
                 ShortDescription = 344479,
@@ -144,6 +150,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.POL] = "Blackstar Żniwiarzy (ukryty)",
                     [MELocalization.RUS] = "Черная Звезда (Скрытое)",
                     [MELocalization.ITA] = "Blackstar dei Razziatori (nascosta)",
+                    [MELocalization.JPN] = "リーパー ブラックスター (非表示)",
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Blackstar,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_BlackstarHidden,
@@ -160,6 +167,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.POL] = "Blackstar Żniwiarzy",
                     [MELocalization.RUS] = "Черная Звезда (Скрытое)",
                     [MELocalization.ITA] = "Blackstar dei Razziatori",
+                    [MELocalization.JPN] = "リーパー ブラックスター",
                 },
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Quick charge Reaper weapon that devastates a wide area.",
@@ -181,6 +189,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.POL] = "M-920 Cain (ukryty)",
                     [MELocalization.RUS] = "M-920 Каин (Скрытое)",
                     [MELocalization.ITA] = "M-920 Cain (nascosta)",
+                    [MELocalization.JPN] = "M-920 カイン (非表示)",
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Cain,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_CainHidden,
@@ -197,6 +206,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.POL] = "M-920 Cain",
                     [MELocalization.RUS] = "M-920 Каин",
                     [MELocalization.ITA] = "M-920 Cain",
+                    [MELocalization.JPN] = "M-920 カイン",
                 },
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Long charge weapon that annihilates everything within a huge blast radius.",

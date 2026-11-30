@@ -52,6 +52,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Koalicja",
             [MELocalization.RUS] = "Коалиция",
             [MELocalization.ITA] = "Coalizione",
+            [MELocalization.JPN] = "同盟",
         }; // Random Wave
         private static readonly LocalizedString RandomWaveAllCapsName = new()
         {
@@ -62,6 +63,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "KOALICJA",
             [MELocalization.RUS] = "КОАЛИЦИЯ",
             [MELocalization.ITA] = "COALIZIONE",
+            [MELocalization.JPN] = "同盟",
         };
         private static readonly LocalizedString MixedName = new()
         {
@@ -72,6 +74,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Zjednoczeni",
             [MELocalization.ITA] = "Unificato",
             [MELocalization.RUS] = "Объединение",
+            [MELocalization.JPN] = "団結",
         }; // Mixed
         private static readonly LocalizedString MixedAllCapsName = new()
         {
@@ -82,6 +85,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "ZJEDNOCZENI",
             [MELocalization.ITA] = "UNIFICATO",
             [MELocalization.RUS] = "ОБЪЕДИНЕНИЕ",
+            [MELocalization.JPN] = "団結",
         };
 #if !SHIPPING_RELEASE
         private static readonly LocalizedString NoEnemiesName = new() {
@@ -92,6 +96,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.ITA] = "Nessuno",
             [MELocalization.POL] = "Brak",
             [MELocalization.RUS] = "Нет",
+            [MELocalization.JPN] = "なし",
         };
         private static readonly LocalizedString NoEnemiesAllCapsName = new() {
             [MELocalization.INT] = "NONE",
