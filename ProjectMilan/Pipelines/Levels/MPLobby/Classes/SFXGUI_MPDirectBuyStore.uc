@@ -600,6 +600,11 @@ private final function int GetOfferCost(int OfferIndex)
     {
         Steps = Max(0, GetOfferRank(OfferIndex) - 1);
     }
+    else
+    {
+        // Consumables are fixed-ranks so they need to pull rank prices still
+        Steps = Offers[OfferIndex].Rank - 1;
+    }
     return (Cost + CostPerRank * Steps) * GetOfferUnits(OfferIndex);
 }
 
