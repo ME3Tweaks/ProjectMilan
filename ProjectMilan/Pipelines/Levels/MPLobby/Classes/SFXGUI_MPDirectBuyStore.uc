@@ -761,6 +761,22 @@ private final function AddRow(int RowIndex, string RowName, string Description, 
     ASAddChoiceEntry(RowIndex, RowName, "", "", Description, Cost, 0, 0, "", Image, bSelected, bDisabled, DisplayType, "", 0, 0, 0, "", 0, 0, 0, "", 0, 0, 0, "", 0, 0, 0, "", 0, 0, 0);
 }
 
+// Adds an offer to the list of offers, inserting it in sorted position
+private final function InsertSortedOffer(int OfferIndex, out array<string> SortNames)
+{
+    local string SortName;
+    local int InsertIndex;
+
+    SortName = Caps(GetOfferName(OfferIndex));
+    InsertIndex = SortNames.Length;
+    while (InsertIndex > 0 && SortName < SortNames[InsertIndex - 1])
+    {
+        --InsertIndex;
+    }
+    SortNames.InsertItem(InsertIndex, SortName);
+    RowEntries.InsertItem(InsertIndex, OfferIndex);
+}
+
 public function RefreshStoreGUI()
 {
     local int Index;
@@ -768,6 +784,7 @@ public function RefreshStoreGUI()
     local int Selection;
     local string Subtitle;
     local stringref AText;
+    local array<string> SortNames;
 
     if (!bMovieReady || bClosing)
     {
@@ -794,7 +811,7 @@ public function RefreshStoreGUI()
         {
             if (Offers[Index].Category == CurrentCategory && IsOfferShown(Index))
             {
-                RowEntries.AddItem(Index);
+                InsertSortedOffer(Index, SortNames);
             }
         }
         Subtitle = GetUIString(Categories[CurrentCategory].Title);
