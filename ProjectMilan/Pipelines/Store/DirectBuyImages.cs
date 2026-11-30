@@ -14,15 +14,23 @@ namespace ProjectMilan.Pipelines.Store
         private const string CodexWeaponGroup = "GUI_Codex_Weapons_Images.Weapons.";
 
         /// <summary>
+        /// Card images that look better than their larger sibling
+        /// </summary>
+        private static readonly HashSet<string> KeepCardImage = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "DLC_SharedImages.Mods.pst_bar_H_256x128",
+        };
+
+        /// <summary>
         /// The image the store shows for a card
         /// </summary>
         /// <param name="builtImages">Images ImagePackageBuilder built (all of them mapped)</param>
         /// <param name="mappedImages">Every dynamic load mapped object</param>
         public static string GetStoreImage(string cardImage, IReadOnlySet<string> builtImages, IReadOnlySet<string> mappedImages)
         {
-            if (!cardImage.EndsWith(NotificationSuffix, StringComparison.OrdinalIgnoreCase))
+            if (!cardImage.EndsWith(NotificationSuffix, StringComparison.OrdinalIgnoreCase) || KeepCardImage.Contains(cardImage))
             {
-                // Not a notification image 
+                // Not a notification image, or kept by choice
                 return cardImage;
             }
 
@@ -39,7 +47,7 @@ namespace ProjectMilan.Pipelines.Store
 
             // Take large suffix version if available
             var sibling = $"{stem}{LargeSuffix}";
-            return builtImages.Contains(sibling) ? sibling : cardImage;
+            return builtImages.Contains(sibling) || mappedImages.Contains(sibling) ? sibling : cardImage;
         }
     }
 }
