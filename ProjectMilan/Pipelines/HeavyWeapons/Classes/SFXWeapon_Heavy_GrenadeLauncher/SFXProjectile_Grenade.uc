@@ -7,17 +7,24 @@ var float ProjectileSpeedMax;
 var float RotationsPerSecond;
 
 // MILAN CHANGE - 11/25/2026 - Mgamerz
-// Proximity fuse, combo vars
-var config float ProximityRadius;
-var config float ProximityArmTime;
+// Ammo and combo vars
 var config float AmmoBulletsPerSecond;
 var config array<name> DetonatedCombos;
 var config float ComboDetonationRank;
-var transient float TimeAlive;
 // END MILAN CHANGE
 // MILAN CHANGE - 11/28/2026 - Mgamerz
 // Impact detonation
 var config float ImpactArmDistance;
+// END MILAN CHANGE
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Blast radius, damage-taken debuff, ragdoll
+var config float ExplosionRadius;
+var config float VulnerabilityPerHit;
+var config float VulnerabilityMax;
+var config float VulnerabilityDuration;
+var config float RagdollForce;
+var config int MaxRagdollTargets;
+var transient int RagdollCount;
 // END MILAN CHANGE
 
 public simulated function Recycle()
@@ -25,9 +32,6 @@ public simulated function Recycle()
     Super.Recycle();
     bReplicateMovement = default.bReplicateMovement;
     bUpdateSimulatedPosition = default.bUpdateSimulatedPosition;
-    // MILAN CHANGE - 11/25/2026 - Mgamerz
-    TimeAlive = default.TimeAlive;
-    // END MILAN CHANGE
 }
 public simulated function Tick(float DeltaTime)
 {
@@ -43,13 +47,6 @@ public simulated function Tick(float DeltaTime)
             ProjEffectsHead.SetRotation(NewRotator);
         }
     }
-    // MILAN CHANGE - 11/25/2026 - Mgamerz
-    TimeAlive += DeltaTime;
-    if (Role == ENetRole.ROLE_Authority && bArmed && TimeAlive >= ProximityArmTime)
-    {
-        TickProximity();
-    }
-    // END MILAN CHANGE
 }
 public event singular simulated function Touch(Actor Other, PrimitiveComponent OtherComp, Object.Vector HitLocation, Object.Vector HitNormal)
 {
@@ -88,6 +85,22 @@ public event function HitWall(Object.Vector HitNormal, Actor Wall, PrimitiveComp
     }
 }
 // END MILAN CHANGE
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+public simulated function float GetDamageRadius()
+{
+    if (ExplosionRadius > 0.0)
+    {
+        return ExplosionRadius;
+    }
+    return Super.GetDamageRadius();
+}
+// Ragdoll cap is per blast so we reset it in our override
+public function bool ProjectileHurtRadius(float InDamageAmount, float InDamageRadius, float Momentum, Object.Vector HurtOrigin, Object.Vector HitNormal)
+{
+    RagdollCount = 0;
+    return Super.ProjectileHurtRadius(InDamageAmount, InDamageRadius, Momentum, HurtOrigin, HitNormal);
+}
+// END MILAN CHANGE
 public function FuseDone()
 {
     if (IsShuttingDown() == FALSE)
@@ -98,25 +111,6 @@ public function FuseDone()
 }
 
 // MILAN CHANGE - 11/25/2026 - Mgamerz
-// Explode next to living enemies, like the Falcon
-public function TickProximity()
-{
-    local BioPawn Target;
-
-    if (ProximityRadius <= 0.0 || Instigator == None || IsShuttingDown() || bClientPredictionActive)
-    {
-        return;
-    }
-    foreach VisibleCollidingActors(Class'BioPawn', Target, ProximityRadius)
-    {
-        if (!Target.IsDead() && Target.IsHostile(Instigator))
-        {
-            Explode(location, Normal(Target.location - location));
-            ShutDown();
-            return;
-        }
-    }
-}
 public function DoImpact(Actor InImpactedActor, Controller InInstigatorController, float BaseDamage, float InDamageRadius, float Momentum, Object.Vector HurtOrigin, bool bFullDamage, out Actor.TraceHitInfo HitInfo)
 {
     local BioPawn HitPawn;
@@ -129,9 +123,67 @@ public function DoImpact(Actor InImpactedActor, Controller InInstigatorControlle
     }
     ApplyAmmoPower(HitPawn, HurtOrigin);
     Super.DoImpact(InImpactedActor, InInstigatorController, BaseDamage, InDamageRadius, Momentum, HurtOrigin, bFullDamage, HitInfo);
-    // After the damage, like powers, so death-only combos see the kill
     DetonateCombo(HitPawn, HurtOrigin);
+    if (!HitPawn.IsDead())
+    {
+        ApplyVulnerability(HitPawn);
+        ApplyConcussion(HitPawn, HurtOrigin);
+    }
 }
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Applies a stacking debuff on enemies
+private final function ApplyVulnerability(BioPawn HitPawn)
+{
+    local SFXModule_GameEffectManager Manager;
+    local SFXGameEffect Effect;
+    local float Bonus;
+
+    if (VulnerabilityPerHit <= 0.0 || VulnerabilityDuration <= 0.0)
+    {
+        return;
+    }
+    Manager = HitPawn.GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None)
+    {
+        return;
+    }
+    Bonus = VulnerabilityPerHit;
+    Effect = Manager.GetFirstEffectOfTypeAndCategory(Class'SFXGameEffect_DamageTakenBonus', 'GrenadeLauncherVulnerability');
+    if (Effect != None)
+    {
+        Bonus += Effect.EffectValue;
+        Manager.RemoveEffect(Effect);
+    }
+    Manager.CreateAndApplyEffect(Class'SFXGameEffect_DamageTakenBonus', 'GrenadeLauncherVulnerability', VulnerabilityDuration, EDurationType.DurationType_Temporary, FMin(Bonus, VulnerabilityMax), InstigatorController);
+}
+// Applies ragdoll (copied from concussive shot)
+private final function ApplyConcussion(BioPawn HitPawn, Object.Vector HurtOrigin)
+{
+    local Object.Vector Direction;
+    local Object.Vector Force;
+    local float PowerDamage;
+    local Actor TargetOverride;
+    local Actor.EPowerResistance Resistance;
+
+    if (RagdollForce <= 0.0 || MaxRagdollTargets > 0 && RagdollCount >= MaxRagdollTargets || Instigator == None)
+    {
+        return;
+    }
+    Direction = HitPawn.location - HurtOrigin;
+    if (VSizeSq(Direction) < 1.0)
+    {
+        Direction = HitPawn.location - Instigator.location;
+    }
+    Force = Normal(Direction) * RagdollForce;
+    Resistance = HitPawn.GetPowerResistance(Instigator, HurtOrigin, -Normal(Direction), PowerDamage, Force, Class'SFXDamageType_GrenadeConcussive', TargetOverride);
+    if (Resistance != EPowerResistance.Resistance_None || TargetOverride != None && TargetOverride != HitPawn)
+    {
+        return;
+    }
+    HitPawn.ImpactWithPower(Resistance, Instigator, HurtOrigin, -Normal(Direction), 0.0, Force, Class'SFXDamageType_GrenadeConcussive');
+    RagdollCount++;
+}
+// END MILAN CHANGE
 
 // Tech combos only
 private final function DetonateCombo(BioPawn HitPawn, Object.Vector HurtOrigin)
@@ -308,9 +360,13 @@ defaultproperties
     ProjectileSpeedMax = 2000.0
     RotationsPerSecond = 4.0
     // MILAN CHANGE - 11/25/2026 - Mgamerz
-    ProximityRadius = 75.0
-    ProximityArmTime = 0.0500000007
     ImpactArmDistance = 300.0
+    ExplosionRadius = 500.0
+    VulnerabilityPerHit = 0.100000001
+    VulnerabilityMax = 0.300000012
+    VulnerabilityDuration = 4.0
+    RagdollForce = 300.0
+    MaxRagdollTargets = 2
     AmmoBulletsPerSecond = 1.0
     DetonatedCombos = ('SFXGameEffect_PowerCombo_Electric', 'SFXGameEffect_PowerCombo_Fire', 'SFXGameEffect_PowerCombo_Cryo')
     ComboDetonationRank = 4.0
