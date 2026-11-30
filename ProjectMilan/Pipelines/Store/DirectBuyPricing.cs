@@ -9,7 +9,7 @@ namespace ProjectMilan.Pipelines.Store
     /// <para>
     /// A row's unit price is Cost[rarity] + CostPerRank[rarity] * (rank - 1), where rank is the rank the player would get:
     /// the next version of a weapon, mod or character, the next level of gear or a capacity upgrade. Match consumables
-    /// have a fixed rank per row (their rarity already rises with it), so they never step. A group with a BundleSize
+    /// have one row per version, which steps by that version's rank. A group with a BundleSize
     /// sells that many per purchase for BundleSize unit prices.
     /// </para>
     /// <para>
@@ -53,7 +53,7 @@ namespace ProjectMilan.Pipelines.Store
             new(HeavyWeapon,       [15000, 40000, 100000, 250000], [1500, 4000, 10000, 25000]),
             new(WeaponMod,         [10000, 25000, 60000, 150000],  [1000, 2500, 6000, 15000]),
             new(Character,         [20000, 50000, 120000, 300000], [0, 0, 0, 0]), // These don't have ranks in the level up sense
-            new(MatchConsumable,   [2000, 4000, 10000, 25000],     [0, 0, 0, 0], ConsumableBundleSize), // These don't have ranks in the level up sense
+            new(MatchConsumable,   [1000, 2000, 6000, 15000],      [1000, 1000, 2000, 5000], ConsumableBundleSize), // Steps by version, so a level I costs less than a level II of the same rarity
             new(Gear,              [20000, 40000, 80000, 150000],  [2000, 4000, 8000, 15000]),
             new(Supply,            [3000, 3000, 3000, 3000],       [0, 0, 0, 0], SupplyBundleSize), // Supplies don't have ranks
             new(Capacity,          [50000, 50000, 50000, 50000],   [25000, 25000, 25000, 25000]),
