@@ -214,14 +214,16 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncher,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncherHidden,
-                Rarity = "rare",
+                Rarity = "uncommon",
                 DisplayOrder = 40,
                 ClassPath = $"{MilanPackages.SFXGameContentMilan}.SFXWeapon_Heavy_ConsumableGrenadeLauncher",
                 Name = 212281,
-                Description = 338224, // We need to rewrite the description of this
-                ShortDescription = 339325,
+                Description = new LocalizedString {
+                    [MELocalization.INT] = "Rapid-fire grenade launcher favored by Blood Pack mercenaries. Its impact grenades carry the user's equipped ammunition into every enemy caught in the blast and make quick work of lightly protected targets. Sustained fire leaves enemies increasingly vulnerable to all damage.\n\nEach heavy weapon weapon ammo provides 5 grenades.",
+                },
+                // ShortDescription is not used
                 CardDescription = new LocalizedString {
-                    [MELocalization.INT] = "Rapid-fire grenade launcher that provides excellent crowd control.",
+                    [MELocalization.INT] = "Rapid-fire grenade launcher that uses your equipped ammunition to concuss enemies.",
                 },
                 Image = "GUI_Codex_Weapons_Images.Weapons.hvy_grenade_512x256",
                 NotificationImage = "GUI_Icons.Weapons.hvy_grenade_256x128",
@@ -237,6 +239,10 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 HiddenUnlockTitle = new LocalizedString {
                     [MELocalization.INT] = "M-451 Firestorm (Hidden)",
                 },
+                Description = new LocalizedString {
+                    [MELocalization.INT] = "Originally developed to counter the regenerative abilities of vorcha and krogan, the Firestorm doesn't rely on a single hit. Its stream of burning fuel clings to targets long after they escape it, and every patch of ground it touches becomes a lethal burning hazard.\n\nEach heavy weapon ammo provides 100 firestorm ammunition.",
+                },
+                // ShortDescription is not used
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Firestorm,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_FirestormHidden,
                 Rarity = "rare",
@@ -682,6 +688,9 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
 
         /// <summary>Frame in <see cref="IconResource"/>. <see cref="InheritFrom"/>'s IconRef if not set.</summary>
         public int? IconIndex { get; init; }
+        /// <summary>
+        /// Valid values are common, uncommon, rare, ultrarare
+        /// </summary>
         public string Rarity { get; init; } = "common";
 
         /// <summary>
