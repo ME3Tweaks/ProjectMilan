@@ -50,8 +50,8 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// </summary>
         private static readonly Dictionary<int, string> PcActionRetarget = new()
         {
-            // Use
-            [339230] = "PC_Use", [339251] = "PC_Use", [705044] = "PC_Use", [705045] = "PC_Use",
+            // Use and the downed mash prompt
+            [339230] = "PC_Use", [339251] = "PC_Use", [705044] = "PC_Use", [705045] = "PC_Use", [705047] = "PC_Use",
             // Storm, evade roll
             [339280] = "PC_Sprint", [344119] = "PC_Sprint", [349583] = "PC_Sprint", [351464] = "PC_Sprint",
             [554190] = "PC_Sprint", [562474] = "PC_Sprint", [675661] = "PC_Sprint", [722322] = "PC_Sprint",
