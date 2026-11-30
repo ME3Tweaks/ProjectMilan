@@ -6878,6 +6878,7 @@
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation8",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cra_Crate02_M.Crate02_M",GameName=733610,Scale=0.75f,MeshVOLine=7,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation9",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cra_Crate02_M.Crate02_M",GameName=733610,Scale=0.75f,MeshVOLine=8,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation11",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cra_Crate02_M.Crate02_M",GameName=733611,Scale=0.75f,MeshVOLine=10,TipText=6)</Value>
+				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation16",SpawnLocation=EObjectiveLocation_Table,MeshPath="BioApl_Uti_Computer02.Computer02",GameName=733608,MeshVOLine=3,TipText=6)</Value>
 			</Property>
 			<Property name="objectivetype" type="0">RetrievePickupDLC1</Property>
 			<Property name="requiredspawntags" type="0">Disarm</Property>
@@ -6892,6 +6893,8 @@
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation13",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cbt_GethMine01.GethMine01",GameName=733615,MeshVOLine=12,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation14",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Ind_ReaperProto.ReaperProto",GameName=733607,MeshVOLine=13,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation15",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Ind_ReaperProto.ReaperProto",GameName=733607,MeshVOLine=14,TipText=6)</Value>
+				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation17",SpawnLocation=EObjectiveLocation_Table,MeshPath="BioApl_Uti_Computer02.Computer02",GameName=733612,MeshVOLine=2,TipText=6)</Value>
+				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation18",SpawnLocation=EObjectiveLocation_Table,MeshPath="BioApl_Ind_ReaperProto.ReaperProto",GameName=733607,MeshVOLine=13,TipText=6)</Value>
 			</Property>
 			<Property name="objectivetype" type="0">RetrievePickupDLC2</Property>
 			<Property name="requiredspawntags" type="0">Disarm</Property>
