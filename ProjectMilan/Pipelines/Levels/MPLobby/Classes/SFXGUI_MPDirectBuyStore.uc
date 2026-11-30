@@ -104,6 +104,11 @@ public function SetOnCloseCallback(delegate<OnCloseCallback> Callback)
 
 public function ExPostLoad()
 {
+    if (!bMovieReady)
+    {
+        // TEMP - Adjust credits movie clip position so we don't have to ship a new movie in Patch 2
+        SetVariableNumber("_root.StoreStage.creditsAvailable._x", GetVariableNumber("_root.StoreStage.creditsAvailable._x") - 40.0);
+    }
     bMovieReady = TRUE;
     RefreshStoreGUI();
     if (IsUsingGamepad())
@@ -312,7 +317,7 @@ private final function StartPurchase(int OfferIndex)
 
     PendingCost = GetOfferCost(OfferIndex);
     PendingUnits = GetOfferUnits(OfferIndex);
-    if (IsOfferLocked(OfferIndex) || PendingCost < 0 || PendingUnits <= 0 || PendingCost > GetCredits())
+    if (!CanPurchase() || IsOfferLocked(OfferIndex) || PendingCost < 0 || PendingUnits <= 0 || PendingCost > GetCredits())
     {
         PlayGuiSound('Error');
         return;
@@ -341,6 +346,13 @@ public function OnPurchaseConfirmed(bool bAPressed, int nContext)
     if (!bAPressed || bClosing || PendingOffer < 0)
     {
         PendingOffer = -1;
+        return;
+    }
+    if (!CanPurchase())
+    {
+        PendingOffer = -1;
+        PlayGuiSound('Error');
+        RefreshStoreGUI();
         return;
     }
     PlayGuiSound('MPStorePurchaseConfirm');
@@ -623,6 +635,21 @@ private final function string GetOfferName(int OfferIndex)
     return Result;
 }
 
+// Same rules as SFXGUI_MPStore.CanPurchaseItem
+private final function bool CanPurchase()
+{
+    local SFXPRIMP PRI;
+    local SFXSaveManagerMP SaveManager;
+
+    SaveManager = Class'SFXEngine'.static.GetSFXEngine().MPSaveManager;
+    if (SaveManager == None || SaveManager.bDisableSaving)
+    {
+        return FALSE;
+    }
+    PRI = SFXPRIMP(GetPC().PlayerReplicationInfo);
+    return PRI == None || !PRI.IsReadyInLobby();
+}
+
 private final function bool IsOfferLocked(int OfferIndex)
 {
     return Offers[OfferIndex].Requires != "" && Class'SFXEngine'.static.GetSFXEngine().GetPlayerVariable(Name(Offers[OfferIndex].Requires)) <= 0;
@@ -783,7 +810,7 @@ public function RefreshStoreGUI()
         }
         else
         {
-            AddRow(Index, GetOfferName(RowEntries[Index]), GetOfferDescription(RowEntries[Index]), GetOfferCostText(RowEntries[Index]), LoadRowImage(Offers[RowEntries[Index]].Image), Index == Selection, IsOfferLocked(RowEntries[Index]) || GetOfferCost(RowEntries[Index]) < 0, FALSE);
+            AddRow(Index, GetOfferName(RowEntries[Index]), GetOfferDescription(RowEntries[Index]), GetOfferCostText(RowEntries[Index]), LoadRowImage(Offers[RowEntries[Index]].Image), Index == Selection, !CanPurchase() || IsOfferLocked(RowEntries[Index]) || GetOfferCost(RowEntries[Index]) < 0, FALSE);
         }
     }
     if (!bStageInitialized)
