@@ -1140,6 +1140,20 @@ public final function ProcessSyncMovementFailsafe()
 }
 public simulated function RagdollFailsafe()
 {
+    // MILAN CHANGE - 11/30/2026 - Mgamerz
+    local BioCustomAction Action;
+    local SFXCustomAction_DamageReaction DamageReaction;
+    
+    if (IsInState('Downed', ) && GetCurrentCustomAction(Action))
+    {
+        DamageReaction = SFXCustomAction_DamageReaction(Action);
+        if (SFXCustomAction_SyncPawnPartner_Base(Action) != None || DamageReaction != None && DamageReaction.bDeathReaction)
+        {
+            InvalidRagdollStateCounter = 0;
+            return;
+        }
+    }
+    // END MILAN CHANGE
     if ((Physics == EPhysics.PHYS_RigidBody && !IsInState('InRagdoll', )) && !IsInState('Downed', ) || Physics != EPhysics.PHYS_RigidBody && (IsInState('InRagdoll', ) || IsInState('Downed', )))
     {
         ++InvalidRagdollStateCounter;
@@ -1159,6 +1173,12 @@ public simulated function RagdollFailsafe()
             m_nRemainInRagdoll = 0;
             GotoState('Auto', , , );
         }
+    }
+    else
+    {
+        // MILAN CHANGE - 11/30/2026 - Mgamerz
+        InvalidRagdollStateCounter = 0;
+        // END MILAN CHANGE
     }
 }
 public final function ResetSyncMovementFailsafeInfo()
