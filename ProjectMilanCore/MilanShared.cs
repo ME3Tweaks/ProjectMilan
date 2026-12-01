@@ -267,7 +267,7 @@ namespace ProjectMilanCore
             {
                 // This will go from MP1->MP5 so we can override entries in the map.
 
-                if (!f.StartsWith(@"DLC_CON_MP"))
+                if (!f.StartsWith(@"DLC_CON_MP") && !f.StartsWith(@"DLC_UPD"))
                     continue; // We don't care about SP
 
                 var sfarPath = Path.Combine(ME3Directory.DLCPath, f, MEGame.ME3.CookedDirName(), @"Default.sfar");
@@ -726,7 +726,7 @@ namespace ProjectMilanCore
             return overrideFile != null ? File.ReadAllText(overrideFile) : null;
         }
 
-        public static MemoryStream GetME3SFARFile(string sourceFileName, bool returnOnDisk = false)
+        public static MemoryStream GetME3SFARFile(string sourceFileName, bool returnOnDisk = false, bool logIfMissing = true)
         {
             var includeTfcs = Path.GetExtension(sourceFileName) == ".tfc";
             var includeAfcs = Path.GetExtension(sourceFileName) == ".afc";
@@ -753,7 +753,7 @@ namespace ProjectMilanCore
                 return dlcPackage.DecompressEntry(dlcPackage.FindFileEntry(sourceFileName));
             }
 
-            MilanLog.Warning($"Could not locate ME3 DLC file: {sourceFileName}");
+            MilanLog.Warning($"Could not locate ME3 DLC file: {sourceFileName}", shouldLog: logIfMissing);
             return null;
         }
 
@@ -880,7 +880,7 @@ namespace ProjectMilanCore
                 foreach (var loc in audioSuffixes)
                 {
                     var locF = $"{afcN}_{loc}.afc";
-                    var data = GetME3SFARFile(locF);
+                    var data = GetME3SFARFile(locF, false);
                     if (data == null)
                         continue; // On disk already
 
