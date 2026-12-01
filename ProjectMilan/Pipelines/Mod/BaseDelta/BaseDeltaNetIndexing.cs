@@ -93,13 +93,29 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                     RaiseMax(maxIndex, linker, netIndex);
             }
 
-            // Pass 2: new objects, in export order, past the highest index vanilla or this package uses.
+            // Pass 2: new objects, in export order, past the highest index vanilla, including this package and other patched packages
+            var (patchedIndexes, patchedMax) = ReadPatchedIndexes(gameFile);
             foreach (var (export, linker, key) in appended)
             {
+                // Same new object in an earlier patched package
+                if (patchedIndexes.TryGetValue((linker, key), out int existing))
+                {
+                    export.NetIndex = existing;
+                    if (existing >= 0)
+                    {
+                        RaiseMax(maxIndex, linker, existing);
+                    }
+                    continue;
+                }
+
                 if (!maxIndex.TryGetValue(linker, out int max))
                     max = -1;
                 if (cache.TryGetLinker(linker, out var info))
                     max = Math.Max(max, info.MaxNetIndex);
+                if (patchedMax.TryGetValue(linker, out int otherMax))
+                {
+                    max = Math.Max(max, otherMax);
+                }
 
                 export.NetIndex = max + 1;
                 maxIndex[linker] = max + 1;
@@ -143,6 +159,43 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         {
             if (!maxIndex.TryGetValue(linker, out int max) || netIndex > max)
                 maxIndex[linker] = netIndex;
+        }
+
+        /// <summary>
+        /// Returns the current indices for the given game file
+        /// </summary>
+        private static (Dictionary<(string Linker, string Key), int> Indexes, Dictionary<string, int> Max) ReadPatchedIndexes(string gameFile)
+        {
+            var indexes = new Dictionary<(string, string), int>(LinkerKeyComparer.Instance);
+            var max = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (var (file, scan) in PatchedScans)
+            {
+                if (file.Equals(gameFile, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                foreach (var observation in scan.Exports)
+                {
+                    if (observation.NetIndex < 0)
+                    {
+                        continue;
+                    }
+                    indexes.TryAdd((observation.Linker, observation.Key), observation.NetIndex);
+                    RaiseMax(max, observation.Linker, observation.NetIndex);
+                }
+            }
+
+            return (indexes, max);
+        }
+
+        private sealed class LinkerKeyComparer : IEqualityComparer<(string Linker, string Key)>
+        {
+            internal static readonly LinkerKeyComparer Instance = new();
+
+            public bool Equals((string Linker, string Key) x, (string Linker, string Key) y) => StringComparer.OrdinalIgnoreCase.Equals(x.Linker, y.Linker) && StringComparer.OrdinalIgnoreCase.Equals(x.Key, y.Key);
+
+            public int GetHashCode((string Linker, string Key) obj) => HashCode.Combine(StringComparer.OrdinalIgnoreCase.GetHashCode(obj.Linker), StringComparer.OrdinalIgnoreCase.GetHashCode(obj.Key));
         }
 
         /// <summary>
