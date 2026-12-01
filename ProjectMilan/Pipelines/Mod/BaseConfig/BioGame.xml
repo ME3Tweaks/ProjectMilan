@@ -5785,9 +5785,8 @@
 			<Property name="numwaves" type="2">11</Property>
 			<Property name="operationenemybudgetmultiplier" type="2">3.0f</Property>
 			<Property name="operationwaves">
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - BioWare's wave score distribution -->
 				<Value type="2">(WaveNumber=2, CreditScale=0.15)</Value>
-				<Value type="2">(WaveNumber=5, CreditScale=0.25)</Value>
-				<Value type="2">(WaveNumber=9, CreditScale=0.6)</Value>
 				<Value type="2">(WaveNumber=10)</Value>
 			</Property>
 			<Property name="srwavecompletepopup" type="2">708507</Property>

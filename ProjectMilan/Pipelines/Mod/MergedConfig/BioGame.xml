@@ -2861,6 +2861,8 @@
 				<Value type="3">(OptionId=OPTION_Milan_7,SettingId=4,BitOffset=12,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=StimulantPack,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
 				<!-- MILAN CHANGE - 11/26/2026 - Mgamerz - GUI visibility toggles -->
 				<Value type="3">(OptionId=OPTION_MilanGUI_1,SettingId=9,BitOffset=0,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=GUIVisibility,Values=((Label=653225,Story=49876002,Value=0),(Label=653223,Story=49876002,Value=1)))</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Credit multiplier -->
+				<Value type="3">(OptionId=OPTION_Milan_8,SettingId=20,BitOffset=0,BitCount=4,DefaultValue=0,DefaultChoice=0,Values=((Label=49876008,Story=49876007,Value=0),(Label=49876009,Story=49876007,Value=1),(Label=49876010,Story=49876007,Value=2),(Label=49876011,Story=49876007,Value=3),(Label=49876012,Story=49876007,Value=4),(Label=49876013,Story=49876007,Value=5),(Label=49876014,Story=49876007,Value=6),(Label=49876015,Story=49876007,Value=7),(Label=49876016,Story=49876007,Value=8),(Label=49876017,Story=49876007,Value=9)))</Value>
 			</Property>
 		</Section>
 		<!-- END MILAN CHANGE -->

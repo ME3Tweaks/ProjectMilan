@@ -261,6 +261,19 @@ Select your search preference:</String>
 	<String id="49876003">The enemy has deployed reinforcements</String>
 	<String id="49876004">The enemy grows stronger</String>
 	<String id="49876005">The enemy grows weaker</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">Credit multiplier</String>
+	<String id="49876007">Multiplies the credits you earn in matches. This only affects your own rewards. WARNING: This can significantly alter the progression experience of the game.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
 	<!-- MilanHost version check {0} = required version, {1} = installed version -->
 	<String id="49876024">Milan Host ASI is missing or out of date. This version of Legendary Edition Multiplayer requires Milan Host version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.</String>
 	<String id="49876025">Milan Host ASI version {1} is installed, but this version of Legendary Edition Multiplayer requires version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.</String>

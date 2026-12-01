@@ -41,7 +41,8 @@
 				<!-- Disabled VOIP related settings -->
 				<Value type="3">(label=163265, story=163266, options=(OPTION_MusicVolume, OPTION_SFXVolume, OPTION_DlgVolume, OPTION_AudioDynamicRange<!--, OPTION_MPVoiceChatMode, OPTION_MPVoiceContinueOnLostFocus, OPTION_MPVoiceChatInputDevice, OPTION_MPVoiceChatOutputDevice-->) )</Value>
 				<!-- MILAN CHANGE - Mgamerz - 2026-10-26 - Screen effects accessibilty menu -->
-				<Value type="3">(label=49875812, story=49875813, options=())</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/30/2026 - Credit multiplier -->
+				<Value type="3">(label=49875812, story=49875813, options=(OPTION_Milan_8))</Value>
 				<Value type="3">(label=49875814, story=49875815, options=(OPTION_Milan_1, OPTION_Milan_2, OPTION_Milan_3, OPTION_Milan_4, OPTION_Milan_5, OPTION_Milan_6, OPTION_Milan_7))</Value>
 				<!-- END MILAN CHANGE -->
 
@@ -71,6 +72,8 @@
 				<Value type="3">(id=OPTION_Milan_5, label=505301, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<Value type="3">(id=OPTION_Milan_6, label=572088, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<Value type="3">(id=OPTION_Milan_7, label=766365, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Credit multiplier -->
+				<Value type="3">(id=OPTION_Milan_8, label=49876006, story=49876007, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 			</Property>
 			<!-- <Property name="optionpages">
 				<Value type="1">null</Value>

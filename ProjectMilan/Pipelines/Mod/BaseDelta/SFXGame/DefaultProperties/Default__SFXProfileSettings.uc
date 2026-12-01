@@ -128,6 +128,9 @@
                          // MILAN CHANGE - 11/26/2026 - Mgamerz - GUI visibility
                          9,
                          // END MILAN CHANGE
+                         // MILAN CHANGE - 11/30/2026 - Mgamerz - Gameplay accessibility
+                         20,
+                         // END MILAN CHANGE
                          60
                         )
     DefaultSettings = ({
@@ -960,6 +963,16 @@
                         ProfileSetting = {
                                           Data = {Value1 = 0, Type = ESettingsDataType.SDT_Int32},
                                           PropertyId = 9,
+                                          AdvertisementType = EOnlineDataAdvertisementType.ODAT_DontAdvertise
+                                         },
+                        Owner = EOnlineProfilePropertyOwner.OPPO_Game
+                       },
+                       // END MILAN CHANGE
+                       // MILAN CHANGE - 11/30/2026 - Mgamerz - Gameplay accessibility
+                       {
+                        ProfileSetting = {
+                                          Data = {Value1 = 0, Type = ESettingsDataType.SDT_Int32},
+                                          PropertyId = 20,
                                           AdvertisementType = EOnlineDataAdvertisementType.ODAT_DontAdvertise
                                          },
                         Owner = EOnlineProfilePropertyOwner.OPPO_Game
@@ -2189,6 +2202,13 @@
                        {
                         Name = 'MilanGUIVisibility',
                         Id = 9,
+                        MappingType = EPropertyValueMappingType.PVMT_RawValue
+                       },
+                       // END MILAN CHANGE
+                       // MILAN CHANGE - 11/30/2026 - Mgamerz - Gameplay accessibility
+                       {
+                        Name = 'MilanGameplayAccessibility',
+                        Id = 20,
                         MappingType = EPropertyValueMappingType.PVMT_RawValue
                        }
                        // END MILAN CHANGE

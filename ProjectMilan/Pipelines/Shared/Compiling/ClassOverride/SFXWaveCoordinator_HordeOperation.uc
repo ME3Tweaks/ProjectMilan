@@ -88,6 +88,10 @@ var stringref srEnemyReinforcements;
 var stringref srEnemyStronger;
 var stringref srEnemyWeaker;
 // END MILAN CHANGE
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Client side credit payout
+var transient int LocalJoinInProgressFriendlyWave;
+// END MILAN CHANGE
 
 public simulated function PostBeginPlay()
 {
@@ -837,7 +841,16 @@ protected function AdvanceToNextWave()
 public simulated function ClientHandleJoinInProgress()
 {
     RecoverFromWaveEventInfo(TRUE, ReplicatedWaveEventInfo);
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    LocalJoinInProgressFriendlyWave = GetFriendlyCurrentWaveNumber();
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+public final simulated function bool DidLocalPlayerJoinDuringCurrentWave()
+{
+    return LocalJoinInProgressFriendlyWave != 0 && LocalJoinInProgressFriendlyWave == GetFriendlyCurrentWaveNumber();
+}
+// END MILAN CHANGE
 public final simulated function DisplayDebugCountdown()
 {
     local SFXPlayerController PC;

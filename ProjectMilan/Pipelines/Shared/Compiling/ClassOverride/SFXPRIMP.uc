@@ -137,6 +137,12 @@ var byte LobbyScreen;
 // MILAN CHANGE - Mgamerz - 2026-10-27
 var transient int HeavySelectionSerial;
 // END MILAN CHANGE
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Client side credit payout
+var transient float LocalCreditsEarned;
+var transient float PendingLocalCredits;
+var transient bool bLocalCreditsSeeded;
+// END MILAN CHANGE
 
 
 public simulated function Pawn GetAPawn()
@@ -1185,6 +1191,84 @@ public final simulated function DisplayPlayerMedal(int nMedal)
         HintSystem.AddNotification_MPMedalGranted(MedalName, ScoreBonus, Icon);
     }
 }
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Client side credit payout helpers
+public final simulated function SeedLocalCreditsFromHostMigration()
+{
+    local SFXHostMigrationMP HostMigration;
+
+    if (bLocalCreditsSeeded)
+    {
+        return;
+    }
+    bLocalCreditsSeeded = TRUE;
+    HostMigration = SFXHostMigrationMP(Class'SFXHostMigration'.static.GetHostMigration());
+    if (HostMigration != None)
+    {
+        HostMigration.SeedLocalCredits(Self);
+    }
+}
+public final simulated function float GetLocalCreditsEarned()
+{
+    SeedLocalCreditsFromHostMigration();
+    return LocalCreditsEarned;
+}
+public final simulated function AddLocalCredits(float Amount)
+{
+    if (Amount <= 0.0)
+    {
+        return;
+    }
+    SeedLocalCreditsFromHostMigration();
+    if (Role == ENetRole.ROLE_Authority)
+    {
+        LocalCreditsEarned += Amount;
+        return;
+    }
+    PendingLocalCredits += Amount;
+    SetTimer(1.0, FALSE, 'CommitPendingLocalCredits', );
+}
+public final simulated function CommitPendingLocalCredits()
+{
+    local SFXGRIMP GRI;
+
+    ClearTimer('CommitPendingLocalCredits');
+    if (PendingLocalCredits <= 0.0)
+    {
+        return;
+    }
+    GRI = SFXGRIMP(WorldInfo.GRI);
+    if (GRI != None && GRI.IsGameOver() && GRI.GameStatus != EGameStatus.GS_MatchOver_Win)
+    {
+        LogInternal("Dropped " $ PendingLocalCredits $ " credits, match over", );
+        PendingLocalCredits = 0.0;
+        return;
+    }
+    SeedLocalCreditsFromHostMigration();
+    LocalCreditsEarned += PendingLocalCredits;
+    PendingLocalCredits = 0.0;
+}
+public final simulated function float GetLocalExtractionCredits()
+{
+    local SFXGRIMP GRI;
+    local SFXScoreManager ScoreManager;
+    local float ExtractionCredits;
+
+    GRI = SFXGRIMP(WorldInfo.GRI);
+    if (GRI == None || GRI.DifficultyHandler == None)
+    {
+        return 0.0;
+    }
+    ScoreManager = GRI.GetScoreManager();
+    if (ScoreManager == None)
+    {
+        return 0.0;
+    }
+    ExtractionCredits = GRI.DifficultyHandler.GetFloat('ExtractionCredits', 'MPGlobal');
+    ExtractionCredits *= ScoreManager.GetFinalCreditsMultiplier();
+    return FMax(ExtractionCredits, 0.0);
+}
+// END MILAN CHANGE
 public final simulated function EndOfMatchScreenFinished()
 {
     bEndOfMatchScreenShownForLongEnough = TRUE;
@@ -1218,7 +1302,10 @@ public reliable client function GatherMatchResults(bool bMatchWin, int Extracted
     local int ZoneID;
     local float ZoneIncrease;
     local float OverallIncrease;
-    
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    local bool bExtracted;
+    // END MILAN CHANGE
+
     GRI = SFXGRIMP(WorldInfo.GRI);
     if (!IsPlayer() || GRI == None || GRI.GameStatus == EGameStatus.GS_None || GRI.GameStatus == EGameStatus.GS_PendingMatch || GRI.GameStatus == EGameStatus.GS_ReturningToMainMenu)
     {
@@ -1269,12 +1356,26 @@ public reliable client function GatherMatchResults(bool bMatchWin, int Extracted
         if (ExtractedPlayers[idx] != -1)
         {
             MatchResultsData.ExtractedPlayerIDs.AddItem(ExtractedPlayers[idx]);
+            // MILAN CHANGE - 11/29/2026 - Mgamerz
+            if (ExtractedPlayers[idx] == PlayerID)
+            {
+                bExtracted = TRUE;
+            }
+            // END MILAN CHANGE
         }
     }
     MatchResultsData.SetPlayerRewardOriginalExperience(float(FCeil(ClassRecord.GetTotalXP())));
     GrantXP(TeamXP);
     MatchResultsData.SetPlayerRewardNewExperience(float(FCeil(ClassRecord.GetTotalXP())));
-    Credits = int(GetTotalCredits());
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    CommitPendingLocalCredits();
+    if (bExtracted)
+    {
+        LocalCreditsEarned += GetLocalExtractionCredits();
+    }
+    Credits = int(Class'MilanGameplayAccessibility'.static.ScaleCredits(GetLocalCreditsEarned()));
+    LogInternal("Milan: local credits " $ Credits $ " at " $ Class'MilanGameplayAccessibility'.static.GetCreditMultiplier() $ "x, host reported " $ int(GetTotalCredits()), );
+    // END MILAN CHANGE
     GrantCredits(Credits);
     MatchResultsData.SetTotalSquadCredits(Credits);
     // MILAN CHANGE - Mgamerz - 2026-10-12
@@ -1515,6 +1616,9 @@ public reliable client function GrantCredits(int nCredits)
     {
         return;
     }
+    // MILAN CHANGE - 11/30/2026 - Mgamerz
+    nCredits = Min(nCredits, 2147483647 - Engine.MPSaveManager.GetCredits());
+    // END MILAN CHANGE
     Engine.MPSaveManager.AddCredits(nCredits, "game");
 }
 public simulated function bool IsAI()

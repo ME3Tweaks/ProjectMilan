@@ -505,7 +505,14 @@ public exec function CastPower(int nIndex)
 public reliable client function ClientShowExtractionCredits(float Credits)
 {
     local int RoundedCredits;
-    
+
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    if (SFXPRIMP(PlayerReplicationInfo) != None)
+    {
+        Credits = SFXPRIMP(PlayerReplicationInfo).GetLocalExtractionCredits();
+    }
+    Credits = Class'MilanGameplayAccessibility'.static.ScaleCredits(Credits);
+    // END MILAN CHANGE
     Class'SFXGUIInteraction'.static.GetInstance().PlayGuiSound('MPBonusCreditsEarned');
     RoundedCredits = Round(Credits);
     ClearCustomTokens();

@@ -32,7 +32,7 @@ enum EProfileSetting
     Setting_AutoCenter,
     Setting_MovementControl,
     Setting_MilanMatchmaking, // CHANGE TO MILAN MATCHMAKING
-    Setting_RaceCameraLocation,
+    Setting_GameplayAccessibility, // CHANGE TO MILAN GAMEPLAY ACCESSIBILITY
     Setting_RaceBrakeControl,
     Setting_RaceAcceleratorControl,
     Setting_GameCredEarned,
