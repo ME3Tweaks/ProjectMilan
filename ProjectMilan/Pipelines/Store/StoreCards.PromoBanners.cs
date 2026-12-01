@@ -36,10 +36,10 @@ public static partial class StoreCards
         [MELocalization.INT] = "Contains the LE2 Randomizer banner, unlocked by having used LE2 Randomizer.",
     };
     private static readonly LocalizedString PinnacleTitle = new() {
-        [MELocalization.INT] = "Pinnacle", // Spectre?
+        [MELocalization.INT] = "All Pain, No Gain",
     };
     private static readonly LocalizedString PinnaclePackDescription = new() {
-        [MELocalization.INT] = "Contains the Pinnacle banner, unlocked by completing Pinnacle Station in an LE1 final save.",
+        [MELocalization.INT] = "Contains the All Pain, No Gain banner, unlocked by completing Pinnacle Station in an LE1 final save.",
     };
 
     // Promo banners are marked as Rare border but not store rare
