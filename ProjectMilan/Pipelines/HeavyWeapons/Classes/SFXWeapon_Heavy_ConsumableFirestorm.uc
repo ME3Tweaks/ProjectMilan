@@ -120,6 +120,7 @@ public simulated function FireAmmunition()
     {
         ClientConfirmScaledShots(Power.GetAcceptedScaledShots(Self), 0);
     }
+    UpdatePilotLight();
 }
 public simulated function ConsumeAmmo(byte FireModeNum);
 
@@ -191,6 +192,7 @@ public final reliable client function ClientConfirmScaledShots(int AcceptedShots
         return;
     }
     Power.ConfirmScaledShots(Self, AcceptedShots, StoppedFireSerial != 0 && StoppedFireSerial == FireSerial);
+    UpdatePilotLight();
     if (StoppedFireSerial == 0 && Instigator != None && Instigator.Weapon != Self)
     {
         ServerCurrentWeapon(Instigator.Weapon);
@@ -220,6 +222,40 @@ public simulated function PlayNoAmmoEffects()
     Super(SFXWeapon).PlayNoAmmoEffects();
     SteamMuzzle.SetActive(TRUE);
     SkeletalMeshComponent(Mesh).AttachComponentToSocket(SteamMuzzle, 'Flash_1');
+}
+public simulated function SetAmmoPowerHologramEnabled(bool bEnabled, optional bool bForceEnabled)
+{
+    Super(SFXWeapon).SetAmmoPowerHologramEnabled(bEnabled, bForceEnabled);
+    UpdatePilotLight();
+}
+// 11/30/2026 - Fix for pilot light being on even when stowed
+// We also turn it off if you run out of ammo
+public simulated function UpdatePilotLight()
+{
+    local bool bHeld;
+    local bool bLit;
+    
+    if (PSC_PermanentMuzzle == None)
+    {
+        return;
+    }
+    bHeld = Instigator != None && Instigator.Weapon == Self && Instigator.IsHumanControlled() && !bWeaponAndEffectsHidden && (IsInState('Active') || IsInState('WeaponFiring'));
+    bLit = bHeld && HasAmmo(0);
+    if (PSC_PermanentMuzzle.bIsActive != bLit)
+    {
+        PSC_PermanentMuzzle.SetActive(bLit);
+    }
+    if (bHeld && !bLit)
+    {
+        if (!IsTimerActive('UpdatePilotLight'))
+        {
+            SetTimer(0.5, TRUE, 'UpdatePilotLight');
+        }
+    }
+    else
+    {
+        ClearTimer('UpdatePilotLight');
+    }
 }
 public simulated function ProcessInstantHit_Internal(byte FiringMode, Actor.ImpactInfo Impact, optional int NumHits)
 {
@@ -711,6 +747,16 @@ state WeaponFiring
         SteamMuzzle.SetActive(FALSE);
         WeaponPlayWwiseEvent(PowerDownSound1);
         Super(SFXWeapon).EndState(NextStateName);
+    }
+    
+    stop;
+};
+state Active 
+{
+    public simulated function BeginState(Name PreviousStateName)
+    {
+        Super(SFXWeapon).BeginState(PreviousStateName);
+        UpdatePilotLight();
     }
     
     stop;
