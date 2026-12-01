@@ -68,7 +68,6 @@ public reliable server function ServerProjectileFire(Actor Target, Object.Vector
     Super(SFXWeapon).ServerProjectileFire(Target, ProjLocation, ProjDirection);
 }
 
-// FireAmmunition already reserved the round and handled prediction.
 public simulated function ConsumeAmmo(byte FireModeNum);
 
 public simulated function bool HasAmmo(byte FireModeNum, optional int Amount)
@@ -177,7 +176,7 @@ defaultproperties
     Begin Template Class=SkeletalMeshComponent Name=WeaponMesh
     End Template
     ScaledHeavyAmmoFamily = 'GrenadeLauncher'
-    HeavyAmmoRoundsPerCharge = 4
+    HeavyAmmoRoundsPerCharge = 5
     bWeaponCanBeReloaded = FALSE
     bQuickSwitchEligible = FALSE
     Mesh = WeaponMesh

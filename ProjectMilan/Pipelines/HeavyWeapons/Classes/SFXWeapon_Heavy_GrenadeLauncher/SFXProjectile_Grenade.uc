@@ -101,6 +101,70 @@ public function bool ProjectileHurtRadius(float InDamageAmount, float InDamageRa
     return Super.ProjectileHurtRadius(InDamageAmount, InDamageRadius, Momentum, HurtOrigin, HitNormal);
 }
 // END MILAN CHANGE
+
+public function DoImpactTrace(Actor InImpactedActor, Controller InInstigatorController, float BaseDamage, float InDamageRadius, float Momentum, Object.Vector HurtOrigin, bool bFullDamage)
+{
+    local Object.Vector LineDir;
+    local Object.Vector OutLocation;
+    local Object.Vector OutNormal;
+    local Actor.TraceHitInfo HitInfo;
+    local Actor.TraceHitInfo BestHitInfo;
+    local Actor.TraceHitInfo BodyHitInfo;
+    local float Time;
+    local float BestTime;
+    local int ArmourIndex;
+    local int BestIndex;
+    local SFXModule_Armour ArmourMod;
+    local SFXArmourPiece Piece;
+    local BioPawn HitPawn;
+    local SFXAI_Core AI;
+
+    ArmourMod = InImpactedActor.GetModule(Class'SFXModule_Armour');
+    BestTime = 1.0;
+    BestIndex = -1;
+    if (ArmourMod != None)
+    {
+        for (ArmourIndex = 0; ArmourIndex < 12; ArmourIndex++)
+        {
+            if (ArmourMod.ActiveArmour[ArmourIndex] == None || ArmourMod.ActiveArmour[ArmourIndex].AttachInstance == None)
+            {
+                continue;
+            }
+            LineDir = InImpactedActor.location - location;
+            if (InImpactedActor.TraceComponent(OutLocation, OutNormal, ArmourMod.ActiveArmour[ArmourIndex].AttachInstance, InImpactedActor.location + LineDir, location - LineDir, vect(0.0, 0.0, 0.0), HitInfo, TRUE) == TRUE)
+            {
+                Time = VSize(OutLocation - location) / (VSize(InImpactedActor.location - location) + VSize(LineDir) * float(2));
+                if (Time < BestTime)
+                {
+                    BestHitInfo = HitInfo;
+                    BestTime = Time;
+                    BestIndex = ArmourIndex;
+                }
+            }
+        }
+    }
+    if (BestIndex == -1 || !ArmourMod.ActiveArmour[BestIndex].bCanBeDamaged)
+    {
+        DoImpact(InImpactedActor, InInstigatorController, BaseDamage, InDamageRadius, Momentum, HurtOrigin, bFullDamage, BestHitInfo);
+        return;
+    }
+    Piece = ArmourMod.ActiveArmour[BestIndex];
+    DoImpact(InImpactedActor, InInstigatorController, BaseDamage, InDamageRadius, Momentum, HurtOrigin, bFullDamage, BodyHitInfo);
+    HitPawn = BioPawn(InImpactedActor);
+    if (HitPawn != None && HitPawn.IsDead() || Piece.AttachInstance == None || !Piece.bCanBeDamaged)
+    {
+        return;
+    }
+    ArmourMod.ApplyDamageToPiece(BestIndex, BaseDamage, InInstigatorController);
+    if (Piece.bNotifyOnHit && HitPawn != None)
+    {
+        AI = SFXAI_Core(HitPawn.Controller);
+        if (AI != None)
+        {
+            AI.NotifyArmourHit(BaseDamage, Piece.ArmourName, InInstigatorController, HurtOrigin, vect(0.0, 0.0, 0.0), GetDamageType(), Self);
+        }
+    }
+}
 public function FuseDone()
 {
     if (IsShuttingDown() == FALSE)
