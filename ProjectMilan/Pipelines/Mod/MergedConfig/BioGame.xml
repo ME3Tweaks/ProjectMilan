@@ -42,6 +42,10 @@
 			<Property name="dropoffzonespawntag" type="0">ExtractionPoint</Property>
 			<Property name="mindistancetodropoffzone" type="0">2500.0f</Property>
 			<Property name="numdropoffsrequired" type="0">2</Property>
+			<!-- MILAN CHANGE - 11/29/2026 - Mgamerz - Pickups prefer points further from drop off -->
+			<Property name="pickupdistancebias" type="0">2.0f</Property>
+			<Property name="pickupdistancebiaspertier" type="0">1.0f</Property>
+			<Property name="pickupspreadbias" type="0">0.0f</Property>
 			<Property name="objectivesrequired">
 				<Value type="3">(ObjectiveType=RetrieveDropOffDLC, MinimumObjectivesRequired=1, MaximumObjectivesAllowed=1)</Value>
 				<Value type="3">(ObjectiveType=RetrievePickupDLC1, MinimumObjectivesRequired=1, MaximumObjectivesAllowed=1)</Value>
