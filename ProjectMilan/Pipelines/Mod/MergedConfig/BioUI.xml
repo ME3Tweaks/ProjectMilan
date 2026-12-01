@@ -45,7 +45,7 @@
 				<!-- MILAN CHANGE - Mgamerz - 2026-10-26 - Screen effects accessibilty menu -->
 				<!-- MILAN CHANGE - Mgamerz - 11/30/2026 - Credit multiplier -->
 				<Value type="3">(label=49875812, story=49875813, options=(OPTION_Milan_8))</Value>
-				<Value type="3">(label=49875814, story=49875815, options=(OPTION_Milan_1, OPTION_Milan_2, OPTION_Milan_3, OPTION_Milan_4, OPTION_Milan_5, OPTION_Milan_6, OPTION_Milan_7))</Value>
+				<Value type="3">(label=49875814, story=49875815, options=(OPTION_Milan_1, OPTION_Milan_2, OPTION_Milan_3, OPTION_Milan_4, OPTION_Milan_5, OPTION_Milan_6, OPTION_Milan_7, OPTION_Milan_9, OPTION_Milan_10))</Value>
 				<!-- END MILAN CHANGE -->
 
 				<!-- Telemetry option removed due to telemetry being stripped by Milan build -->
@@ -74,6 +74,8 @@
 				<Value type="3">(id=OPTION_Milan_5, label=505301, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<Value type="3">(id=OPTION_Milan_6, label=572088, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<Value type="3">(id=OPTION_Milan_7, label=766365, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<Value type="3">(id=OPTION_Milan_9, label=740218, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<Value type="3">(id=OPTION_Milan_10, label=794248, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Credit multiplier -->
 				<Value type="3">(id=OPTION_Milan_8, label=49876006, story=49876007, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 			</Property>

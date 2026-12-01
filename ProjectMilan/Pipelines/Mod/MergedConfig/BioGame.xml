@@ -2859,6 +2859,8 @@
 				<Value type="3">(OptionId=OPTION_Milan_5,SettingId=4,BitOffset=8,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=AdrenalineRush,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
 				<Value type="3">(OptionId=OPTION_Milan_6,SettingId=4,BitOffset=10,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=Marksman,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
 				<Value type="3">(OptionId=OPTION_Milan_7,SettingId=4,BitOffset=12,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=StimulantPack,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_9,SettingId=4,BitOffset=14,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=DevastatorMode,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_10,SettingId=4,BitOffset=16,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=BioticFocus,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
 				<!-- MILAN CHANGE - 11/26/2026 - Mgamerz - GUI visibility toggles -->
 				<Value type="3">(OptionId=OPTION_MilanGUI_1,SettingId=9,BitOffset=0,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=GUIVisibility,Values=((Label=653225,Story=49876002,Value=0),(Label=653223,Story=49876002,Value=1)))</Value>
 				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Credit multiplier -->
@@ -2882,6 +2884,8 @@
 				<Value type="3">(Overlay=AdrenalineRush,ProfileIndex=4,DefaultLevel=0,bAllowNone=true)</Value>
 				<Value type="3">(Overlay=Marksman,ProfileIndex=5,DefaultLevel=0,bAllowNone=true)</Value>
 				<Value type="3">(Overlay=StimulantPack,ProfileIndex=6,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=DevastatorMode,ProfileIndex=7,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=BioticFocus,ProfileIndex=8,DefaultLevel=0,bAllowNone=true)</Value>
 			</Property>
 			<Property name="targets">
 				<Value type="3">(Overlay=GethVision,Type=OTT_DistributionOutput,ObjectPath="BioVFX_DLC_MP1_Geth.Particles.GethVision_Gui.ParticleModuleColorOverLife_0.DistributionFloatParticleParameter_2310",Field=MaxOutput,Normal=20.0,Reduced=7.0,Off=0.0)</Value>
@@ -2903,6 +2907,11 @@
 				<Value type="3">(Overlay=Marksman,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Marksmen.VCFX.Marksmen_FB_VCFX.RvrCEffectModuleParameters_1",Field=Color_Burn,Normal=1.0,Reduced=0.25,Off=0.0)</Value>
 				<Value type="3">(Overlay=StimulantPack,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP4_Tur_SP.VCFX.StimulantPack_VCFX.RvrCEffectModuleFramebuffer_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
 				<Value type="3">(Overlay=StimulantPack,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP4_Tur_SP.VCFX.StimulantPack_VCFX.RvrCEffectModuleFramebuffer_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=DevastatorMode,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP3_Soldier.VCFX.Devastator_Mode_VCFX.RvrCEffectModuleFramebuffer_1",Field=Alpha,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=DevastatorMode,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP3_Soldier.VCFX.DevastatorMode_FB_VCFX.RvrCEffectModuleParameters_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=DevastatorMode,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP3_Soldier.VCFX.DevastatorMode_FB_VCFX.RvrCEffectModuleParameters_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=BioticFocus,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP5_Vanguard.VCFX.BioticFocus_Mode_Particle_VCFX.RvrCEffectModuleParameters_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=BioticFocus,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP5_Vanguard.VCFX.BioticFocus_Mode_Particle_VCFX.RvrCEffectModuleParameters_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
 			</Property>
 		</Section>
 		<!-- MILAN CHANGE - Mgamerz - Kills by these damage types ragdoll pawns that normally can't be -->
