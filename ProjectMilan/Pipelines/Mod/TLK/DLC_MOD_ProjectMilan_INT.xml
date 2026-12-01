@@ -261,6 +261,9 @@ Select your search preference:</String>
 	<String id="49876003">The enemy has deployed reinforcements</String>
 	<String id="49876004">The enemy grows stronger</String>
 	<String id="49876005">The enemy grows weaker</String>
+	<!-- MilanHost version check {0} = required version, {1} = installed version -->
+	<String id="49876024">Milan Host ASI is missing or out of date. This version of Legendary Edition Multiplayer requires Milan Host version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.</String>
+	<String id="49876025">Milan Host ASI version {1} is installed, but this version of Legendary Edition Multiplayer requires version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.</String>
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Increase all headshot damage by {Evolve_HeadshotBonus%p}%.
 Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</String>

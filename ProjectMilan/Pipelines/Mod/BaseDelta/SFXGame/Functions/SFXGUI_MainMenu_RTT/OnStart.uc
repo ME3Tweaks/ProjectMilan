@@ -30,4 +30,11 @@ public event function OnStart()
             oOnlineGame.LeaveGame();
         }
     }
+    // MILAN CHANGE - 11/30/2026 - Mgamerz
+    // Close the game if MilanHost is missing or too old
+    if (!Class'MilanHostVersion'.static.IsSupported())
+    {
+        ShowMilanHostVersionError(Class'MilanHostVersion'.static.GetErrorMessage());
+    }
+    // END MILAN CHANGE
 }
