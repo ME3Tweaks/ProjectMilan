@@ -23,6 +23,7 @@ var stringref srMOTDTitle;
 var stringref srClose;
 // REFERENCE TO PREVENT GC - DO NOT REMOVE!
 var GFxMovieInfo PatchNotesMovie;
+var Texture2D PatchNotesImage;
 
 // Shows patch notes if they haven't been seen
 // Does not show to new players
@@ -58,6 +59,10 @@ public event function OnStart()
     {
         SetRequiresUIWorld(TRUE);
         SetGameMode(TRUE, 9);
+    }
+    else
+    {
+        GetSFXUIController().HideMainMenu();
     }
     SetMouseVisible(!IsUsingGamepad());
     Class'MilanPatchNotesBridge'.static.RequestServerNotice();
@@ -125,7 +130,11 @@ public function OnScreenReady()
 {
     m_bScreenReady = TRUE;
     m_sServerNotice = Class'MilanPatchNotesBridge'.static.GetServerNotice();
-    AS_SetImageVisible(TRUE);
+    if (PatchNotesImage != None)
+    {
+        SetExternalTexture("PromoTexture", PatchNotesImage);
+        AS_SetImageVisible(TRUE);
+    }
     RefreshContent();
 }
 public function CloseNotes()
@@ -169,9 +178,6 @@ private final function RefreshContent()
 }
 private static final function string NoticeToHtml(string sText)
 {
-    sText = Repl(sText, "&", "&amp;");
-    sText = Repl(sText, "<", "&lt;");
-    sText = Repl(sText, ">", "&gt;");
     return Repl(sText, Chr(10), "<br>");
 }
 public final function AS_SetLabels(string sFullNotes, string sMOTD, string sClose)
@@ -208,6 +214,7 @@ defaultproperties
     srMOTDTitle = $49876022
     srClose = $49876023
     PatchNotesMovie = GFxMovieInfo'GUI_SF_MilanPatchNotes.MPPromotion'
+    PatchNotesImage = Texture2D'GUI_SF_MilanPatchNotes.PromoTexture'
     m_bFocusOnStart = TRUE
     m_bApplyRightThumbstickDeadzone = TRUE
 }
