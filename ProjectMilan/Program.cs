@@ -196,7 +196,7 @@ namespace ProjectMilan
         /// checkpoints are never shipped, and a full rebuild is exactly the cost they exist to avoid. A change to one
         /// of those pipelines just makes a checkpoint taken at or after it stale - retake it.
         /// </summary>
-        public const int MIN_CHECKPOINT_VERSION = 38;
+        public const int MIN_CHECKPOINT_VERSION = 39;
         /// <summary>
         /// Prefix used for the console window title, so the current status is visible at a glance.
         /// </summary>
