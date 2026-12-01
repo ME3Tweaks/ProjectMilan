@@ -27,21 +27,38 @@ internal static class PatchNotesPipeline
     #region Strings
     private static readonly LocalizedString NotesTitle = new()
     {
-        [MELocalization.INT] = "What's New in Legendary Edition Multiplayer",
+        [MELocalization.INT] = "Legendary Edition Multiplayer 1.0.46 Patch Notes",
     };
 
     // "# " starts a heading, "- " a bullet, and a blank line separates sections
     private static readonly LocalizedString NotesBody = new()
     {
         [MELocalization.INT] = """
+            The following are the highlights of the Legendary Edition Multiplayer 1.0.46 update. For a full list of changes, please see the full patch notes.
+
             # New
-            - Stumpy crashed out
+            - You can now split the omni-key in the Keybindings options menu
+            - New 'Direct Buy' store that lets you purchase exactly what you want
+            - New Credits Multiplier in Accessibility options that lets you speed up credit gain for those who want to grind less
+            - New 'Regeneration Module' gear
+            - New Firestorm and Grenade Launcher heavy weapons
+            - New Challenges 'Alliance Mastery' and 'Synthetic Mastery'
+            - New community-submitted banners
+            - New screen effect strength controls for Adrenaline Rush, Marksman, and Stimulant Pack
 
             # Changes
-            - Praetorians shoot blackstorms
+            - Retreive objective lets you run with the object natively
+            - Quick match has preference setting that lets you opt-in to expanded lobbies
+            - Expanded lobbies now scale up in difficulty the more players are in the match
 
             # Fixes
-            - Ability to run has been removed from the game
+            - Performance improvements on Firebase Giant Hazard
+            - Volus Shield Boost no longer breaks other players ability to perform actions
+            - Challenge progression is fixed
+            - Phantom off-host now gets same damage reduction as on-host
+            - Visual improvements to multiple maps
+            - Various small fixes
+            - Stability improvements
             """,
     };
     #endregion
@@ -93,7 +110,8 @@ internal static class PatchNotesPipeline
 
             if (line.StartsWith("# "))
             {
-                html.Append("<b>").Append(Escape(line[2..].Trim())).Append("</b>");
+                // Use custom font face for headings
+                html.Append("<font face=\"BioMass Shared\" size=\"20\" color=\"#FFFFFF\">").Append(Escape(line[2..].Trim())).Append("</font>");
             }
             else if (line.StartsWith("- "))
             {
