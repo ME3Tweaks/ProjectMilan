@@ -161,7 +161,7 @@ private final function string HeavyDescription(HeavyWeaponEntry Entry)
     Text = UIStrRef(Entry.Description);
     if (Entry.bNoWeapon)
     {
-        Text = Class'SFXMilanHeavyWeaponCatalog'.static.FormatNoWeaponDescription(Text);
+        Text = Class'SFXMilanHeavyWeaponCatalog'.static.FormatNoWeaponDescription(string(Entry.Description));
     }
     if (Entry.bHidden)
     {
