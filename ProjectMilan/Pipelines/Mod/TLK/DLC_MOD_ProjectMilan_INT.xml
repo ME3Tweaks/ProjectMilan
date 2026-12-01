@@ -274,6 +274,13 @@ Select your search preference:</String>
 	<String id="49876015">8x</String>
 	<String id="49876016">9x</String>
 	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">What's New</String>
+	<String id="49876019">Read Full Notes</String>
+	<String id="49876020">View MOTD</String>
+	<String id="49876021">View Patch Notes</String>
+	<String id="49876022">Message of the Day</String>
+	<String id="49876023">Close</String>
 	<!-- MilanHost version check {0} = required version, {1} = installed version -->
 	<String id="49876024">Milan Host ASI is missing or out of date. This version of Legendary Edition Multiplayer requires Milan Host version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.</String>
 	<String id="49876025">Milan Host ASI version {1} is installed, but this version of Legendary Edition Multiplayer requires version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.</String>

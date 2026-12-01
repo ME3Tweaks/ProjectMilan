@@ -14,6 +14,8 @@
 			<Property name="listentries">
 				<Value type="1">null</Value>
 				<Value type="2">(ListID="RootList",Label=506692,FncOnSelect="StartMultiplayerFlow", FncActiveConditional="")</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Patch notes -->
+				<Value type="2">(ListID="RootList",Label=49876018,FncOnSelect="ShowMilanPatchNotes")</Value>
 				<Value type="2">(ListID="RootList",Label=126265,FncOnSelect="ShowOptions")</Value>
 				<Value type="2">(ListID="RootList",Label=134503,FncOnSelect="ShowCredits")</Value>
 				<Value type="2">(ListID="RootList",Label=817895,FncOnSelect="ExitGame", FncActiveConditional="CanShowExitGame")</Value>
@@ -225,6 +227,8 @@
 				<!-- MILAN CHANGE - 11/29/2026 - Mgamerz - Credits subclass and movie that show our credits ahead of the original -->
 				<Value type="4">(Tag=Credits,\t\tZOrder=300,\tMovieClass="SFXGame.SFXGUI_Credits",\t\t\tGFxResource="GUI_SF_Credits.Credits")</Value>
 				<Value type="3">(Tag=Credits,\t\tZOrder=300,\tMovieClass="SFXGameContent_Milan.SFXGUI_Credits_Milan",\t\t\tGFxResource="GUI_SF_Credits_Milan.Credits")</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Custom patch notes screen based on the original -->
+				<Value type="3">(Tag=MilanPatchNotes,\tZOrder=366,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanPatchNotes",\tGFxResource="GUI_SF_MilanPatchNotes.MPPromotion")</Value>
 				<!-- END MILAN -->
 			</Property>
 		</Section>

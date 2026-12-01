@@ -931,7 +931,8 @@ public function EnterLobby()
             URLString = WorldInfo.GetLocalURL();
             OptionsString = Mid(URLString, InStr(URLString, "?", , , ), );
             OriginScreen = Class'GameInfo'.static.ParseOption(OptionsString, "origin");
-            if (MPSaveManager.GetPromotionalMessageData().TrackingID > MPSaveManager.GetPlayerVariable('LastPromoIDShown'))
+            // MILAN CHANGE - 11/30/2026 - Mgamerz - Show patch notes
+            if (!Class'SFXGUI_MilanPatchNotes'.static.ShowIfUnseen(GetPC()) && MPSaveManager.GetPromotionalMessageData().TrackingID > MPSaveManager.GetPlayerVariable('LastPromoIDShown'))
             {
                 ShowPromotionScreen();
             }

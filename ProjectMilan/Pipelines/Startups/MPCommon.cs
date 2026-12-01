@@ -6,6 +6,7 @@ using LegendaryExplorerCore.UnrealScript;
 using LegendaryExplorerCore.UnrealScript.Compiling.Errors;
 using Newtonsoft.Json;
 using ProjectMilan.Pipelines.Mod.BaseDelta;
+using ProjectMilan.Pipelines.PatchNotes;
 using ProjectMilan.Utility;
 using ProjectMilanCore;
 using System.Diagnostics;
@@ -232,6 +233,7 @@ namespace ProjectMilan.Pipelines.Startups
             // registered cheat profiles have to be appended here as well. Runs after all compilation so nothing
             // recompiles the defaults afterwards.
             CheatProfileRegistry.ApplyToMPCommon(pcc);
+            PatchNotesPipeline.ApplyToMPCommon(pcc); 
 
 
             // Inject additional assets via object referencer merge
