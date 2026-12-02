@@ -77,7 +77,8 @@ class screens.MPPromotion.MPPromotion extends com.SFXScreen
         {
             this.ControllerButtons._visible = false;
             this.ShowPCButton(this.PCReinforcementsButton,this.m_bFullNotesVisible);
-            this.ShowPCButton(this.PCMOTDButton,this.m_bMOTDVisible);
+            this.PCMOTDButton.SetVisible(true);
+            this.PCMOTDButton.SetEnabled(this.m_bMOTDVisible);
             this.ShowPCButton(this.PCContinueButton,true);
             this.LayoutPCButtons();
         }
@@ -92,7 +93,7 @@ class screens.MPPromotion.MPPromotion extends com.SFXScreen
             this.ControllerButtons.ControlY.Active = this.m_bFullNotesVisible;
             this.ControllerButtons.ControlY.Hidden = !this.m_bFullNotesVisible;
             this.ControllerButtons.ControlX.Active = this.m_bMOTDVisible;
-            this.ControllerButtons.ControlX.Hidden = !this.m_bMOTDVisible;
+            this.ControllerButtons.ControlX.Hidden = false;
             this.ControllerButtons.FitLeft();
         }
     }
