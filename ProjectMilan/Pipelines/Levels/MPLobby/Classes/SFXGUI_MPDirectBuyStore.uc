@@ -104,11 +104,6 @@ public function SetOnCloseCallback(delegate<OnCloseCallback> Callback)
 
 public function ExPostLoad()
 {
-    if (!bMovieReady)
-    {
-        // TEMP - Adjust credits movie clip position so we don't have to ship a new movie in Patch 2
-        SetVariableNumber("_root.StoreStage.creditsAvailable._x", GetVariableNumber("_root.StoreStage.creditsAvailable._x") - 40.0);
-    }
     bMovieReady = TRUE;
     RefreshStoreGUI();
     if (IsUsingGamepad())
@@ -839,6 +834,7 @@ public function RefreshStoreGUI()
     {
         bStageInitialized = TRUE;
         ASInitializationFinished();
+        ShiftCreditsClip();
     }
     CenterItemImage();
     if (RowEntries.Length > 0)
@@ -909,6 +905,21 @@ public function ASRecalcListScrollBar()
 public function ASInitializationFinished()
 {
     ActionScriptVoid("StoreStage.InitializationFinished");
+}
+
+// TEMP - Adjust credits movie clip position so we don't have to ship a new movie in Patch 2
+private final function ShiftCreditsClip()
+{
+    local GFxValue CreditsClip;
+    local ASDisplayInfo CreditsInfo;
+
+    CreditsClip = GetVariableObject("_root.StoreStage.creditsAvailable");
+    if (CreditsClip != None)
+    {
+        CreditsInfo = CreditsClip.GetDisplayInfo();
+        CreditsInfo.X -= 40.0;
+        CreditsClip.SetDisplayInfo(CreditsInfo);
+    }
 }
 
 public function ScrollText(float Value)
