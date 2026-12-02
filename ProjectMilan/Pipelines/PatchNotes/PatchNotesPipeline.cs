@@ -27,14 +27,14 @@ internal static class PatchNotesPipeline
     #region Strings
     private static readonly LocalizedString NotesTitle = new()
     {
-        [MELocalization.INT] = "Legendary Edition Multiplayer 1.0.46 Patch Notes",
+        [MELocalization.INT] = "LMP 1.1 Patch Notes",
     };
 
     // "# " starts a heading, "- " a bullet, and a blank line separates sections
     private static readonly LocalizedString NotesBody = new()
     {
         [MELocalization.INT] = """
-            The following are the highlights of the Legendary Edition Multiplayer 1.0.46 update. For a full list of changes, please see the full patch notes.
+            The following are the highlights of the Legendary Edition Multiplayer 1.1 update. For the full list of changes, please see the full patch notes.
 
             # New
             - You can now split the omni-key in the Keybindings options menu
@@ -44,7 +44,7 @@ internal static class PatchNotesPipeline
             - New Firestorm and Grenade Launcher heavy weapons
             - New Challenges 'Alliance Mastery' and 'Synthetic Mastery'
             - New community-submitted banners
-            - New screen effect strength controls for Adrenaline Rush, Marksman, and Stimulant Pack
+            - New screen effect strength controls for Adrenaline Rush, Marksman, Stimulant Pack, Devastator Mode, and Biotic Focus
 
             # Changes
             - Retreive objective lets you run with the object natively
