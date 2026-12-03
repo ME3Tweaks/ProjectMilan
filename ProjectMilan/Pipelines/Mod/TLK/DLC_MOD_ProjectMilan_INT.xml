@@ -6,7 +6,7 @@
 	<String id="326824">Arvuna</String>
 
     <!-- 11/20/2026 - Change promotion string -->
-	<String id="722182">Promoting the &lt;CUSTOM0&gt; class to the front lines of the war will reset the &lt;CUSTOM0&gt; class to level 1. Your hard work will be paid for with a Reinforcement Pack.</String>
+	<String id="722182">Promoting the &lt;CUSTOM0&gt; class to the front lines of the war will reset the &lt;CUSTOM0&gt; class to level 1. Your hard work will be paid for with a Promotion Pack.</String>
 
 	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
 	<String id="715826">Your purchase could not be completed. Please try again.</String>
@@ -230,7 +230,7 @@ Duration: &lt;CUSTOM3&gt; seconds</String>
 	<String id="49875986">Enter the invite code from the host:</String>
 	<String id="49875987">Join Code</String>
 	<String id="49875988">Join</String>
-	<String id="49875989">Invalid valid join code.</String>
+	<String id="49875989">Invalid join code.</String>
 	<String id="49875990">Joining with a code isn't available. Check that Legendary Edition Multiplayer is installed correctly.</String>
 	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
 	<String id="49875991">Alliance Commander</String>

@@ -23,50 +23,62 @@ namespace ProjectMilan.Pipelines.Store
 
         private static readonly LocalizedString AssaultRifleModsTitle = new() {
             [MELocalization.INT] = "Assault Rifle Mods",
+            [MELocalization.JPN] = "アサルト ライフル用モジュール",
         };
         private static readonly LocalizedString SniperRifleModsTitle = new() {
             [MELocalization.INT] = "Sniper Rifle Mods",
+            [MELocalization.JPN] = "スナイパー ライフル用モジュール",
         };
         private static readonly LocalizedString ShotgunModsTitle = new() {
             [MELocalization.INT] = "Shotgun Mods",
+            [MELocalization.JPN] = "ショットガン用モジュール",
         };
         private static readonly LocalizedString PistolModsTitle = new() {
             [MELocalization.INT] = "Pistol Mods",
+            [MELocalization.JPN] = "ピストル用モジュール",
         };
         private static readonly LocalizedString SMGModsTitle = new() {
             [MELocalization.INT] = "SMG Mods",
+            [MELocalization.JPN] = "サブマシンガン用モジュール",
         };
 
         private static readonly LocalizedString AmmoEquipmentTitle = new()
         {
             [MELocalization.INT] = "Ammo Equipment",
+            [MELocalization.JPN] = "弾薬装備",
         };
 
         private static readonly LocalizedString WeaponEquipmentTitle = new()
         {
             [MELocalization.INT] = "Weapon Equipment",
+            [MELocalization.JPN] = "武器装備",
         };
 
         private static readonly LocalizedString ArmorEquipmentTitle = new()
         {
             [MELocalization.INT] = "Armor Equipment",
+            [MELocalization.JPN] = "アーマー装備",
         };
 
         private static readonly LocalizedString GearTitle = new()
         {
             [MELocalization.INT] = "Gear",
+            [MELocalization.JPN] = "ギア",
         };
 
         // Locked offers. <CUSTOM0> is the required card's name.
         private static readonly LocalizedString RequiresText = new() {
             [MELocalization.INT] = "Requires <CUSTOM0>.",
+            [MELocalization.JPN] = "<CUSTOM0> が必要",
         };
         // Bundled offers. <CUSTOM0> is the name, <CUSTOM1> the count.
         private static readonly LocalizedString BundleNameText = new() {
             [MELocalization.INT] = "<CUSTOM0> x<CUSTOM1>",
+            [MELocalization.JPN] = "<CUSTOM0> x<CUSTOM1>",
         };
         private static readonly LocalizedString RespecDescription = new() {
             [MELocalization.INT] = "Resets one character's powers, allowing their power points to be reassigned.",
+            [MELocalization.JPN] = "キャラクター 1 人のアビリティをリセットし、アビリティ ポイントを振り直せるようにする",
         };
 
         /// <summary>

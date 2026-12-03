@@ -92,6 +92,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Multigiocatore della Legendary Edition",
             [MELocalization.POL] = "Tryb wieloosobowy Edycji Legendarnej",
             [MELocalization.RUS] = "Сетевая Игра Легендарного Издания",
+            [MELocalization.JPN] = "Legendary Edition Multiplayer",
         };
 
         private static readonly LocalizedString BroughtToYouBy = new()
@@ -302,11 +303,13 @@ namespace ProjectMilan.Pipelines.Credits
         {
             [MELocalization.INT] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
             [MELocalization.RUS] = "Неофициальный патч сетевой игры (Mass Effect 3)",
+            [MELocalization.FRA] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
         };
 
         private static readonly LocalizedString OriginalGameCreditsTitle = new()
         {
             [MELocalization.INT] = "Original Game Credits",
+            [MELocalization.JPN] = "オリジナル版のクレジット",
         };
         #endregion
 

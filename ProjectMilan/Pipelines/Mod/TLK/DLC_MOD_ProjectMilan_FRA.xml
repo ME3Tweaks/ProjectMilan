@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">Arvuna</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">La promotion de la classe &lt;CUSTOM0&gt; au front de la guerre réinitialisera la classe &lt;CUSTOM0&gt; au niveau 1. En récompense pour votre dur labeur, vous recevrez un Ensemble promotionnel.</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">Votre achat n'a pas pu être terminé. Veuillez réessayer.</String>
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">fr-fr</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
@@ -50,8 +59,8 @@
     <!--AAT entries end-->
     <!-- New Settings TLKs begin -->
     <String id="49875680">Manette</String>
-    <String id="49875681">Ajuster les options d'entrée de la manette.</String>
-    <String id="49875683">Ajuster les options d'entrée de la souris.</String>
+    <String id="49875681">Ajuster les options d'entrée de la manette</String>
+    <String id="49875683">Ajuster les options d'entrée de la souris</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
     <String id="49875700">Code d'invitation : {0}</String>
@@ -68,13 +77,14 @@
     <String id="49875711">L'hébergeur de cette salle n'a pas pu être contacté. Veuillez réessayer dans un instant.</String>
     <String id="49875712">Le serveur de connexion entre joueurs n'a pas pu être contacté à {0}. Veuillez réessayer plus tard.</String>
     <String id="49875713">Cette salle d'attente ne peut pas être rejointe : la connexion entre joueurs est désactivée.</String>
-    <String id="49875714">Un autre joueur est le nouvel hébergeur. Connexion en cours...</String>
+    <String id="49875714">Un autre joueur est le nouvel hébergeur. Reconnexion en cours...</String>
     <String id="49875715">Connexion perdue avec l'hébergeur. Recherche d'un nouvel hébergeur en cours...</String>
     <String id="49875716">Les invitations sont désactivées lorsque la capacité de la salle est limitée à 1.</String>
     <String id="49875717">Seul le joueur hébergeant peut inviter des joueurs à une salle d'attente privée.</String>
     <String id="49875718">Le mot de passe du serveur de connexion entre joueurs est manquant ou erroné. Veuillez vérifier dans Options &gt; Réseau.</String>
     <String id="49875719">Les parties rapides ne sont pas disponibles lorsque la connexion entre joueurs est désactivée.</String>
     <String id="49875720">Les parties rapides ne sont pas disponibles parce que le serveur de connexion entre joueurs n'est pas disponible.</String>
+    <String id="49875721">Multijoueurs Édition Légendaire {0} est disponible. Faites la mise-à-jour pour trouver plus de joueurs.</String>
     <!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Réseau</String>
@@ -89,7 +99,7 @@
     <String id="49875750">Serveur de connexion entre joueurs</String>
     <String id="49875752">Personnalisé</String>
     <String id="49875753">Le mot de passe du serveur ne peut contenir que des lettres, des chiffres et des symboles sans aucun espace.</String>
-    <String id="49875754">Ces paramètres ne peuvent être changés que du menu multijoueurs, pas d'une salle d'attente ou durant une partie.</String>
+    <String id="49875754">Ces paramètres ne peuvent être changés que du menu multijoueurs, pas depuis une salle d'attente ou durant une partie.</String>
     <!-- Multiplayer Settings TLKs end -->
     <!-- In-match pause menu: localizable column labels, ping units, and controls. -->
     <String id="49875760">NOM</String>
@@ -105,8 +115,8 @@
     <String id="49875768">Haut/Bas : Défiler</String>
     <String id="49875769">Y : Inviter joueur</String>
     <!-- Spectator controls and the entry point for the future MP photo mode. -->
-    <String id="49875770">[spectator:Shared_ViewPrevPlayer] / [spectator:Shared_ViewNextPlayer]: Changer de joueur   [spectator:Shared_SpectatorPhotoMode]: Mode Photo</String>
-    <String id="49875771">[XBoxB_Btn_LB] / [XBoxB_Btn_RB]: Changer de joueur   [XBoxB_Btn_X]: Mode Photo</String>
+    <String id="49875770">[spectator:Shared_ViewPrevPlayer] / [spectator:Shared_ViewNextPlayer] : Changer de joueur   [spectator:Shared_SpectatorPhotoMode] : Mode Photo</String>
+    <String id="49875771">[XBoxB_Btn_LB] / [XBoxB_Btn_RB] : Changer de joueur   [XBoxB_Btn_X] : Mode Photo</String>
     <!-- Was a placeholder -->
 	<!--<String id="49875772">Photo mode is not available yet.</String>-->
     <!-- Multiplayer Photo Mode player selector. -->
@@ -148,6 +158,7 @@
     <String id="49875824">Utiliser l'intensité originale de cet effet sur écran.</String>
     <String id="49875825">Utiliser une version moins intense de cet effet sur écran.</String>
     <String id="49875826">Cacher l'effet sur écran. La capacité et ses avantages restent présents.</String>
+    <String id="49875831">Ajuster l'intensité de l'image superposée sur l'écran pendant le temps d'activation de ce pouvoir.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Activer les balles au polonium le temps d'une mission. Les dégâts s'accroissent et la durée se réinitialise si les balles touchent une cible à répétition.
 Dégâts par Coup : &lt;CUSTOM0&gt; % des dégâts d'arme
@@ -155,49 +166,50 @@ Durée : &lt;CUSTOM3&gt; secondes</String>
 	<String id="49875828">Débloqué en gagnant le trophée de l'Édition Légendaire.</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} a tenté de trahir l'équipe</String>
+	<String id="49875830">Rejoindre partie</String>
 
 	<!-- FOV START -->
-    <String id="49875900">-100°</String>
-    <String id="49875901">-95°</String>
-    <String id="49875902">-90°</String>
-    <String id="49875903">-85°</String>
-    <String id="49875904">-80°</String>
-    <String id="49875905">-75°</String>
-    <String id="49875906">-70°</String>
-    <String id="49875907">-65°</String>
-    <String id="49875908">-60°</String>
-    <String id="49875909">-55°</String>
-    <String id="49875910">-50°</String>
-    <String id="49875911">-45°</String>
-    <String id="49875912">-40°</String>
-    <String id="49875913">-35°</String>
-    <String id="49875914">-30°</String>
-    <String id="49875915">-25°</String>
-    <String id="49875916">-20°</String>
-    <String id="49875917">-15°</String>
-    <String id="49875918">-10°</String>
-    <String id="49875919">-5°</String>
-    <String id="49875920">0°</String>
-    <String id="49875921">5°</String>
-    <String id="49875922">10°</String>
-    <String id="49875923">15°</String>
-    <String id="49875924">20°</String>
-    <String id="49875925">25°</String>
-    <String id="49875926">30°</String>
-    <String id="49875927">35°</String>
-    <String id="49875928">40°</String>
-    <String id="49875929">45°</String>
-    <String id="49875930">50°</String>
-    <String id="49875931">55°</String>
-    <String id="49875932">60°</String>
-    <String id="49875933">65°</String>
-    <String id="49875934">70°</String>
-    <String id="49875935">75°</String>
-    <String id="49875936">80°</String>
-    <String id="49875937">85°</String>
-    <String id="49875938">90°</String>
-    <String id="49875939">95°</String>
-    <String id="49875940">100°</String>
+    <String id="49875900">-100 °</String>
+    <String id="49875901">-95 °</String>
+    <String id="49875902">-90 °</String>
+    <String id="49875903">-85 °</String>
+    <String id="49875904">-80 °</String>
+    <String id="49875905">-75 °</String>
+    <String id="49875906">-70 °</String>
+    <String id="49875907">-65 °</String>
+    <String id="49875908">-60 °</String>
+    <String id="49875909">-55 °</String>
+    <String id="49875910">-50 °</String>
+    <String id="49875911">-45 °</String>
+    <String id="49875912">-40 °</String>
+    <String id="49875913">-35 °</String>
+    <String id="49875914">-30 °</String>
+    <String id="49875915">-25 °</String>
+    <String id="49875916">-20 °</String>
+    <String id="49875917">-15 °</String>
+    <String id="49875918">-10 °</String>
+    <String id="49875919">- 5 °</String>
+    <String id="49875920">0 °</String>
+    <String id="49875921">5 °</String>
+    <String id="49875922">10 °</String>
+    <String id="49875923">15 °</String>
+    <String id="49875924">20 °</String>
+    <String id="49875925">25 °</String>
+    <String id="49875926">30 °</String>
+    <String id="49875927">35 °</String>
+    <String id="49875928">40 °</String>
+    <String id="49875929">45 °</String>
+    <String id="49875930">50 °</String>
+    <String id="49875931">55 °</String>
+    <String id="49875932">60 °</String>
+    <String id="49875933">65 °</String>
+    <String id="49875934">70 °</String>
+    <String id="49875935">75 °</String>
+    <String id="49875936">80 °</String>
+    <String id="49875937">85 °</String>
+    <String id="49875938">90 °</String>
+    <String id="49875939">95 °</String>
+    <String id="49875940">100 °</String>
     <String id="49875941">Décalage champ de vision</String>
     <String id="49875942">Décalage champ de vision zoomé</String>
     <String id="49875943">Décalage champ de vision</String> <!-- Reserved for description -->
@@ -206,6 +218,32 @@ Durée : &lt;CUSTOM3&gt; secondes</String>
     
 	<!-- TLK changes -->
 	<String id="49875981">Chat textuel</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Coéquipier le plus proche</String>
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">Non</String>
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">Achat direct</String>
+	<!-- Join Match strings -->
+	<String id="49875986">Entrez le code d'invitation de l'hébergeur :</String>
+	<String id="49875987">Rejoindre code</String>
+	<String id="49875988">Rejoindre</String>
+	<String id="49875989">Code pour rejoindre invalide.</String>
+	<String id="49875990">Rejoindre avec un code n'est pas disponible. Vérifiez que Multijoueurs Édition Légendaire est installé correctement.</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Commandant de l'Alliance</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Charger / Esquiver</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Rechercher paramètres</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<!-- GUI visibility: Nearest teammate option -->
+	<!-- Tiered difficulty scaling ticker messages -->
+	<!-- Credit multiplier feature -->
+	<!-- Patch notes screen -->
+	<!-- MilanHost version check {0} = required version, {1} = installed version -->
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Augmente tous les dégâts de tir en pleine tête de {Evolve_HeadshotBonus%p} %.
 Réduit l'efficacité du bouclier de la cible de {Evolve_ShieldGateReduction%p} %.</String>
@@ -241,7 +279,7 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
+
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>

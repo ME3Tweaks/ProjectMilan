@@ -185,6 +185,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "SFX",
         [MELocalization.RUS] = "SFX",
         [MELocalization.ITA] = "SFX",
+        [MELocalization.JPN] = "SFX",
     };
     private static readonly LocalizedString N7S1Title = new() {
         [MELocalization.INT] = "N7 Squad",
@@ -204,6 +205,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Mass Effect Modding",
         [MELocalization.RUS] = "Mass Effect Моддинг",
         [MELocalization.ITA] = "Mass Effect Modding",
+        [MELocalization.JPN] = "Mass Effect Modding",
     };
     private static readonly LocalizedString ME3TweaksTitle = new() {
         [MELocalization.INT] = "ME3Tweaks",
@@ -213,6 +215,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "ME3Tweaks",
         [MELocalization.RUS] = "ME3Tweaks",
         [MELocalization.ITA] = "ME3Tweaks",
+        [MELocalization.JPN] = "ME3Tweaks",
     };
     private static readonly LocalizedString MEMPTitle = new() {
         [MELocalization.INT] = "United Through Discord",
@@ -222,6 +225,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Zjednoczeni w niezgodzie",
         [MELocalization.RUS] = "Discord Объединяет",
         [MELocalization.ITA] = "Uniti attraverso la discordia",
+        [MELocalization.JPN] = "United Through Discord",
     };
     private static readonly LocalizedString DAArlathanGloryTitle = new() {
         [MELocalization.INT] = "Glory of Arlathan",
@@ -292,6 +296,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Ratujmy Mass Effect",
         [MELocalization.ITA] = "Save Mass Effect",
         [MELocalization.RUS] = "Спасение Mass Effect",
+        [MELocalization.JPN] = "Save Mass Effect",
     };
     private static readonly LocalizedString DATrespasserTitle = new() {
         [MELocalization.INT] = "Trespasser",
@@ -305,42 +310,55 @@ public static partial class StoreCards
     };
     private static readonly LocalizedString FrostKnightTitle = new() {
         [MELocalization.INT] = "Frost Knight",
+        [MELocalization.JPN] = "フロスト ナイト",
     };
     private static readonly LocalizedString GethPlatformTitle = new() {
         [MELocalization.INT] = "Geth Platform",
+        [MELocalization.JPN] = "ゲス プラットフォーム",
     };
     private static readonly LocalizedString HeavyWeaponsGuyTitle = new() {
         [MELocalization.INT] = "Heavy Weapons Guy",
+        [MELocalization.JPN] = "ヘビー ウェポン ガイ",
     };
     private static readonly LocalizedString HereComesHavocTitle = new() {
         [MELocalization.INT] = "Here Comes Havoc",
+        [MELocalization.JPN] = "ハヴォック参上",
     };
     private static readonly LocalizedString MastermindTitle = new() {
         [MELocalization.INT] = "Mastermind",
+        [MELocalization.JPN] = "マスター マインド",
     };
     private static readonly LocalizedString ParagadeTitle = new() {
         [MELocalization.INT] = "Paragade",
+        [MELocalization.JPN] = "パラゲイド",
     };
     private static readonly LocalizedString ParagonTitle = new() {
         [MELocalization.INT] = "Paragon",
+        [MELocalization.JPN] = "パラゴン",
     };
     private static readonly LocalizedString RenegadeTitle = new() {
         [MELocalization.INT] = "Renegade",
+        [MELocalization.JPN] = "レネゲイド",
     };
     private static readonly LocalizedString SpaceHamsterTitle = new() {
         [MELocalization.INT] = "Space Hamster's Night Out",
+        [MELocalization.JPN] = "スペース ハムスターの夜遊び",
     };
     private static readonly LocalizedString FrontierDivisionTitle = new() {
         [MELocalization.INT] = "Frontier Division",
+        [MELocalization.JPN] = "フロンティア師団",
     };
     private static readonly LocalizedString SoleSurvivorTitle = new() {
         [MELocalization.INT] = "Sole Survivor",
+        [MELocalization.JPN] = "唯一の生存者",
     };
     private static readonly LocalizedString ProudOfYouTitle = new() {
         [MELocalization.INT] = "... I'm Proud of You",
+        [MELocalization.JPN] = "... お前を誇りに思う",
     };
     private static readonly LocalizedString CheeseburgerTitle = new() {
         [MELocalization.INT] = "Delicious",
+        [MELocalization.JPN] = "おいしい",
     };
 
     // Add custom milan banners here that have drops.

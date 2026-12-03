@@ -74,7 +74,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Zjednoczeni",
             [MELocalization.ITA] = "Unificato",
             [MELocalization.RUS] = "Объединение",
-            [MELocalization.JPN] = "団結",
+            [MELocalization.JPN] = "混成",
         }; // Mixed
         private static readonly LocalizedString MixedAllCapsName = new()
         {
@@ -85,7 +85,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "ZJEDNOCZENI",
             [MELocalization.ITA] = "UNIFICATO",
             [MELocalization.RUS] = "ОБЪЕДИНЕНИЕ",
-            [MELocalization.JPN] = "団結",
+            [MELocalization.JPN] = "混成",
         };
 #if !SHIPPING_RELEASE
         private static readonly LocalizedString NoEnemiesName = new() {
@@ -106,6 +106,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "BRAK",
             [MELocalization.ITA] = "NESSUNO",
             [MELocalization.RUS] = "НЕТ",
+            [MELocalization.JPN] = "なし",
         };
 #endif
 
@@ -123,6 +124,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Diament",
             [MELocalization.RUS] = "Бриллиантовый",
             [MELocalization.ITA] = "Diamante",
+            [MELocalization.JPN] = "ダイヤモンド",
         };
         private static readonly LocalizedString DiamondDifficultyAllCapsName = new() {
             [MELocalization.INT] = "DIAMOND",
@@ -132,6 +134,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "DIAMENT",
             [MELocalization.RUS] = "БРИЛИАНТОВЫЙ",
             [MELocalization.ITA] = "DIAMANTE",
+            [MELocalization.JPN] = "ダイヤモンド",
         };
 #endif
 

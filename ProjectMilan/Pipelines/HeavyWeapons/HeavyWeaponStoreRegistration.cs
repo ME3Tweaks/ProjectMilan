@@ -53,7 +53,7 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.POL] = "Pojemność amunicji broni ciężkiej +<CUSTOM2>",
         [MELocalization.RUS] = "Боезапас Тяжелого Оружия +<CUSTOM2>",
         [MELocalization.ITA] = "Capacità delle munizioni per le armi pesanti +<CUSTOM2>",
-        [MELocalization.JPN] = "ヘビー ウェポン弾薬容量 +<CUSTOM2>",
+        [MELocalization.JPN] = "ヘビー ウェポンの予備弾薬 +<CUSTOM2>",
     };
     private static readonly LocalizedString AmmoCapacityDescriptionText = new()
     {
@@ -75,7 +75,7 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.POL] = "Przechowuje dodatkowe pochłaniacze ciepła i amunicję do broni ciężkiej w pancernych schowkach, chroniąc je przed ostrzałem. Pojemność amunicji broni ciężkiej: +<CUSTOM3> Pojemność amunicji: +<CUSTOM0>%",
         [MELocalization.RUS] = "Хранит дополнильные термозаряды и боеприпасы тяжелого оружия в бронированных отсеках для защиты от входящего огня.\nБоезапас Тяжелого Оружия: +<CUSTOM3>\nБоезапас: +<CUSTOM0>%",
         [MELocalization.ITA] = "Immagazzina clip termiche agiuntive e munizioni per le armi pesanti in scomparti corazzati per proteggerle dal fuoco nemico.\nCapacità delle munizioni per le armi pesanti: +<CUSTOM3>\nCapacità delle munizioni: +<CUSTOM0>%",
-        [MELocalization.JPN] = "装甲を強化したコンパートメントに追加サーマル クリップとヘビー ウェポン弾薬を保管し、攻撃から保護する\nヘビー ウェポン弾数：+<CUSTOM3>\n装弾数：+<CUSTOM0>％",
+        [MELocalization.JPN] = "予備のサーマル クリップとヘビー ウェポン弾薬を装甲付きの収納部に入れ、敵の攻撃から守る\nヘビー ウェポンの予備弾薬：+<CUSTOM3>\n予備弾薬：+<CUSTOM0>％",
     };
     private static readonly LocalizedString HiddenText = new()
     {
@@ -91,6 +91,7 @@ internal static class HeavyWeaponStoreRegistration
     private static readonly LocalizedString CobraCardDescriptionText = new()
     {
         [MELocalization.INT] = "Fast, reliable missile launcher that destroys everything within a small radius.",
+        [MELocalization.JPN] = "狭い範囲のあらゆるものを破壊する、高速で信頼性の高いミサイル ランチャー",
     };
     private static readonly LocalizedString HiddenCobraTitleText = new()
     {

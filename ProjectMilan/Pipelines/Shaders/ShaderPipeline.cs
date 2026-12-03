@@ -21,7 +21,7 @@ namespace ProjectMilan.Pipelines.Shaders
             MilanLog.Information("Preparing shader context: indexing output exports, texture donors and shader sources", customPrefix: LOG_CATEGORY);
             var preparation = Stopwatch.StartNew();
             using var context = new OfflineShaderInstallContext(Program.Settings.OutputModPath, gameRoot,
-                Program.Settings.DecookedLE3Path, MilanShared.LE3ObjectDB);
+                Program.Settings.DecookedLE3Path, MilanShared.LE3ObjectDB) { DecookedLE1Folder = Program.Settings.DecookedLE1Path };
             MilanLog.Information($"Shader context ready in {preparation.Elapsed.TotalSeconds:F2}s; using the existing in-memory LE3 object database", customPrefix: LOG_CATEGORY);
 
             MilanLog.Information($"Planning the shader install over {context.OutputPackages.Count} packages", customPrefix: LOG_CATEGORY);

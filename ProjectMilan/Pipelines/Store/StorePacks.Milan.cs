@@ -165,7 +165,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Przemyt z czarnego rynku",
             [MELocalization.RUS] = "Груз \"Черный Рынок\"",
             [MELocalization.ITA] = "Consegna del mercato nero",
-            [MELocalization.JPN] = "闇市場の積荷",
+            [MELocalization.JPN] = "ブラック マーケットの積荷",
         }),
         DescriptionStrRefId = MilanPipelinesShared.AssignTLK(new()
         {
@@ -246,12 +246,17 @@ public static partial class StorePacks
 
     private static readonly LocalizedString ClassPromotionPackTitle = new()
     {
-        [MELocalization.INT] = "Promotion Reward",
+        [MELocalization.INT] = "Promotion Pack",
+        [MELocalization.JPN] = "昇進パック",
     };
 
+    /// <summary>
+    /// This is not used, but we populate it anyways
+    /// </summary>
     private static readonly LocalizedString ClassPromotionPackDescription = new()
     {
         [MELocalization.INT] = "Awarded for promoting a team to the front lines.",
+        [MELocalization.JPN] = "部隊を昇進させて前線へ送ると受け取れる。",
     };
 
     /// <summary>

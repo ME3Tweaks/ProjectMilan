@@ -19,27 +19,35 @@ public static partial class StoreCards
     // PROMO BANNERS - Only unlock via external means
     private static readonly LocalizedString JedoreTitle = new() {
         [MELocalization.INT] = "Jedore over loudspeaker",
+        [MELocalization.JPN] = "拡声器越しのジェドアの声",
     };
     private static readonly LocalizedString JedorePackDescription = new() {
         [MELocalization.INT] = "Contains the Jedore over Loudspeaker banner, unlocked by having used ModMaker (classic) mods.",
+        [MELocalization.JPN] = "ModMaker (クラシック) の MOD を使ったことがあるとアンロックされる「拡声器越しのジェドアの声」バナーが含まれる。",
     };
     private static readonly LocalizedString ME1RandomizerTitle = new() {
         [MELocalization.INT] = "Randomizer",
+        [MELocalization.JPN] = "ランダマイザー",
     };
     private static readonly LocalizedString ME1RandomizerPackDescription = new() {
         [MELocalization.INT] = "Contains the Randomizer banner, unlocked by having used ME1 Randomizer.",
+        [MELocalization.JPN] = "ME1 Randomizer を使ったことがあるとアンロックされる「ランダマイザー」バナーが含まれる。",
     };
     private static readonly LocalizedString LE2RandomizerTitle = new() {
         [MELocalization.INT] = "Randomizer",
+        [MELocalization.JPN] = "ランダマイザー",
     };
     private static readonly LocalizedString LE2RandomizerPackDescription = new() {
         [MELocalization.INT] = "Contains the LE2 Randomizer banner, unlocked by having used LE2 Randomizer.",
+        [MELocalization.JPN] = "LE2 Randomizer を使ったことがあるとアンロックされる「LE2 ランダマイザー」バナーが含まれる。",
     };
     private static readonly LocalizedString PinnacleTitle = new() {
         [MELocalization.INT] = "All Pain, No Gain",
+        [MELocalization.JPN] = "骨折り損のくたびれ儲け",
     };
     private static readonly LocalizedString PinnaclePackDescription = new() {
         [MELocalization.INT] = "Contains the All Pain, No Gain banner, unlocked by completing Pinnacle Station in an LE1 final save.",
+        [MELocalization.JPN] = "LE1 のクリア データでピナクル ステーションを終えているとアンロックされる「骨折り損のくたびれ儲け」バナーが含まれる。",
     };
 
     // Promo banners are marked as Rare border but not store rare

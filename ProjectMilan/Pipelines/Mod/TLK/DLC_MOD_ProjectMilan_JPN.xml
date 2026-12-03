@@ -1,21 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">アルヴナ</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">アルヴナ</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">この &lt;CUSTOM0&gt; を昇進させると、戦争の最前線へ送り出され、&lt;CUSTOM0&gt; のレベルは 1 に戻ります。その代わり、これまでの努力の報酬として昇進パックを受け取れます</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">購入処理を完了できませんでした。もう一度お試しください</String>
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">ja-jp</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
-    <String id="49875626">ズーム スナップ</String>
-    <String id="49875627">武器を構えたとき、照準を敵に素早く合わせます</String>
-    <String id="49875628">ズーム スナップ：有効</String>
-    <String id="49875629">ズーム スナップ：無効</String>
-    <String id="49875630">照準の吸着</String>
-    <String id="49875631">回転式の照準補助とも呼ばれ、照準をターゲットの重心にとどめるように動かして追跡を補助します</String>
+    <String id="49875626">エイム時の自動照準</String>
+    <String id="49875627">武器を構えた瞬間、照準が敵に素早く合います</String>
+    <String id="49875628">エイム時の自動照準：有効</String>
+    <String id="49875629">エイム時の自動照準：無効</String>
+    <String id="49875630">照準の吸い付き</String>
+    <String id="49875631">回転エイムアシストとも呼ばれ、照準をターゲットの体の中心に合わせ続けて、敵を追いやすくします</String>
     <String id="49875632">照準の減速</String>
-    <String id="49875633">フリクションとも呼ばれ、照準が敵に近づいたときにカメラの動きを遅くします</String>
+    <String id="49875633">フリクションとも呼ばれ、照準が敵に近づいたときに視点の動きを遅くします</String>
     <String id="49875634">0% (無効)</String>
     <String id="49875635">10%</String>
     <String id="49875636">20%</String>
@@ -50,8 +59,8 @@
     <!--AAT entries end-->
     <!-- New Settings TLKs begin -->
     <String id="49875680">コントローラー</String>
-    <String id="49875681">コントローラーの入力オプションを変更します</String>
-    <String id="49875683">マウスの入力オプションを変更します</String>
+    <String id="49875681">コントローラーの操作設定を変更します</String>
+    <String id="49875683">マウスの操作設定を変更します</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
     <String id="49875700">招待コード：{0}</String>
@@ -60,8 +69,8 @@
     <String id="49875703">この招待は無効になりました。ホストが退出したか、ロビーが閉じられた可能性があります</String>
     <String id="49875704">このロビーは満員です</String>
     <String id="49875705">このロビーは現在、プレイヤーを受け付けていません。ホストの交代中か、マッチの終了処理中の可能性があります。しばらくしてからもう一度お試しください</String>
-    <String id="49875706">ホストのゲームのバージョンが異なります。一緒にプレイするには、同じバージョンが必要です</String>
-    <String id="49875707">お使いのネットワークから多数の参加処理が進行中です。少し待ってから、もう一度お試しください</String>
+    <String id="49875706">ホストとゲームのバージョンが違います。一緒にプレイするには、同じバージョンにそろえる必要があります</String>
+    <String id="49875707">お使いのネットワークからの参加リクエストが多すぎます。少し待ってから、もう一度お試しください</String>
     <String id="49875708">マッチメイキング サーバーが混み合っています。後でもう一度お試しください</String>
     <String id="49875709">マッチメイキング サーバーに接続できませんでした。接続を確認して、もう一度お試しください</String>
     <String id="49875710">このロビーに参加できませんでした ({0})</String>
@@ -100,7 +109,7 @@
 	<!-- milliseconds -->
     <String id="49875764">ms</String>
 	<!-- Unused in V1 - Pause Menu kick system -->
-    <String id="49875765">X：キックに投票</String>
+    <String id="49875765">X：キック投票</String>
     <String id="49875766">X：投票を取り消す</String>
     <String id="49875767">プレイヤーを招待</String>
     <String id="49875768">上/下：スクロール</String>
@@ -111,24 +120,24 @@
     <!-- Was a placeholder -->
 	<!--<String id="49875772">Photo mode is not available yet.</String>-->
     <!-- Multiplayer Photo Mode player selector. -->
-    <String id="49875780">追従中のプレイヤー</String>
+    <String id="49875780">フォロー中のプレイヤー</String>
     <String id="49875781">プレイヤーがいません</String>
     <String id="49875782">戦闘不能</String>
-    <String id="49875783">追従</String>
+    <String id="49875783">フォロー</String>
     <String id="49875784">プレイヤー マーカー</String>
     <String id="49875785">フリー カメラの速度</String>
-    <String id="49875786">フリー旋回のスムージング</String>
-    <String id="49875787">カメラの衝突判定</String>
+    <String id="49875786">フリー カメラの回転スムージング</String>
+    <String id="49875787">カメラの当たり判定</String>
     <String id="49875791">フォトモードのオーバーレイ</String>
     <String id="49875792">ヒントのポップアップ</String>
     <String id="49875793">グレネード インジケーター</String>
     <String id="49875794">移動のスムージング</String>
-    <String id="49875795">プレイヤーの輪郭表示</String>
+    <String id="49875795">プレイヤーのアウトライン</String>
 	<!-- Banner selection page title -->
     <String id="49875800">バナーを選択</String>
     <String id="49875801">ロビー カードのバナーを選択</String>
     <String id="49875805">装備中</String>
-    <String id="49875806">画像をロードしています...</String>
+    <String id="49875806">画像を読み込んでいます...</String>
     <String id="49875807">画像を表示できません</String>
     <String id="49875808">このバナーは装備できません</String>
 	<!-- String shown in multiplayer menu instead of leaderboards -->
@@ -138,24 +147,26 @@
     <String id="49875813">アクセシビリティのオプションを変更します</String>
     <String id="49875814">画面効果</String>
     <String id="49875815">アビリティの画面効果の強さを調整します</String>
-    <String id="49875816">ゲス ビジョン</String>
-    <String id="49875817">ゲス スキャナー ギアの効果を含め、ゲス ビジョンの明るさと色のにじみを調整します</String>
+    <String id="49875816">ハンター モード/ゲス スキャナー</String>
+    <String id="49875817">ゲス スキャナー ギアの効果を含め、ハンター モードの明るさと色のにじみを調整します</String>
     <String id="49875818">ブラッドラスト</String>
-    <String id="49875819">ブラッドラスト中の画面オーバーレイの強さを調整します</String>
-    <String id="49875820">リペア マトリクス中の画面オーバーレイの強さを調整します</String>
+    <String id="49875819">ブラッドラスト発動中の画面効果の強さを調整します</String>
+    <String id="49875820">リペア マトリクス発動中の画面効果の強さを調整します</String>
     <String id="49875821">クローガン レイジ</String>
-    <String id="49875822">クローガン レイジ中の画面オーバーレイの強さを調整します</String>
+    <String id="49875822">クローガン レイジ発動中の画面効果の強さを調整します</String>
     <String id="49875823">弱</String>
     <String id="49875824">この画面効果を本来の強さで表示します</String>
     <String id="49875825">この画面効果を弱めて表示します</String>
     <String id="49875826">画面効果を非表示にします。アビリティとそのボーナスは有効なままです</String>
+    <String id="49875831">このアビリティ発動中の画面効果の強さを調整します</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
-    <String id="49875827">1 回のミッションに、ポロニウム弾を適用。命中を重ねるとダメージが蓄積し、持続時間も更新される
+    <String id="49875827">1 回のミッションに、ポロニウム弾を使用可能。命中を重ねるとダメージが蓄積し、持続時間も更新される
 命中ごとのダメージ：武器ダメージの &lt;CUSTOM0&gt;％
 持続時間：&lt;CUSTOM3&gt; 秒</String>
 	<String id="49875828">Legendary Edition の該当する実績を獲得すると入手できる。</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} がチームを裏切ろうとした</String>
+	<String id="49875830">マッチに参加</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -199,14 +210,78 @@
     <String id="49875938">90°</String>
     <String id="49875939">95°</String>
     <String id="49875940">100°</String>
-    <String id="49875941">視野角オフセット</String>
-    <String id="49875942">ズーム時の視野角オフセット</String>
-    <String id="49875943">視野角オフセット</String> <!-- Reserved for description -->
-    <String id="49875944">ズーム時の視野角オフセット</String> <!-- Reserved for description -->
+    <String id="49875941">視野角の調整</String>
+    <String id="49875942">ズーム時の視野角の調整</String>
+    <String id="49875943">視野角の調整</String> <!-- Reserved for description -->
+    <String id="49875944">ズーム時の視野角の調整</String> <!-- Reserved for description -->
     <!-- FOV END -->
     
 	<!-- TLK changes -->
 	<String id="49875981">テキスト チャット</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">一番近い味方</String>
+	<!-- Meters suffix -->
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">個別購入</String>
+	<!-- Join Match strings -->
+	<String id="49875986">ホストから受け取った招待コードを入力：</String>
+	<String id="49875987">招待コードで参加</String>
+	<String id="49875988">参加する</String>
+	<String id="49875989">招待コードが正しくありません</String>
+	<String id="49875990">招待コードでの参加は利用できません。Legendary Edition Multiplayer が正しくインストールされているか確認してください</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">連合軍司令官</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">ダッシュ/回避</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">検索設定</String>
+	<String id="49875994">拡張ロビーでは、5 人以上でマッチに参加できます。ただし、動作の重さや安定性、難易度はロビーによって異なります。拡張ロビーは試験中の機能で、まだ完成していません。
+	
+現在の設定では、クラシック ロビーだけを検索します。
+
+検索するロビーを選択してください：</String>
+	<String id="49875995">拡張ロビーでは、5 人以上でマッチに参加できます。ただし、動作の重さや安定性、難易度はロビーによって異なります。拡張ロビーは試験中の機能で、まだ完成していません。
+	
+現在の設定では、クラシック ロビーと拡張ロビーの両方を検索します。
+	
+検索するロビーを選択してください：</String>
+	<String id="49875996">拡張ロビー</String>
+	<String id="49875997">クラシック ロビー</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">戦闘中のプレイヤー数：&lt;CUSTOM0&gt;</String>
+	<String id="49876000">ミッション数：&lt;CUSTOM0&gt;</String>
+	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">一番近い味方までの距離</String>
+	<String id="49876002">戦闘不能になっている間、まだ倒れていない一番近い味方までの距離を表示します</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">敵が援軍を送り込んできた</String>
+	<String id="49876004">敵が強化された</String>
+	<String id="49876005">敵が弱体化した</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">クレジット倍率</String>
+	<String id="49876007">マッチで得られるクレジットを、選んだ倍率で増やします。増えるのは自分の報酬だけです。警告：ゲームの進行ペースが大きく変わる可能性があります</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">新着情報</String>
+	<String id="49876019">パッチノートの全文を読む</String>
+	<String id="49876020">お知らせを見る</String>
+	<String id="49876021">パッチノートを見る</String>
+	<String id="49876022">お知らせ</String>
+	<String id="49876023">閉じる</String>
+	<!-- MilanHost version check {0} = required version, {1} = installed version -->
+	<String id="49876024">Milan Host ASI が見つからないか、古くなっています。このバージョンの Legendary Edition Multiplayer には、Milan Host のバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します</String>
+	<String id="49876025">Milan Host ASI のバージョン {1} がインストールされていますが、このバージョンの Legendary Edition Multiplayer にはバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します</String>
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">すべてのヘッドショット ダメージが{Evolve_HeadshotBonus%p}％上昇
 ターゲットのシールド ゲートの効果が{Evolve_ShieldGateReduction%p}％低下</String>
@@ -216,7 +291,7 @@
 
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">実戦で鍛え上げられたコブラ ミサイル ランチャーは、威力の高い単発ロケットを発射し、狭い範囲の敵を一掃する。初期型は発射前に短いチャージが必要だったが、戦時中の現場での改良で発射の遅れがなくなり、危機的な場面で数え切れないほどの命を救ってきた</String>
-	<String id="661167">装甲状態のターゲットに有効な高速のミサイル ランチャー</String>
+	<String id="661167">硬い装甲を持つのターゲットに有効な高速のミサイル ランチャー</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:
@@ -242,7 +317,6 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
 
 	<!-- Language-only entries begin -->
 	<!-- 11/29/2026 - Ported ME3 strings missing from the Japanese source TLKs. Translated by Akazonae36 -->

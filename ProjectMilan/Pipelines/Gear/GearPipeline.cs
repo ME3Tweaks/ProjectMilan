@@ -35,9 +35,11 @@ namespace ProjectMilan.Pipelines.Gear
 
         private static readonly LocalizedString RegenName = new() {
             [MELocalization.INT] = "Regeneration Module <CUSTOM0>",
+            [MELocalization.JPN] = "リジェネレーション モジュール <CUSTOM0>",
         };
         private static readonly LocalizedString RegenDescription = new() {
             [MELocalization.INT] = "Augment your armor with a timed medigel doser that automatically regenerates your health over time.\nRegeneration Delay: <CUSTOM0> seconds",
+            [MELocalization.JPN] = "一定の間隔でメディ ジェルを投与する装置をアーマーに組み込み、時間とともに HP を回復させる\n回復が始まるまでの時間：<CUSTOM0> 秒",
         };
 
         /// <summary>

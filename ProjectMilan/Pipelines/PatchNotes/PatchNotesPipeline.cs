@@ -28,6 +28,7 @@ internal static class PatchNotesPipeline
     private static readonly LocalizedString NotesTitle = new()
     {
         [MELocalization.INT] = "LMP 1.1 Patch Notes",
+        [MELocalization.JPN] = "LMP 1.1 パッチノート",
     };
 
     // "# " starts a heading, "- " a bullet, and a blank line separates sections
@@ -60,6 +61,7 @@ internal static class PatchNotesPipeline
             - Various small fixes
             - Stability improvements
             """,
+        [MELocalization.JPN] = "Legendary Edition Multiplayer 1.1 アップデートの主な内容です。すべての変更点は、パッチノートの全文をご覧ください。\n\n# 新機能\n- キー バインディングの設定で、「使う/身を隠す/ダッシュ」を兼ねるキーを別々のキーに分けられるように\n- 欲しい物を選んで買える「個別購入」ストアを追加\n- アクセシビリティのオプションに「クレジット倍率」を追加。稼ぎの手間を減らしたい人向けに、クレジットを早く貯められるように\n- 新しいギア「リジェネレーション モジュール」を追加\n- 新しいヘビー ウェポン「ファイアストーム」と「グレネード ランチャー」を追加\n- 新しいチャレンジ「連合スキル」と「機械生命体スキル」を追加\n- コミュニティから寄せられた新しいバナーを追加\n- アドレナリン ラッシュ、マークスマン、興奮剤パック、デバステーター モード、バイオティック フォーカスの画面効果の強さを調整できるように\n\n# 変更点\n- 「奪取」の目標で、目標物を持ったまま走れる機能を標準で搭載\n- クイック マッチに、拡張ロビーも検索する設定を追加\n- 拡張ロビーでは、マッチのプレイヤーが多いほど難易度が上がるように\n\n# 修正\n- ファイアベース：ジャイアント (ハザード) の動作を軽く\n- ヴォルスのシールド ブーストで、他のプレイヤーが行動できなくなる問題を修正\n- チャレンジの進行状況の不具合を修正\n- ホスト以外のプレイヤーの画面でも、ファントムのダメージ軽減がホストと同じになるように\n- 複数のマップの見た目を改善\n- 細かな修正\n- 安定性を向上",
     };
     #endregion
 

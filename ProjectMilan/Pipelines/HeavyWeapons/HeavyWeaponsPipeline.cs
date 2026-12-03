@@ -64,7 +64,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             [MELocalization.POL] = "Brak ciężkiej broni. Zapewnia +%movementbonus%% prędkości ruchu oraz +%ammobonus%% pojemności zapasu amunicji.",
             [MELocalization.RUS] = "Без тяжёлого оружия. Дает +%movementbonus%% к скорости передвижения и +%ammobonus%% к боезапасу.",
             [MELocalization.ITA] = "Nessuna arma pesante equipaggiata. Conferisce +%movementbonus%% alla velocità di movimento e +%ammobonus%% alla capacità delle munizioni di riserva.",
-            [MELocalization.JPN] = "ヘビー ウェポンを装備しない。移動速度 +%movementbonus%％、予備弾薬の容量 +%ammobonus%％のボーナスを得る",
+            [MELocalization.JPN] = "ヘビー ウェポンを持たない代わりに、移動速度 +%movementbonus%％、予備弾薬の容量 +%ammobonus%％のボーナスを得る",
         };
         private static readonly LocalizedString CategoryName = new()
         {
@@ -130,6 +130,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 ShortDescription = 344479,
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Charge weapon that projects a singularity that pulls enemies and rips them apart.",
+                    [MELocalization.JPN] = "シンギュラリティを発射し、敵を引き寄せて引き裂くチャージ式の兵器",
                 },
                 Image = $"{IconPackage}.Blackstorm_512x256",
                 NotificationImage = $"{IconPackage}.Blackstorm_256x128",
@@ -171,6 +172,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 },
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Quick charge Reaper weapon that devastates a wide area.",
+                    [MELocalization.JPN] = "短いチャージで広い範囲を壊滅させるリーパーの兵器",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
                 // TODO: We need an actual short text or move hidden to the top.
@@ -210,6 +212,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 },
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Long charge weapon that annihilates everything within a huge blast radius.",
+                    [MELocalization.JPN] = "長いチャージのあと、巨大な爆発で範囲内のすべてを消し去る兵器",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
             },
@@ -221,6 +224,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 UnlockName = "MilanHeavy_GrenadeLauncher",
                 HiddenUnlockTitle = new LocalizedString {
                     [MELocalization.INT] = "M-100 Grenade Launcher (Hidden)",
+                    [MELocalization.JPN] = "M-100 グレネード ランチャー (非表示)",
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncher,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncherHidden,
@@ -230,10 +234,12 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 Name = 212281,
                 Description = new LocalizedString {
                     [MELocalization.INT] = "Rapid-fire grenade launcher favored by Blood Pack mercenaries. Its impact grenades carry the user's equipped ammunition into every enemy caught in the blast and make quick work of lightly protected targets. Sustained fire leaves enemies increasingly vulnerable to all damage.\n\nEach heavy weapon weapon ammo provides 5 grenades.",
+                    [MELocalization.JPN] = "ブロッド パックの傭兵が好んで使う連射式のグレネード ランチャー。着弾で炸裂するグレネードは、爆発に巻き込んだすべての敵に装備中の弾薬の効果を与え、防御の薄い相手をすぐに片付ける。撃ち続けるほど、敵はあらゆるダメージを受けやすくなる\n\nヘビー ウェポン弾薬 1 個で、グレネード 5 発分になる",
                 },
                 // ShortDescription is not used
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Rapid-fire grenade launcher that uses your equipped ammunition to concuss enemies.",
+                    [MELocalization.JPN] = "装備中の弾薬の効果を乗せて撃ち、敵をひるませる連射式のグレネード ランチャー",
                 },
                 Image = "GUI_Codex_Weapons_Images.Weapons.hvy_grenade_512x256",
                 NotificationImage = "GUI_Icons.Weapons.hvy_grenade_256x128",
@@ -248,9 +254,11 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 UnlockName = "MilanHeavy_Firestorm",
                 HiddenUnlockTitle = new LocalizedString {
                     [MELocalization.INT] = "M-451 Firestorm (Hidden)",
+                    [MELocalization.JPN] = "M-451 ファイアストーム (非表示)",
                 },
                 Description = new LocalizedString {
                     [MELocalization.INT] = "Originally developed to counter the regenerative abilities of vorcha and krogan, the Firestorm doesn't rely on a single hit. Its stream of burning fuel clings to targets long after they escape it, and every patch of ground it touches becomes a lethal burning hazard.\n\nEach heavy weapon ammo provides 100 firestorm ammunition.",
+                    [MELocalization.JPN] = "もともとヴォーチャやクローガンの再生能力に対抗するために作られたファイアストームは、一撃の威力に頼らない兵器だ。燃えさかる燃料は浴びた敵が逃れたあとも長くまとわりつき、燃料が触れた地面はどこも命取りの火の海になる\n\nヘビー ウェポン弾薬 1 個で、ファイアストームの弾薬 100 発分になる",
                 },
                 // ShortDescription is not used
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Firestorm,
@@ -261,6 +269,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 InheritFrom = "SFXGameContent.SFXWeapon_Heavy_Flamethrower_Player",
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Short-range flamethrower that locks down areas and sets enemies ablaze.",
+                    [MELocalization.JPN] = "炎で一帯を封じ、敵を燃え上がらせる近距離用の火炎放射器",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
             },
