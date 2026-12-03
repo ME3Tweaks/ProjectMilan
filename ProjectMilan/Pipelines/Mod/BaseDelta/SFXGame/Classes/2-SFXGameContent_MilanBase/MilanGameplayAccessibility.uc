@@ -2,7 +2,7 @@
 // Gameplay accessibility settings static class
 Class MilanGameplayAccessibility extends Object;
 
-const SETTING_ID = 20;
+const GAMEPLAY_ACCESSIBILITY_SETTING_ID = 20;
 // Append only, NEVER reuse or reorder!
 // Bits 0-3: credit multiplier 0 default (1x), 1-10 is 1x-10x
 const CREDIT_MULTIPLIER_OFFSET = 0;
@@ -13,7 +13,7 @@ public static function int GetCreditMultiplier()
 {
     local int Stored;
 
-    Stored = Class'MilanProfileBits'.static.Get(SETTING_ID, CREDIT_MULTIPLIER_OFFSET, CREDIT_MULTIPLIER_BITS);
+    Stored = Class'MilanProfileBits'.static.Get(GAMEPLAY_ACCESSIBILITY_SETTING_ID, CREDIT_MULTIPLIER_OFFSET, CREDIT_MULTIPLIER_BITS);
     if (Stored <= 0)
     {
         return 1;

@@ -4,9 +4,9 @@ Class MilanGUIVisibility extends Object
     config(Game);
 
 // Slots 0-15
-const SETTING_ID = 9;
+const GUI_VISIBILITY_SETTING_ID = 9;
 // Slots 16-31
-const SETTING_ID_2 = 10;
+const GUI_VISIBILITY_SETTING_ID_2 = 10;
 
 // Value is the element's slot in the setting packed int. NEVER reuse or reorder!
 enum EMilanGUIElement
@@ -65,13 +65,13 @@ public static function RefreshCache()
         if (Slot == 0)
         {
             Packed = 0;
-            Profile.GetProfileSettingValueInt(SETTING_ID, Packed);
+            Profile.GetProfileSettingValueInt(GUI_VISIBILITY_SETTING_ID, Packed);
         }
         else if (Slot == 16)
         {
             // Roll to new packed number
             Packed = 0;
-            Profile.GetProfileSettingValueInt(SETTING_ID_2, Packed);
+            Profile.GetProfileSettingValueInt(GUI_VISIBILITY_SETTING_ID_2, Packed);
         }
         // 0 default, 1 shown, 2 hidden, 3 reserved
         Stored = (Packed >>> ((Slot % 16) * 2)) & 3;
