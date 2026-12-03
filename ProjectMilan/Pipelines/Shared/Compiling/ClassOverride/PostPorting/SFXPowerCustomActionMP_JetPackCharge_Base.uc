@@ -241,6 +241,22 @@ protected function bool InternalCanDoCustomAction(BioPawn SyncPawn, bool bForced
         return Super.InternalCanDoCustomAction(SyncPawn, bForced);
     }
 }
+// MILAN CHANGE - 12/03/2026 - Mgamerz - Suppress evade and melee until impact to prevent user cancelation interfering with timers
+public function bool CanOverrideMoveWith(int OldCustomAction, int NewCustomAction)
+{
+    local Class<BioCustomAction> NewClass;
+    
+    if (m_oPawn != None && m_oPawn.IsTimerActive('Impact', Self))
+    {
+        NewClass = GetCustomActionClass(NewCustomAction);
+        if (ClassIsChildOf(NewClass, Class'SFXCustomAction_PlayerEvadeBase') || ClassIsChildOf(NewClass, Class'SFXCustomAction_PlayerMeleeBase') || ClassIsChildOf(NewClass, Class'SFXCustomAction_PlayerHeavyMeleeBase'))
+        {
+            return FALSE;
+        }
+    }
+    return Super.CanOverrideMoveWith(OldCustomAction, NewCustomAction);
+}
+// END MILAN CHANGE
 public function InterruptThisCustomAction()
 {
     m_oPawn.ClearTimer('StartTeleport', Self);
