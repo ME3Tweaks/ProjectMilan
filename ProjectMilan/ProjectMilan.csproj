@@ -46,7 +46,6 @@
 
   <ItemGroup>
     <Folder Include="Logs\" />
-    <Folder Include="Pipelines\Levels\NewFolder\" />
     <Folder Include="Pipelines\Mod\BaseDelta\SFXOnlineFoundation\Functions\" />
     <Folder Include="Pipelines\Mod\BaseConfig\" />
     <Folder Include="Pipelines\Mod\Splash\" />
@@ -61,6 +60,10 @@
     <Folder Include="Pipelines\Shared\GlobalDonors\Meshes\" />
     <Folder Include="Pipelines\Shared\GlobalDonors\Audio\" />
     <Folder Include="Pipelines\Startups\MPCommon\MergeMod\Staging\" />
+    <Folder Include="Pipelines\Startups\NonStartup\ImagePackages\BioWare\ChallengeBanners\" />
+    <Folder Include="Pipelines\Startups\NonStartup\ImagePackages\MilanBannersPack1\" />
+    <Folder Include="Pipelines\Startups\NonStartup\ImagePackages\MilanBannersPromo\PromoBanners\" />
+    <Folder Include="Pipelines\Startups\NonStartup\ImagePackages\MilanStore\Cards\" />
     <Folder Include="Pipelines\Weapons\LooseClasses\" />
   </ItemGroup>
 
