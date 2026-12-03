@@ -2561,6 +2561,8 @@
 				<Value type="3">(ClassName="conmp5dlctest",ID=663)</Value>
 				<Value type="3">(ClassName="collectible20",ID=670)</Value>
 				<!-- Milan IDs (start at 700)-->
+				<!-- Patch notes version seen -->
+				<Value type="3">(ClassName="LastPatchNotesSeen",ID=822)</Value>
 				<!-- Chakram Launcher-->
 				<!-- Weapon Stabilizer Gear -->
 			</Property>

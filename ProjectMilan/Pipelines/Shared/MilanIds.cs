@@ -132,6 +132,9 @@ public enum MilanPlayerVariable
 
     // Class promotion reward points balance
     Card_PromotionPoint = 821,
+
+    // Last patch notes version shown
+    LastPatchNotesSeen = 822,
 }
 
 /// <summary>
