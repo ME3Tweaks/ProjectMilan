@@ -405,10 +405,13 @@ public reliable client function GrantXP(float fXP)
     
     Engine = SFXEngine(Class'Engine'.static.GetEngine());
     CharacterRecord = Engine.MPSaveManager.GetCurrentSelectedCharacterRecord();
-    if (CharacterRecord.CharacterName != CharacterData.CharacterName)
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    // Unify host/client name sanitization
+    if (SanitizeCharacterName(CharacterRecord.CharacterName) != SanitizeCharacterName(CharacterData.CharacterName))
     {
         return;
     }
+    // END MILAN CHANGE
     Engine.MPSaveManager.MPMatchResultsData.SetTotalSquadXP(int(fXP));
     if (Class'SFXGAWAssetsHandler'.static.GetGAWHandler().GetOverallReadiness() == 100)
     {
@@ -1612,10 +1615,13 @@ public reliable client function GrantCredits(int nCredits)
     local SFXEngine Engine;
     
     Engine = SFXEngine(Class'Engine'.static.GetEngine());
-    if (Engine.MPSaveManager.GetCurrentSelectedCharacterRecord().CharacterName != CharacterData.CharacterName)
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    // Unify host/client name sanitization
+    if (SanitizeCharacterName(Engine.MPSaveManager.GetCurrentSelectedCharacterRecord().CharacterName) != SanitizeCharacterName(CharacterData.CharacterName))
     {
         return;
     }
+    // END MILAN CHANGE
     // MILAN CHANGE - 11/30/2026 - Mgamerz
     nCredits = Min(nCredits, 2147483647 - Engine.MPSaveManager.GetCredits());
     // END MILAN CHANGE

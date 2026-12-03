@@ -245,6 +245,13 @@ public final function ConfirmButtonPressed()
     // MILAN CHANGE - Mgamerz - 11/21/2026
     // Sanitize user names
     CleanName = Class'SFXPRIMP'.static.SanitizeCharacterName(SelectedCharacterName);
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    // Allow blank names to be saved to fix regression against 1.0.36
+    if (CleanName == "")
+    {
+        CleanName = " ";
+    }
+    // END MILAN CHANGE
     if (CleanName != SelectedCharacterName)
     {
         SelectedCharacterName = CleanName;
@@ -308,19 +315,16 @@ public final function KeyboardNameEntryComplete(bool bOK, const string sName)
     
     if (bOK)
     {
-        // MILAN CHANGE - Mgamerz - 11/21/2026
-        // Sanitize username - if empty, force keyboard back open
+        // MILAN CHANGE - 12/03/2026 - Mgamerz
+        // Allow blank names to be saved to fix regression against 1.0.36
         CharacterName = Class'SFXPRIMP'.static.SanitizeCharacterName(Repl(sName, ";", "", FALSE));
         if (CharacterName == "")
         {
-            Keyboard.DisplayKeyboard(srNameTitle, $0, 0, nMaxNameLength, SelectedCharacterName);
+            CharacterName = " ";
         }
-        else
-        {
-            SetCharacterName(CharacterName);
-            AS_RefreshCharacterName(CharacterName);
-            Keyboard = None;
-        }
+        SetCharacterName(CharacterName);
+        AS_RefreshCharacterName(CharacterName);
+        Keyboard = None;
         // END MILAN CHANGE
     }
 }
