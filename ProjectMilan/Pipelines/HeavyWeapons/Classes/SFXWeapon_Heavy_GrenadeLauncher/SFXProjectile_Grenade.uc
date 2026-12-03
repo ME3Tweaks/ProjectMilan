@@ -26,6 +26,10 @@ var config float RagdollForce;
 var config int MaxRagdollTargets;
 var transient int RagdollCount;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/01/2026 - Mgamerz
+// Falcon-style proximity fuse
+var config float ProximityRadius;
+// END MILAN CHANGE
 
 public simulated function Recycle()
 {
@@ -47,7 +51,39 @@ public simulated function Tick(float DeltaTime)
             ProjEffectsHead.SetRotation(NewRotator);
         }
     }
+    // MILAN CHANGE - 12/01/2026 - Mgamerz
+    if (bArmed && Role == ENetRole.ROLE_Authority && ProximityRadius > 0.0)
+    {
+        TickProximity();
+    }
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 12/01/2026 - Mgamerz
+// Explode next to a visible living enemy
+private final function TickProximity()
+{
+    local BioPawn BP;
+
+    if (bShuttingDown || bClientPredictionActive)
+    {
+        return;
+    }
+    foreach VisibleCollidingActors(Class'BioPawn', BP, ProximityRadius)
+    {
+        if (!BP.IsDead() && BP.IsHostile(Instigator))
+        {
+            ImpactedActor = BP;
+            Explode(location, Normal(BP.location - location));
+            ImpactedActor = None;
+            if (IsShuttingDown() == FALSE)
+            {
+                ShutDown();
+            }
+            return;
+        }
+    }
+}
+// END MILAN CHANGE
 public event singular simulated function Touch(Actor Other, PrimitiveComponent OtherComp, Object.Vector HitLocation, Object.Vector HitNormal)
 {
     DelayedExplosion();
@@ -431,6 +467,7 @@ defaultproperties
     VulnerabilityDuration = 4.0
     RagdollForce = 300.0
     MaxRagdollTargets = 2
+    ProximityRadius = 100.0
     AmmoBulletsPerSecond = 1.0
     DetonatedCombos = ('SFXGameEffect_PowerCombo_Electric', 'SFXGameEffect_PowerCombo_Fire', 'SFXGameEffect_PowerCombo_Cryo')
     ComboDetonationRank = 4.0
@@ -439,20 +476,23 @@ defaultproperties
     ExplosionSound = WwiseEvent'Wwise_Generic_Explosions.Play_gen_exp_wep_grenadelauncher_explode'
     CE_ExplosionTemplate = RvrClientEffect'BioVFX_C_Grenades.Generic.VCFX.GrenadeLauncher_Imp_VCFX'
     fFuseLength = 1.5
-    TossZ = 100.0
+    // MILAN CHANGE - 12/01/2026 - Mgamerz
+    TossZ = 0.0
+    // END MILAN CHANGE
     ExplosionParticleLifetime = 4.0
     bDuckAudio = TRUE
     ProjEffectsTrailTemplate = ParticleSystem'biovfx_c_grenade_flashbang.Particles.FlashBangGrenade_Projectile_Trail'
     ProjEffectsHeadTemplate = ParticleSystem'biovfx_c_grenade_flashbang.Particles.FlashBangGrenade_Projectile_Head'
     BounceSound = WwiseEvent'Wwise_Weapons_S_GrenLauncher.Play_wep_s_grenadelauncher_bounce'
     CoefficientOfRestitution = 0.75
-    bArcing = TRUE
+    // MILAN CHANGE - 12/01/2026 - Mgamerz
+    bArcing = FALSE
+    // END MILAN CHANGE
     bBouncing = TRUE
     CylinderComponent = CollisionCylinder
-    // MILAN CHANGE - 11/27/2026 - Mgamerz
-    // Make 2x as fast as it is in the original for long range attacks
-    Speed = 6000.0
-    MaxSpeed = 6000.0
+    // MILAN CHANGE - 12/01/2026 - Mgamerz
+    Speed = 15000.0
+    MaxSpeed = 15000.0
     // END MILAN CHANGE
     MomentumTransfer = 0.0
     Components = (CollisionCylinder)

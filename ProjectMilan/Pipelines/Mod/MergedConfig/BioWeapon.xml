@@ -2145,6 +2145,7 @@
 		<Section name="sfxgamecontent.sfxprojectile_grenade">
 			<!-- Walls and floors closer than this to the shooter still bounce -->
 			<Property name="impactarmdistance" type="0">300.0</Property>
+			<Property name="proximityradius" type="0">100.0</Property>
 			<Property name="explosionradius" type="0">500.0</Property>
 			<Property name="vulnerabilityperhit" type="0">0.7</Property>
 			<Property name="vulnerabilitymax" type="0">3.0</Property>
