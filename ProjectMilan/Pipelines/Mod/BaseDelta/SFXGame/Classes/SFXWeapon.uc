@@ -3495,7 +3495,9 @@ public simulated function SetWeaponRecoil(float PitchRecoil)
 }
 public simulated function bool ShouldAutoReload()
 {
-    return CanReload() && GetMagazineSize() > 0 && AmmoUsedCount >= GetMagazineSize();
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Reload when fewer rounds remain than one shot uses
+    return CanReload() && GetMagazineSize() > 0 && float(AmmoUsedCount) + FMax(AmmoPerShot, 1.0) > float(GetMagazineSize());
 }
 public simulated function bool ShouldSpawnTracerFX()
 {
