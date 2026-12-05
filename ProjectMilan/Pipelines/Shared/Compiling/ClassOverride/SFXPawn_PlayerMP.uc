@@ -98,17 +98,29 @@ public simulated function Destroyed()
     // END MILAN CHANGE
     if (Role == ENetRole.ROLE_Authority)
     {
-        Power_Drone = SFXPowerCustomAction_CombatDrone(PowerCustomActions[31]);
+        // MILAN CHANGE - 12/04/2026 - Mgamerz
+        // Log spam cleanup
+        if (PowerCustomActions.Length > 31)
+        {
+            Power_Drone = SFXPowerCustomAction_CombatDrone(PowerCustomActions[31]);
+        }
         if (Power_Drone != None)
         {
             Power_Drone.DespawnDrone(Power_Drone.Drone);
         }
-        Power_Turret = SFXPowerCustomAction_SentryTurret(PowerCustomActions[32]);
+        if (PowerCustomActions.Length > 32)
+        {
+            Power_Turret = SFXPowerCustomAction_SentryTurret(PowerCustomActions[32]);
+        }
         if (Power_Turret != None)
         {
             Power_Turret.DespawnTurret(Power_Turret.Turret);
         }
-        Power_Decoy = SFXPowerCustomAction_Decoy(PowerCustomActions[52]);
+        if (PowerCustomActions.Length > 52)
+        {
+            Power_Decoy = SFXPowerCustomAction_Decoy(PowerCustomActions[52]);
+        }
+        // END MILAN CHANGE
         if (Power_Decoy != None)
         {
             Power_Decoy.DespawnDecoy(Power_Decoy.DecoyPawn);
