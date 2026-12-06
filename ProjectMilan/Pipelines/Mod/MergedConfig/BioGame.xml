@@ -4295,6 +4295,8 @@
 			<Property name="armorweakness" type="0">(BaseValue=0.25f,Formula=BonusIsHardValue)</Property>
 			<Property name="detonationparameters" type="0">(BlockedByObjects=false,ImpactPlaceables=true,ConeAngle=150,HitDirectionOffset=(Pitch=5000))</Property>
 			<Property name="display_fireimpactdamage" type="0">0.75f</Property>
+			<!-- MILAN CHANGE - 12/05/2026 - Mgamerz - Cryo Shield must set this or it leaks crust effects as they never expire  -->
+			<Property name="effectduration" type="0">(BaseValue=5.f)</Property>
 			<Property name="evolve_armorreduction" type="0">0.5f</Property>
 			<Property name="evolve_cryoduration" type="0">5.f</Property>
 			<Property name="evolve_customspreebonus" type="0">0.f</Property>
