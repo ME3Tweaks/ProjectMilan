@@ -32,6 +32,11 @@
 			<!-- Milan uses id 34-->
 			<Property name="dlc_mod_projectmilan" type="0">34</Property>
 		</Section>
+		<Section name="engine.player">
+			<!-- MILAN CHANGE 10000->30000 bytes/s as we replicate more -->
+			<Property name="configuredinternetspeed" type="0">30000</Property>
+			<Property name="configuredlanspeed" type="0">30000</Property>
+		</Section>
 		<Section name="engine.startuppackages">
 			<Property name="dlcstartuppackage">
 				<Value type="3">GuidCache_DLC_MOD_ProjectMilan</Value>
@@ -40,6 +45,9 @@
 		<Section name="ipdrv.tcpnetdriver">
 			<!-- MILAN CHANGE 50->10s for dropping connections -->
 			<Property name="connectiontimeout" type="0">10.0</Property>
+			<!-- MILAN CHANGE 15000/10000->30000 bytes/s per client -->
+			<Property name="maxclientrate" type="0">30000</Property>
+			<Property name="maxinternetclientrate" type="0">30000</Property>
 		</Section>
 		<Section name="sfxgame.biotiermanager">
 			<Property name="tierdetails">
