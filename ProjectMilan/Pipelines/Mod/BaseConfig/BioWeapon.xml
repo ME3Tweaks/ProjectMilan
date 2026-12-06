@@ -242,6 +242,10 @@
 				<Value type="2">( AimNode=AimNode_Head, OuterSnapAngle=3, InnerSnapAngle=0.5, SnapOffsetMag=15 )</Value>
 				<Value type="2">( AimNode=AimNode_Chest, OuterSnapAngle=10, InnerSnapAngle=1, SnapOffsetMag=50 )</Value>
 			</Property>
+			<!-- MILAN CHANGE -->
+			<!-- 2026/12/06 - Stumpy - The delay for resuming storm after it gets interrupted from a weapon firing. 0.2s delay seems to work pretty well. -->
+			<Property name="fStormResumeAfterFireDelay" type="2">0.2f</Property>
+			<!-- MILAN END -->
 		</Section>
 		<Section name="sfxgame.sfxweapon_assaultrifle_base">
 			<Property name="allowableweaponmods">
