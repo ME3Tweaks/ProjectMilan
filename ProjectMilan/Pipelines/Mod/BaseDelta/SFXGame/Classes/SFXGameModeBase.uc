@@ -131,6 +131,13 @@ public final function SetTimer(float InRate, optional bool inbLoop, optional Nam
 {
     Outer.SetTimer(InRate, inbLoop, inTimerFunc, inObj != None ? inObj : Self);
 }
+// MILAN CHANGE
+// 2026/12/06 - Stumpy - Add IsTimerActive so timers can be checked normally 
+public final function bool IsTimerActive(optional Name inTimerFunc = 'Timer', optional Object inObj)
+{
+    return Outer.IsTimerActive(inTimerFunc, inObj != None ? inObj : Self);
+}
+// MILAN END
 public event function ShowPauseMenu()
 {
     ShowMenu();

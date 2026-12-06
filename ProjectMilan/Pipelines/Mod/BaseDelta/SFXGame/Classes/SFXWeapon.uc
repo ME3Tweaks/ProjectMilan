@@ -374,6 +374,10 @@ var(SFXWeapon) config bool bFrictionDistanceScalingEnabled;
 var(SFXWeapon) config bool bAdhesionEnabled;
 var(SFXWeapon) config bool bAdhesionDuringCam;
 var(SFXWeapon) config bool bZoomSnapEnabled;
+// MILAN CHANGE - Stumpy - 2026/12/06
+// Allow configuring the delay for storm resuming after it gets interrupted from a weapon firing
+var config float fStormResumeAfterFireDelay;
+// MILAN END
 var bool bScaleAnimDurationByFireRate;
 var protectedwrite transient bool bWeaponAndEffectsHidden;
 var transient bool bNoAmmoPowerTracers;
@@ -4317,9 +4321,11 @@ simulated state WeaponFiring
             bInLeanout = SFXPawn_Player(Instigator).IsLeaning();
             // MILAN CHANGE
             // 2026/11/22 - Stumpy - Force exit storm when firing a charge weapon (prevents the user from firing *while* storming)
-            if (SFXPawn_Player(Instigator).bStorming)
+            // 2026/12/06 - Stumpy - Resume storm if button is still held down
+            if (SFXPawn_Player(Instigator).bStorming || oGamemode.IsTimerActive('ResumeStormIfSprintHeld'))
             {
-                SFXPlayerController(BioWorldInfo(WorldInfo).GetLocalPlayerController()).GetGameModeDefault().TurnStormOff();
+                oGamemode.TurnStormOff();
+                oGamemode.SetTimer(fStormResumeAfterFireDelay, FALSE, 'ResumeStormIfSprintHeld');
             }
             // MILAN END
             return !bInCover || bInLeanout;
@@ -5199,4 +5205,8 @@ defaultproperties
     NetPriority = 2.20000005
     bOnlyRelevantToOwner = FALSE
     bOnlyDirtyReplication = TRUE
+    // MILAN CHANGE - Stumpy - 2026/12/06
+    // 0.2s delay seems to work pretty well, the transition looks smooth-enough while feeling snappy
+    fStormResumeAfterFireDelay = 0.2
+    // MILAN END
 }
