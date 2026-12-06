@@ -1650,16 +1650,20 @@ public function UpdateMapsCompletedHelper(Name MapName, Name PlayedMaps, Name Pl
     }
 }
 
-// NEW to Milan - 10/09/2026 - Mgamerz
-// Console: "lobbysize <players>" sets the lobby size. Host only, in the lobby.
+// MILAN CHANGE - 12/05/2026 - Mgamerz - Works in non-public matches
 public exec function LobbySize(int NewSize)
 {
-    local SFXGameInfoMP_Lobby GameInfo;
+    local SFXGameInfoMP GameInfo;
 
-    GameInfo = SFXGameInfoMP_Lobby(WorldInfo.Game);
+    GameInfo = SFXGameInfoMP(WorldInfo.Game);
     if (GameInfo == None)
     {
         LogInternal("lobbysize: only the host can change the lobby size");
+        return;
+    }
+    if (!GameInfo.CanChangeLobbySize())
+    {
+        LogInternal("lobbysize: a public match in progress cannot change the lobby size");
         return;
     }
     LogInternal("lobbysize: the lobby now admits" @ GameInfo.SetLobbySize(NewSize) @ "players (largest allowed:" @ GameInfo.MaxPlayersAllowed $ ").");

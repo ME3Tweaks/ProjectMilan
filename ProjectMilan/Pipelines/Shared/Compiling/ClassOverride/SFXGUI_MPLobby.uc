@@ -190,7 +190,7 @@ public event function OnStart()
     {
         oVersionBox = Class'MilanHostVersion'.static.ShowError(GetPC());
         oVersionBox.SetInputDelegate(OnMilanHostVersionErrorClosed);
-}
+    }
     // END MILAN CHANGE
 }
 // MILAN CHANGE - 12/04/2026 - Mgamerz

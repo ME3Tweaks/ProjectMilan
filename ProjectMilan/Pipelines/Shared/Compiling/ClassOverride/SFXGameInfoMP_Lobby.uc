@@ -867,26 +867,23 @@ public static function int GetDefaultLobbySize()
 {
     return Clamp(Class'GameInfo'.default.MaxPlayers, 1, Class'SFXGameInfoMP_Lobby'.static.GetMaxLobbySize());
 }
-public function int GetLobbySize()
+// MILAN CHANGE - 12/05/2026 - Mgamerz
+// The lobby can change its size at any time (while in the lobby)
+public function bool CanChangeLobbySize()
 {
-    return MaxPlayers;
+    return TRUE;
 }
-// Host only. Clamped to 1..MaxPlayersAllowed and never below the players already here, so a smaller
-// size removes nobody. A size of 1 is a private match with no invites. Returns the size in effect.
+// END MILAN CHANGE
 public function int SetLobbySize(int NewSize)
 {
-    local SFXOnlineGameSettings Settings;
     local SFXGRIMP_Lobby GRI;
 
     GRI = SFXGRIMP_Lobby(GameReplicationInfo);
-    Settings = GetOnlineGameSettings();
-    if (GRI == None || Settings == None)
+    if (GRI == None)
     {
         return MaxPlayers;
     }
-    NewSize = Clamp(NewSize, Max(1, GetNumPlayers()), MaxPlayersAllowed);
-    Settings.SetLobbySize(NewSize);
-    MaxPlayers = NewSize;
+    NewSize = Super.SetLobbySize(NewSize);
     GRI.SetNumPlayerSlots(NewSize);
     // 1 is PRIVACY_PRIVATE; Public (0) and Friends (2) both take invites.
     if (NewSize == 1 && GRI.PrivacySetting != 1)

@@ -78,6 +78,34 @@ public event function InitGame(string Options, out string ErrorMessage)
         }
     }
 }
+// MILAN CHANGE - 12/05/2026 - Mgamerz
+// Allow private matches to configure lobby sizes in-game
+public function bool CanChangeLobbySize()
+{
+    local SFXOnlineGameSettings Settings;
+
+    Settings = Class'SFXGameInfoMP_Lobby'.static.EnsureOnlineGameSettings();
+    return Settings != None && Settings.GetPrivacy() != EMatchPrivacySetting.PRIVACY_PUBLIC;
+}
+public function int GetLobbySize()
+{
+    return MaxPlayers;
+}
+public function int SetLobbySize(int NewSize)
+{
+    local SFXOnlineGameSettings Settings;
+
+    Settings = Class'SFXGameInfoMP_Lobby'.static.EnsureOnlineGameSettings();
+    if (Settings == None || !CanChangeLobbySize())
+    {
+        return MaxPlayers;
+    }
+    NewSize = Clamp(NewSize, Max(1, GetNumPlayers()), MaxPlayersAllowed);
+    Settings.SetLobbySize(NewSize);
+    MaxPlayers = NewSize;
+    return MaxPlayers;
+}
+// END MILAN CHANGE
 
 // MILAN CHANGE - Mgamerz - 2026-10-10
 // In-match vote kicks use the same host-authoritative rule as lobby votes:
