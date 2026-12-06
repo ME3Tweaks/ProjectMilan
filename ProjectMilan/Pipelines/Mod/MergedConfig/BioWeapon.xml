@@ -2228,7 +2228,7 @@
 			<Property name="bfrictionenabled" type="0">true</Property>
 			<Property name="binfiniteammo" type="0">false</Property>
 			<Property name="bzoomsnapenabled" type="0">false</Property>
-			<Property name="damage" type="0">(X=800,Y=800)</Property>
+			<!-- Buff damage due to new expontial damage scaling -->
 			<Property name="damagehench" type="0">0.20f</Property>
 			<Property name="encumbranceweight" type="0">(X=0,Y=0)</Property>
 			<Property name="generaldescription" type="0">338224</Property>
