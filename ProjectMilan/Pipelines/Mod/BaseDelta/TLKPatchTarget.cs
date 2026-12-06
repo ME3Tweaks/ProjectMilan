@@ -1,7 +1,9 @@
 using System.Text.RegularExpressions;
 using LegendaryExplorerCore.Packages;
+using LegendaryExplorerCore.TLK;
 using LegendaryExplorerCore.TLK.ME2ME3;
 using ProjectMilanCore;
+using ProjectMilanCore.Utility;
 using MilanDelta;
 
 namespace ProjectMilan.Pipelines.Mod.BaseDelta
@@ -50,8 +52,10 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// </summary>
         private static readonly Dictionary<int, string> PcActionRetarget = new()
         {
-            // Use and the downed mash prompt
-            [339230] = "PC_Use", [339251] = "PC_Use", [705044] = "PC_Use", [705045] = "PC_Use", [705047] = "PC_Use",
+            // Use
+            [339230] = "PC_Use", [339251] = "PC_Use", [705044] = "PC_Use", [705045] = "PC_Use",
+            // Downed mash prompt in GameMode_Dying
+            [705047] = "dying:PC_ProlongLife",
             // Storm, evade roll
             [339280] = "PC_Sprint", [344119] = "PC_Sprint", [349583] = "PC_Sprint", [351464] = "PC_Sprint",
             [554190] = "PC_Sprint", [562474] = "PC_Sprint", [675661] = "PC_Sprint", [722322] = "PC_Sprint",
@@ -64,7 +68,23 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             [722401] = "PC_Cover", [722405] = "PC_Cover",
         };
 
-        private static readonly Regex PcActionRegex = new(@"\bPC_Action\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+        // MilanHostVersion's missing ASI error
+        // WE put this specifically in basegame cause if MilanHost is missing its DLC will not be mounted and you'll get !! NO MESSAGE TEXT !! fallback
+        private static readonly LocalizedString MilanHostMissing = new()
+        {
+            [MELocalization.INT] = "Milan Host ASI is missing or out of date. This version of Legendary Edition Multiplayer requires Milan Host version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.",
+            [MELocalization.JPN] = "Milan Host ASI が見つからないか、古くなっています。このバージョンの Legendary Edition Multiplayer には、Milan Host のバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します",
+        };
+
+        /// <summary>
+        /// New basegame strings, for text shown before the DLC mounts
+        /// </summary>
+        private static readonly (int Id, LocalizedString Text)[] AddedStrings =
+        [
+            (49876024, MilanHostMissing),
+        ];
+
+        private static readonly Regex PcActionRegex =new(@"\bPC_Action\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
         // Whole tokens only, in case one token shadows another longer one.
         private static readonly Regex TokenRegex = new(
@@ -125,6 +145,18 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             }
 
             MilanLog.Information($"{GameFile}: replaced control tokens in {changed} string(s)", customPrefix: "Milan-TLK");
+
+            foreach (var (id, text) in AddedStrings)
+            {
+                if (tlk.StringRefs.Any(s => s.StringID == id))
+                {
+                    throw new InvalidOperationException($"{GameFile} already has string {id}");
+                }
+                var data = text.GetText(localization);
+                tlk.StringRefs.Add(new TLKStringRef(id, data));
+                tlk.StringRefs.Add(new TLKStringRef(id, data));
+                changed++;
+            }
             if (changed == 0)
             {
                 // Identical XML gives an empty-content delta without diffing a new Huffman tree.

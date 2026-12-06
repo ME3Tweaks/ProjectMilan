@@ -6,7 +6,6 @@
 // As described in MILAN-BUG-0001
 // Change: Omni-key split - Use/Cover/Storm (Shared_Action) is split into PC_Use, PC_Cover and PC_Sprint (Storm / Evade) 
 // Requires MilanHost to handle multiple binds to one key and intercept it as a single chain
-// Change: GameMode_Dying remaps prolong life to PC_Use rather than hardcoded Spacebar
 defaultproperties
 {
     AliasMap = ({
@@ -226,8 +225,7 @@ defaultproperties
                            }, 
                  KeysLocName[0] = "", 
                  KeysLocName[1] = "", 
-                 Subordinates = ({bAllGameModes = FALSE, Alias = "PC_ProlongLife", GameMode = EGameModes.GameMode_Dying}
-                                 ),
+                 Subordinates = (),
                  Name = $229512,
                  bCategory = FALSE,
                  Alias = "PC_Use",
@@ -1069,10 +1067,46 @@ defaultproperties
                  KeysLocName[0] = "", 
                  KeysLocName[1] = "", 
                  Subordinates = (), 
-                 Name = $337980, 
-                 bCategory = FALSE, 
-                 Alias = "PC_HotKey8", 
+                 Name = $337980,
+                 bCategory = FALSE,
+                 Alias = "PC_HotKey8",
                  GameMode = EGameModes.GameMode_Default
+                },
+                {
+                 Keys[0] = {Name = 'None'},
+                 Keys[1] = {Name = 'None'},
+                 Subordinates = (),
+                 Name = $724510,
+                 bCategory = FALSE,
+                 Alias = "PC_ProlongLife",
+                 GameMode = EGameModes.GameMode_Dying
+                },
+                {
+                 Keys[0] = {Name = 'None'},
+                 Keys[1] = {Name = 'None'},
+                 Subordinates = (),
+                 Name = $738453,
+                 bCategory = FALSE,
+                 Alias = "Shared_ViewNextPlayer",
+                 GameMode = EGameModes.GameMode_Spectator
+                },
+                {
+                 Keys[0] = {Name = 'None'},
+                 Keys[1] = {Name = 'None'},
+                 Subordinates = (),
+                 Name = $738454,
+                 bCategory = FALSE,
+                 Alias = "Shared_ViewPrevPlayer",
+                 GameMode = EGameModes.GameMode_Spectator
+                },
+                {
+                 Keys[0] = {Name = 'None'},
+                 Keys[1] = {Name = 'None'},
+                 Subordinates = (),
+                 Name = $817979,
+                 bCategory = FALSE,
+                 Alias = "Shared_SpectatorPhotoMode",
+                 GameMode = EGameModes.GameMode_Spectator
                 },
                 {
                  Keys[0] = {
