@@ -158,6 +158,8 @@ public final function int GetPrivacy()
 }
 public event function OnStart()
 {
+    local BioSFHandler_MessageBox oVersionBox;
+
     Super(SFXGUIMovie).OnStart();
     SetGameMode(TRUE, 24); // MILAN Patched: GameMode Enum Index
     // MILAN Change DropTheSquid 10/31/2026
@@ -182,7 +184,22 @@ public event function OnStart()
     GalaxyStatsRevision = Class'MilanNetConfigBridge'.static.RequestGalaxyStats();
     GalaxyStatsPollTime = 0.0;
     // END MILAN CHANGE
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Close the game if MilanHost is missing or too old
+    if (!Class'MilanHostVersion'.static.IsSupported())
+    {
+        oVersionBox = Class'MilanHostVersion'.static.ShowError(GetPC());
+        oVersionBox.SetInputDelegate(OnMilanHostVersionErrorClosed);
 }
+    // END MILAN CHANGE
+}
+// MILAN CHANGE - 12/04/2026 - Mgamerz
+// Kill game on any button press
+public function OnMilanHostVersionErrorClosed(bool bAPressed, int nContext)
+{
+    GetPC().ConsoleCommand("ReturnToLauncher");
+}
+// END MILAN CHANGE
 public final function QuickMatch()
 {
     if (!CheckIfSignedInFailSafe())

@@ -8,6 +8,7 @@ public event function OnStart()
     local ISFXOnlineComponentGame oOnlineGame;
     local SFXGUIInteraction oMgr;
     local BioSFHandler_MainMenu oMainMenu;
+    local BioSFHandler_MessageBox oVersionBox;
 
     Super.OnStart();
     DLCBeginMountingAttempts = 0;
@@ -34,7 +35,8 @@ public event function OnStart()
     // Close the game if MilanHost is missing or too old
     if (!Class'MilanHostVersion'.static.IsSupported())
     {
-        ShowMilanHostVersionError(Class'MilanHostVersion'.static.GetErrorMessage());
+        oVersionBox = Class'MilanHostVersion'.static.ShowError(GetPC());
+        oVersionBox.SetInputDelegate(OnMilanHostVersionErrorClosed);
     }
     // END MILAN CHANGE
 }
