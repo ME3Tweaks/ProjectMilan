@@ -913,7 +913,7 @@ defaultproperties
     bSuppressTracers = TRUE
     bZoomSnapEnabled = FALSE
     DefaultFireMode = FireModes.FireMode_FullAuto
-    AnimType = WeaponAnimType.WeaponAnimType_Rifle
+    AnimType = WeaponAnimType.WeaponAnimType_Sniper
     bInfiniteAmmo = TRUE
     InstantHitMomentum = (0.0, 10.0, 0.0, 1.0)
     InstantHitDamageTypes = (None, Class'SFXDamageType_Default', Class'SFXDamageType_CollectorSniper', Class'SFXDamageType_Default')
