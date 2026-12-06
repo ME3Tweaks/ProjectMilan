@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">Arvuna</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">Ascender la classe &lt;CUSTOM0&gt; a las líneas del frente de la guerra volverá a poner la classe &lt;CUSTOM0&gt; en nivel 1. Tu esfuerzo se recompensará con un paquete de promoción.</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">es-es</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
@@ -77,7 +85,7 @@
     <String id="49875718">Falta la contraseña del servidor de matchmaking o es incorrecta. Compruébala en Opciones &gt; Red.</String>
     <String id="49875719">La partida rápida no está disponible cuando el matchmaking está desactivado.</String>
     <String id="49875720">La partida rápida no está disponible porque el servidor de matchmaking no está disponible.</String>
-	<String id="49875721">Legendary Edition Multiplayer {0} está disponible. Actualiza para encontrar a más jugadores.</String>
+    <String id="49875721">Legendary Edition Multiplayer {0} está disponible. Actualiza para encontrar a más jugadores.</String>
     <!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Red</String>
@@ -211,6 +219,22 @@ Duración: &lt;CUSTOM3&gt; segundos
     
 	<!-- TLK changes -->
 	<String id="49875981">Chat de texto</String>
+	<!-- Nearest Teammate Downed UI -->
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">N/A</String>
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<!-- Join Match strings -->
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<!-- Quick Match matchmaking settings -->
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<!-- GUI visibility: Nearest teammate option -->
+	<!-- Tiered difficulty scaling ticker messages -->
+	<!-- Credit multiplier feature -->
+	<!-- Patch notes screen -->
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta todo el daño de los tiros a la cabeza por {Evolve_HeadshotBonus%p}%.
 Disminuye la eficacia de shield gate del objetivo por {Evolve_ShieldGateReduction%p}%.</String>
@@ -247,7 +271,7 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
+
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>

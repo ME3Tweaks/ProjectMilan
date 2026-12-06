@@ -74,6 +74,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         {
             [MELocalization.INT] = "Milan Host ASI is missing or out of date. This version of Legendary Edition Multiplayer requires Milan Host version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.",
             [MELocalization.JPN] = "Milan Host ASI が見つからないか、古くなっています。このバージョンの Legendary Edition Multiplayer には、Milan Host のバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します",
+            [MELocalization.FRA] = "L'ASI Milan Host est manquant ou dépassé. Cette version de Legendary Edition Multiplayer nécessite Milan Host version {0} ou plus récent. Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.",
         };
 
         /// <summary>

@@ -248,6 +248,8 @@ public static partial class StorePacks
     {
         [MELocalization.INT] = "Promotion Pack",
         [MELocalization.JPN] = "昇進パック",
+        [MELocalization.POL] = "Pakiet awansu",
+        [MELocalization.FRA] = "Ensemble promotionnel",
     };
 
     /// <summary>
@@ -257,6 +259,8 @@ public static partial class StorePacks
     {
         [MELocalization.INT] = "Awarded for promoting a team to the front lines.",
         [MELocalization.JPN] = "部隊を昇進させて前線へ送ると受け取れる。",
+        [MELocalization.POL] = "Przyznawane za skierowanie oddziału na linię frontu.",
+        [MELocalization.FRA] = "Offert pour avoir promu une équipe au front.",
     };
 
     /// <summary>

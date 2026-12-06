@@ -44,10 +44,14 @@ namespace ProjectMilan.Pipelines.Store
         private static readonly LocalizedString PromotionSaveFailed = new() {
             [MELocalization.INT] = "Your promotion rewards could not be saved. Try again?",
             [MELocalization.JPN] = "昇進の報酬を保存できませんでした。もう一度試しますか？",
+            [MELocalization.POL] = "Nie udało się zapisać nagród za awans. Spróbować ponownie?",
+            [MELocalization.FRA] = "Vos récompenses de promotion n'ont pas pu être sauvegardées. Réessayer ?",
         };
         private static readonly LocalizedString PromotionSaveRetry = new() {
             [MELocalization.INT] = "Retry",
             [MELocalization.JPN] = "再試行",
+            [MELocalization.POL] = "Spróbuj ponownie",
+            [MELocalization.FRA] = "Réessayer",
         };
 
         /// <param name="builtImages">Images ImagePackageBuilder built, to check the packs that use them.</param>

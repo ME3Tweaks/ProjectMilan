@@ -24,61 +24,85 @@ namespace ProjectMilan.Pipelines.Store
         private static readonly LocalizedString AssaultRifleModsTitle = new() {
             [MELocalization.INT] = "Assault Rifle Mods",
             [MELocalization.JPN] = "アサルト ライフル用モジュール",
+            [MELocalization.POL] = "Modyfikacje karabinów szturmowych",
+            [MELocalization.FRA] = "Modifications fusil d'assaut",
         };
         private static readonly LocalizedString SniperRifleModsTitle = new() {
             [MELocalization.INT] = "Sniper Rifle Mods",
             [MELocalization.JPN] = "スナイパー ライフル用モジュール",
+            [MELocalization.POL] = "Modyfikacje karabinów snajperskich",
+            [MELocalization.FRA] = "Modifications fusil de sniper",
         };
         private static readonly LocalizedString ShotgunModsTitle = new() {
             [MELocalization.INT] = "Shotgun Mods",
             [MELocalization.JPN] = "ショットガン用モジュール",
+            [MELocalization.POL] = "Modyfikacje strzelb",
+            [MELocalization.FRA] = "Modifications fusil à pompe",
         };
         private static readonly LocalizedString PistolModsTitle = new() {
             [MELocalization.INT] = "Pistol Mods",
             [MELocalization.JPN] = "ピストル用モジュール",
+            [MELocalization.POL] = "Modyfikacje pistoletów",
+            [MELocalization.FRA] = "Modifications pistolet",
         };
         private static readonly LocalizedString SMGModsTitle = new() {
             [MELocalization.INT] = "SMG Mods",
             [MELocalization.JPN] = "サブマシンガン用モジュール",
+            [MELocalization.POL] = "Modyfikacje pistoletów maszynowych",
+            [MELocalization.FRA] = "Modifications mitraillette",
         };
 
         private static readonly LocalizedString AmmoEquipmentTitle = new()
         {
             [MELocalization.INT] = "Ammo Equipment",
             [MELocalization.JPN] = "弾薬装備",
+            [MELocalization.POL] = "Wyposażenie amunicyjne",
+            [MELocalization.FRA] = "Équipement munition",
         };
 
         private static readonly LocalizedString WeaponEquipmentTitle = new()
         {
             [MELocalization.INT] = "Weapon Equipment",
             [MELocalization.JPN] = "武器装備",
+            [MELocalization.POL] = "Wyposażenie broni",
+            [MELocalization.FRA] = "Équipement arme",
         };
 
         private static readonly LocalizedString ArmorEquipmentTitle = new()
         {
             [MELocalization.INT] = "Armor Equipment",
             [MELocalization.JPN] = "アーマー装備",
+            [MELocalization.POL] = "Wyposażenie pancerza",
+            [MELocalization.FRA] = "Équipement armure",
         };
 
         private static readonly LocalizedString GearTitle = new()
         {
             [MELocalization.INT] = "Gear",
             [MELocalization.JPN] = "ギア",
+            [MELocalization.POL] = "Wyposażenie",
+            [MELocalization.FRA] = "Équipement",
         };
 
         // Locked offers. <CUSTOM0> is the required card's name.
         private static readonly LocalizedString RequiresText = new() {
             [MELocalization.INT] = "Requires <CUSTOM0>.",
             [MELocalization.JPN] = "<CUSTOM0> が必要",
+            [MELocalization.POL] = "Wymaga <CUSTOM0>.",
+            [MELocalization.FRA] = "Nécessite <CUSTOM0>.",
         };
         // Bundled offers. <CUSTOM0> is the name, <CUSTOM1> the count.
         private static readonly LocalizedString BundleNameText = new() {
             [MELocalization.INT] = "<CUSTOM0> x<CUSTOM1>",
             [MELocalization.JPN] = "<CUSTOM0> x<CUSTOM1>",
+            [MELocalization.POL] = "<CUSTOM0> x<CUSTOM1>",
+            [MELocalization.FRA] = "<CUSTOM0> x <CUSTOM1>",
         };
         private static readonly LocalizedString RespecDescription = new() {
             [MELocalization.INT] = "Resets one character's powers, allowing their power points to be reassigned.",
             [MELocalization.JPN] = "キャラクター 1 人のアビリティをリセットし、アビリティ ポイントを振り直せるようにする",
+            [MELocalization.POL] = "Resetuje moce jednej postaci, umożliwiając ponowne rozdysponowanie punktów mocy.",
+            [MELocalization.FRA] = "Réinitialise les pouvoirs d'un personnage, afin que les points de pouvoirs soient redistribués.",
         };
 
         /// <summary>

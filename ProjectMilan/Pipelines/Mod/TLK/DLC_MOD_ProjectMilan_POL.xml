@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">Arvuna</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">Nie udało się sfinalizować zakupu. Spróbuj ponownie.</String>
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">pl-pl</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
@@ -59,13 +67,13 @@
     <String id="49875702">Kod zaproszenia niedostępny (brak połączenia z serwerem dobierania graczy)</String>
     <String id="49875703">To zaproszenie straciło ważność. Gospodarz mógł opuścić grę lub lobby zostało zamknięte.</String>
     <String id="49875704">To lobby jest pełne.</String>
-    <String id="49875705">This lobby is not accepting players right now. It may be changing hosts or finishing a match. Try again shortly.</String>
+    <String id="49875705">To lobby nie przyjmuje teraz żadnych graczy. Może trwać zmiana gospodarza lub kończy się mecz. Spróbuj ponownie za chwilę.</String>
     <String id="49875706">Gospodarz korzysta z innej wersji gry. Aby grać razem, musicie mieć tę samą wersję.</String>
     <String id="49875707">Zbyt wiele połączeń z Twojej sieci jest w toku. Poczekaj chwilę i spróbuj ponownie.</String>
     <String id="49875708">Serwer dobierania graczy jest zajęty. Spróbuj ponownie później.</String>
     <String id="49875709">Nie udało się połączyć z serwerem dobierania graczy. Sprawdź swoje połączenie i spróbuj ponownie.</String>
     <String id="49875710">Nie można dołączyć do tego lobby ({0}).</String>
-    <String id="49875711">Could not reach the host of this lobby. Try again shortly.</String>
+    <String id="49875711">Nie udało się połączyć z gospodarzem tego lobby. Spróbuj ponownie za chwilę.</String>
     <String id="49875712">Nie udało się połączyć z serwerem dobierania graczy pod adresem {0}. Spróbuj ponownie później.</String>
     <String id="49875713">Nie udało się dołączyć do tego lobby: dobieranie graczy jest wyłączone.</String>
     <String id="49875714">Inny gracz jest teraz gospodarzem. Łączenie ponownie...</String>
@@ -148,11 +156,13 @@
     <String id="49875824">Użyj oryginalnej intensywności tego efektu ekranowego.</String>
     <String id="49875825">Użyj mniej intensywnej wersji tego efektu ekranowego.</String>
     <String id="49875826">Ukryj efekt ekranowy. Umiejętność i jej bonusy w rozgrywce pozostaną aktywne.</String>
+    <String id="49875831">Dostosuj intensywność nakładki ekranowej podczas działania tej umiejętności.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Zastosuj pociski polonowe na czas jednej misji. Kolejne trafienia kumulują obrażenia i odnawiają czas trwania. Obrażenia za trafienie: &lt;CUSTOM0&gt;% obrażeń zadawanych przez broń Czas trwania: &lt;CUSTOM3&gt; sekund</String>
 	<String id="49875828">Otrzymane za zdobycie osiągnięcia "Edycja Legendarna".</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} próbował(a) zdradzić swoją drużynę</String>
+	<String id="49875830">Dołącz do meczu</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -204,6 +214,70 @@
     
 	<!-- TLK changes -->
 	<String id="49875981">Czat tekstowy</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Najbliższy członek drużyny</String>
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">brak</String>
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">Zakup bezpośredni</String>
+	<!-- Join Match strings -->
+	<String id="49875986">Wpisz kod zaproszenia gospodarza:</String>
+	<String id="49875987">Kod dołączenia</String>
+	<String id="49875988">Dołącz</String>
+	<String id="49875989">Nieprawidłowy kod dołączenia.</String>
+	<String id="49875990">Dołączanie za pomocą kodu jest niedostępne. Sprawdź, czy tryb wieloosobowy w wersji Legendary Edition został poprawnie zainstalowany.</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Dowódca Przymierza</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Sprint / Unik</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Ustawienia wyszukiwania</String>
+	<String id="49875994">Rozszerzone lobby pozwalają na udział więcej niż czterech graczy w meczu i różnią się wydajnością, stabilnością oraz poziomem trudności. Rozszerzone lobby to eksperymentalna, nieukończona funkcja.
+
+Twoje obecne ustawienie uwzględnia wyłącznie klasyczne lobby.
+
+Wybierz preferowany sposób wyszukiwania:</String>
+	<String id="49875995">Rozszerzone lobby pozwalają na udział więcej niż czterech graczy w meczu i różnią się wydajnością, stabilnością oraz poziomem trudności. Rozszerzone lobby to eksperymentalna, nieukończona funkcja.
+
+Twoje obecne ustawienie uwzględnia zarówno klasyczne, jak i rozszerzone lobby.
+
+Wybierz preferowany sposób wyszukiwania:</String>
+	<String id="49875996">Rozszerzone</String>
+	<String id="49875997">Klasyczne</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Aktywni kombatanci: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Misje: &lt;CUSTOM0&gt;</String>
+	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Odległość od najbliższego członka drużyny</String>
+	<String id="49876002">Wyświetlaj odległość od najbliższego żyjącego członka drużyny, gdy jesteś w stanie powalenia.</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">Wróg wysłał posiłki</String>
+	<String id="49876004">Wróg rośnie w siłę</String>
+	<String id="49876005">Wróg słabnie</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">Mnożnik kredytów</String>
+	<String id="49876007">Zwiększa liczbę kredytów zdobywanych podczas meczów o wybrany mnożnik. Dotyczy wyłącznie twoich nagród. OSTRZEŻENIE: Może to znacząco zmienić tempo postępów w grze.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">Co nowego</String>
+	<String id="49876019">Przeczytaj pełną listę zmian</String>
+	<String id="49876020">Wyświetl wiadomość dnia</String>
+	<String id="49876021">Wyświetl listę zmian</String>
+	<String id="49876022">Wiadomość dnia</String>
+	<String id="49876023">Zamknij</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Zwiększ wszystkie obrażenia od strzału w głowę o {Evolve_HeadshotBonus%p}%. Zmniejsza skuteczność bramy tarczy celu o {Evolve_ShieldGateReduction%p}%.</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->
@@ -238,7 +312,6 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
 
 	<!--Male entries section end-->
     <!--Female entries section begin-->

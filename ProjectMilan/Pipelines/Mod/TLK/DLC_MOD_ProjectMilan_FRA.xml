@@ -231,19 +231,57 @@ Durée : &lt;CUSTOM3&gt; secondes</String>
 	<String id="49875987">Rejoindre code</String>
 	<String id="49875988">Rejoindre</String>
 	<String id="49875989">Code pour rejoindre invalide.</String>
-	<String id="49875990">Rejoindre avec un code n'est pas disponible. Vérifiez que Multijoueurs Édition Légendaire est installé correctement.</String>
+	<String id="49875990">Rejoindre avec un code n'est pas disponible. Vérifiez que Legendary Edition Multiplayer est installé correctement.</String>
 	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
 	<String id="49875991">Commandant de l'Alliance</String>
 	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
 	<String id="49875992">Charger / Esquiver</String>
 	<!-- Quick Match matchmaking settings -->
 	<String id="49875993">Rechercher paramètres</String>
+	<String id="49875994">Les salles agrandies permettent des parties à plus que quatre joueurs, avec des performances, stabilité et difficulté incertaines. Les salles agrandies sont une option expérimentale et incomplète.
+
+Vos paramètres actuels ne permettent que les salles classiques.
+
+Sélectionnez votre préférence de recherche :</String>
+	<String id="49875995">Les salles agrandies permettent des parties à plus que quatre joueurs, avec des performances, stabilité et difficulté incertaines. Les salles agrandies sont une option expérimentale et incomplète.
+
+Vos paramètres actuels incluent les salles classiques ainsi que les salles agrandies.
+
+Sélectionnez votre préférence de recherche :</String>
+	<String id="49875996">Agrandies</String>
+	<String id="49875997">Classiques</String>
 	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Combatants actifs : &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missions : &lt;CUSTOM0&gt;</String>
 	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Distance coéquipier le plus proche</String>
+	<String id="49876002">Montre la distance au coéquipier en vie le plus proche lorsque vous êtes incapacité.</String>
 	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">L'ennemi a déployé des renforts</String>
+	<String id="49876004">L'ennemi s'enhardit</String>
+	<String id="49876005">L'ennemi s'affaiblit</String>
 	<!-- Credit multiplier feature -->
+	<String id="49876006">Multiplicateur de crédits</String>
+	<String id="49876007">Multiplie les crédits que vous gagnez dans les parties. Ceci n'affecte que vos propres gains. ATTENTION : l'expérience de progression du jeu peut s'en voir fortement altérée.</String>
+	<String id="49876008">1 x</String>
+	<String id="49876009">2 x</String>
+	<String id="49876010">3 x</String>
+	<String id="49876011">4 x</String>
+	<String id="49876012">5 x</String>
+	<String id="49876013">6 x</String>
+	<String id="49876014">7 x</String>
+	<String id="49876015">8 x</String>
+	<String id="49876016">9 x</String>
+	<String id="49876017">10 x</String>
 	<!-- Patch notes screen -->
-	<!-- MilanHost version check {0} = required version, {1} = installed version -->
+	<String id="49876018">Nouveautés</String>
+	<String id="49876019">Lire les notes complètes</String>
+	<String id="49876020">Voir MDJ</String>
+	<String id="49876021">Voir notes du patch</String>
+	<String id="49876022">Message du jour</String>
+	<String id="49876023">Fermer</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Augmente tous les dégâts de tir en pleine tête de {Evolve_HeadshotBonus%p} %.
 Réduit l'efficacité du bouclier de la cible de {Evolve_ShieldGateReduction%p} %.</String>

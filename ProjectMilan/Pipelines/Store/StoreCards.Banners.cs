@@ -311,54 +311,80 @@ public static partial class StoreCards
     private static readonly LocalizedString FrostKnightTitle = new() {
         [MELocalization.INT] = "Frost Knight",
         [MELocalization.JPN] = "フロスト ナイト",
+        [MELocalization.POL] = "Mroźny rycerz",
+        [MELocalization.FRA] = "Chevalier de glace",
     };
     private static readonly LocalizedString GethPlatformTitle = new() {
         [MELocalization.INT] = "Geth Platform",
         [MELocalization.JPN] = "ゲス プラットフォーム",
+        [MELocalization.POL] = "Platforma Gethów",
+        [MELocalization.FRA] = "Plateforme Geth",
     };
     private static readonly LocalizedString HeavyWeaponsGuyTitle = new() {
         [MELocalization.INT] = "Heavy Weapons Guy",
         [MELocalization.JPN] = "ヘビー ウェポン ガイ",
+        [MELocalization.POL] = "Spec od broni ciężkiej",
+        [MELocalization.FRA] = "Porteur d'arme lourde",
     };
     private static readonly LocalizedString HereComesHavocTitle = new() {
         [MELocalization.INT] = "Here Comes Havoc",
         [MELocalization.JPN] = "ハヴォック参上",
+        [MELocalization.POL] = "Nadchodzi spustoszenie",
+        [MELocalization.FRA] = "Voilà les ennuis",
     };
     private static readonly LocalizedString MastermindTitle = new() {
         [MELocalization.INT] = "Mastermind",
         [MELocalization.JPN] = "マスター マインド",
+        [MELocalization.POL] = "Mastermind",
+        [MELocalization.FRA] = "Stratège",
     };
     private static readonly LocalizedString ParagadeTitle = new() {
         [MELocalization.INT] = "Paragade",
         [MELocalization.JPN] = "パラゲイド",
+        [MELocalization.POL] = "Idealista-renegat",
+        [MELocalization.FRA] = "Pragciliant",
     };
     private static readonly LocalizedString ParagonTitle = new() {
         [MELocalization.INT] = "Paragon",
         [MELocalization.JPN] = "パラゴン",
+        [MELocalization.POL] = "Idealista",
+        [MELocalization.FRA] = "Conciliant",
     };
     private static readonly LocalizedString RenegadeTitle = new() {
         [MELocalization.INT] = "Renegade",
         [MELocalization.JPN] = "レネゲイド",
+        [MELocalization.POL] = "Renegat",
+        [MELocalization.FRA] = "Pragmatique",
     };
     private static readonly LocalizedString SpaceHamsterTitle = new() {
         [MELocalization.INT] = "Space Hamster's Night Out",
         [MELocalization.JPN] = "スペース ハムスターの夜遊び",
+        [MELocalization.POL] = "Kosmiczny Chomik na mieście",
+        [MELocalization.FRA] = "Soirée de folie pour le hamster de l'espace",
     };
     private static readonly LocalizedString FrontierDivisionTitle = new() {
         [MELocalization.INT] = "Frontier Division",
         [MELocalization.JPN] = "フロンティア師団",
+        [MELocalization.POL] = "Dywizja pogranicza",
+        [MELocalization.FRA] = "Division frontière",
     };
     private static readonly LocalizedString SoleSurvivorTitle = new() {
         [MELocalization.INT] = "Sole Survivor",
         [MELocalization.JPN] = "唯一の生存者",
+        [MELocalization.POL] = "Jedyny ocalały",
+        [MELocalization.FRA] = "Rescapé",
     };
     private static readonly LocalizedString ProudOfYouTitle = new() {
         [MELocalization.INT] = "... I'm Proud of You",
         [MELocalization.JPN] = "... お前を誇りに思う",
+        [MELocalization.POL] = "... Jestem z ciebie dumny",
+        [MELocalization.FRA] = "... Je suis fier de vous",
     };
     private static readonly LocalizedString CheeseburgerTitle = new() {
         [MELocalization.INT] = "Delicious",
         [MELocalization.JPN] = "おいしい",
+        [MELocalization.POL] = "Pysznie",
+        [MELocalization.FRA] = "Délicieux",
     };
 
     // Add custom milan banners here that have drops.

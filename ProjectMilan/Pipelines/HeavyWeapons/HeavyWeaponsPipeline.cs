@@ -131,6 +131,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Charge weapon that projects a singularity that pulls enemies and rips them apart.",
                     [MELocalization.JPN] = "シンギュラリティを発射し、敵を引き寄せて引き裂くチャージ式の兵器",
+                    [MELocalization.POL] = "Broń ładująca się, która tworzy osobliwość, która przyciąga wrogów i rozrywa ich na strzępy.",
+                    [MELocalization.FRA] = "Arme à charge qui projette une singularité capable d'attirer les ennemis et de les mettre en pièces.",
                 },
                 Image = $"{IconPackage}.Blackstorm_512x256",
                 NotificationImage = $"{IconPackage}.Blackstorm_256x128",
@@ -173,6 +175,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Quick charge Reaper weapon that devastates a wide area.",
                     [MELocalization.JPN] = "短いチャージで広い範囲を壊滅させるリーパーの兵器",
+                    [MELocalization.POL] = "Szybko ładująca się broń Żniwiarzy, która sieje spustoszenie na dużym obszarze.",
+                    [MELocalization.FRA] = "Arme à charge rapide des Moissonneurs capable de dévaster une zone large.",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
                 // TODO: We need an actual short text or move hidden to the top.
@@ -213,6 +217,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Long charge weapon that annihilates everything within a huge blast radius.",
                     [MELocalization.JPN] = "長いチャージのあと、巨大な爆発で範囲内のすべてを消し去る兵器",
+                    [MELocalization.POL] = "Długo ładująca się broń, która unicestwia wszystko w ogromnym promieniu rażenia.",
+                    [MELocalization.FRA] = "Arme à charge longue capable de tout annihiler dans un périmètre immense.",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
             },
@@ -225,6 +231,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 HiddenUnlockTitle = new LocalizedString {
                     [MELocalization.INT] = "M-100 Grenade Launcher (Hidden)",
                     [MELocalization.JPN] = "M-100 グレネード ランチャー (非表示)",
+                    [MELocalization.POL] = "Granatnik M-100 (ukryty)",
+                    [MELocalization.FRA] = "Lance-grenades M100 (Caché)",
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncher,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncherHidden,
@@ -233,13 +241,17 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 ClassPath = $"{MilanPackages.SFXGameContentMilan}.SFXWeapon_Heavy_ConsumableGrenadeLauncher",
                 Name = 212281,
                 Description = new LocalizedString {
-                    [MELocalization.INT] = "Rapid-fire grenade launcher favored by Blood Pack mercenaries. Its impact grenades carry the user's equipped ammunition into every enemy caught in the blast and make quick work of lightly protected targets. Sustained fire leaves enemies increasingly vulnerable to all damage.\n\nEach heavy weapon weapon ammo provides 5 grenades.",
+                    [MELocalization.INT] = "Rapid-fire grenade launcher favored by Blood Pack mercenaries. Its impact grenades carry the user's equipped ammunition into every enemy caught in the blast and make quick work of lightly protected targets. Sustained fire leaves enemies increasingly vulnerable to all damage.\n\nEach heavy weapon ammo provides 5 grenades.",
                     [MELocalization.JPN] = "ブロッド パックの傭兵が好んで使う連射式のグレネード ランチャー。着弾で炸裂するグレネードは、爆発に巻き込んだすべての敵に装備中の弾薬の効果を与え、防御の薄い相手をすぐに片付ける。撃ち続けるほど、敵はあらゆるダメージを受けやすくなる\n\nヘビー ウェポン弾薬 1 個で、グレネード 5 発分になる",
+                    [MELocalization.POL] = "Szybkostrzelny granatnik ceniony przez najemników Krwawej Hordy. Jego granaty wybuchające przy uderzeniu przenoszą efekt założonej amunicji na każdego wroga w promieniu rażenia i błyskawicznie rozprawiają się ze słabo chronionymi celami. Ciągły ostrzał zwiększa podatność wrogów na wszelkie obrażenia.\n\nKażda jednostka amunicji do broni ciężkiej zapewnia 5 granatów.",
+                    [MELocalization.FRA] = "Lance-grenades à tir rapide, favori des mercenaires Berserkers. Ses grenades à impact contiennent le type de munition de l'utilisateur et affectent tous les ennemis touchés dans l'explosion, et auront vite raison des ennemis sans grande protection. Des tirs consécutifs rendent les ennemis vulnérables à tous dégâts.\n\nChaque munition d'arme lourde offre 5 grenades.",
                 },
                 // ShortDescription is not used
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Rapid-fire grenade launcher that uses your equipped ammunition to concuss enemies.",
                     [MELocalization.JPN] = "装備中の弾薬の効果を乗せて撃ち、敵をひるませる連射式のグレネード ランチャー",
+                    [MELocalization.POL] = "Szybkostrzelny granatnik, który wykorzystuje założoną amunicję i ogłusza wrogów.",
+                    [MELocalization.FRA] = "Lance-grenades à tir rapide qui utilise votre munition équippée pour étourdir les ennemis.",
                 },
                 Image = "GUI_Codex_Weapons_Images.Weapons.hvy_grenade_512x256",
                 NotificationImage = "GUI_Icons.Weapons.hvy_grenade_256x128",
@@ -255,10 +267,14 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 HiddenUnlockTitle = new LocalizedString {
                     [MELocalization.INT] = "M-451 Firestorm (Hidden)",
                     [MELocalization.JPN] = "M-451 ファイアストーム (非表示)",
+                    [MELocalization.POL] = "M-451 Ognista Burza (ukryty)",
+                    [MELocalization.FRA] = "M-451 Firestorm (Caché)",
                 },
                 Description = new LocalizedString {
-                    [MELocalization.INT] = "Originally developed to counter the regenerative abilities of vorcha and krogan, the Firestorm doesn't rely on a single hit. Its stream of burning fuel clings to targets long after they escape it, and every patch of ground it touches becomes a lethal burning hazard.\n\nEach heavy weapon ammo provides 100 firestorm ammunition.",
+                    [MELocalization.INT] = "Originally developed to counter the regenerative abilities of vorcha and krogan, the Firestorm doesn't rely on a single hit. Its stream of burning fuel clings to targets long after they escape it, and every patch of ground it touches becomes a lethal burning hazard.\n\nEach heavy weapon ammo provides 100 Firestorm ammunition.",
                     [MELocalization.JPN] = "もともとヴォーチャやクローガンの再生能力に対抗するために作られたファイアストームは、一撃の威力に頼らない兵器だ。燃えさかる燃料は浴びた敵が逃れたあとも長くまとわりつき、燃料が触れた地面はどこも命取りの火の海になる\n\nヘビー ウェポン弾薬 1 個で、ファイアストームの弾薬 100 発分になる",
+                    [MELocalization.POL] = "Ognista Burza, opracowana została pierwotnie w celu przeciwdziałania zdolnościom regeneracyjnym vorche i krogan, nie opiera się na pojedynczym trafieniu. Strumień płonącego paliwa przywiera do celów jeszcze długo po ich ucieczce, a każdy skrawek ziemi, którego dotknie, staje się śmiertelnym zagrożeniem pożarowym.\n\nKażda jednostka amunicji do broni ciężkiej zapewnia 100 jednostek amunicji do Ognistej Burzy.",
+                    [MELocalization.FRA] = "Développé à l'origine pour contrer les pouvoirs de régénération des Vortchas et des Krogans, le Firestorm n'est pas une arme de précision. Son jet continu de carburant brûlant colle longtemps aux cibles, et les surfaces qui en sont recouvertes deviennent un danger incendiaire mortel.\n\nChaque munition d'arme lourde offre 100 munitions Firestorm.",
                 },
                 // ShortDescription is not used
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Firestorm,
@@ -270,6 +286,8 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                 CardDescription = new LocalizedString {
                     [MELocalization.INT] = "Short-range flamethrower that locks down areas and sets enemies ablaze.",
                     [MELocalization.JPN] = "炎で一帯を封じ、敵を燃え上がらせる近距離用の火炎放射器",
+                    [MELocalization.POL] = "Miotacz ognia o krótkim zasięgu, który odcina dostęp do obszarów i podpala wrogów.",
+                    [MELocalization.FRA] = "Lance-flammes à courte portée capable de verrouiller un périmètre et de réduire les ennemis en cendres.",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
             },

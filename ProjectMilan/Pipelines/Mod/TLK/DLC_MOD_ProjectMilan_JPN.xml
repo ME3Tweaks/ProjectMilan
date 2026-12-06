@@ -221,7 +221,9 @@
 	<!-- Nearest Teammate Downed UI -->
 	<String id="49875982">一番近い味方</String>
 	<!-- Meters suffix -->
+	<String id="49875983">m</String>
 	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">不在</String>
 	<!-- MP Store - 'Direct Buy' button (in packs view) -->
 	<String id="49875985">個別購入</String>
 	<!-- Join Match strings -->
@@ -279,8 +281,7 @@
 	<String id="49876021">パッチノートを見る</String>
 	<String id="49876022">お知らせ</String>
 	<String id="49876023">閉じる</String>
-	<!-- MilanHost version check {0} = required version, {1} = installed version -->
-	<String id="49876024">Milan Host ASI が見つからないか、古くなっています。このバージョンの Legendary Edition Multiplayer には、Milan Host のバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<String id="49876025">Milan Host ASI のバージョン {1} がインストールされていますが、このバージョンの Legendary Edition Multiplayer にはバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します</String>
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">すべてのヘッドショット ダメージが{Evolve_HeadshotBonus%p}％上昇
