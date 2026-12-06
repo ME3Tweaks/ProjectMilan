@@ -85,7 +85,8 @@ public simulated function SFXTakeDamage(float Damage, out TraceHitInfo HitInfo, 
     local float fArmorReduction;
     local float HeadshotMultiplier;
     local SFXPRI InstigatorPRI;
-    
+    local float NormalizedExponent;
+
     GRI = SFXGRI(ModuleOwner.WorldInfo.GRI);
     damageClass = Class<SFXDamageType>(DamageType);
     if (damageClass == None)
@@ -101,7 +102,18 @@ public simulated function SFXTakeDamage(float Damage, out TraceHitInfo HitInfo, 
     DiffHandler = GRI.DifficultyHandler;
     if (damageClass.default.bCausesNormalizedDamage && LevelScaledHealth != 0.0 && NormalizedHealth != 0.0)
     {
-        Damage *= LevelScaledHealth / NormalizedHealth;
+        // MILAN CHANGE - 12/06/2026 - Mgamerz
+        // Damage types can soften difficulty scaling
+        NormalizedExponent = damageClass.static.GetNormalizedDamageExponent();
+        if (NormalizedExponent == 1.0)
+        {
+            Damage *= LevelScaledHealth / NormalizedHealth;
+        }
+        else
+        {
+            Damage *= (LevelScaledHealth / NormalizedHealth) ** NormalizedExponent;
+        }
+        // END MILAN CHANGE
     }
     else if (DamageCauserPawn != None)
     {

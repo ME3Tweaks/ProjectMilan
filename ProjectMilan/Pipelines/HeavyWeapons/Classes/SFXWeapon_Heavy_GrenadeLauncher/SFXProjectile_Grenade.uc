@@ -30,6 +30,10 @@ var transient int RagdollCount;
 // Falcon-style proximity fuse
 var config float ProximityRadius;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/06/2026 - Mgamerz
+// Used to tune explosion to the larger version
+var RvrClientEffectInterface CE_BlastTemplate;
+// END MILAN CHANGE
 
 public simulated function Recycle()
 {
@@ -135,6 +139,17 @@ public function bool ProjectileHurtRadius(float InDamageAmount, float InDamageRa
 {
     RagdollCount = 0;
     return Super.ProjectileHurtRadius(InDamageAmount, InDamageRadius, Momentum, HurtOrigin, HitNormal);
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 12/06/2026 - Mgamerz
+// Spawn Y = 1 plays the frag grenade's 1.4x radius evolution blast
+public simulated function SpawnExplosionEffects(Object.Vector HitLocation, Object.Vector HitNormal)
+{
+    Super.SpawnExplosionEffects(HitLocation, HitNormal);
+    if (CE_BlastTemplate != None)
+    {
+        Class'RvrClientEffectManager'.static.GetClientEffectManager().PlayAtLocation(CE_BlastTemplate, HitLocation, , vect(0.0, 1.0, 0.0));
+    }
 }
 // END MILAN CHANGE
 
@@ -458,7 +473,10 @@ defaultproperties
     End Template
     ProjectileSpeedMin = 750.0
     ProjectileSpeedMax = 2000.0
-    RotationsPerSecond = 4.0
+    // MILAN CHANGE - 12/05/2026 - Mgamerz
+    // LE2 canister flies nose-first
+    RotationsPerSecond = 0.0
+    // END MILAN CHANGE
     // MILAN CHANGE - 11/25/2026 - Mgamerz
     ImpactArmDistance = 300.0
     ExplosionRadius = 500.0
@@ -473,16 +491,23 @@ defaultproperties
     ComboDetonationRank = 4.0
     // END MILAN CHANGE
     LC_EffectLight = EffectLight0
-    ExplosionSound = WwiseEvent'Wwise_Generic_Explosions.Play_gen_exp_wep_grenadelauncher_explode'
-    CE_ExplosionTemplate = RvrClientEffect'BioVFX_C_Grenades.Generic.VCFX.GrenadeLauncher_Imp_VCFX'
+    // MILAN CHANGE - 12/05/2026 - Mgamerz
+    // Frag grenade blast instead of the Falcon's
+    ExplosionSound = WwiseEvent'Wwise_Power_Soldier_FragGren.Play_power_soldier_P_fraggren_impact'
+    AdditionalExplosionSound = WwiseEvent'Wwise_Generic_Explosions.Play_power_soldier_P_fraggren_distant'
+    CE_BlastTemplate = RvrClientEffect'BioVFX_C_Grenades.Generic.VCFX.FragGrenade_Imp_VCFX'
+    // END MILAN CHANGE
     fFuseLength = 1.5
     // MILAN CHANGE - 12/01/2026 - Mgamerz
     TossZ = 0.0
     // END MILAN CHANGE
     ExplosionParticleLifetime = 4.0
     bDuckAudio = TRUE
-    ProjEffectsTrailTemplate = ParticleSystem'biovfx_c_grenade_flashbang.Particles.FlashBangGrenade_Projectile_Trail'
-    ProjEffectsHeadTemplate = ParticleSystem'biovfx_c_grenade_flashbang.Particles.FlashBangGrenade_Projectile_Head'
+    // MILAN CHANGE - 12/05/2026 - Mgamerz
+    // LE2 grenade launcher canister and smoke trail
+    ProjEffectsTrailTemplate = ParticleSystem'BioVFX_C_Grenades.Generic.Particles.GrenadeLauncher_ProjTrail'
+    ProjEffectsHeadTemplate = ParticleSystem'BioVFX_C_Grenades.Generic.Particles.GrenadeLauncher_ProjBase'
+    // END MILAN CHANGE
     BounceSound = WwiseEvent'Wwise_Weapons_S_GrenLauncher.Play_wep_s_grenadelauncher_bounce'
     CoefficientOfRestitution = 0.75
     // MILAN CHANGE - 12/01/2026 - Mgamerz
@@ -490,9 +515,10 @@ defaultproperties
     // END MILAN CHANGE
     bBouncing = TRUE
     CylinderComponent = CollisionCylinder
-    // MILAN CHANGE - 12/01/2026 - Mgamerz
-    Speed = 15000.0
-    MaxSpeed = 15000.0
+    // MILAN CHANGE - 12/05/2026 - Mgamerz
+    // Launcher speed (LE2 was 3500, felt terrible)
+    Speed = 6000.0
+    MaxSpeed = 6000.0
     // END MILAN CHANGE
     MomentumTransfer = 0.0
     Components = (CollisionCylinder)

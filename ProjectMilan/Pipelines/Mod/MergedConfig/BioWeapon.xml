@@ -2167,6 +2167,8 @@
 				<Value type="3">(BodyPart="",Reaction=Reaction_Heavy,ReactionChance=1.0,bIgnoreShields=true)</Value>
 				<Value type="3">(BodyPart="",Reaction=Reaction_DeathHeavy,ReactionChance=1.0)</Value>
 			</Property>
+			<!-- Exponential scaling because grenade launcher needs to be strong but not trivialize bronze and suck on gold -->
+			<Property name="normalizeddamageexponent" type="0">0.6</Property>
 		</Section>
 		<!-- 11/25/2026 - Mgamerz - Firestorm -->
 		<Section name="sfxgamecontent_milan.sfxweapon_heavy_consumablefirestorm">
@@ -2256,6 +2258,8 @@
 			<Property name="notificationimage" type="0">GUI_Icons.Weapons.hvy_grenade_256x128</Property>
 			<Property name="prettyname" type="0">212281</Property>
 			<Property name="rateoffire" type="0">(X=100,Y=100)</Property>
+			<!-- Held-trigger refire rate. Must be kept below rate of fire -->
+			<Property name="lazyrateoffire" type="0">90.0</Property>
 			<Property name="rateoffireai" type="0">1.0f</Property>
 			<Property name="recoil" type="0">(X=2,Y=2)</Property>
 			<Property name="recoilfadespeed" type="0">3f</Property>
