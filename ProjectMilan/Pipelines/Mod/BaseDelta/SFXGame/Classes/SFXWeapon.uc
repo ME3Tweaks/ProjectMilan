@@ -4320,11 +4320,14 @@ simulated state WeaponFiring
         {
             bInCover = SFXPawn_Player(Instigator).IsInCover();
             bInLeanout = SFXPawn_Player(Instigator).IsLeaning();
-            oGamemode = SFXPlayerController(BioWorldInfo(WorldInfo).GetLocalPlayerController()).GetGameModeDefault();
             // MILAN CHANGE
             // 2026/11/22 - Stumpy - Force exit storm when firing a charge weapon (prevents the user from firing *while* storming)
             // 2026/12/06 - Stumpy - Resume storm if button is still held down
-            if (SFXPawn_Player(Instigator).bStorming || oGamemode.IsTimerActive('ResumeStormIfSprintHeld'))
+            if (Instigator.IsLocallyControlled() && SFXPlayerController(Instigator.Controller) != None)
+            {
+                oGamemode = SFXPlayerController(Instigator.Controller).GetGameModeDefault();
+            }
+            if (oGamemode != None && (SFXPawn_Player(Instigator).bStorming || oGamemode.IsTimerActive('ResumeStormIfSprintHeld')))
             {
                 oGamemode.TurnStormOff();
                 oGamemode.SetTimer(fStormResumeAfterFireDelay, FALSE, 'ResumeStormIfSprintHeld');
