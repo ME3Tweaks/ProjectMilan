@@ -8,6 +8,14 @@
 Class SFXGameInfoMP extends SFXGame
     config(Game);
 
+// MILAN CHANGE - 12/04/2026 - Mgamerz
+struct MilanSpawnFailure 
+{
+    var SFXPlayerControllerMP PC;
+    var int Count;
+};
+// END MILAN CHANGE
+
 var array<Class<Object>> LoadedPlayerClasses;
 var array<SFXPlayerControllerMP> AsyncRestartPlayerList;
 var Class<Object> EndOfMatchScreenClass;
@@ -33,6 +41,11 @@ var bool bWaitingForPlayers;
 // MILAN CHANGE - Mgamerz - 2026-10-22
 // When value is above zero, actions checking no valid path to target should be suppressed
 var transient int TemporaryNavBlockCount;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/04/2026 - Mgamerz
+// Pawn spawn failures tracking
+var transient array<Vector> FailedSpawnLocations;
+var transient array<MilanSpawnFailure> SpawnFailures;
 // END MILAN CHANGE
 
 public event function GetSeamlessTravelActorList(bool bToEntry, out array<Actor> ActorList)
@@ -291,8 +304,10 @@ public function bool FindOverflowStartLocation(Controller Player, byte InTeam, o
     local int BestIdx;
     local int Ring;
     local int Step;
+    local int FailedIdx;
     local bool bBlocked;
     local Vector Extent;
+    local Vector SweepExtent;
     local Vector Candidate;
     local Vector Adjusted;
     local Vector HitLocation;
@@ -301,6 +316,10 @@ public function bool FindOverflowStartLocation(Controller Player, byte InTeam, o
 
     // The start spots' own collision cylinder: radius 50, half height 90.
     Extent = vect(50.0, 50.0, 90.0);
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Extent for trying to find a spot
+    SweepExtent = vect(40.0, 40.0, 44.0);
+    // END MILAN CHANGE
     foreach WorldInfo.AllActors(Class'BioStartLocationMP', Spot)
     {
         Spots.AddItem(Spot);
@@ -339,7 +358,25 @@ public function bool FindOverflowStartLocation(Controller Player, byte InTeam, o
                 {
                     continue;
                 }
+                // MILAN CHANGE - 12/04/2026 - Mgamerz
+                if (Trace(HitLocation, HitNormal, Adjusted, Spot.location, FALSE, SweepExtent) != None)
+                {
+                    continue;
+                }
                 bBlocked = FALSE;
+                for (FailedIdx = 0; FailedIdx < FailedSpawnLocations.Length; FailedIdx++)
+                {
+                    if (VSize(FailedSpawnLocations[FailedIdx] - Adjusted) < Extent.X)
+                    {
+                        bBlocked = TRUE;
+                        break;
+                    }
+                }
+                if (bBlocked)
+                {
+                    continue;
+                }
+                // END MILAN CHANGE
                 foreach WorldInfo.AllControllers(Class'Controller', C)
                 {
                     if (C.Pawn != None && VSize(C.Pawn.location - Adjusted) < Extent.X * 2.0)
@@ -448,6 +485,7 @@ public function Pawn SpawnDefaultPawnFor(Controller NewPlayer, NavigationPoint S
     local Actor PlayerArchetype;
     local SFXPlayerControllerMP PC;
     local SFXPRIMP oPRI;
+    local int FailureIdx;
     
     PC = SFXPlayerControllerMP(NewPlayer);
     if (PC == None)
@@ -470,11 +508,35 @@ public function Pawn SpawnDefaultPawnFor(Controller NewPlayer, NavigationPoint S
     }
     // END MILAN CHANGE
     StartRotation.Yaw = StartSpot.Rotation.Yaw;
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Stop spawn retry after a few failed attempts and just use a no collision spawn
+    FailureIdx = SpawnFailures.Find('PC', PC);
+    if (FailureIdx != -1 && SpawnFailures[FailureIdx].Count >= 3)
+    {
+        LogInternal("SpawnDefaultPawnFor: " $ SpawnFailures[FailureIdx].Count $ " failed spawns for " $ PC $ ", spawning without the collision check at " $ StartSpot, );
+        bNoCollisionFail = TRUE;
+    }
+    // END MILAN CHANGE
     ResultPawn = Spawn(Class<SFXPawn_PlayerMP>(PlayerArchetype.Class), , , StartSpot.location, StartRotation, PlayerArchetype, bNoCollisionFail);
     if (ResultPawn == None)
     {
+        // MILAN CHANGE - 12/04/2026 - Mgamerz
+        FailedSpawnLocations.AddItem(StartSpot.location);
+        if (FailureIdx == -1)
+        {
+            FailureIdx = SpawnFailures.Add(1);
+            SpawnFailures[FailureIdx].PC = PC;
+        }
+        SpawnFailures[FailureIdx].Count++;
+        // END MILAN CHANGE
         return None;
     }
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    if (FailureIdx != -1)
+    {
+        SpawnFailures.Remove(FailureIdx, 1);
+    }
+    // END MILAN CHANGE
     ResultPawn.Kit = oPRI.GetCharacterKit();
     return ResultPawn;
 }
