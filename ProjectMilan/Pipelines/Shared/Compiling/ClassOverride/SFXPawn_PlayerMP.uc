@@ -1315,6 +1315,33 @@ public final function HealthFailsafe()
         }
     }
 }
+// MILAN CHANGE - 12/06/2026 - Mgamerz
+// Ignore player camera rotation in unpaused photo mode
+// Super is inlined because singular can't call it properly
+public event singular simulated function Object.Rotator GetBaseAimRotation()
+{
+    local BioPlayerController PC;
+    local Object.Vector POVLoc;
+    local Object.Rotator POVRot;
+
+    PC = BioPlayerController(Controller);
+    if (PC != None && PC.IsInState('MilanPhotoMode', ) && PC.GameModeManager2 != None && PC.GameModeManager2.GetPhotoMode() != None && PC.GameModeManager2.GetPhotoMode().bMPLivePhoto)
+    {
+        return PC.Rotation;
+    }
+    if (Controller != None && !InFreeCam())
+    {
+        Controller.GetPlayerViewPoint(POVLoc, POVRot);
+        return POVRot;
+    }
+    POVRot = Rotation;
+    if (POVRot.Pitch == 0)
+    {
+        POVRot.Pitch = int(RemoteViewPitch) << 8;
+    }
+    return POVRot;
+}
+// END MILAN CHANGE
 
 // States
 simulated state Downed 

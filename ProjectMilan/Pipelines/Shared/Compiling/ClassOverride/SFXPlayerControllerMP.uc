@@ -6,6 +6,7 @@
 // 10/23/2026 ClientSetMaterialActorParam, for SFXGameContent_Milan.SFXSeqAct_SetMaterialParam
 // 10/31/2026 Don't kick in photo mode, don't kick in public when you're the only player
 // 11/28/2026 IsCheatAllowed, DispatchCommand whitelist
+// 12/03/2026 photomode console command
 Class SFXPlayerControllerMP extends SFXPlayerController
     config(Game);
 
@@ -1668,6 +1669,46 @@ public exec function LobbySize(int NewSize)
     }
     LogInternal("lobbysize: the lobby now admits" @ GameInfo.SetLobbySize(NewSize) @ "players (largest allowed:" @ GameInfo.MaxPlayersAllowed $ ").");
 }
+
+// MILAN CHANGE - 12/03/2026 - Mgamerz
+// Console command 'photomode'
+public exec function PhotoMode()
+{
+    local SFXGRIMP GRIMP;
+    local SFXGUIInteraction UI;
+    local SFXGameModePhoto Photo;
+    local bool bLive;
+
+    GRIMP = SFXGRIMP(WorldInfo.GRI);
+    if (GRIMP == None || !IsCheatAllowed())
+    {
+        LogInternal("photomode command can only be used in private and friends matches");
+        return;
+    }
+    if (!IsLocalPlayerController() || PlayerCamera == None || GameModeManager2 == None || GameModeManager2.IsActive(14) || GRIMP.bMatchIsOver)
+    {
+        return;
+    }
+    bLive = !GameModeManager2.IsActive(20);
+    if (bLive && (BioPawn(Pawn) == None || Pawn.bDeleteMe || BioPawn(Pawn).IsDead() || Pawn.IsInState('Downed', ) || !IsInState('PlayerWalking', )))
+    {
+        return;
+    }
+    UI = Class'SFXGUIInteraction'.static.GetInstance();
+    Photo = GameModeManager2.GetPhotoMode();
+    if (UI == None || Photo == None)
+    {
+        return;
+    }
+    if (bLive)
+    {
+        Pawn.Acceleration = vect(0,0,0);
+    }
+    Photo.bMPSpectatorPhoto = TRUE;
+    Photo.bMPLivePhoto = bLive;
+    UI.ShowPhotoMode(Self);
+}
+// END MILAN CHANGE
 
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.

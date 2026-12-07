@@ -1,4 +1,4 @@
-﻿// Source: ME3, Patch_SFXGRIMP
+// Source: ME3, Patch_SFXGRIMP
 // Decompiled 10/12/2026 9:47:53 AM
 // Lobby size increase, 
 Class SFXGRIMP extends SFXGRI
@@ -39,6 +39,12 @@ var bool bRandomEnemy;
 var bool bIsJoinInProgress;
 var transient bool bIsMissionComplete;
 var repnotify SFXGRIMP.EGameStatus GameStatus;
+// MILAN CHANGE - Mgamerz - 10/18/2026
+// Audio settings for slomo
+var transient float AppliedAudioTimeScale; // 0 = never set
+var transient float PendingAudioTimeScale;
+var transient float PendingAudioTimeScaleStart;
+// END MILAN CHANGE
 // MILAN CHANGE - 12/05/2026 - Mgamerz
 var transient int ClientEffectBaseCap;
 // END MILAN CHANGE
@@ -462,13 +468,6 @@ public simulated function int GetChallengeTypeIndex()
 {
     return DifficultySetting;
 }
-
-replication
-{
-    if (bNetDirty && Role == ENetRole.ROLE_Authority)
-        SquadMedals, PrivacySetting, MapSetting, EnemySetting, DifficultySetting, SkynetGameID, TeamScoreOffset, MatchStartTime, bRandomMap, bRandomEnemy, GameStatus;
-}
-
 // MILAN change DropTheSquid 12/10/2023
 // adding this override so that it correctly identifies itself as being in a multiplayer game
 // this fixes the pause screen using the wrong version
@@ -479,18 +478,13 @@ public simulated function bool IsMultiplayerGame()
 {
     return true;
 }
-
 // MILAN CHANGE - Mgamerz - 2026-10-18
 // Audio settings for slomo
-var transient float AppliedAudioTimeScale; // 0 = never set
-var transient float PendingAudioTimeScale;
-var transient float PendingAudioTimeScaleStart;
-
 // Mirrors SFXMutator_DifficultySpeed, which multiplies every SetGameSpeed call on the server
 public simulated function float GetDifficultyGameSpeed()
 {
     local float Speed;
-
+    
     if (WorldInfo.bIsMenuLevel || WorldInfo.bIsUIWorld || WorldInfo.bIsLobbyLevel || DifficultyHandler == None)
     {
         return 1.0;
@@ -498,13 +492,12 @@ public simulated function float GetDifficultyGameSpeed()
     Speed = DifficultyHandler.GetFloat('GlobalGameSpeed', 'MPGlobal');
     return Speed > 0.0 ? Speed : 1.0;
 }
-
 public event simulated function Tick(float DeltaTime)
 {
     local float Scale;
     local float CurrentScale;
-
-    Super.Tick(DeltaTime);
+    
+    Super(Actor).Tick(DeltaTime);
     Scale = WorldInfo.TimeDilation / GetDifficultyGameSpeed();
     CurrentScale = AppliedAudioTimeScale > 0.0 ? AppliedAudioTimeScale : 1.0;
     if (Abs(Scale - CurrentScale) < 0.001)

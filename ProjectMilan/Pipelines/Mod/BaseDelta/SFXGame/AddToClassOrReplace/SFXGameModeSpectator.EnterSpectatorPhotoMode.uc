@@ -14,6 +14,9 @@ public exec function EnterSpectatorPhotoMode()
     if (UI != None && Photo != None)
     {
         Photo.bMPSpectatorPhoto = TRUE;
+        // MILAN CHANGE - 12/03/2026 - Mgamerz
+        Photo.bMPLivePhoto = FALSE;
+        // END MILAN CHANGE
         LogInternal("MilanPhoto: spectator requested photo mode");
         UI.ShowPhotoMode(Outer);
     }
