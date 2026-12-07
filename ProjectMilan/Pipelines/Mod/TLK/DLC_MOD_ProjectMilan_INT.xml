@@ -84,8 +84,9 @@
     <String id="49875718">The matchmaking server's password is missing or wrong. Check it in Options &gt; Network.</String>
     <String id="49875719">Quick match is unavailable when matchmaking is off.</String>
     <String id="49875720">Quick match is unavailable because the matchmaking server is unavailable.</String>
-    <String id="49875721">Legendary Edition Multiplayer {0} is available. Update to find more players.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Legendary Edition Multiplayer {0} is available. Update to find more players.</String>
+	<String id="49875722">You were removed from this lobby. Try again later.</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Network</String>
     <String id="49875741">Choose the name other players see and how this game finds matches.</String>
@@ -283,8 +284,9 @@ Select your search preference:</String>
 	<String id="49876023">Close</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<String id="49876025">Milan Host ASI version {1} is installed, but this version of Legendary Edition Multiplayer requires version {0} or newer.
-	
+
 Reinstallation of Legendary Edition Multiplayer is required to correct this. The game will now close.</String>
+	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Increase all headshot damage by {Evolve_HeadshotBonus%p}%.
 Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</String>
