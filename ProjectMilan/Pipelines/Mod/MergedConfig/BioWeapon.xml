@@ -2229,6 +2229,7 @@
 			<Property name="binfiniteammo" type="0">false</Property>
 			<Property name="bzoomsnapenabled" type="0">false</Property>
 			<!-- Buff damage due to new expontial damage scaling -->
+			<Property name="damage" type="0">(X=1400,Y=1400)</Property>
 			<Property name="damagehench" type="0">0.20f</Property>
 			<Property name="encumbranceweight" type="0">(X=0,Y=0)</Property>
 			<Property name="generaldescription" type="0">338224</Property>
