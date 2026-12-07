@@ -2904,8 +2904,8 @@
 				<Value type="3">(Overlay=GethVision,Type=OTT_ScalarParameter,ObjectPath="BioVFX_DLC_MP1_Geth.Materials.Geth_Vision_post_Mat_INST",Field=Milan_SceneAdd,Normal=1.0,Reduced=0.5,Off=0.0)</Value>
 				<Value type="3">(Overlay=GethVision,Type=OTT_ScalarParameter,ObjectPath="BioVFX_MP5_Gear.Materials.Geth_Vision_post_Mat_MP5",Field=Milan_Aberration,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
 				<Value type="3">(Overlay=GethVision,Type=OTT_ScalarParameter,ObjectPath="BioVFX_MP5_Gear.Materials.Geth_Vision_post_Mat_MP5",Field=Milan_SceneAdd,Normal=1.0,Reduced=0.5,Off=0.0)</Value>
-				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Strength,Normal=1.0,Reduced=1.0,Off=0.0)</Value>
-				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Gain,Normal=5.0,Reduced=1.5,Off=5.0)</Value>
+				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Strength,Normal=1.0,Reduced=0.35,Off=0.0)</Value>
+				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Gain,Normal=5.0,Reduced=5.0,Off=5.0)</Value>
 				<!-- Adrenaline Rush, Marksman and Stimulant Pack all use curves -->
 				<Value type="3">(Overlay=AdrenalineRush,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Adrenaline.VCFX.AdrenalineRush_VCFX.RvrCEffectModuleFramebuffer_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
 				<Value type="3">(Overlay=AdrenalineRush,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Adrenaline.VCFX.AdrenalineRush_VCFX.RvrCEffectModuleFramebuffer_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
