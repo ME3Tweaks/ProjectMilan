@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">Arvuna</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">Wenn du die Klasse &lt;CUSTOM0&gt; an die Front beförderst, wird die Klasse &lt;CUSTOM0&gt; auf Stufe 1 zurückgesetzt. Deine harte Arbeit wird mit einem Beförderungspaket belohnt.</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">Der Kauf konnte nicht abgeschlossen werden. Bitte versuche es erneut.</String>
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">de-de</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
@@ -75,8 +84,9 @@
     <String id="49875718">Das Passwort des Matchmaking-Servers fehlt oder ist falsch. Überprüfe es unter Optionen &gt; Netzwerk.</String>
     <String id="49875719">Schnelles Spiel ist nicht verfügbar, wenn Matchmaking deaktiviert ist.</String>
     <String id="49875720">Schnelles Spiel ist nicht verfügbar, da der Matchmaking-Server nicht erreichbar ist.</String>
-    <String id="49875721">Legendary Edition Multiplayer {0} ist verfügbar. Aktualisiere, um mehr Spieler zu finden.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Legendary Edition Multiplayer {0} ist verfügbar. Aktualisiere, um mehr Spieler zu finden.</String>
+	<String id="49875722">Du wurdest aus dieser Lobby entfernt. Versuche es später erneut.</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Netzwerk</String>
     <String id="49875741">Wähle den Namen, den andere Spieler sehen, und wie dieses Spiel Matches findet.</String>
@@ -149,6 +159,7 @@
     <String id="49875824">Die ursprüngliche Stärke dieses Bildschirmeffekts verwenden.</String>
     <String id="49875825">Eine weniger intensive Version dieses Bildschirmeffekts verwenden.</String>
     <String id="49875826">Den Bildschirmeffekt ausblenden. Die Fähigkeit und ihre Gameplay-Boni bleiben aktiv.</String>
+    <String id="49875831">Passe die Intensität der Bildschirmeinblendung an, während diese Fähigkeit aktiv ist.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Polonium-Munition für eine Mission anwenden. Wiederholte Treffer erhöhen den Schaden und erneuern die Dauer.
 Schaden pro Treffer: &lt;CUSTOM0&gt;% des Waffenschadens
@@ -156,6 +167,7 @@ Dauer: &lt;CUSTOM3&gt; Sekunden</String>
 	<String id="49875828">Wird durch das Freischalten des Erfolgs der Legendary Edition erhalten.</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} hat versucht, das Team zu verraten.</String>
+	<String id="49875830">Spiel beitreten</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -206,7 +218,75 @@ Dauer: &lt;CUSTOM3&gt; Sekunden</String>
     <!-- FOV END -->
     
 	<!-- TLK changes -->
-    <String id="49875981">Textchat</String>
+	<String id="49875981">Textchat</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Nächstgelegener Teamkollege</String>
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">-</String>
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">Direktkauf</String>
+	<!-- Join Match strings -->
+	<String id="49875986">Gib den Einladungscode des Hosts ein:</String>
+	<String id="49875987">Beitrittscode</String>
+	<String id="49875988">Beitreten</String>
+	<String id="49875989">Ungültiger Beitrittscode.</String>
+	<String id="49875990">Beitritt per Code ist nicht möglich. Überprüfe, ob Legendary Edition Multiplayer korrekt installiert ist.</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Allianz-Commander</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Sprinten / Ausweichen</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Sucheinstellungen</String>
+	<String id="49875994">Erweiterte Lobbys ermöglichen mehr als vier Spieler pro Match und unterscheiden sich hinsichtlich Leistung, Stabilität und Schwierigkeitsgrad. Erweiterte Lobbys sind eine experimentelle, noch nicht vollständig ausgereifte Funktion.
+
+Deine aktuelle Einstellung umfasst ausschließlich klassische Lobbys.
+
+Wähle deine Suchpräferenz aus:</String>
+	<String id="49875995">Erweiterte Lobbys ermöglichen mehr als vier Spieler pro Match und unterscheiden sich hinsichtlich Leistung, Stabilität und Schwierigkeitsgrad. Erweiterte Lobbys sind eine experimentelle, noch nicht vollständig ausgereifte Funktion.
+
+Deine aktuelle Einstellung umfasst sowohl klassische als auch erweiterte Lobbys.
+
+Wähle deine Suchpräferenz aus:</String>
+	<String id="49875996">Erweitert</String>
+	<String id="49875997">Klassich</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Aktive Kämpfer: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missionen: &lt;CUSTOM0&gt;</String>
+	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Entfernung zum nächsten Teamkollegen</String>
+	<String id="49876002">Zeigt die Entfernung zum nächsten lebenden Teammitglied an, während du am Boden liegt.</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">Der Feind hat Verstärkungen entsandt</String>
+	<String id="49876004">Der Feind wird stärker</String>
+	<String id="49876005">Der Feind wird schwächer</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">Creditsmultiplikator</String>
+	<String id="49876007">Multipliziert die Credits, die du in Matches verdienst. Dies wirkt sich nur auf deine eigenen Belohnungen aus. ACHTUNG: Dies kann den Spielfortschritt erheblich verändern.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">Was ist neu</String>
+	<String id="49876019">Vollständige Patchnotes lesen</String>
+	<String id="49876020">MOTD anzeigen</String>
+	<String id="49876021">Patchnotes lesen</String>
+	<String id="49876022">Nachricht des Tages (MOTD)</String>
+	<String id="49876023">Schließen</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">Die Milan Host ASI Version {1} ist installiert, aber diese Version von Legendary Edition Multiplayer benötigt Version {0} oder neuer.
+
+Um dies zu beheben, ist eine Neuinstallation von Legendary Edition Multiplayer erforderlich. Das Spiel wird nun beendet.</String>
+	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Erhöht allen Kopfschussschaden um {Evolve_HeadshotBonus%p}%.
 Reduziert die Wirksamkeit des Schild-Gates des Ziels um {Evolve_ShieldGateReduction%p}%.</String>

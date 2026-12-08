@@ -77,6 +77,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             [MELocalization.FRA] = "L'ASI Milan Host est manquant ou dépassé. Cette version de Legendary Edition Multiplayer nécessite Milan Host version {0} ou plus récent. Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.",
             [MELocalization.RUS] = "Milan Host ASI отсутствует или устарел. Данная версия Legendary Edition Multiplayer требует версию Milan Host {0} или выше. Переустановите Legendary Edition Multiplayer. Игра сейчас закроется.",
             [MELocalization.POL] = "Brakuje wtyczki Milan Host ASI lub jest ona nieaktualna. Ta wersja trybu wieloosobowego Edycji Legendarnej wymaga Milan Host w wersji {0} lub nowszej. Zainstaluj ponownie tryb wieloosobowy Edycji Legendarnej. Gra zostanie teraz zamknięta.",
+            [MELocalization.DEU] = "Milan Host ASI fehlt oder ist veraltet. Diese Version von Legendary Edition Multiplayer erfordert Milan Host Version {0} oder neuer. Installiere Legendary Edition Multiplayer bitte neu. Das Spiel wird nun beendet.",
         };
 
         /// <summary>

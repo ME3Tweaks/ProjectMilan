@@ -21,6 +21,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Współpracuj z drużyną, aby zrealizować cele misji. Drużyny, które szybko realizują cele, otrzymują wyższe wynagrodzenie.",
             [MELocalization.FRA] = "Travaillez en équipe pour accomplir des objectifs. Les équipes qui accomplissent des objectifs rapidement sont mieux rémunérées.",
             [MELocalization.RUS] = "Работайте вместе одной командой для выполнения заданий. Команды, выполняющие задания, лучше вознаграждаются.",
+            [MELocalization.DEU] = "Arbeitet als Team zusammen, um Ziele zu erreichen. Teams, die ihre Ziele zügig erfüllen, erhalten eine bessere Bezahlung.",
         };
 
         private static readonly LocalizedString StairsSyncKill = new() {
@@ -29,6 +30,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Legenda głosi, że wrogowie mają trudności z wykonywaniem egzekucji na graczach znajdujących się na pochylniach.",
             [MELocalization.FRA] = "Selon la légende, les ennemis ont du mal à exécuter les joueurs sur les rampes.",
             [MELocalization.RUS] = "Легенда гласит, что врагам труднее поражать игроков на рампах.",
+            [MELocalization.DEU] = "Einer Legende zufolge haben Feinde Schwierigkeiten, Spieler auf Rampen hinzurichten.",
         };
 
         private static readonly LocalizedString PraetorianBarrier = new() {
@@ -37,6 +39,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Nie używaj umiejętności na latającym pretorianinie! Niektórzy wrogowie tworzą barierę chroniącą ich przed umiejętnościami.",
             [MELocalization.FRA] = "N'utilisez pas de pouvoir sur les prétoriens en vol ! Certains ennemis lévent des barrières pour les défendre des pouvoirs.",
             [MELocalization.RUS] = "Не используйте способности на летающем Преторианце! Некоторые враги обладают барьером, защищающим их от способностей.",
+            [MELocalization.DEU] = "Setze keine Fähigkeiten gegen einen fliegenden Prätorianer ein! Manche Gegner errichten eine Barriere, die sie vor Fähigkeiten schützt.",
         };
 
         private static readonly LocalizedString DodgeOffLedges = new() {
@@ -45,6 +48,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Zejdź z krawędzi bokiem lub wykonaj unik, aby uniknąć powolnego schodzenia po drabinach.",
             [MELocalization.FRA] = "Pour éviter de descendre une échelle lentement, marchez latéralement vers le bord ou faites une esquive vers celui-ci.",
             [MELocalization.RUS] = "Перемещайтесь боком или спрыгивайте с уступов для избежания медленного спуска по лестницам.",
+            [MELocalization.DEU] = "Gehe seitwärts oder weiche von Vorsprüngen aus, um zu vermeiden, langsam Leitern hinabzuklettern.",
         };
 
         private static readonly LocalizedString VolusCloaks = new() {
@@ -53,6 +57,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Volusowie mają dwa kamuflaże, aktywowane lekkim atakiem wręcz i atakiem wręcz podczas sprintu. Każdy z nich ma osobny czas odnowienia.",
             [MELocalization.FRA] = "Les Volus ont deux camouflages, associés à leur attaques rapprochées légères et en courant. Chacun d'eux a un délai séparé.",
             [MELocalization.RUS] = "У Волусов есть два вида маскировки, привязанной к их атакам ближнего боя, легкой и в рывке. У каждой свое время восстановления.",
+            [MELocalization.DEU] = "Die Volus verfügen über zwei Tarnfähigkeiten, die an ihre leichten Nahkampfangriffe beziehungsweise ihre Sturm-Nahkampfangriffe gekoppelt sind. Beide haben eine jeweils eigene Abklingzeit.",
         };
 
         private static readonly LocalizedString AbominationHeadshot = new() {
@@ -61,6 +66,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Roztrzaskanie głowy abominacji zapobiegnie jej eksplozji.",
             [MELocalization.FRA] = "Détruire la tête d'une abomination l'empêche d'exploser.",
             [MELocalization.RUS] = "Острел головы отродья предовратит его взрыв.",
+            [MELocalization.DEU] = "Wenn man einem Monster den Kopf abtrennt, verhindert man, dass es explodiert.",
         };
 
         private static readonly LocalizedString PowerRankCombos = new() {
@@ -69,6 +75,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Podnoszenie poziomu mocy zwiększa siłę eksplozji ich kombinacji, niezależnie od wymienionych efektów.",
             [MELocalization.FRA] = "Augmenter le rang de vos pouvoirs accroît la force de leurs explosions en combo, en plus des effets notés.",
             [MELocalization.RUS] = "Повышение уровня ваших способностей увеличивает силу их комбинированного применения в дополнение к указанным эффектам.",
+            [MELocalization.DEU] = "Durch das Verbessern deiner Fähigkeiten erhöht sich zusätzlich zu den aufgeführten Effekten auch die Stärke ihrer Kombinationsexplosionen.",
         };
 
         private static readonly LocalizedString PeekingCorners = new() {
@@ -77,6 +84,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Wychylanie się zza narożników może być równie skuteczne jak korzystanie z osłony, ale nie ochroni cię przed obrażeniami obszarowymi niektórych ataków.",
             [MELocalization.FRA] = "Il peut être tout aussi efficace de regarder par un coin que de rester à couvert, mais vous serez vulnérable aux dégâts de zone de certaines attaques.",
             [MELocalization.RUS] = "Выглядывание из-за угла может быть также эффективно как нахождение в укрытии, но не защитит вас от урона по площади и некоторых атак.",
+            [MELocalization.DEU] = "Hervorlugen aus Ecken kann genauso effektiv sein wie in Deckung zu gehen, doch vor dem Flächenschaden bestimmter Angriffe schützt es dich nicht.",
         };
 
         private static readonly LocalizedString LeadEnemiesAway = new() {
@@ -85,6 +93,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Czasami najlepszym sposobem na zrealizowanie celu misji jest odciągnięcie od niego wrogów.",
             [MELocalization.FRA] = "Parfois, la meilleure façon d'accomplir un objectif est d'éloigner les ennemis de la cible en faisant diversion.",
             [MELocalization.RUS] = "Иногда лучший способ завершить задание это увести врагов подальше.",
+            [MELocalization.DEU] = "Manchmal ist der beste Weg, ein Ziel zu erreichen, die Feinde davon wegzulocken.",
         };
 
         private static readonly LocalizedString StaggerGrabber = new() {
@@ -93,6 +102,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Wytrącenie z równowagi wroga, który pochwycił członka drużyny, uratuje go przed egzekucją.",
             [MELocalization.FRA] = "Étourdir un ennemi qui a attrapé un coéquipier lui sauvera la vie.",
             [MELocalization.RUS] = "Оглушение врага спасет схваченного им напарника от казни.",
+            [MELocalization.DEU] = "Einen Gegner, der einen Teamkameraden gepackt hat, ins Taumeln zu bringen, bewahrt diesen vor einer Hinrichtung.",
         };
 
         // Could list damage bonus amount and duration
@@ -102,6 +112,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Użycie pakietu pochłaniaczy ciepła uzupełnia amunicję i granaty, a także tymczasowo zwiększa zadawane obrażenia.",
             [MELocalization.FRA] = "Les boîtes de cartouches thermiques remplissent vos munitions et grenades, et procurent même une augmentation temporaire des dégâts.",
             [MELocalization.RUS] = "Использование Термозарядного Комплекта восстанавливает ваш боезапас и гранаты, а также даёт временное усиление урона.",
+            [MELocalization.DEU] = "Die Verwendung eines Thermomagazin-Packs füllt deine Munition und Granaten auf und gewährt zudem einen vorübergehenden Schadensbonus.",
         };
 
         // Could list invulnerability duration
@@ -111,6 +122,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Pakiety przetrwania natychmiast uzupełniają zdrowie i tarcze, zapewniając również krótkotrwałą niewrażliwość na obrażenia.",
             [MELocalization.FRA] = "Les contenus d'un kit de survie rétablissent votre santé et vos boucliers instantanément tout en vous offrant une brève durée d'invulnérabilité.",
             [MELocalization.RUS] = "Содержимое Комплекта Выживания мгновенно восстанавливает ваше здоровье и щиты, а также даёт временную неуязвимость.",
+            [MELocalization.DEU] = "Die Verbrauchsgüter des Operation-Überlebenspacks füllen sofort deine Gesundheit und Schilde wieder auf und gewähren gleichzeitig ein kurzes Zeitfenster der Unverwundbarkeit.",
         };
 
         private static readonly LocalizedString JuggernautSyncKill = new() {
@@ -119,6 +131,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Żołnierz Gethów Juggernaut jest odporny na chwytanie. Wykorzystaj to, by odeprzeć niebezpiecznych wrogów zagrażających twojej drużynie.",
             [MELocalization.FRA] = "Le Mastodonte Geth est immunisé aux attaques de prise. Faites-en usage en protégeant votre équipe des ennemis dangereux.",
             [MELocalization.RUS] = "Солдат-Джаггернаут Гетов обладает иммунитетом к захвату. Используйте его в качестве щита от опасных врагов для вашей команды.",
+            [MELocalization.DEU] = "Der Geth-Juggernaut-Soldat ist immun gegen Greifangriffe. Setze ihn ein, um gefährliche Gegner von deinem Team fernzuhalten.",
         };
 
         private static readonly LocalizedString HitscanArmor = new() {
@@ -127,6 +140,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Broń trafiająca natychmiastowo zadaje mniejsze obrażenia pancerzowi przy każdym trafieniu. Broń wystrzeliwująca pociski nie podlega tej redukcji.",
             [MELocalization.FRA] = "Les armes à impact instantané produisent moins de dégât par coup aux armures. Les armes à projectile n'ont pas cette réduction.",
             [MELocalization.RUS] = "Оружие с хитсканом дает меньше урона по броне за попадание. Оружие со снарядами не имеет данного недостатка.",
+            [MELocalization.DEU] = "Hitscan-Waffen verursachen bei Treffern gegen Panzerung weniger Schaden. Projektilwaffen unterliegen dieser Reduzierung nicht.",
         };
 
         private static readonly LocalizedString CombatDroneSpam = new() {
@@ -135,6 +149,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Wielu dużych wrogów ignoruje przywołane jednostki, takie jak dron bojowy. Jednak nadal biorą je pod uwagę przy podejmowaniu decyzji o tym, kiedy zaatakować. Wykorzystaj to na swoją korzyść.",
             [MELocalization.FRA] = "De nombreux ennemis de grande taille ignorent les unités produites par les joueurs, tels que les Drones de combat. Néanmoins, ils les prennent en compte au moment de décider quand attaquer. Tirez-en profit.",
             [MELocalization.RUS] = "Многие враги игнорируют призываемых юнитов, таких как Боевой Дрон. Однако, они все равно их учитывают при выборе цели. Используйте это как преимущество.",
+            [MELocalization.DEU] = "Viele große Gegner ignorieren erzeugte Einheiten, wie zum Beispiel die Kampfdrohne. Dennoch beziehen sie diese in ihre Überlegungen ein, wenn sie entscheiden, wann sie angreifen. Nutze dies zu deinem Vorteil.",
         };
 
         private static readonly LocalizedString CloakCooldown = new() {
@@ -143,6 +158,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Czas odnowienia kamuflażu taktycznego zastępuje czas odnowienia każdej innej mocy użytej podczas jego działania.",
             [MELocalization.FRA] = "Le délai du Camouflage tactique annule le délai de tout autre pouvoir qui fut utilisé pendant son utilisation.",
             [MELocalization.RUS] = "Таймер восстановления Тактической Маскировки перекрывает таймер любой другой способости, использованной вместе с ней.",
+            [MELocalization.DEU] = "Die Abklingzeit der Taktischen Tarnung überschreibt die Abklingzeit jeder anderen Fähigkeit, die währenddessen eingesetzt wurde.",
         };
 
         private static readonly LocalizedString PowersThroughWalls = new() {
@@ -151,6 +167,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Niektóre moce, takie jak fala uderzeniowa, mogą przenikać przez ściany. Używaj ich w kierunku wrogów, aby trafić ich przez ściany.",
             [MELocalization.FRA] = "Certains pouvoirs, comme l'Onde de choc, peuvent passer à travers les murs. Utilisez-les dans la direction des ennemis pour les frapper derrière des murs.",
             [MELocalization.RUS] = "Некоторые способности, такие как Ударная Волна, могут проходить сквозь стены. Используйте их для поражения врагов за стенами.",
+            [MELocalization.DEU] = "Einige Fähigkeiten, wie etwa „Schockwelle“, können durch Wände hindurchwirken. Setze sie dort ein, wo sich Gegner befinden, um sie durch Wände hindurch zu treffen.",
         };
 
         private static readonly LocalizedString InvisibleStillHeard = new() {
@@ -159,6 +176,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Nawet jeśli jesteś niewidoczny, wrogowie mogą nadal ostrzeliwać twoją ostatnią znaną pozycję. W bliskiej odległości kamuflaż cię nie ukryje.",
             [MELocalization.FRA] = "Même quand vous êtes invisible, les ennemis continuent parfois à tirer là où ils vous ont vu en dernier. Votre camouflage ne vous dissimule pas à courte portée.",
             [MELocalization.RUS] = "Даже если вы невидимы, враги могут продолжить стрелять туда, где вы были. Маскировка не скроет вас на близкой дистанции.",
+            [MELocalization.DEU] = "Selbst wenn du unsichtbar bist, könnten Gegner weiterhin auf deine zuletzt bekannte Position feuern. Deine Tarnung schützt dich nicht, wenn sie zu nah dran sind.",
         };
 
         private static readonly LocalizedString MeleeAfterRevive = new() {
@@ -167,6 +185,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Możesz wykonywać ataki wręcz natychmiast po wskrzeszeniu. Wykorzystaj je, aby dać sobie chwilę wytchnienia podczas wstawania.",
             [MELocalization.FRA] = "Vos attaques au corps à corps peuvent être utilisées immédiatement quand vous êtes ranimé. Faites-en usage pour vous donner un peu d'espace en vous relevant.",
             [MELocalization.RUS] = "Ваши атаки ближнего боя могут быть мгновенно использованы после оживления. Используйте их для расчистки пространства вокруг после подъема. ",
+            [MELocalization.DEU] = "Nahkampfangriffe kannst du sofort nach deiner Wiederbelebung einsetzen. Nutze sie, um dir beim Aufstehen etwas Luft zu verschaffen.",
         };
 
         private static readonly LocalizedString PiercingPenalty = new() {
@@ -175,6 +194,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Modyfikacje penetracyjne zmniejszają obrażenia zadawane przez pociski, które przebiły cel lub przeszkodę. Nie ma to wpływu na broń, która sama w sobie ma właściwości przebijające.",
             [MELocalization.FRA] = "Les modifications transperçantes appliquent une pénalité de dégât aux tirs qui traversent une cible ou un obstacle. Les armes qui transpercent par elles-mêmes n'ont pas cette pénalité.",
             [MELocalization.RUS] = "Пробивающие моды снижают урон от выстрелов, прошедших сквозь цель или препятствие. Оружие, пробивающее само по себе, эффекту не подвержено.",
+            [MELocalization.DEU] = "Panzerbrenchende Modifikationen bewirken einen Schadensabzug bei Schüssen, die ein Ziel oder Hindernis durchschlagen haben. Waffen, die von selbst durchdringen, sind davon nicht betroffen.",
         };
 
         private static readonly LocalizedString AmmoVsDefenses = new() {
@@ -183,6 +203,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Ulepszenia amunicji zadają różne wartości obrażeń w zależności od rodzaju obrony.",
             [MELocalization.FRA] = "Les améliorations de munitions infligent des valeurs de dégât différentes à des types de défense différents.",
             [MELocalization.RUS] = "Апгрейды боеприпасов дают разный урон против разных типов защиты.",
+            [MELocalization.DEU] = "Munitions-Upgrades verursachen bei verschiedenen Verteidigungen unterschiedlich hohe Schadenswerte.",
         };
 
         private static readonly LocalizedString BansheeGrabInfo = new() {
@@ -191,6 +212,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Banshee mogą cię pochwycić wyłącznie w stanie agresji.",
             [MELocalization.FRA] = "Les furies ne vous saisissent que si elles sont dans leur état agressif.",
             [MELocalization.RUS] = "Банши могут поднять вас в воздух только находясь в агрессивном состоянии.",
+            [MELocalization.DEU] = "Banshees können dich nur dann hochheben, wenn sie sich in ihrem aggressiven Zustand befinden.",
         };
 
         private static readonly LocalizedString AtlasWeakPoints = new() {
@@ -199,6 +221,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Atlas ma z przodu 5 płyt, które mogą być zniszczone, aby zadać dodatkowe obrażenia. Ostrzeliwanie otworu wylotowego również zadaje dodatkowe obrażenia.",
             [MELocalization.FRA] = "L'Atlas porte 5 plaques à l'avant qui peuvent être détruites pour infliger des dégâts supplémentaires. Tirer sur le pot d'échappement produit également des dégâts bonus.",
             [MELocalization.RUS] = "Атлас имеет 5 пластин спереди, которые можно разружить для дополнительного урона. Стрельба по выхлопному порту также дает дополнительный урон.",
+            [MELocalization.DEU] = "Der Atlas verfügt an der Vorderseite über 5 Platten, die zerstört werden können, um Bonusschaden zu verursachen. Auch das Beschießen des Auspuffs gewährt Bonusschaden.",
         };
 
         private static readonly LocalizedString IncendiaryStacking = new() {
@@ -207,6 +230,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Amunicja zapalająca jest skuteczniejsza przy ciągłym ostrzale. Obrażenia wzrastają, jeśli cel już znajduje się pod wpływem amunicji zapalającej.",
             [MELocalization.FRA] = "Les munitions incendiaires bénéficient des tirs continus. Les dégâts augmentent si la cible est déjà sous l'effet de munitions incendiaires.",
             [MELocalization.RUS] = "Зажигательные боеприпасы наносят дополнительный урон при продолжительном огне. Урон растет, если цель уже горит.",
+            [MELocalization.DEU] = "Brandmunition profitiert von Dauerfeuer. Der Schaden erhöht sich, wenn das Ziel bereits unter der Wirkung von Brandmunition steht.",
         };
 
         // Spread increase is 50-60%
@@ -216,6 +240,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Roje poszukiwaczy wymuszają stan odnowy mocy. Celność twojej broni również zostaje znacznie zmniejszona.",
             [MELocalization.FRA] = "Les nuées de drones vous infligeront des délais d'activation. Elles réduisent aussi beaucoup la précision de vos armes.",
             [MELocalization.RUS] = "Рой ищеек отправляет вас в состояние кулдауна. Точность вашего оружия также сильно снижается.",
+            [MELocalization.DEU] = "Seeker-Schwärme zwingen dich in einen Abklingzustand. Zudem wird die Präzision deiner Waffe stark verringert.",
         };
 
         private static readonly LocalizedString Wave11Camping = new() {
@@ -224,6 +249,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Wrogowie skupiają się wokół pozycji graczy. Podczas ewakuacji rozsądniej może być dotrzeć do strefy lądowania dopiero po przybyciu promu.",
             [MELocalization.FRA] = "Les ennemis convergent vers les positions des joueurs. Au moment d'évacuer, il serait avisé de ne se rendre à la zone d'évacuation que lorsque la navette arrive.",
             [MELocalization.RUS] = "Враги стремятся на позиции игроков. Во время эвакуации разумнее будет выходить на посадочную площадку только к моменту прибытия шаттла.",
+            [MELocalization.DEU] = "Feinde rücken auf die Positionen der Spieler vor. Während der Evakuierung ist es unter Umständen klüger, den Landeplatz erst dann aufzusuchen, wenn das Shuttle eintrifft.",
         };
 
         private static readonly LocalizedString LightMeleeStagger = new() {
@@ -232,6 +258,7 @@ namespace ProjectMilan.Pipelines.LoadScreenHints
             [MELocalization.POL] = "Lekki atak wręcz może wytrącić niektórych wrogów z równowagi. W sytuacji krytycznej użyj lekkiego ataku wręcz, aby oszołomić przeciwnika, który może za chwilę zabić ciebie lub twojego sojusznika.",
             [MELocalization.FRA] = "Les attaques au corps à corps rapides peuvent étourdir certains ennemis. Dans une mauvaise passe, faites une attaque rapide pour étourdir un ennemi sur le point de vous tuer ou de tuer un allié.",
             [MELocalization.RUS] = "Легкие атаки ближнег боя могут оглушить некоторых врагов. В опасной ситуации атакуйте в ближнем бою, чтобы оглушить врага, готового убить вас или напарника.",
+            [MELocalization.DEU] = "Leichte Nahkampfangriffe können einige Gegner ins Taumeln bringen. Wenn es brenzlig wird, kannst du einen leichten Nahkampfangriff einsetzen, um einen Gegner ins Taumeln zu bringen, der dich oder einen Verbündeten kurz davor ist zu töten.",
         };
 
         /// <summary>

@@ -85,6 +85,7 @@
     <String id="49875719">Szybki mecz jest niedostępny, kiedy dobieranie graczy jest wyłączone.</String>
     <String id="49875720">Szybki mecz jest niedostępny, ponieważ serwer dobierania graczy jest niedostępny.</String>
 	<String id="49875721">Dostępna jest wersja {0} trybu wieloosobowego Edycji Legendarnej. Zaktualizuj grę, aby znaleźć więcej graczy.</String>
+	<String id="49875722">Zostałeś(aś) usunięty z lobby. Spróbuj ponownie później.</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Sieć</String>

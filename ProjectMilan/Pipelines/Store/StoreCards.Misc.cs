@@ -15,6 +15,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Punkt awansu",
             [MELocalization.FRA] = "Point de promotion",
             [MELocalization.RUS] = "Балл Продвижения",
+            [MELocalization.DEU] = "Beförderungspunkt",
         };
         private static readonly LocalizedString PromotionPointDescription = new() {
             [MELocalization.INT] = "A point for promoting teams to the front lines. What could it be for...?",
@@ -22,6 +23,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Punkt za awansowanie drużyn i wysłanie ich na front. Do czego może to służyć...?",
             [MELocalization.FRA] = "Un point pour promouvoir les équipes au front. À quoi cela peut-il bien servir... ?",
             [MELocalization.RUS] = "Балл для продвижения команд к линиям фронта. Для чего это может быть нужно... ?",
+            [MELocalization.DEU] = "Ein Punkt für die Beförderung von Teams an die Front. Wozu der wohl gut sein mag...?",
         };
 
         /// <summary>

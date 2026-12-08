@@ -99,7 +99,7 @@ public static partial class StoreCards
     };
     private static readonly LocalizedString MercilessPackDescription = new() {
         [MELocalization.INT] = "Contains the Merciless banner. $49875828",
-        [MELocalization.DEU] = "Enthält das Banner „Gnadenlos“. $49875828",
+        [MELocalization.DEU] = "Enthält das Banner \"Gnadenlos\". $49875828",
         [MELocalization.ESN] = "Contiene el banner \"Implacable\". $49875828\n\n",
         [MELocalization.FRA] = "Contient la bannière Impitoyable. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Bez litości\". $49875828",

@@ -85,6 +85,7 @@
     <String id="49875719">Быстрый матч недоступен когда подбор игры выключен.</String>
     <String id="49875720">Быстрый матч недоступен поскольку недоступен сервер подбора игры.</String>
 	<String id="49875721">Legendary Edition Multiplayer {0} доступен. Обновите мод чтобы найти больше игроков.</String>
+	<String id="49875722">Вы были удалены из данного лобби. Повторите попытку позже.</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Сеть</String>

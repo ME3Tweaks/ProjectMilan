@@ -305,6 +305,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.RUS] = "Неофициальный патч сетевой игры (Mass Effect 3)",
             [MELocalization.FRA] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
             [MELocalization.POL] = "Nieoficjalna łatka trybu wieloosobowego poprawiająca błędy i spójność (Mass Effect 3)",
+            [MELocalization.DEU] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
         };
 
         private static readonly LocalizedString OriginalGameCreditsTitle = new()
@@ -314,6 +315,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.POL] = "Twórcy oryginalnej gry",
             [MELocalization.FRA] = "Crédits du jeu original",
             [MELocalization.RUS] = "Оригинальные Титры Игры",
+            [MELocalization.DEU] = "Original-Spielcredits",
         };
         #endregion
 

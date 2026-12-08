@@ -39,6 +39,7 @@ namespace ProjectMilan.Pipelines.Gear
             [MELocalization.POL] = "Moduł regeneracji <CUSTOM0>",
             [MELocalization.FRA] = "Module de régénération <CUSTOM0>",
             [MELocalization.RUS] = "Модуль Регенерации <CUSTOM0>",
+            [MELocalization.DEU] = "Regenerationsmodul <CUSTOM0>",
         };
         private static readonly LocalizedString RegenDescription = new() {
             [MELocalization.INT] = "Augment your armor with a timed medigel doser that automatically regenerates your health over time.\nRegeneration Delay: <CUSTOM0> seconds",
@@ -46,6 +47,7 @@ namespace ProjectMilan.Pipelines.Gear
             [MELocalization.POL] = "Wzbogać swój pancerz o dozownik medi-żelu z funkcją czasową, który z upływem czasu automatycznie regeneruje twoje zdrowie.\nOpóźnienie regeneracji: <CUSTOM0> sekund",
             [MELocalization.FRA] = "Augmente votre armure par des doses de médigel régulières qui régénérent progressivement votre santé de façon automatique.\nDélai de régénération : <CUSTOM0> secondes",
             [MELocalization.RUS] = "Усовершенствуйте вашу броню установкой автоматического дозатора медигеля, восстанавливающего ваше здоровье со временем. Задержка Регенерации: <CUSTOM0> секунд",
+            [MELocalization.DEU] = "Verbessere deine Rüstung mit einem zeitgesteuerten Medigel-Dosierer, der deine Gesundheit automatisch mit der Zeit regeneriert. Regenerationsverzögerung: <CUSTOM0> Sekunden",
         };
 
         /// <summary>
