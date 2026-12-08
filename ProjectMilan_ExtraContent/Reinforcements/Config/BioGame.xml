@@ -6,8 +6,24 @@
 		</Section>
 		<Section name="sfxgame.sfxsavemanagermp">
 			<Property name="mpkits">
-				<Value type="3">(KitName="VanguardProthean",BaseMPClassName="Vanguard",srDisplayName=90000200,bLockedByDefault=false,ArchetypeRef="BioChar_DLC_MOD_PMR4_Players.VanguardProthean",KitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",SmallKitTextureRef="",LockedKitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",srDefaultName=788575,PowerIconResource="GUI_SF_DLC5_PowerIcons.DLC5_PowerIcons",PowerIconIndex1=154,PowerIconIndex2=151,PowerIconIndex3=119,srPowerName1=747126,srPowerName2=794248,srPowerName3=314878, bUseSkinTone=true, bUseEmissive=false, MaxNewUnlockLevel=6)</Value>
+				<Value type="3">(KitName="VanguardProthean",BaseMPClassName="Vanguard",srDisplayName=90000200,bLockedByDefault=true,ArchetypeRef="BioChar_DLC_MOD_PMR4_Players.VanguardProthean",KitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",SmallKitTextureRef="",LockedKitTextureRef="GUI_MPImages_Reinforcements.VanguardProthean",srDefaultName=90000200,PowerIconResource="GUI_SF_DLC5_PowerIcons.DLC5_PowerIcons",PowerIconIndex1=154,PowerIconIndex2=151,PowerIconIndex3=119,srPowerName1=747126,srPowerName2=794248,srPowerName3=314878, bUsePrimaryColor=false, bUseSecondaryColor=false, bUsePattern=false, bUsePatternColor=false, bUsePhong=false, bUseEmissive=false, bUseSkinTone=false, MaxNewUnlockLevel=1)</Value>
 			</Property>
+		</Section>
+		<Section name="sfxgame.sfxgameconfig">
+			<Property name="mpplayervariablemappings">
+				<Value type="3">(ClassName="VanguardProthean",ID=900)</Value>
+			</Property>
+		</Section>
+		<Section name="sfxgamempcontent.sfxgawreinforcementmanager">
+			<Property name="carddata">
+				<Value type="3">(UniqueName="VanguardProthean", MaxCount=5, Rarity=Rarity_UltraRare, VersionIdx=2, GUIName=90000200, GUICategory=EReinforcementGUICategory_Kit, GUIType="char", GUITextureRef="GUI_MPImages_Reinforcements.VanguardProthean")</Value>
+			</Property>
+		</Section>
+		<Section name="sfxgawreinforcementkitunlock_ultrararechar sfxgawreinforcementkitunlock">
+			<Property name="cardlist">
+				<Value type="3">(UniqueName="VanguardProthean")</Value>
+			</Property>
+			<Property name="poolname" type="0">ultrararechar</Property>
 		</Section>
 	</Sections>
 </CoalesceAsset>

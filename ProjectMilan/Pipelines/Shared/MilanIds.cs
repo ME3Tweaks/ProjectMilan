@@ -272,6 +272,14 @@ public static class MilanIds
     public const int FirstStorePackId = 700;
 
     /// <summary>
+    /// First player variable ID reserved for ProjectMilan_ExtraContent's Reinforcements pack,
+    /// which ships as a separate DLC and writes its own <c>mpplayervariablemappings</c> entries.
+    /// <para/>
+    /// d00t - Reinforcements Pack is going to assume it has IDs <c>[900; 950]</c>.
+    /// </summary>
+    public const int FirstReinforcementsPlayerVariable = 900;
+
+    /// <summary>
     /// True if <paramref name="value"/> is a member of <typeparamref name="T"/> that isn't reserved.
     /// </summary>
     public static bool IsAssignable<T>(int value) where T : struct, Enum

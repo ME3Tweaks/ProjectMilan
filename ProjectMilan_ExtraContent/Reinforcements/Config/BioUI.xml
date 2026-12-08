@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<CoalesceAsset id="BioUI" name="bioui.ini" source="..\..\biogame\config\bioui.ini">
+	<Sections>
+		<Section name="configuration">
+			<Property name="basedon" type="0">..\..\BIOGame\DLC\DLC_MOD_PMR4\Config\DefaultUI.ini</Property>
+		</Section>
+		<Section name="sfxgamempcontentdlc_shared_mp.sfxgui_mpselectkit_dlc">
+			<Property name="kitdescriptions">
+				<Value type="3">(KitName="VanguardProthean",ClassString=90000200,IPNameString=0,IPEntryString=90000210,GameplayEntryString=90000211,StatsString1=90000212,StatsString2=90000213,StatsString3=90000214,StatsString4=0,StatsString5=0)</Value>
+			</Property>
+		</Section>
+		<Section name="sfxgamecontent_milan.sfxgui_mpdirectbuystore">
+			<Property name="offers">
+				<Value type="3">(Category=11,UniqueName="VanguardProthean",GUIName=90000200,GUIDescription=0,Image="GUI_MPImages_Reinforcements.VanguardProthean",MaxCount=5,PriceGroup=Character,KitStrings=(90000200,0,90000210,90000211,90000212,90000213,90000214,0,0),Counter="VanguardProthean",Rank=0,Rarity=3)</Value>
+			</Property>
+		</Section>
+	</Sections>
+</CoalesceAsset>
