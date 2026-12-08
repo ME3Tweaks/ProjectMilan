@@ -222,6 +222,7 @@ public function bool FindPlayerCover_Internal(out CovPosInfo FoundCover, bool bW
 public function SFXCameraMode GetCameraMode(SFXCameraMode OldCameraMode, out int PreserveTarget, out float TransitionTime, out SFXCameraMode_Interpolate Transition)
 {
     local SFXCameraSetup Setup;
+    local SFXCameraMode NewCameraMode;
     
     Setup = CameraSetup;
     if (Outer.Pawn != None && SFXWeapon(Outer.Pawn.Weapon) != None && SFXWeapon(Outer.Pawn.Weapon).CameraSetup != None)
@@ -232,7 +233,15 @@ public function SFXCameraMode GetCameraMode(SFXCameraMode OldCameraMode, out int
             SFXWeapon(Outer.Pawn.Weapon).CameraSetup = new (Self) Setup.@Class (Setup);
         }
     }
-    return Setup.GetCameraMode(Outer, OldCameraMode, PreserveTarget, TransitionTime, Transition);
+    NewCameraMode = Setup.GetCameraMode(Outer, OldCameraMode, PreserveTarget, TransitionTime, Transition);
+    // MILAN CHANGE - 12/07/2026 - Mgamerz
+    // If storm would be resumed keep the same FOV to avoid rapid FOV changes
+    if (NewCameraMode != None && NewCameraMode == Setup.GetCombatCamera() && (OldCameraMode == Setup.CombatStormCam || SFXCameraMode_Interpolate(OldCameraMode) != None && SFXCameraMode_Interpolate(OldCameraMode).To == Setup.CombatStormCam) && IsStormResumePending())
+    {
+        return Setup.CombatStormCam;
+    }
+    // END MILAN CHANGE
+    return NewCameraMode;
 }
 public function bool GetSnapTarget(optional out int TargetSlotIdx, optional out float TargetSlotPct, optional out ECoverDirection TargetDir)
 {

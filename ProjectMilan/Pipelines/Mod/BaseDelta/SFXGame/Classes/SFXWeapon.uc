@@ -4327,7 +4327,7 @@ simulated state WeaponFiring
             {
                 oGamemode = SFXPlayerController(Instigator.Controller).GetGameModeDefault();
             }
-            if (oGamemode != None && (SFXPawn_Player(Instigator).bStorming || oGamemode.IsTimerActive('ResumeStormIfSprintHeld')))
+            if (oGamemode != None && (SFXPawn_Player(Instigator).bStorming && Instigator.Physics != EPhysics.PHYS_Falling) || oGamemode.IsTimerActive('ResumeStormIfSprintHeld'))
             {
                 oGamemode.TurnStormOff();
                 oGamemode.SetTimer(fStormResumeAfterFireDelay, FALSE, 'ResumeStormIfSprintHeld');
@@ -5212,6 +5212,6 @@ defaultproperties
     bOnlyDirtyReplication = TRUE
     // MILAN CHANGE - Stumpy - 2026/12/06
     // 0.2s delay seems to work pretty well, the transition looks smooth-enough while feeling snappy
-    fStormResumeAfterFireDelay = 0.2
+    fStormResumeAfterFireDelay = 0.3
     // MILAN END
 }
