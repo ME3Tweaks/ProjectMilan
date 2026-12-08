@@ -66,6 +66,7 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Kits
             ExportEntry characterClass = CreateCharacterClass();
             ExportEntry uiWorldArchetype = CreateStuntActorArchetype();
             CreatePawnArchetype(uiWorldArchetype, pawnClass);
+            CreateBackpackSocket();
 
             ClonedClassRepair.AlignClonedClassVirtualFunctionTables(CurrentFilePackage, GetDonorPackages());
 
@@ -181,6 +182,49 @@ namespace ProjectMilan_ExtraContent.Reinforcements.Kits
 
             PawnArchetypeBuilder builder = new(CurrentFilePackage!, CurrentCache!, _archetypePackageExport!);
             builder.Build(recipe, pawnClass, uiWorldArchetype);
+        }
+
+        private void CreateBackpackSocket()
+        {
+            ExportEntry meshExport = CurrentFilePackage!.FindExport("BIOG_PRN_ARM_LGT_R.LGTa.PRN_ARM_LGTa_MDL", className: "SkeletalMesh");
+            ExportEntry socketExport = CurrentFilePackage.CreateExport("SkeletalMeshSocket", className: "SkeletalMeshSocket", meshExport, indexed: true);
+
+            var props = socketExport.GetProperties();
+            {
+                props.Add(new StructProperty(
+                    structType: "Vector",
+                    props: [
+                        new FloatProperty(-7.5931f, "X"),
+                        new FloatProperty(15.29f, "Y"),
+                        new FloatProperty(-27.086f, "Z")
+                    ],
+                    name: "RelativeLocation",
+                    isImmutable: true
+                ));
+                props.Add(new StructProperty(
+                    structType: "Rotator",
+                    props: [
+                        new IntProperty(0.0f.DegreesToUnrealRotationUnits(), "Pitch"),
+                        new IntProperty(90.0f.DegreesToUnrealRotationUnits(), "Yaw"),
+                        new IntProperty(-88.18f.DegreesToUnrealRotationUnits(), "Roll")
+                    ],
+                    name: "RelativeRotation",
+                    isImmutable: true
+                ));
+                props.Add(new NameProperty(
+                    value: "Socket_07",
+                    propertyName: "SocketName"
+                ));
+                props.Add(new NameProperty(
+                    value: "Chest2",
+                    propertyName: "BoneName"
+                ));
+            }
+            socketExport.WriteProperties(props);
+
+            var socketArray = meshExport.GetProperty<ArrayProperty<ObjectProperty>>("Sockets");
+            socketArray.Add(new ObjectProperty(socketExport));
+            meshExport.WriteProperty(socketArray);
         }
     }
 }
