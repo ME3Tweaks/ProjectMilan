@@ -265,6 +265,7 @@ namespace ProjectMilan.Pipelines.Startups
                 "SFXGUI_WeaponUIDataDLC_CON_MPMerged", "SFXGUI_WeaponUIDataDLC_CON_MPMergedMods",
                 "SFXGUI_WeaponUIDataDLC_SharedSF", "SFXSharedModImages",
                 "SFXMP5WeaponImages", "SFXMP5ModImages",
+                "SFXWeaponImages_HeavyWeapons", // Copied from LE3 by NonStartup
             };
             var paths = new HashSet<string>(ExplicitTexturePaths, StringComparer.OrdinalIgnoreCase);
             paths.UnionWith(TextureMasters.Keys);

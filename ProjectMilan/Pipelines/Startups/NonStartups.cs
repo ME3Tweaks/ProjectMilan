@@ -1,4 +1,5 @@
-﻿using LegendaryExplorerCore.Misc;
+﻿using LegendaryExplorerCore.GameFilesystem;
+using LegendaryExplorerCore.Misc;
 using LegendaryExplorerCore.Packages;
 using ProjectMilanCore;
 using ProjectMilan.Pipelines.Store;
@@ -223,6 +224,14 @@ namespace ProjectMilan.Pipelines.Startups
         };
 
         /// <summary>
+        /// List of files we port from LE3 into Milan. For images for example it's so it picks up the new textures from the textures pipeline
+        /// </summary>
+        public static readonly CaseInsensitiveDictionary<NonStartupCategory> LE3FileMap = new()
+        {
+            { "SFXWeaponImages_HeavyWeapons", NonStartupCategory.Images },
+        };
+
+        /// <summary>
         /// Replays the process-global state this pipeline publishes - the set of GUI images our own image packages
         /// built, which later pipelines (Levels) check their image references against. Called instead of
         /// <see cref="RunPipeline"/> when a restored checkpoint already contains the NonStartup output.
@@ -285,6 +294,20 @@ namespace ProjectMilan.Pipelines.Startups
                     MilanShared.PortLocalizations(packageBaseName, outputFolder, cache, LOG_CATEGORY);
                 });
             MilanLog.LogDonorMessages = true; // Turn off spammy messaging.
+
+            // 12/08/2026 - Copy from LE3 -> Milan so later stages can access them
+            foreach (var (packageBaseName, category) in LE3FileMap)
+            {
+                var packageName = $"{packageBaseName}.pcc";
+                if (!MELoadedFiles.TryGetHighestMountedFile(MEGame.LE3, packageName, out var sourcePath))
+                {
+                    throw new FileNotFoundException($"Cannot find {packageName} in LE3");
+                }
+
+                MilanLog.Information($"Copying LE3 file {packageName}", customPrefix: LOG_CATEGORY);
+                var outputFolder = Directory.CreateDirectory(Path.Combine(vars.OutputPath, category.ToString())).FullName;
+                File.Copy(sourcePath, Path.Combine(outputFolder, packageName), overwrite: true);
+            }
 
             // Our own GUI image packages (e.g. the images ME3 used to download from EA's servers) go alongside
             // the ported ones
