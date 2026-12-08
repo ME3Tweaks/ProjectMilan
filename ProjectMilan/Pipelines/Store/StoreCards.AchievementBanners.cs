@@ -80,7 +80,7 @@ public static partial class StoreCards
     private static readonly LocalizedString MissionAccomplishedPackDescription = new() {
         [MELocalization.INT] = "Contains the Mission Accomplished (Mass Effect 2) banner. $49875828",
         [MELocalization.DEU] = "Enthält das Banner \"Mission erfüllt (Mass Effect 2)\". $49875828",
-        [MELocalization.ESN] = "Contiene el banner \"Misión cumplida\" (Mass Effect 2). $49875828\n",
+        [MELocalization.ESN] = "Contiene el banner \"Misión cumplida\" (Mass Effect 2). $49875828",
         [MELocalization.FRA] = "Contient la bannière Mission accomplie (Mass Effect 2). $49875828",
         [MELocalization.POL] = "Zawiera baner \"Misja zakończona sukcesem (Mass Effect 2)\". $49875828",
         [MELocalization.RUS] = "Содержит баннер Миссия Выполнена (Mass Effect 2). $49875828",
@@ -100,7 +100,7 @@ public static partial class StoreCards
     private static readonly LocalizedString MercilessPackDescription = new() {
         [MELocalization.INT] = "Contains the Merciless banner. $49875828",
         [MELocalization.DEU] = "Enthält das Banner \"Gnadenlos\". $49875828",
-        [MELocalization.ESN] = "Contiene el banner \"Implacable\". $49875828\n\n",
+        [MELocalization.ESN] = "Contiene el banner \"Implacable\". $49875828",
         [MELocalization.FRA] = "Contient la bannière Impitoyable. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Bez litości\". $49875828",
         [MELocalization.RUS] = "Содержит баннер Без Пощады. $49875828",
@@ -110,7 +110,7 @@ public static partial class StoreCards
     private static readonly LocalizedString MissionAccomplishedLE3PackDescription = new() {
         [MELocalization.INT] = "Contains the Mission Accomplished (Mass Effect 3) banner. $49875828",
         [MELocalization.DEU] = "Enthält das Banner \"Mission erfüllt (Mass Effect 3)\". $49875828",
-        [MELocalization.ESN] = "Contiene el banner \"Misión cumplida\" (Mass Effect 3). $49875828\n",
+        [MELocalization.ESN] = "Contiene el banner \"Misión cumplida\" (Mass Effect 3). $49875828",
         [MELocalization.FRA] = "Contient la bannière Mission accomplie (Mass Effect 3). $49875828",
         [MELocalization.POL] = "Zawiera baner \"Misja zakończona sukcesem (Mass Effect 3)\". $49875828",
         [MELocalization.RUS] = "Содержит баннер Миссия Выполнена (Mass Effect 3). $49875828",

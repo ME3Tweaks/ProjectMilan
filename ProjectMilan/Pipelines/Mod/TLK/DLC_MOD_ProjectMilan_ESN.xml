@@ -9,6 +9,7 @@
 	<String id="722182">Ascender la classe &lt;CUSTOM0&gt; a las líneas del frente de la guerra volverá a poner la classe &lt;CUSTOM0&gt; en nivel 1. Tu esfuerzo se recompensará con un paquete de promoción.</String>
 
 	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">No se ha podido completar tu compra. Inténtalo de nuevo.</String>
 
 	<!-- Project Milan Strings -->
 	<String id="49875622">Project Milan DLC</String>
@@ -17,8 +18,7 @@
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
     <String id="49875626">Zoom Snap</String>
-    <String id="49875627">Mueve el retículo sobre un enemigo cuando empiezas a apuntar.
-</String>
+    <String id="49875627">Mueve el retículo sobre un enemigo cuando empiezas a apuntar.</String>
     <String id="49875628">Zoom Snap: Enabled</String>
     <String id="49875629">Zoom Snap: Disabled</String>
     <String id="49875630">Adhesión</String>
@@ -64,8 +64,7 @@
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
     <String id="49875700">Código de invitación: {0}</String>
-    <String id="49875701">Código de invitación: {0} (enlace copiado)
-</String>
+    <String id="49875701">Código de invitación: {0} (enlace copiado)</String>
     <String id="49875702">Código de invitación no está disponible (matchmaker no está conectado)</String>
     <String id="49875703">El código de invitación no es válido. Puede que el host puede haver dejado o el lobby ha cerrado.</String>
     <String id="49875704">El lobby está lleno.</String>
@@ -85,8 +84,9 @@
     <String id="49875718">Falta la contraseña del servidor de matchmaking o es incorrecta. Compruébala en Opciones &gt; Red.</String>
     <String id="49875719">La partida rápida no está disponible cuando el matchmaking está desactivado.</String>
     <String id="49875720">La partida rápida no está disponible porque el servidor de matchmaking no está disponible.</String>
-    <String id="49875721">Legendary Edition Multiplayer {0} está disponible. Actualiza para encontrar a más jugadores.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Legendary Edition Multiplayer {0} está disponible. Actualiza para encontrar a más jugadores.</String>
+	<String id="49875722">Has sido expulsado de este lobby. Inténtalo de nuevo más tarde.</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Red</String>
     <String id="49875741">Elige un nombre que otros otros verán y como el juego busca partidos.</String>
@@ -159,14 +159,15 @@
     <String id="49875824">Usar la intensidad original de este effecto visual.</String>
     <String id="49875825">Usar una intensidad reducida de este effecto visual.</String>
     <String id="49875826">Esconder este effecto visual. El poder y los bonuses permanecen activos.</String>
+    <String id="49875831">Ajustar la intensidad de effectos de pantalla mientras esta habilidad esté activa.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Utiliza munición de polonio en una misión. Disparos repetidos acumulan el daño y actualizan la duración.
 Daño por disparo: &lt;CUSTOM0&gt;% de daño de arma
-Duración: &lt;CUSTOM3&gt; segundos
-</String>
+Duración: &lt;CUSTOM3&gt; segundos</String>
 	<String id="49875828">Se consigue al obtener el logro de Edición Legendaria.</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} intento traicionarlos</String>
+	<String id="49875830">Unirse a una partida</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -211,8 +212,7 @@ Duración: &lt;CUSTOM3&gt; segundos
     <String id="49875939">95°</String>
     <String id="49875940">100°</String>
     <String id="49875941">Desplazamiento de campo de visión</String>
-    <String id="49875942">Desplazamiento de campo de visión zoom
-</String>
+    <String id="49875942">Desplazamiento de campo de visión zoom</String>
     <String id="49875943">Desplazamiento de campo de visión</String> <!-- Reserved for description -->
     <String id="49875944">Desplazamiento de campo de visión zoom</String> <!-- Reserved for description -->
     <!-- FOV END -->
@@ -220,27 +220,78 @@ Duración: &lt;CUSTOM3&gt; segundos
 	<!-- TLK changes -->
 	<String id="49875981">Chat de texto</String>
 	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Compañero más cercano</String>
 	<!-- Meters suffix -->
 	<String id="49875983">m</String>
 	<!-- No nearby teammates (MUST BE SHORT)-->
 	<String id="49875984">N/A</String>
 	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">Compra directa</String>
 	<!-- Join Match strings -->
+	<String id="49875986">Entra el código de invitación del host:</String>
+	<String id="49875987">Código de unión</String>
+	<String id="49875988">Unirse</String>
+	<String id="49875989">Código de unión inválido.</String>
+	<String id="49875990">El inicio de sesión con un código no está disponible. Comprueba que Legendary Edition Multiplayer esté instalado correctamente.</String>
 	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Comandante de la Alianza</String>
 	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Esprintar / Esquivar</String>
 	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Ajustes de busca</String>
+	<String id="49875994">Los lobby ampliados permiten que participen más de cuatro jugadores en una partida y varían en rendimiento, estabilidad y dificultad. Los lobby ampliados son una función experimental e incompleta.
+
+Tu configuración actual solo incluye lobby clásicos.
+
+Selecciona tus preferencias de búsqueda:</String>
+	<String id="49875995">Las salas ampliadas permiten que participen más de cuatro jugadores en una partida y varían en cuanto a rendimiento, estabilidad y dificultad. Las salas ampliadas son una función experimental e incompleta.
+
+Tu configuración actual incluye tanto salas clásicas como salas ampliadas.
+
+Selecciona tu preferencia de búsqueda:</String>
+	<String id="49875996">Ampliada</String>
+	<String id="49875997">Clásica</String>
 	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Combatientes activos: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missiones: &lt;CUSTOM0&gt;</String>
 	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Distancia al compañero más próximo</String>
+	<String id="49876002">Muestra la distancia al compañero de equipo más cercano mientras estás fuera de combate.</String>
 	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">El enemigo ha desplegado refuerzos</String>
+	<String id="49876004">El enemigo crece en fuerza</String>
+	<String id="49876005">El enemigo crece más débil</String>
 	<!-- Credit multiplier feature -->
+	<String id="49876006">Multiplicador del créditos</String>
+	<String id="49876007">Multiplica los créditos que ganas en las partidas. Esto solo afecta a tus propias recompensas. ADVERTENCIA: Esto puede alterar considerablemente la experiencia de progresión del juego.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
 	<!-- Patch notes screen -->
+	<String id="49876018">Novedades</String>
+	<String id="49876019">Leer las notas completas</String>
+	<String id="49876020">Ver el mensaje del día</String>
+	<String id="49876021">Ver notas del parche</String>
+	<String id="49876022">Mensaje del día</String>
+	<String id="49876023">Cerrar</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">La versión {1} de Milan Host ASI está instalada, pero esta versión de Legendary Edition Multiplayer requiere la versión {0} o una superior.
+
+Para corregir este problema, es necesario reinstalar Legendary Edition Multiplayer. El juego se cerrará ahora.</String>
+	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta todo el daño de los tiros a la cabeza por {Evolve_HeadshotBonus%p}%.
 Disminuye la eficacia de shield gate del objetivo por {Evolve_ShieldGateReduction%p}%.</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->
-    <String id="699890">La Estrella Negra segadora, es un arma de gran potencia utilizada por las tropas de los Segadores para destruir vehículos blindados, ataca a los enemigos a nivel atómico. Las reacciones localizadas de fisión y fusión destruyen prácticamente cualquier cosa dentro del radio de la explosión.
-</String>
+    <String id="699890">La Estrella Negra segadora, es un arma de gran potencia utilizada por las tropas de los Segadores para destruir vehículos blindados, ataca a los enemigos a nivel atómico. Las reacciones localizadas de fisión y fusión destruyen prácticamente cualquier cosa dentro del radio de la explosión.</String>
     <String id="699888">Arma de efecto de área que desgarra, quema e irradia los átomos del enemigo.</String>
 
 	<!-- Cobra - New description and short card description -->

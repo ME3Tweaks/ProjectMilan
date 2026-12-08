@@ -96,6 +96,7 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.FRA] = "Lance-missile fiable et rapide capable de tout détruire dans un périmètre restreint.",
         [MELocalization.RUS] = "Быстрый, надежный ракетомет, уничтожающий все в небольшом радиусе.",
         [MELocalization.DEU] = "Schneller, zuverlässiger Raketenwerfer, der alles in einem kleinen Umkreis zerstört.",
+        [MELocalization.ESN] = "Lanzamisiles rápido y confiable que destruye todo lo que se encuentra en una área pequeña.",
     };
     private static readonly LocalizedString HiddenCobraTitleText = new()
     {

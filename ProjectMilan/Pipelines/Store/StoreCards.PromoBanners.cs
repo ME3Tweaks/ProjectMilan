@@ -24,6 +24,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Jedore sur haut-parleur",
         [MELocalization.RUS] = "Жедор через громкоговоритель",
         [MELocalization.DEU] = "Jedore über Lautsprecher",
+        [MELocalization.ESN] = "Jedore por megáfono",
     };
     private static readonly LocalizedString JedorePackDescription = new() {
         [MELocalization.INT] = "Contains the Jedore over Loudspeaker banner, unlocked by having used ModMaker (classic) mods.",
@@ -32,6 +33,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Contient la bannière Jedore sur haut-parleur, débloquée en ayant utilisé des mods ModMaker (classique).",
         [MELocalization.RUS] = "Содержит баннер Жедор через Громкоговоритель, разблокируемый за использование модов ModMaker (классических).",
         [MELocalization.DEU] = "Enthält das Banner \"Jedore über Lautsprecher\", das durch die Verwendung von ModMaker (klassisch) Mods freigeschaltet wird.",
+        [MELocalization.ESN] = "Contiene el banner Jedore por megáfono, se desbloquea al haber utilizado mods de ModMaker (clásico).",
     };
     private static readonly LocalizedString ME1RandomizerTitle = new() {
         [MELocalization.INT] = "Randomizer",
@@ -40,6 +42,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Randomizer",
         [MELocalization.RUS] = "Рандомайзер",
         [MELocalization.DEU] = "Randomizer",
+        [MELocalization.ESN] = "Randomizer",
     };
     private static readonly LocalizedString ME1RandomizerPackDescription = new() {
         [MELocalization.INT] = "Contains the Randomizer banner, unlocked by having used ME1 Randomizer.",
@@ -48,6 +51,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Contient la bannière Randomizer, débliquée en ayant utilisé ME1 Randomizer.",
         [MELocalization.RUS] = "Содержит баннер Рандомайзер, разблокируемый за использование Рандомайзера ME1.",
         [MELocalization.DEU] = "Enthält das Randomizer-Banner, das durch die Nutzung des ME1-Randomizers freigeschaltet wird.",
+        [MELocalization.ESN] = "Contiene el banner del Randomizer, se desbloquea al haber utilizado el Randomizer de ME1.",
     };
     private static readonly LocalizedString LE2RandomizerTitle = new() {
         [MELocalization.INT] = "Randomizer",
@@ -56,6 +60,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Randomizer",
         [MELocalization.RUS] = "Рандомайзер",
         [MELocalization.DEU] = "Randomizer",
+        [MELocalization.ESN] = "Randomizer",
     };
     private static readonly LocalizedString LE2RandomizerPackDescription = new() {
         [MELocalization.INT] = "Contains the LE2 Randomizer banner, unlocked by having used LE2 Randomizer.",
@@ -64,6 +69,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Contient la bannière Randomizer, débliquée en ayant utilisé LE2 Randomizer.",
         [MELocalization.RUS] = "Содержит баннер LE2 Рандомайзер, разблокируемый за использование Рандомайзера LE2.",
         [MELocalization.DEU] = "Enthält das Randomizer-Banner, das durch die Nutzung des ME2-Randomizers freigeschaltet wird.",
+        [MELocalization.ESN] = "Contiene el banner de LE2 Randomizer, se desbloquea al haber utilizado LE2 Randomizer.",
     };
     private static readonly LocalizedString PinnacleTitle = new() {
         [MELocalization.INT] = "All Pain, No Gain",
@@ -72,6 +78,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Pas très beau, tout ça",
         [MELocalization.RUS] = "Одна Боль, Никакой Выгоды",
         [MELocalization.DEU] = "Nur Schmerzen, kein Gewinn",
+        [MELocalization.ESN] = "Todo el dolor, nada de ganancias",
     };
     private static readonly LocalizedString PinnaclePackDescription = new() {
         [MELocalization.INT] = "Contains the All Pain, No Gain banner, unlocked by completing Pinnacle Station in an LE1 final save.",
@@ -80,6 +87,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Contient la bannière Pas très beau, tout ça, débloquée en ayant terminé la station Zénith dans une sauvegarde finale de LE1.",
         [MELocalization.RUS] = "Содержит баннер Одна Боль, Никакой Выгоды, разблокируемый за прохождение Станции Вершина в последнем сохранении LE1.",
         [MELocalization.DEU] = "Enthält das Banner \"Nur Schmerzen, kein Gewinn\", das durch den Abschluss von \"Pinnacle Station\" in einem finalen Spielstand von LE1 freigeschaltet wird.",
+        [MELocalization.ESN] = "Contiene el banner todo el dolor, nada de ganancias, se desbloquea al completar Estación Pináculo en una partida guardada final de LE1.",
     };
 
     // Promo banners are marked as Rare border but not store rare

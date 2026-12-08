@@ -48,6 +48,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.FRA] = "Vos récompenses de promotion n'ont pas pu être sauvegardées. Réessayer ?",
             [MELocalization.RUS] = "Ваши награды за продвижение не могут быть сохранены. Повторить попытку?",
             [MELocalization.DEU] = "Deine Beförderungsbelohnungen konnten nicht gespeichert werden. Erneut versuchen?",
+            [MELocalization.ESN] = "No se han podido guardar tus recompensas de la promoción. ¿Quieres volver a intentarlo?",
         };
         private static readonly LocalizedString PromotionSaveRetry = new() {
             [MELocalization.INT] = "Retry",
@@ -56,6 +57,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.FRA] = "Réessayer",
             [MELocalization.RUS] = "Повторить",
             [MELocalization.DEU] = "Wiederholen",
+            [MELocalization.ESN] = "Reintentar",
         };
 
         /// <param name="builtImages">Images ImagePackageBuilder built, to check the packs that use them.</param>

@@ -135,6 +135,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Arme à charge qui projette une singularité capable d'attirer les ennemis et de les mettre en pièces.",
                     [MELocalization.RUS] = "Оружие с зарядом, выстреливающее сингулярность, которая притягивает противников и разрывает их на части",
                     [MELocalization.DEU] = "Eine Ladewaffe, die eine Singularität erzeugt, welche Feinde anzieht und auseinanderreißt.",
+                    [MELocalization.ESN] = "Arma de carga que proyecta una singularidad que atrae a los enemigos y los desgarra.",
                 },
                 Image = $"{IconPackage}.Blackstorm_512x256",
                 NotificationImage = $"{IconPackage}.Blackstorm_256x128",
@@ -181,6 +182,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Arme à charge rapide des Moissonneurs capable de dévaster une zone large.",
                     [MELocalization.RUS] = "Оружие Жнецов с быстрым зарядом, разрушающее все в широкой области.",
                     [MELocalization.DEU] = "Schnell aufladbare Reaper-Waffe, die einen weiten Bereich verwüstet.",
+                    [MELocalization.ESN] = "Arma Segadora de carga rápida que devasta una amplia zona.",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
                 // TODO: We need an actual short text or move hidden to the top.
@@ -225,6 +227,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Arme à charge longue capable de tout annihiler dans un périmètre immense.",
                     [MELocalization.RUS] = "Оружие с долгим зарядом, уничтожающее все в огромном радиусе взрыва.",
                     [MELocalization.DEU] = "Waffe mit langer Ladezeit, die alles innerhalb eines riesigen Explosionsradius vernichtet.",
+                    [MELocalization.ESN] = "Arma de carga lenta que arrasa con todo lo que se encuentra dentro de un enorme radio de explosión.",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
             },
@@ -241,6 +244,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Lance-grenades M100 (Caché)",
                     [MELocalization.RUS] = "Гранатомет М-100 (Скрытое)",
                     [MELocalization.DEU] = "M-100 Granatwerfer (verborgen)",
+                    [MELocalization.ESN] = "Lanzagranadas M-100 (Oculto)",
                 },
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncher,
                 HiddenUnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_GrenadeLauncherHidden,
@@ -255,6 +259,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Lance-grenades à tir rapide, favori des mercenaires Berserkers. Ses grenades à impact contiennent le type de munition de l'utilisateur et affectent tous les ennemis touchés dans l'explosion, et auront vite raison des ennemis sans grande protection. Des tirs consécutifs rendent les ennemis vulnérables à tous dégâts.\n\nChaque munition d'arme lourde offre 5 grenades.",
                     [MELocalization.RUS] = "Скорострельный гранатомет, предпочитаемый наемниками Кровавой Стаи. Его ударные гранаты поражают врага боеприсами, экипированными пользователем и эффективны против легкобронированных целей. Непрерывный огонь оставляет врагов уязвимыми ко всем видам урона.\n\nКаждый боеприпас для тяжелого оружия дает 5 гранат.",
                     [MELocalization.DEU] = "Schnellfeuer-Granatwerfer, der bei den Söldnern des Blood Pack beliebt ist. Die Aufprallgranaten schleudern die mitgeführte Munition des Benutzers in jeden Feind, der von der Explosion erfasst wird, und machen kurzen Prozess mit leicht geschützten Zielen. Dauerfeuer macht Gegner zudem zunehmend anfälliger für jeglichen Schaden.\n\nJede Einheit Munition für schwere Waffen liefert 5 Granaten.",
+                    [MELocalization.ESN] = "Lanzagranadas de disparo rápido, es el favorito de los mercenarios de la Manada Sangrienta. Sus granadas de impacto lanzan la munición que el usuario tenga equipada contra todos los enemigos atrapados en la explosión y derrotan rápidamente a los enemigos con poca protección. El fuego sostenido hace más vulnerables a los enemigos a todo tipo de daño.\n\nCada munición de arma pesada incluye 5 granadas.",
                 },
                 // ShortDescription is not used
                 CardDescription = new LocalizedString {
@@ -264,6 +269,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Lance-grenades à tir rapide qui utilise votre munition équippée pour étourdir les ennemis.",
                     [MELocalization.RUS] = "Скорострельный гранатомет, использующий ваши текущие боеприпасы для оглушения врагов.",
                     [MELocalization.DEU] = "Schnellfeuer-Granatwerfer, der deine ausgerüstete Munition verwendet, um Gegner zu betäuben.",
+                    [MELocalization.ESN] = "Lanzagranadas de disparo rápido que utiliza la munición que llevas equipada para aturdir a los enemigos.",
                 },
                 Image = "GUI_Codex_Weapons_Images.Weapons.hvy_grenade_512x256",
                 NotificationImage = "GUI_Icons.Weapons.hvy_grenade_256x128",
@@ -283,6 +289,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "M-451 Firestorm (Caché)",
                     [MELocalization.RUS] = "M-451 Смерч (Скрытое)",
                     [MELocalization.DEU] = "M-451 Firestorm (verborgen)",
+                    [MELocalization.ESN] = "M-451 Firestorm (Oculto)",
                 },
                 Description = new LocalizedString {
                     [MELocalization.INT] = "Originally developed to counter the regenerative abilities of vorcha and krogan, the Firestorm doesn't rely on a single hit. Its stream of burning fuel clings to targets long after they escape it, and every patch of ground it touches becomes a lethal burning hazard.\n\nEach heavy weapon ammo provides 100 Firestorm ammunition.",
@@ -291,6 +298,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Développé à l'origine pour contrer les pouvoirs de régénération des Vortchas et des Krogans, le Firestorm n'est pas une arme de précision. Son jet continu de carburant brûlant colle longtemps aux cibles, et les surfaces qui en sont recouvertes deviennent un danger incendiaire mortel.\n\nChaque munition d'arme lourde offre 100 munitions Firestorm.",
                     [MELocalization.RUS] = "Первоначально разработанный для противодействия регенеративным способностям ворка и кроганов, Смерч не полагается на одиночный удар. Его поток горящего топлива остается на цели еще долго после того, как они выходят из него, и каждый участок земли, которого он касается, становится смертельно опасным из-за огня.\n\nКаждый боеприпас для тяжелого оружия дает 100 зарядов Смерча",
                     [MELocalization.DEU] = "Ursprünglich entwickelt, um den Regenerationsfähigkeiten von Vorcha und Kroganern entgegenzuwirken, ist die Firestorm nicht auf einen einzigen Treffer angewiesen. Der Strom brennenden Treibstoffs haftet noch lange an den Zielen, nachdem diese ihm entkommen sind, und jedes Stück Boden, das er berührt, wird zu einer tödlichen Brandgefahr.\n\nJede Einheit Munition für schwere Waffen liefert 100 Schuss für die Firestorm.",
+                    [MELocalization.ESN] = "Desarrollada originalmente para combatir las capacidades regenerativas de los vorcha y los krogan, el Firestorm no depende de un solo impacto. Su chorro combustible arde y se adhiere a los blancos durante mucho tiempo después de que estos hayan escapado, y cada zona del suelo que toca se convierte en un peligro letal con llamas.\n\nCada munición de arma pesada incluye 100 cartuchos de Firestorm.",
                 },
                 // ShortDescription is not used
                 UnlockPlayerVariableId = MilanPlayerVariable.HeavyUnlock_Firestorm,
@@ -306,6 +314,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
                     [MELocalization.FRA] = "Lance-flammes à courte portée capable de verrouiller un périmètre et de réduire les ennemis en cendres.",
                     [MELocalization.RUS] = "Огнемент для коротких дистанций, блокирующий области и поджигающий врагов.",
                     [MELocalization.DEU] = "Kurzstrecken-Flammenwerfer, der Gebiete abriegelt und Feinde in Brand setzt.",
+                    [MELocalization.ESN] = "Lanzallamas de alcance corto que bloquea zonas y envuelve a los enemigos en llamas.",
                 },
                 IconResource = "GUI_SF_ME2_Weapon_Icons.ME2_Weapon_Icons",
             },

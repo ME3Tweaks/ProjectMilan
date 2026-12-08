@@ -84,8 +84,9 @@
     <String id="49875718">マッチメイキング サーバーのパスワードが未入力か、間違っています。「オプション」&gt;「ネットワーク」で確認してください</String>
     <String id="49875719">マッチメイキングがオフのときは、クイック マッチを利用できません</String>
     <String id="49875720">マッチメイキング サーバーを利用できないため、クイック マッチを利用できません</String>
-    <String id="49875721">Legendary Edition Multiplayer {0} が公開されています。アップデートすると、より多くのプレイヤーが見つかります</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Legendary Edition Multiplayer {0} が公開されています。アップデートすると、より多くのプレイヤーが見つかります</String>
+	<String id="49875722">ロビーから退出されました。時間をおいてもう一度お試し下さい。</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">ネットワーク</String>
     <String id="49875741">他のプレイヤーに表示される名前と、マッチの検索方法を選択します</String>
@@ -239,14 +240,14 @@
 	<!-- Quick Match matchmaking settings -->
 	<String id="49875993">検索設定</String>
 	<String id="49875994">拡張ロビーでは、5 人以上でマッチに参加できます。ただし、動作の重さや安定性、難易度はロビーによって異なります。拡張ロビーは試験中の機能で、まだ完成していません。
-	
+
 現在の設定では、クラシック ロビーだけを検索します。
 
 検索するロビーを選択してください：</String>
 	<String id="49875995">拡張ロビーでは、5 人以上でマッチに参加できます。ただし、動作の重さや安定性、難易度はロビーによって異なります。拡張ロビーは試験中の機能で、まだ完成していません。
-	
+
 現在の設定では、クラシック ロビーと拡張ロビーの両方を検索します。
-	
+
 検索するロビーを選択してください：</String>
 	<String id="49875996">拡張ロビー</String>
 	<String id="49875997">クラシック ロビー</String>
@@ -283,6 +284,7 @@
 	<String id="49876023">閉じる</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<String id="49876025">Milan Host ASI のバージョン {1} がインストールされていますが、このバージョンの Legendary Edition Multiplayer にはバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します</String>
+	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">すべてのヘッドショット ダメージが{Evolve_HeadshotBonus%p}％上昇
 ターゲットのシールド ゲートの効果が{Evolve_ShieldGateReduction%p}％低下</String>

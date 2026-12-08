@@ -252,6 +252,7 @@ public static partial class StorePacks
         [MELocalization.FRA] = "Ensemble promotionnel",
         [MELocalization.RUS] = "Промо-Комплект",
         [MELocalization.DEU] = "Beförderungspaket",
+        [MELocalization.ESN] = "Pack promocional",
     };
 
     /// <summary>
@@ -265,6 +266,7 @@ public static partial class StorePacks
         [MELocalization.FRA] = "Offert pour avoir promu une équipe au front.",
         [MELocalization.RUS] = "Дается за продвижение команды к линиям фронта.",
         [MELocalization.DEU] = "Verliehen für die Beförderung eines Teams an die Front.",
+        [MELocalization.ESN] = "Concedida por haber ascendido a un equipo a primera línea.",
     };
 
     /// <summary>

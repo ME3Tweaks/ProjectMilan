@@ -240,14 +240,14 @@ Duration: &lt;CUSTOM3&gt; seconds</String>
 	<!-- Quick Match matchmaking settings -->
 	<String id="49875993">Search settings</String>
 	<String id="49875994">Expanded lobbies allow more than four players in a match and vary in performance, stability, and difficulty. Expanded lobbies are an experimental, incomplete feature.
-	
+
 Your current setting includes classic lobbies only.
 
 Select your search preference:</String>
 	<String id="49875995">Expanded lobbies allow more than four players in a match and vary in performance, stability, and difficulty. Expanded lobbies are an experimental, incomplete feature.
-	
+
 Your current setting includes classic lobbies as well as expanded lobbies.
-	
+
 Select your search preference:</String>
 	<String id="49875996">Expanded</String>
 	<String id="49875997">Classic</String>

@@ -84,8 +84,9 @@
     <String id="49875718">Le mot de passe du serveur de connexion entre joueurs est manquant ou erroné. Veuillez vérifier dans Options &gt; Réseau.</String>
     <String id="49875719">Les parties rapides ne sont pas disponibles lorsque la connexion entre joueurs est désactivée.</String>
     <String id="49875720">Les parties rapides ne sont pas disponibles parce que le serveur de connexion entre joueurs n'est pas disponible.</String>
-    <String id="49875721">Multijoueurs Édition Légendaire {0} est disponible. Faites la mise-à-jour pour trouver plus de joueurs.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Multijoueurs Édition Légendaire {0} est disponible. Faites la mise-à-jour pour trouver plus de joueurs.</String>
+	<String id="49875722">Vous avez été éjecté de cette salle. Veuillez réessayer plus tard.</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Réseau</String>
     <String id="49875741">Choisir le nom visible pour les autres joueurs ainsi que la façon dont le jeu se connecte aux autres.</String>
@@ -282,6 +283,8 @@ Sélectionnez votre préférence de recherche :</String>
 	<String id="49876022">Message du jour</String>
 	<String id="49876023">Fermer</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">L'ASI Milan Host version {1} est installé, mais cette version de Legendary Edition Multiplayer nécessite la version {0} ou plus récent. Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.</String>
+	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Augmente tous les dégâts de tir en pleine tête de {Evolve_HeadshotBonus%p} %.
 Réduit l'efficacité du bouclier de la cible de {Evolve_ShieldGateReduction%p} %.</String>
