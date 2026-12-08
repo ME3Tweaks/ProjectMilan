@@ -26,30 +26,35 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "アサルト ライフル用モジュール",
             [MELocalization.POL] = "Modyfikacje karabinów szturmowych",
             [MELocalization.FRA] = "Modifications fusil d'assaut",
+            [MELocalization.RUS] = "Моды Штурмовых Винтовок",
         };
         private static readonly LocalizedString SniperRifleModsTitle = new() {
             [MELocalization.INT] = "Sniper Rifle Mods",
             [MELocalization.JPN] = "スナイパー ライフル用モジュール",
             [MELocalization.POL] = "Modyfikacje karabinów snajperskich",
             [MELocalization.FRA] = "Modifications fusil de sniper",
+            [MELocalization.RUS] = "Моды Снайперских Винтовок",
         };
         private static readonly LocalizedString ShotgunModsTitle = new() {
             [MELocalization.INT] = "Shotgun Mods",
             [MELocalization.JPN] = "ショットガン用モジュール",
             [MELocalization.POL] = "Modyfikacje strzelb",
             [MELocalization.FRA] = "Modifications fusil à pompe",
+            [MELocalization.RUS] = "Моды Дробовиков",
         };
         private static readonly LocalizedString PistolModsTitle = new() {
             [MELocalization.INT] = "Pistol Mods",
             [MELocalization.JPN] = "ピストル用モジュール",
             [MELocalization.POL] = "Modyfikacje pistoletów",
             [MELocalization.FRA] = "Modifications pistolet",
+            [MELocalization.RUS] = "Моды Пистолетов",
         };
         private static readonly LocalizedString SMGModsTitle = new() {
             [MELocalization.INT] = "SMG Mods",
             [MELocalization.JPN] = "サブマシンガン用モジュール",
             [MELocalization.POL] = "Modyfikacje pistoletów maszynowych",
             [MELocalization.FRA] = "Modifications mitraillette",
+            [MELocalization.RUS] = "Моды ПП",
         };
 
         private static readonly LocalizedString AmmoEquipmentTitle = new()
@@ -58,6 +63,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "弾薬装備",
             [MELocalization.POL] = "Wyposażenie amunicyjne",
             [MELocalization.FRA] = "Équipement munition",
+            [MELocalization.RUS] = "Экипировка Боеприпасов",
         };
 
         private static readonly LocalizedString WeaponEquipmentTitle = new()
@@ -66,6 +72,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "武器装備",
             [MELocalization.POL] = "Wyposażenie broni",
             [MELocalization.FRA] = "Équipement arme",
+            [MELocalization.RUS] = "Экипировка Оружия",
         };
 
         private static readonly LocalizedString ArmorEquipmentTitle = new()
@@ -74,6 +81,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "アーマー装備",
             [MELocalization.POL] = "Wyposażenie pancerza",
             [MELocalization.FRA] = "Équipement armure",
+            [MELocalization.RUS] = "Экипировка Брони",
         };
 
         private static readonly LocalizedString GearTitle = new()
@@ -82,6 +90,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "ギア",
             [MELocalization.POL] = "Wyposażenie",
             [MELocalization.FRA] = "Équipement",
+            [MELocalization.RUS] = "Снаряжение",
         };
 
         // Locked offers. <CUSTOM0> is the required card's name.
@@ -90,6 +99,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "<CUSTOM0> が必要",
             [MELocalization.POL] = "Wymaga <CUSTOM0>.",
             [MELocalization.FRA] = "Nécessite <CUSTOM0>.",
+            [MELocalization.RUS] = "Требует <CUSTOM0>",
         };
         // Bundled offers. <CUSTOM0> is the name, <CUSTOM1> the count.
         private static readonly LocalizedString BundleNameText = new() {
@@ -97,12 +107,14 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "<CUSTOM0> x<CUSTOM1>",
             [MELocalization.POL] = "<CUSTOM0> x<CUSTOM1>",
             [MELocalization.FRA] = "<CUSTOM0> x <CUSTOM1>",
+            [MELocalization.RUS] = "<CUSTOM0> x<CUSTOM1>",
         };
         private static readonly LocalizedString RespecDescription = new() {
             [MELocalization.INT] = "Resets one character's powers, allowing their power points to be reassigned.",
             [MELocalization.JPN] = "キャラクター 1 人のアビリティをリセットし、アビリティ ポイントを振り直せるようにする",
             [MELocalization.POL] = "Resetuje moce jednej postaci, umożliwiając ponowne rozdysponowanie punktów mocy.",
             [MELocalization.FRA] = "Réinitialise les pouvoirs d'un personnage, afin que les points de pouvoirs soient redistribués.",
+            [MELocalization.RUS] = "Сбрасывает способности, позволяя распределить очки способностей заново.",
         };
 
         /// <summary>

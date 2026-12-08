@@ -67,7 +67,7 @@ public static partial class StorePacks
         [MELocalization.FRA] = "Ensemble légendaire",
         [MELocalization.POL] = "Pakiet legendarny",
         [MELocalization.ITA] = "Pack Leggendario",
-        [MELocalization.RUS] = "Легендарный Пак",
+        [MELocalization.RUS] = "Легендарный Комплект",
         [MELocalization.JPN] = "レジェンダリー パック",
     };
 
@@ -111,7 +111,7 @@ public static partial class StorePacks
         [MELocalization.FRA] = "Ensemble Save Mass Effect",
         [MELocalization.POL] = "Pakiet Ratujmy Mass Effect",
         [MELocalization.ITA] = "Pack Save Mass Effect",
-        [MELocalization.RUS] = "Пак \"Спасение Mass Effect\"",
+        [MELocalization.RUS] = "Комплект \"Спасение Mass Effect\"",
         [MELocalization.JPN] = "Save Mass Effect パック",
     };
 
@@ -250,6 +250,7 @@ public static partial class StorePacks
         [MELocalization.JPN] = "昇進パック",
         [MELocalization.POL] = "Pakiet awansu",
         [MELocalization.FRA] = "Ensemble promotionnel",
+        [MELocalization.RUS] = "Промо-Комплект",
     };
 
     /// <summary>
@@ -261,6 +262,7 @@ public static partial class StorePacks
         [MELocalization.JPN] = "部隊を昇進させて前線へ送ると受け取れる。",
         [MELocalization.POL] = "Przyznawane za skierowanie oddziału na linię frontu.",
         [MELocalization.FRA] = "Offert pour avoir promu une équipe au front.",
+        [MELocalization.RUS] = "Дается за продвижение команды к линиям фронта.",
     };
 
     /// <summary>

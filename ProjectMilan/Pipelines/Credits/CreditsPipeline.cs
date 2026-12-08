@@ -313,6 +313,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.JPN] = "オリジナル版のクレジット",
             [MELocalization.POL] = "Twórcy oryginalnej gry",
             [MELocalization.FRA] = "Crédits du jeu original",
+            [MELocalization.RUS] = "Оригинальные Титры Игры",
         };
         #endregion
 

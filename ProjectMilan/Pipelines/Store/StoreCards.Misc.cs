@@ -14,12 +14,14 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "昇進ポイント",
             [MELocalization.POL] = "Punkt awansu",
             [MELocalization.FRA] = "Point de promotion",
+            [MELocalization.RUS] = "Балл Продвижения",
         };
         private static readonly LocalizedString PromotionPointDescription = new() {
             [MELocalization.INT] = "A point for promoting teams to the front lines. What could it be for...?",
             [MELocalization.JPN] = "部隊を昇進させて前線へ送ると得られるポイント。何に使えるのだろう...？",
             [MELocalization.POL] = "Punkt za awansowanie drużyn i wysłanie ich na front. Do czego może to służyć...?",
             [MELocalization.FRA] = "Un point pour promouvoir les équipes au front. À quoi cela peut-il bien servir... ?",
+            [MELocalization.RUS] = "Балл для продвижения команд к линиям фронта. Для чего это может быть нужно... ?",
         };
 
         /// <summary>

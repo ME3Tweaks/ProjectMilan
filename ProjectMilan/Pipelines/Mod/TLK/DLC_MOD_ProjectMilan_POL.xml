@@ -6,6 +6,7 @@
 	<String id="326824">Arvuna</String>
 
     <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">Awansowanie klasy &lt;CUSTOM0&gt; na linię frontu spowoduje zresetowanie tej klasy do poziomu 1. Twoja ciężka praca zostanie nagrodzona Pakietem Awansu.</String>
 
 	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
 	<String id="715826">Nie udało się sfinalizować zakupu. Spróbuj ponownie.</String>
@@ -83,7 +84,8 @@
     <String id="49875718">Hasło do serwera dobierania graczy jest nieobecne lub nieprawidłowe. Sprawdź je w Opcje &gt; Sieć.</String>
     <String id="49875719">Szybki mecz jest niedostępny, kiedy dobieranie graczy jest wyłączone.</String>
     <String id="49875720">Szybki mecz jest niedostępny, ponieważ serwer dobierania graczy jest niedostępny.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Dostępna jest wersja {0} trybu wieloosobowego Edycji Legendarnej. Zaktualizuj grę, aby znaleźć więcej graczy.</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Sieć</String>
     <String id="49875741">Wybierz nazwę, którą będą widzieć inni gracze, oraz sposób dobierania przeciwników.</String>
@@ -278,6 +280,10 @@ Wybierz preferowany sposób wyszukiwania:</String>
 	<String id="49876022">Wiadomość dnia</String>
 	<String id="49876023">Zamknij</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">Zainstalowano wtyczkę Milan Host ASI w wersji {1}, ale ta wersja trybu wieloosobowego Edycji Legendarnej wymaga wersji {0} lub nowszej.
+
+Zainstaluj ponownie tryb wieloosobowy Edycji Legendarnej, aby rozwiązać ten problem. Gra zostanie teraz zamknięta.</String>
+	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Zwiększ wszystkie obrażenia od strzału w głowę o {Evolve_HeadshotBonus%p}%. Zmniejsza skuteczność bramy tarczy celu o {Evolve_ShieldGateReduction%p}%.</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->

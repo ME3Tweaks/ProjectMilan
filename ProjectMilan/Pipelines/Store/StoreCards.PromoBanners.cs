@@ -22,48 +22,56 @@ public static partial class StoreCards
         [MELocalization.JPN] = "拡声器越しのジェドアの声",
         [MELocalization.POL] = "Jedore przez głośnik",
         [MELocalization.FRA] = "Jedore sur haut-parleur",
+        [MELocalization.RUS] = "Жедор через громкоговоритель",
     };
     private static readonly LocalizedString JedorePackDescription = new() {
         [MELocalization.INT] = "Contains the Jedore over Loudspeaker banner, unlocked by having used ModMaker (classic) mods.",
         [MELocalization.JPN] = "ModMaker (クラシック) の MOD を使ったことがあるとアンロックされる「拡声器越しのジェドアの声」バナーが含まれる。",
         [MELocalization.POL] = "Zawiera baner \"Jedore przez głośnik\", odblokowywany za korzystanie z modów ModMaker (wersja klasyczna).",
         [MELocalization.FRA] = "Contient la bannière Jedore sur haut-parleur, débloquée en ayant utilisé des mods ModMaker (classique).",
+        [MELocalization.RUS] = "Содержит баннер Жедор через Громкоговоритель, разблокируемый за использование модов ModMaker (классических).",
     };
     private static readonly LocalizedString ME1RandomizerTitle = new() {
         [MELocalization.INT] = "Randomizer",
         [MELocalization.JPN] = "ランダマイザー",
         [MELocalization.POL] = "Randomizer",
         [MELocalization.FRA] = "Randomizer",
+        [MELocalization.RUS] = "Рандомайзер",
     };
     private static readonly LocalizedString ME1RandomizerPackDescription = new() {
         [MELocalization.INT] = "Contains the Randomizer banner, unlocked by having used ME1 Randomizer.",
         [MELocalization.JPN] = "ME1 Randomizer を使ったことがあるとアンロックされる「ランダマイザー」バナーが含まれる。",
         [MELocalization.POL] = "Zawiera baner \"Randomizer\", odblokowywany za korzystanie z ME1 Randomizer.",
         [MELocalization.FRA] = "Contient la bannière Randomizer, débliquée en ayant utilisé ME1 Randomizer.",
+        [MELocalization.RUS] = "Содержит баннер Рандомайзер, разблокируемый за использование Рандомайзера ME1.",
     };
     private static readonly LocalizedString LE2RandomizerTitle = new() {
         [MELocalization.INT] = "Randomizer",
         [MELocalization.JPN] = "ランダマイザー",
         [MELocalization.POL] = "Randomizer",
         [MELocalization.FRA] = "Randomizer",
+        [MELocalization.RUS] = "Рандомайзер",
     };
     private static readonly LocalizedString LE2RandomizerPackDescription = new() {
         [MELocalization.INT] = "Contains the LE2 Randomizer banner, unlocked by having used LE2 Randomizer.",
         [MELocalization.JPN] = "LE2 Randomizer を使ったことがあるとアンロックされる「LE2 ランダマイザー」バナーが含まれる。",
         [MELocalization.POL] = "Zawiera baner \"LE2 Randomizer\", odblokowywany za korzystanie z LE2 Randomizer.",
         [MELocalization.FRA] = "Contient la bannière Randomizer, débliquée en ayant utilisé LE2 Randomizer.",
+        [MELocalization.RUS] = "Содержит баннер LE2 Рандомайзер, разблокируемый за использование Рандомайзера LE2.",
     };
     private static readonly LocalizedString PinnacleTitle = new() {
         [MELocalization.INT] = "All Pain, No Gain",
         [MELocalization.JPN] = "骨折り損のくたびれ儲け",
         [MELocalization.POL] = "Sam ból, żadnych korzyści",
         [MELocalization.FRA] = "Pas très beau, tout ça",
+        [MELocalization.RUS] = "Одна Боль, Никакой Выгоды",
     };
     private static readonly LocalizedString PinnaclePackDescription = new() {
         [MELocalization.INT] = "Contains the All Pain, No Gain banner, unlocked by completing Pinnacle Station in an LE1 final save.",
         [MELocalization.JPN] = "LE1 のクリア データでピナクル ステーションを終えているとアンロックされる「骨折り損のくたびれ儲け」バナーが含まれる。",
         [MELocalization.POL] = "Zawiera baner \"Sam ból, żadnych korzyści\", odblokowywany za ukończenie Stacji Pinnacle w końcowym zapisie gry LE1.",
         [MELocalization.FRA] = "Contient la bannière Pas très beau, tout ça, débloquée en ayant terminé la station Zénith dans une sauvegarde finale de LE1.",
+        [MELocalization.RUS] = "Содержит баннер Одна Боль, Никакой Выгоды, разблокируемый за прохождение Станции Вершина в последнем сохранении LE1.",
     };
 
     // Promo banners are marked as Rare border but not store rare
