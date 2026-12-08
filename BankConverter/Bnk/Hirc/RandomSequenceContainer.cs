@@ -63,6 +63,7 @@ public sealed class RandomSequenceContainer
     {
         var w = new BankWriter();
         w.U32(Id);
+        AttenuationOverrides.Apply(Id, NodeBase);
         NodeBase.WriteV134(w, remapBusId, isFxSupported);
 
         w.U16(LoopCount);

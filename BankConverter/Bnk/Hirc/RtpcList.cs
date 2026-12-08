@@ -115,35 +115,33 @@ public sealed class RtpcList
             foreach (var p in e.Points)
             {
                 w.F32(p.From);
-                // Same dB_96_3 wire-format normalization as Attenuation.cs's curves (v56 stores a raw dB
-                // figure, v134 stores it pre-normalized as a fraction of the -96.3dB floor) - RtpcEntry
-                // curves share the same Scaling byte/dB_96_3 convention and need the identical transform.
-                //
-                // Log (byte value 3) needs its own transform, confirmed via the real v134 engine (Ghidra,
-                // Debug Wwise build "WwiseHook_ForDecomp.exe"): CAkConversionTable::ConvertInternal
-                // interpolates the raw stored curve, then calls ApplyCurveScaling, which for
-                // AkCurveScaling_Log calls AkMath::ScalingFromLog -> AkMath::FastPow10 - i.e. the engine
-                // computes 10^storedValue at runtime. v56's raw "To" values are meant to be used directly
-                // (not exponentiated), so passing them through unconverted makes v134 compute 10^(v56 value)
-                // - for values in the thousands that's an astronomically large/NaN-adjacent result, matching
-                // a live "pop then total silence" corruption bug (Banshee deathball FX). The correct v134
-                // stored value is the inverse of the confirmed runtime formula: log10(v56 value). Validated
-                // against 4 independent pristine LE3 reference curves (Harvester/Cerberus Eng/2x Kro001,
-                // all Pitch-targeted FxCustom RTPCs) whose neutral/rest point is v56 To=20 in every case -
-                // log10(20)=1.30103 matches the pristine stored value exactly in all 4. Peak/extreme points
-                // don't match exactly (real remaster-team retuning, unrecoverable without a reference), but
-                // this is still the mechanically correct fix - it's provably right at the order-of-magnitude
-                // level instead of catastrophically wrong. Guarded against non-positive input (undefined for
-                // log10, shouldn't occur for legitimate Log-scaled curve data) by falling back to 0 (-> 10^0=1,
-                // a neutral multiplier) rather than emitting NaN/-Infinity into the bank.
-                w.F32(e.Scaling switch
-                {
-                    2 => p.To / 96.3f,
-                    3 => p.To > 0 ? MathF.Log10(p.To) : 0f,
-                    _ => p.To
-                });
+                w.F32(CurveScaling.ToV134(e.Scaling, p.To));
                 w.U32(p.Interp);
             }
         }
     }
+}
+
+/// <summary>
+/// v56 -> v134 curve Y-value conversion by AkCurveScaling byte (RTPC and attenuation curves)
+/// </summary>
+public static class CurveScaling
+{
+    public static float ToV134(byte scaling, float v56Value) => scaling switch
+    {
+        // dB_96_3: v56 stores 96.3 * (linear gain - 1), v134 stores linear gain - 1. Shared ShareSet 394717770
+        // converts to native LE3's exact values (-0.7488 / -0.6452 = -12 / -9 dB)
+        2 => v56Value / 96.3f,
+        // Log: the v134 engine applies 10^stored (Ghidra, Debug Wwise build: CAkConversionTable::ApplyCurveScaling
+        // -> AkMath::ScalingFromLog -> FastPow10), so store log10(v56). Matches the rest point (log10(20)) of 4
+        // pristine LE3 Pitch curves. Non-positive input falls back to 0 (neutral 1x) instead of NaN
+        3 => v56Value > 0 ? MathF.Log10(v56Value) : 0f,
+        _ => v56Value,
+    };
+
+    /// <summary>
+    /// Decibels to a v56 dB_96_3 curve value, for converter-authored curves. v134 interpolates these in linear
+    /// gain, so a dB slope needs several points
+    /// </summary>
+    public static float DbToV56(float db) => db <= -96.3f ? -96.3f : 96.3f * (MathF.Pow(10f, db / 20f) - 1f);
 }

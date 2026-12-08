@@ -67,6 +67,7 @@ public sealed class SwitchContainer
     {
         var w = new BankWriter();
         w.U32(Id);
+        AttenuationOverrides.Apply(Id, NodeBase);
         NodeBase.WriteV134(w, remapBusId, isFxSupported);
 
         w.U8(GroupType);

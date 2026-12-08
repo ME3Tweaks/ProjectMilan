@@ -131,6 +131,36 @@ public static class HircChunk
 
         var convertedObjects = new List<byte[]>();
 
+        var addedObjects = new List<byte[]>();
+        var addedAttenuationIds = new HashSet<uint>();
+        void AddAttenuationFor(uint nodeId)
+        {
+            if (AttenuationOverrides.For(nodeId) is { } attenuation && addedAttenuationIds.Add(attenuation.Id))
+            {
+                var body = attenuation.WriteV134();
+                var obj = new BankWriter();
+                obj.U8(0x0E);
+                obj.U32((uint)body.Length);
+                obj.Bytes(body);
+                addedObjects.Add(obj.ToArray());
+            }
+        }
+        byte[] ConvertSwitch(SwitchContainer sw)
+        {
+            AddAttenuationFor(sw.Id);
+            return sw.WriteV134(remapBusId, IsFxSupported);
+        }
+        byte[] ConvertRanSeq(RandomSequenceContainer c)
+        {
+            AddAttenuationFor(c.Id);
+            return c.WriteV134(remapBusId, IsFxSupported);
+        }
+        byte[] ConvertSound(Sound s)
+        {
+            AddAttenuationFor(s.Id);
+            return s.WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported);
+        }
+
         for (var i = 0; i < count; i++)
         {
             var type = r.U8();
@@ -151,11 +181,11 @@ public static class HircChunk
                 byte[]? body = type switch
                 {
                     0x01 => AkState.ReadV56(r).WriteV134(),
-                    0x02 => Sound.ReadV56(r).WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported),
+                    0x02 => ConvertSound(Sound.ReadV56(r)),
                     0x03 => AkAction.ReadV56(r).WriteV134(remapBusId),
                     0x04 => Event.ReadV56(r).WriteV134(),
-                    0x05 => RandomSequenceContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x06 => SwitchContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    0x05 => ConvertRanSeq(RandomSequenceContainer.ReadV56(r)),
+                    0x06 => ConvertSwitch(SwitchContainer.ReadV56(r)),
                     0x07 => ActorMixer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
                     0x08 => Bus.ReadV56(r).WriteV134(remapBusId),
                     0x09 => LayerContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
@@ -191,7 +221,11 @@ public static class HircChunk
         }
 
         var w = new BankWriter();
-        w.U32((uint)convertedObjects.Count);
+        w.U32((uint)(addedObjects.Count + convertedObjects.Count));
+        foreach (var obj in addedObjects)
+        {
+            w.Bytes(obj);
+        }
         foreach (var obj in convertedObjects) w.Bytes(obj);
         return w.ToArray();
     }

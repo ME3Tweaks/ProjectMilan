@@ -60,6 +60,7 @@ public sealed class Sound
         }
 
         if (VolumeOverrides.TryGetValue(Id, out var volume)) NodeBase.Volume = volume;
+        AttenuationOverrides.Apply(Id, NodeBase);
 
         NodeBase.WriteV134(w, remapBusId, isFxSupported);
         return w.ToArray();

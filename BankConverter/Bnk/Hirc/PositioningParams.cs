@@ -46,6 +46,16 @@ public sealed class PositioningParams
     public List<PathVertex> Vertices = new();
     public List<PlaylistItem> PlaylistItems = new();
 
+    public static PositioningParams GameDefined3D(uint attenuationId) => new()
+    {
+        OverrideParent = true,
+        Has3D = true,
+        IsSpatialized = true,
+        IsDynamic = true,
+        PanFr = 100f,
+        AttenuationId = attenuationId,
+    };
+
     public static PositioningParams ReadV56(BankReader r)
     {
         var p = new PositioningParams();

@@ -20,6 +20,34 @@ public sealed class Attenuation
     public List<AttenCurve> Curves = new();
     public RtpcList Rtpc = null!;
 
+    /// <summary>
+    /// Converter based attenuation (v56 layout): dry/aux volume through the given (distance, dB) points, LPF 0-20
+    /// over the same range
+    /// </summary>
+    public static Attenuation Falloff(uint id, params (float Distance, float Db)[] points) => new()
+    {
+        Id = id,
+        CurveToUse = [0, 0, -1, 1, -1],
+        Curves =
+        [
+            new AttenCurve
+            {
+                Scaling = 2,
+                Points = points.Select(p => new RtpcCurvePoint { From = p.Distance, To = CurveScaling.DbToV56(p.Db), Interp = 4 }).ToList(),
+            },
+            new AttenCurve
+            {
+                Scaling = 0,
+                Points =
+                [
+                    new() { From = 0f, To = 0f, Interp = 4 },
+                    new() { From = points[^1].Distance, To = 20f, Interp = 4 },
+                ],
+            },
+        ],
+        Rtpc = new RtpcList(),
+    };
+
     public static Attenuation ReadV56(BankReader r)
     {
         var a = new Attenuation { Id = r.U32() };
@@ -93,26 +121,8 @@ public sealed class Attenuation
             foreach (var p in c.Points)
             {
                 w.F32(p.From);
-                // v56 stores a dB_96_3-scaled curve's Y-value as a raw decibel figure (e.g. -95.337); v134
-                // stores the same curve pre-normalized as a fraction of the -96.3dB floor (e.g. -0.99).
-                // Confirmed empirically against a pristine v134 bank (ratio == 96.3 to float precision on
-                // every sampled point) and against the real v56 source bytes (which read back as the raw,
-                // un-normalized dB figure) - this is a real wire-format difference between Wwise SDK eras,
-                // not a value ProjectMilan/BankConverter ever transformed correctly before. Only dB_96_3
-                // (byte value 2) needs this; None-scaled curves matched byte-for-byte with no transform.
-                //
-                // Log (byte value 3) needs the same log10 transform as RtpcList.WriteV134 - see that method's
-                // doc comment for the full Ghidra-confirmed derivation (CAkConversionTable::ApplyCurveScaling
-                // -> AkMath::ScalingFromLog -> FastPow10, i.e. the v134 engine computes 10^storedValue at
-                // runtime, so the correct stored value is log10(v56's raw value)). Attenuation curves go
-                // through the exact same CAkConversionTable/ApplyCurveScaling engine code as RTPC curves -
-                // the Scaling byte and its runtime meaning aren't RTPC-specific.
-                w.F32(c.Scaling switch
-                {
-                    2 => p.To / 96.3f,
-                    3 => p.To > 0 ? MathF.Log10(p.To) : 0f,
-                    _ => p.To
-                });
+                // Same CAkConversionTable/ApplyCurveScaling engine code as RTPC curves
+                w.F32(CurveScaling.ToV134(c.Scaling, p.To));
                 w.U32(p.Interp);
             }
         }
