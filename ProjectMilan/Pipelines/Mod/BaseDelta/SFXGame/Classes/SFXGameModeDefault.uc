@@ -947,7 +947,9 @@ public exec function TryHeavyMelee()
             {
                 if (Weapon != None)
                 {
-                    if (BioPawn(Outer.Pawn).bStorming == TRUE)
+                    // MILAN CHANGE - 12/07/2026 - Mgamerz
+                    if (CanStormMelee(oPawn))
+                    // END MILAN CHANGE
                     {
                         Outer.StartCustomActionWithSyncPartner(73);
                         return;
@@ -1055,7 +1057,9 @@ public exec function TryMelee()
                         return;
                     }
                 }
-                if (oPawn.bStorming == TRUE)
+                // MILAN CHANGE - 12/07/2026 - Mgamerz
+                if (CanStormMelee(oPawn))
+                // END MILAN CHANGE
                 {
                     Outer.StartCustomActionWithSyncPartner(73);
                     Outer.GenerateTutorialEvent(4);
@@ -1287,6 +1291,43 @@ public function TurnStormOff()
 {
     Outer.bWantsToStorm = 0;
 }
+// MILAN CHANGE - 12/07/2026 - Mgamerz
+// Checks for storm input on split omni key or controller as well as 
+public final function bool CanStormMelee(BioPawn oPawn)
+{
+    if (oPawn == None)
+    {
+        return FALSE;
+    }
+    if (oPawn.bStorming)
+    {
+        // Already running
+        return TRUE;
+    }
+    // Not currently marked storming
+    return IsStormResumePending();
+}
+// Charged shot ended storm and it will resume: grace window, sprint + forward held
+public final function bool IsStormResumePending()
+{
+    local BioPlayerInput Input;
+    
+    // Resume pending but native storm cooldown not over yet
+    if (!IsTimerActive('ResumeStormIfSprintHeld') && !(int(Outer.bWantsToStorm) == 1 && Outer.bStormCoolingDown))
+    {
+        // No grace window
+        return FALSE;
+    }
+    Input = BioPlayerInput(Outer.PlayerInput);
+    if (Input == None || Input.MoveStickMag <= 0.800000012 || Input.RawJoyUp <= 0.707000017)
+    {
+        // Not moving forward
+        return FALSE;
+    }
+    // Finally, are you holding sprint?
+    return Input.IsAliasKeyHeld("PC_Sprint") || Input.IsAliasKeyHeld("Shared_Action");
+}
+// END MILAN CHANGE
 public exec function UseAbility(int Ability)
 {
     local SFXGUIInteraction oGUI;
