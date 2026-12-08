@@ -291,8 +291,8 @@ public static partial class StorePacks
                 (StorePools.GoldGear, 0.15f), 
                 (StorePools.GoldMod, 0.05f), 
                 (StorePools.RareBanner, 0.05f),
-                (StorePools.GoldUltraRare, 0.08f), 
-                (StorePools.UltraRareChar, 0.06f), 
+                (StorePools.GoldUltraRare, 0.05f), 
+                (StorePools.UltraRareChar, 0.04f), 
                 (StorePools.UltraRareBanner, 0.01f)),
         ],
     };
