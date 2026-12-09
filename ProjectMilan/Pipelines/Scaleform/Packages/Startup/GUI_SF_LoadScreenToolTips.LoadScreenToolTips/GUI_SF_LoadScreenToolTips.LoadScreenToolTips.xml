@@ -1,0 +1,535 @@
+<?xml version="1.0" encoding="UTF-8"?><!--
+WARNING: The structure of this XML is not final.
+In later versions of FFDec it can be changed.
+Make sure you use compatible reader/writer based on _xmlExportMajor/_xmlExportMinor keys.
+--><swf _xmlExportMajor="4" _xmlExportMinor="2" _generator="JPEXS Free Flash Decompiler v.26.6.0" type="SWF" charset="UTF-8" compression="NONE" encrypted="false" frameCount="1" frameRate="30.0" gfx="true" hasEndTag="true" version="8">
+  <displayRect type="RECT" Xmax="25600" Xmin="0" Ymax="20480" Ymin="0" nbits="16"/>
+  <tags>
+    <item type="ExporterInfo" bitmapFormat="13" flags="18" forceWriteAsLong="false" prefix="" swfName="LoadScreenToolTips" version="878"/>
+    <item type="DefineExternalGradient" bitmapsFormat="13" fileName="LoadScreenToolTips_G3.tga" forceWriteAsLong="false" gradientId="3" gradientSize="256"/>
+    <item type="DefineExternalGradient" bitmapsFormat="13" fileName="LoadScreenToolTips_G0.tga" forceWriteAsLong="false" gradientId="0" gradientSize="256"/>
+    <item type="DefineExternalGradient" bitmapsFormat="13" fileName="LoadScreenToolTips_G4.tga" forceWriteAsLong="false" gradientId="4" gradientSize="256"/>
+    <item type="DefineExternalGradient" bitmapsFormat="13" fileName="LoadScreenToolTips_G4.tga" forceWriteAsLong="false" gradientId="2" gradientSize="256"/>
+    <item type="DefineExternalGradient" bitmapsFormat="13" fileName="LoadScreenToolTips_G1.tga" forceWriteAsLong="false" gradientId="1" gradientSize="256"/>
+    <item type="FileAttributesTag" actionScript3="false" brokerLocalConnection="false" brokerProductManager="false" forceWriteAsLong="false" hasMetadata="false" noCrossDomainCache="false" reservedA="false" reservedC="0" swfRelativeUrls="false" useDirectBlit="false" useGPU="false" useNetwork="false"/>
+    <item type="SetBackgroundColorTag" forceWriteAsLong="false">
+      <backgroundColor type="RGB" blue="51" green="51" red="51"/>
+    </item>
+    <item type="DefineShape4Tag" forceWriteAsLong="true" reserved="0" shapeId="1" usesFillWindingRule="false" usesNonScalingStrokes="false" usesScalingStrokes="true">
+      <edgeBounds type="RECT" Xmax="5460" Xmin="-5460" Ymax="960" Ymin="-961" nbits="14"/>
+      <shapeBounds type="RECT" Xmax="5480" Xmin="-5480" Ymax="980" Ymin="-981" nbits="14"/>
+      <shapes type="SHAPEWITHSTYLE" numFillBits="1" numLineBits="0">
+        <fillStyles type="FILLSTYLEARRAY">
+          <fillStyles>
+            <item type="FILLSTYLE" fillStyleType="16">
+              <gradientMatrix type="MATRIX" hasRotate="true" hasScale="true" nRotateBits="13" nScaleBits="7" nTranslateBits="6" rotateSkew0="0.05718994" rotateSkew1="-0.05368042" scaleX="4.8828125E-4" scaleY="4.5776367E-4" translateX="-2" translateY="-18"/>
+              <gradient type="GRADIENT" interpolationMode="0" spreadMode="0">
+                <gradientRecords>
+                  <item type="GRADRECORD" ratio="0">
+                    <color type="RGBA" alpha="255" blue="0" green="0" red="0"/>
+                  </item>
+                  <item type="GRADRECORD" ratio="255">
+                    <color type="RGBA" alpha="0" blue="0" green="0" red="0"/>
+                  </item>
+                </gradientRecords>
+              </gradient>
+            </item>
+          </fillStyles>
+        </fillStyles>
+        <lineStyles type="LINESTYLEARRAY">
+          <lineStyles2/>
+        </lineStyles>
+        <shapeRecords>
+          <item type="StyleChangeRecord" fillStyle1="1" moveBits="14" moveDeltaX="5260" moveDeltaY="960" stateFillStyle0="false" stateFillStyle1="true" stateLineStyle="false" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="StraightEdgeRecord" deltaX="-80" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-94" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-10" deltaY="-20" generalLineFlag="true" numBits="4"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-45" anchorDeltaY="-156" controlDeltaX="-45" controlDeltaY="-93" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-382" controlDeltaX="-100" controlDeltaY="-346" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="100" anchorDeltaY="-309" controlDeltaX="0" controlDeltaY="-382" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="45" anchorDeltaY="-77" controlDeltaX="45" controlDeltaY="-139" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="10" deltaY="-17" generalLineFlag="true" numBits="4"/>
+          <item type="StraightEdgeRecord" deltaX="94" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="80" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="13" deltaY="17" generalLineFlag="true" numBits="4"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="43" anchorDeltaY="126" controlDeltaX="44" controlDeltaY="62" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="426" controlDeltaX="100" controlDeltaY="290" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-100" anchorDeltaY="330" controlDeltaX="0" controlDeltaY="426" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-44" anchorDeltaY="79" controlDeltaX="-44" controlDeltaY="146" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="-12" deltaY="19" generalLineFlag="true" numBits="4"/>
+          <item type="StyleChangeRecord" fillStyle0="0" fillStyle1="0" lineStyle="0" moveBits="1" moveDeltaX="0" moveDeltaY="0" numFillBits="1" numLineBits="0" stateFillStyle0="true" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="true">
+            <fillStyles type="FILLSTYLEARRAY">
+              <fillStyles>
+                <item type="FILLSTYLE" fillStyleType="16">
+                  <gradientMatrix type="MATRIX" hasRotate="true" hasScale="true" nRotateBits="13" nScaleBits="2" nTranslateBits="3" rotateSkew0="0.058410645" rotateSkew1="-0.05368042" scaleX="-1.5258789E-5" scaleY="-1.5258789E-5" translateX="-2" translateY="2"/>
+                  <gradient type="GRADIENT" interpolationMode="0" spreadMode="0">
+                    <gradientRecords>
+                      <item type="GRADRECORD" ratio="0">
+                        <color type="RGBA" alpha="169" blue="255" green="123" red="50"/>
+                      </item>
+                      <item type="GRADRECORD" ratio="64">
+                        <color type="RGBA" alpha="54" blue="255" green="140" red="57"/>
+                      </item>
+                      <item type="GRADRECORD" ratio="96">
+                        <color type="RGBA" alpha="13" blue="255" green="143" red="58"/>
+                      </item>
+                      <item type="GRADRECORD" ratio="255">
+                        <color type="RGBA" alpha="16" blue="255" green="171" red="71"/>
+                      </item>
+                    </gradientRecords>
+                  </gradient>
+                </item>
+              </fillStyles>
+            </fillStyles>
+            <lineStyles type="LINESTYLEARRAY">
+              <lineStyles2/>
+            </lineStyles>
+          </item>
+          <item type="StyleChangeRecord" fillStyle1="1" moveBits="13" moveDeltaX="2377" moveDeltaY="-262" stateFillStyle0="false" stateFillStyle1="true" stateLineStyle="false" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-1351" anchorDeltaY="286" controlDeltaX="-719" controlDeltaY="95" numBits="10"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-926" anchorDeltaY="109" controlDeltaX="-1277" controlDeltaY="270" numBits="10"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-1856" anchorDeltaY="2" controlDeltaX="-1413" controlDeltaY="166" numBits="10"/>
+          <item type="StraightEdgeRecord" deltaX="-105" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-23" anchorDeltaY="-153" controlDeltaX="-52" controlDeltaY="-179" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-186" controlDeltaX="-25" controlDeltaY="-165" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="25" anchorDeltaY="-155" controlDeltaX="0" controlDeltaY="-186" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="52" anchorDeltaY="-160" controlDeltaX="23" controlDeltaY="-145" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="51" anchorDeltaY="-81" controlDeltaX="49" controlDeltaY="-152" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="4" generalLineFlag="false" numBits="2" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="5" generalLineFlag="false" numBits="2" vertLineFlag="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="48" anchorDeltaY="143" controlDeltaX="52" controlDeltaY="62" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="24" anchorDeltaY="141" controlDeltaX="40" controlDeltaY="114" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="-170" deltaY="1" generalLineFlag="true" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-1238" anchorDeltaY="165" controlDeltaX="-1564" controlDeltaY="8" numBits="10"/>
+          <item type="StyleChangeRecord" fillStyle0="0" fillStyle1="0" lineStyle="0" moveBits="1" moveDeltaX="0" moveDeltaY="0" numFillBits="0" numLineBits="1" stateFillStyle0="true" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="true">
+            <fillStyles type="FILLSTYLEARRAY">
+              <fillStyles/>
+            </fillStyles>
+            <lineStyles type="LINESTYLEARRAY">
+              <lineStyles2>
+                <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="true" joinStyle="2" miterLimitFactor="3.0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="40">
+                  <fillType type="FILLSTYLE" fillStyleType="16">
+                    <gradientMatrix type="MATRIX" hasRotate="true" hasScale="true" nRotateBits="13" nScaleBits="12" nTranslateBits="13" rotateSkew0="-0.04446411" rotateSkew1="0.056488037" scaleX="0.01550293" scaleY="0.019683838" translateX="2589" translateY="-975"/>
+                    <gradient type="GRADIENT" interpolationMode="0" spreadMode="0">
+                      <gradientRecords>
+                        <item type="GRADRECORD" ratio="0">
+                          <color type="RGBA" alpha="0" blue="255" green="231" red="136"/>
+                        </item>
+                        <item type="GRADRECORD" ratio="255">
+                          <color type="RGBA" alpha="179" blue="255" green="231" red="136"/>
+                        </item>
+                      </gradientRecords>
+                    </gradient>
+                  </fillType>
+                </item>
+              </lineStyles2>
+            </lineStyles>
+          </item>
+          <item type="StyleChangeRecord" lineStyle="1" moveBits="14" moveDeltaX="5260" moveDeltaY="960" stateFillStyle0="false" stateFillStyle1="false" stateLineStyle="true" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="StraightEdgeRecord" deltaX="-80" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-94" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-10" deltaY="-20" generalLineFlag="true" numBits="4"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-45" anchorDeltaY="-156" controlDeltaX="-45" controlDeltaY="-93" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-382" controlDeltaX="-100" controlDeltaY="-346" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="100" anchorDeltaY="-309" controlDeltaX="0" controlDeltaY="-382" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="45" anchorDeltaY="-77" controlDeltaX="45" controlDeltaY="-139" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="10" deltaY="-17" generalLineFlag="true" numBits="4"/>
+          <item type="StraightEdgeRecord" deltaX="94" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="80" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="13" deltaY="17" generalLineFlag="true" numBits="4"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="43" anchorDeltaY="126" controlDeltaX="44" controlDeltaY="62" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="426" controlDeltaX="100" controlDeltaY="290" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-100" anchorDeltaY="330" controlDeltaX="0" controlDeltaY="426" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-44" anchorDeltaY="79" controlDeltaX="-44" controlDeltaY="146" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="-12" deltaY="19" generalLineFlag="true" numBits="4"/>
+          <item type="StyleChangeRecord" fillStyle0="0" fillStyle1="0" lineStyle="0" moveBits="1" moveDeltaX="0" moveDeltaY="0" numFillBits="0" numLineBits="2" stateFillStyle0="true" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="true">
+            <fillStyles type="FILLSTYLEARRAY">
+              <fillStyles/>
+            </fillStyles>
+            <lineStyles type="LINESTYLEARRAY">
+              <lineStyles2>
+                <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="true" joinStyle="2" miterLimitFactor="3.0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="40">
+                  <fillType type="FILLSTYLE" fillStyleType="16">
+                    <gradientMatrix type="MATRIX" hasRotate="true" hasScale="true" nRotateBits="13" nScaleBits="11" nTranslateBits="11" rotateSkew0="0.042053223" rotateSkew1="-0.058776855" scaleX="0.007583618" scaleY="0.010574341" translateX="318" translateY="747"/>
+                    <gradient type="GRADIENT" interpolationMode="0" spreadMode="0">
+                      <gradientRecords>
+                        <item type="GRADRECORD" ratio="0">
+                          <color type="RGBA" alpha="0" blue="255" green="231" red="136"/>
+                        </item>
+                        <item type="GRADRECORD" ratio="255">
+                          <color type="RGBA" alpha="0" blue="255" green="231" red="136"/>
+                        </item>
+                      </gradientRecords>
+                    </gradient>
+                  </fillType>
+                </item>
+                <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="true" joinStyle="2" miterLimitFactor="3.0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="40">
+                  <fillType type="FILLSTYLE" fillStyleType="16">
+                    <gradientMatrix type="MATRIX" hasRotate="true" hasScale="true" nRotateBits="13" nScaleBits="12" nTranslateBits="15" rotateSkew0="-0.043945312" rotateSkew1="0.05682373" scaleX="-0.013717651" scaleY="-0.017745972" translateX="-14001" translateY="2611"/>
+                    <gradient type="GRADIENT" interpolationMode="0" spreadMode="0">
+                      <gradientRecords>
+                        <item type="GRADRECORD" ratio="0">
+                          <color type="RGBA" alpha="0" blue="255" green="231" red="136"/>
+                        </item>
+                        <item type="GRADRECORD" ratio="255">
+                          <color type="RGBA" alpha="179" blue="255" green="231" red="136"/>
+                        </item>
+                      </gradientRecords>
+                    </gradient>
+                  </fillType>
+                </item>
+              </lineStyles2>
+            </lineStyles>
+          </item>
+          <item type="StyleChangeRecord" lineStyle="1" moveBits="14" moveDeltaX="5260" moveDeltaY="-961" stateFillStyle0="false" stateFillStyle1="false" stateLineStyle="true" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="StraightEdgeRecord" deltaX="13" deltaY="17" generalLineFlag="true" numBits="4"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="43" anchorDeltaY="126" controlDeltaX="44" controlDeltaY="62" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="426" controlDeltaX="100" controlDeltaY="290" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-100" anchorDeltaY="330" controlDeltaX="0" controlDeltaY="426" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-44" anchorDeltaY="79" controlDeltaX="-44" controlDeltaY="146" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="-12" deltaY="19" generalLineFlag="true" numBits="4"/>
+          <item type="StraightEdgeRecord" deltaX="-80" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="-94" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StyleChangeRecord" lineStyle="2" stateFillStyle0="false" stateFillStyle1="false" stateLineStyle="true" stateMoveTo="false" stateNewStyles="false"/>
+          <item type="StraightEdgeRecord" deltaX="-10" deltaY="-20" generalLineFlag="true" numBits="4"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-45" anchorDeltaY="-156" controlDeltaX="-45" controlDeltaY="-93" numBits="7"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-382" controlDeltaX="-100" controlDeltaY="-346" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="100" anchorDeltaY="-309" controlDeltaX="0" controlDeltaY="-382" numBits="8"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="45" anchorDeltaY="-77" controlDeltaX="45" controlDeltaY="-139" numBits="7"/>
+          <item type="StraightEdgeRecord" deltaX="10" deltaY="-17" generalLineFlag="true" numBits="4"/>
+          <item type="StraightEdgeRecord" deltaX="94" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="10346" generalLineFlag="false" numBits="13" vertLineFlag="false"/>
+          <item type="StraightEdgeRecord" deltaX="80" generalLineFlag="false" numBits="6" vertLineFlag="false"/>
+          <item type="EndShapeRecord" endOfShape="0"/>
+        </shapeRecords>
+      </shapes>
+    </item>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="2">
+      <subTags>
+        <item type="PlaceObject2Tag" characterId="1" depth="4" forceWriteAsLong="false" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="false" placeFlagHasRatio="false" placeFlagMove="false">
+          <matrix type="MATRIX" hasRotate="false" hasScale="false" nRotateBits="0" nScaleBits="0" nTranslateBits="0" translateX="0" translateY="0"/>
+        </item>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+      </subTags>
+    </item>
+    <item type="DefineScalingGridTag" characterId="2" forceWriteAsLong="false">
+      <splitter type="RECT" Xmax="5179" Xmin="-5165" Ymax="938" Ymin="-942" nbits="14"/>
+    </item>
+    <item type="ImportAssets2Tag" downloadNow="1" forceWriteAsLong="true" hasDigest="0" url="./fonts/gfxfontlib.swf">
+      <tags>
+        <item>3</item>
+      </tags>
+      <names>
+        <item>AeroLight Shared</item>
+      </names>
+    </item>
+    <item type="DefineEditTextTag" align="2" autoSize="false" border="false" characterID="4" fontHeight="360" fontId="3" forceWriteAsLong="true" hasFont="true" hasFontClass="false" hasLayout="true" hasMaxLength="false" hasText="true" hasTextColor="true" html="true" indent="0" initialText="&lt;p align=&quot;center&quot;&gt;&lt;font face=&quot;AeroLight Shared&quot; size=&quot;18&quot; color=&quot;#a3e4ff&quot; letterSpacing=&quot;0.000000&quot; kerning=&quot;1&quot;&gt;Entwicklungswaffen benutzen thermische Klipps, um Überhitzung zu verhindern. Klipps sind allgemeinhin entworfen, also verwenden Sie irgendwie zurückgeholt von den Kampfbereichen oder von gefallenen Feinden.&lt;/font&gt;&lt;/p&gt;" leading="40" leftMargin="0" multiline="true" noSelect="true" password="false" readOnly="true" rightMargin="0" useOutlines="true" variableName="" wasStatic="false" wordWrap="true">
+      <bounds type="RECT" Xmax="18387" Xmin="-40" Ymax="2280" Ymin="-40" nbits="16"/>
+      <textColor type="RGBA" alpha="255" blue="255" green="228" red="163"/>
+    </item>
+    <item type="CSMSettingsTag" forceWriteAsLong="true" gridFit="2" reserved="0" reserved2="0" sharpness="0.0" textID="4" thickness="0.0" useFlashType="1"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="5">
+      <subTags>
+        <item type="PlaceObject2Tag" characterId="2" depth="1" forceWriteAsLong="true" name="mcTip" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="true" placeFlagHasRatio="false" placeFlagMove="false">
+          <matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="19" nTranslateBits="2" scaleX="1.8315277" scaleY="2.1825714" translateX="0" translateY="1"/>
+        </item>
+        <item type="PlaceObject2Tag" characterId="4" depth="6" forceWriteAsLong="true" name="m_Body" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="true" placeFlagHasRatio="false" placeFlagMove="false">
+          <matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="17" nTranslateBits="15" scaleX="0.9985504" scaleY="0.9994507" translateX="-9160" translateY="-1703"/>
+        </item>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+      </subTags>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>5</item>
+      </tags>
+      <names>
+        <item>Tip</item>
+      </names>
+    </item>
+    <item type="DefineShape4Tag" forceWriteAsLong="true" reserved="0" shapeId="6" usesFillWindingRule="false" usesNonScalingStrokes="false" usesScalingStrokes="true">
+      <edgeBounds type="RECT" Xmax="220" Xmin="-220" Ymax="220" Ymin="-220" nbits="9"/>
+      <shapeBounds type="RECT" Xmax="230" Xmin="-230" Ymax="230" Ymin="-230" nbits="9"/>
+      <shapes type="SHAPEWITHSTYLE" numFillBits="1" numLineBits="1">
+        <fillStyles type="FILLSTYLEARRAY">
+          <fillStyles>
+            <item type="FILLSTYLE" fillStyleType="0">
+              <color type="RGBA" alpha="255" blue="0" green="0" red="255"/>
+            </item>
+          </fillStyles>
+        </fillStyles>
+        <lineStyles type="LINESTYLEARRAY">
+          <lineStyles2>
+            <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="false" joinStyle="0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="20">
+              <color type="RGBA" alpha="255" blue="0" green="0" red="0"/>
+            </item>
+          </lineStyles2>
+        </lineStyles>
+        <shapeRecords>
+          <item type="StyleChangeRecord" fillStyle1="1" lineStyle="1" moveBits="9" moveDeltaX="-220" moveDeltaY="0" stateFillStyle0="false" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="-65" controlDeltaX="0" controlDeltaY="-91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="91" anchorDeltaY="0" controlDeltaX="65" controlDeltaY="-64" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="64" controlDeltaX="91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="91" controlDeltaX="65" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="64" controlDeltaX="0" controlDeltaY="91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-91" anchorDeltaY="0" controlDeltaX="-64" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="-65" controlDeltaX="-91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-91" controlDeltaX="-64" controlDeltaY="-64" numBits="6"/>
+          <item type="EndShapeRecord" endOfShape="0"/>
+        </shapeRecords>
+      </shapes>
+    </item>
+    <item type="DefineShape4Tag" forceWriteAsLong="true" reserved="0" shapeId="7" usesFillWindingRule="false" usesNonScalingStrokes="false" usesScalingStrokes="true">
+      <edgeBounds type="RECT" Xmax="230" Xmin="-210" Ymax="219" Ymin="-221" nbits="9"/>
+      <shapeBounds type="RECT" Xmax="240" Xmin="-220" Ymax="229" Ymin="-231" nbits="9"/>
+      <shapes type="SHAPEWITHSTYLE" numFillBits="1" numLineBits="1">
+        <fillStyles type="FILLSTYLEARRAY">
+          <fillStyles>
+            <item type="FILLSTYLE" fillStyleType="0">
+              <color type="RGBA" alpha="255" blue="255" green="0" red="0"/>
+            </item>
+          </fillStyles>
+        </fillStyles>
+        <lineStyles type="LINESTYLEARRAY">
+          <lineStyles2>
+            <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="false" joinStyle="0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="20">
+              <color type="RGBA" alpha="255" blue="0" green="0" red="0"/>
+            </item>
+          </lineStyles2>
+        </lineStyles>
+        <shapeRecords>
+          <item type="StyleChangeRecord" fillStyle1="1" lineStyle="1" moveBits="9" moveDeltaX="-210" moveDeltaY="-1" stateFillStyle0="false" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="-65" controlDeltaX="0" controlDeltaY="-91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="91" anchorDeltaY="0" controlDeltaX="65" controlDeltaY="-64" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="64" controlDeltaX="91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="91" controlDeltaX="65" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="64" controlDeltaX="0" controlDeltaY="91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-91" anchorDeltaY="0" controlDeltaX="-64" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="-65" controlDeltaX="-91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-91" controlDeltaX="-64" controlDeltaY="-64" numBits="6"/>
+          <item type="EndShapeRecord" endOfShape="0"/>
+        </shapeRecords>
+      </shapes>
+    </item>
+    <item type="DefineShape4Tag" forceWriteAsLong="true" reserved="0" shapeId="8" usesFillWindingRule="false" usesNonScalingStrokes="false" usesScalingStrokes="true">
+      <edgeBounds type="RECT" Xmax="230" Xmin="-210" Ymax="219" Ymin="-221" nbits="9"/>
+      <shapeBounds type="RECT" Xmax="240" Xmin="-220" Ymax="229" Ymin="-231" nbits="9"/>
+      <shapes type="SHAPEWITHSTYLE" numFillBits="1" numLineBits="1">
+        <fillStyles type="FILLSTYLEARRAY">
+          <fillStyles>
+            <item type="FILLSTYLE" fillStyleType="0">
+              <color type="RGBA" alpha="255" blue="0" green="255" red="0"/>
+            </item>
+          </fillStyles>
+        </fillStyles>
+        <lineStyles type="LINESTYLEARRAY">
+          <lineStyles2>
+            <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="false" joinStyle="0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="20">
+              <color type="RGBA" alpha="255" blue="0" green="0" red="0"/>
+            </item>
+          </lineStyles2>
+        </lineStyles>
+        <shapeRecords>
+          <item type="StyleChangeRecord" fillStyle1="1" lineStyle="1" moveBits="9" moveDeltaX="-210" moveDeltaY="-1" stateFillStyle0="false" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="-65" controlDeltaX="0" controlDeltaY="-91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="91" anchorDeltaY="0" controlDeltaX="65" controlDeltaY="-64" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="64" controlDeltaX="91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="91" controlDeltaX="65" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="64" controlDeltaX="0" controlDeltaY="91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-91" anchorDeltaY="0" controlDeltaX="-64" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="-65" controlDeltaX="-91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-91" controlDeltaX="-64" controlDeltaY="-64" numBits="6"/>
+          <item type="EndShapeRecord" endOfShape="0"/>
+        </shapeRecords>
+      </shapes>
+    </item>
+    <item type="DefineShape4Tag" forceWriteAsLong="true" reserved="0" shapeId="9" usesFillWindingRule="false" usesNonScalingStrokes="false" usesScalingStrokes="true">
+      <edgeBounds type="RECT" Xmax="230" Xmin="-210" Ymax="219" Ymin="-221" nbits="9"/>
+      <shapeBounds type="RECT" Xmax="240" Xmin="-220" Ymax="229" Ymin="-231" nbits="9"/>
+      <shapes type="SHAPEWITHSTYLE" numFillBits="1" numLineBits="1">
+        <fillStyles type="FILLSTYLEARRAY">
+          <fillStyles>
+            <item type="FILLSTYLE" fillStyleType="0">
+              <color type="RGBA" alpha="255" blue="0" green="255" red="255"/>
+            </item>
+          </fillStyles>
+        </fillStyles>
+        <lineStyles type="LINESTYLEARRAY">
+          <lineStyles2>
+            <item type="LINESTYLE2" endCapStyle="0" hasFillFlag="false" joinStyle="0" noClose="false" noHScaleFlag="false" noVScaleFlag="false" pixelHintingFlag="false" reserved="0" startCapStyle="0" width="20">
+              <color type="RGBA" alpha="255" blue="0" green="0" red="0"/>
+            </item>
+          </lineStyles2>
+        </lineStyles>
+        <shapeRecords>
+          <item type="StyleChangeRecord" fillStyle1="1" lineStyle="1" moveBits="9" moveDeltaX="-210" moveDeltaY="-1" stateFillStyle0="false" stateFillStyle1="true" stateLineStyle="true" stateMoveTo="true" stateNewStyles="false"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="-65" controlDeltaX="0" controlDeltaY="-91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="91" anchorDeltaY="0" controlDeltaX="65" controlDeltaY="-64" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="64" anchorDeltaY="64" controlDeltaX="91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="91" controlDeltaX="65" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="64" controlDeltaX="0" controlDeltaY="91" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-91" anchorDeltaY="0" controlDeltaX="-64" controlDeltaY="65" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="-65" anchorDeltaY="-65" controlDeltaX="-91" controlDeltaY="0" numBits="6"/>
+          <item type="CurvedEdgeRecord" anchorDeltaX="0" anchorDeltaY="-91" controlDeltaX="-64" controlDeltaY="-64" numBits="6"/>
+          <item type="EndShapeRecord" endOfShape="0"/>
+        </shapeRecords>
+      </shapes>
+    </item>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="4" hasEndTag="true" spriteId="10">
+      <subTags>
+        <item type="PlaceObject2Tag" characterId="6" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="false" placeFlagHasRatio="false" placeFlagMove="false">
+          <matrix type="MATRIX" hasRotate="false" hasScale="false" nRotateBits="0" nScaleBits="0" nTranslateBits="0" translateX="0" translateY="0"/>
+        </item>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+        <item type="PlaceObject2Tag" characterId="7" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="false" placeFlagHasName="false" placeFlagHasRatio="false" placeFlagMove="true"/>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+        <item type="PlaceObject2Tag" characterId="8" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="false" placeFlagHasName="false" placeFlagHasRatio="false" placeFlagMove="true"/>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+        <item type="PlaceObject2Tag" characterId="9" depth="1" forceWriteAsLong="false" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="false" placeFlagHasName="false" placeFlagHasRatio="false" placeFlagMove="true"/>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+      </subTags>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>10</item>
+      </tags>
+      <names>
+        <item>TitleImageStack</item>
+      </names>
+    </item>
+    <item type="DefineEditTextTag" align="1" autoSize="false" border="false" characterID="11" fontHeight="320" fontId="3" forceWriteAsLong="true" hasFont="true" hasFontClass="false" hasLayout="true" hasMaxLength="false" hasText="true" hasTextColor="true" html="true" indent="0" initialText="&lt;p align=&quot;right&quot;&gt;&lt;font face=&quot;AeroLight Shared&quot; size=&quot;16&quot; color=&quot;#ffcc66&quot; letterSpacing=&quot;0.000000&quot; kerning=&quot;1&quot;&gt;Press any key to continue.&lt;/font&gt;&lt;/p&gt;" leading="40" leftMargin="0" multiline="true" noSelect="true" password="false" readOnly="true" rightMargin="0" useOutlines="true" variableName="" wasStatic="false" wordWrap="true">
+      <bounds type="RECT" Xmax="7498" Xmin="-40" Ymax="480" Ymin="-40" nbits="14"/>
+      <textColor type="RGBA" alpha="255" blue="102" green="204" red="255"/>
+    </item>
+    <item type="CSMSettingsTag" forceWriteAsLong="true" gridFit="2" reserved="0" reserved2="0" sharpness="0.0" textID="11" thickness="0.0" useFlashType="1"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="1" hasEndTag="true" spriteId="12">
+      <subTags>
+        <item type="PlaceObject2Tag" characterId="11" depth="1" forceWriteAsLong="true" name="txtData" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="true" placeFlagHasRatio="false" placeFlagMove="false">
+          <matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="18" nTranslateBits="11" scaleX="1.0003204" scaleY="0.9986725" translateX="-600" translateY="100"/>
+        </item>
+        <item type="ShowFrameTag" forceWriteAsLong="false"/>
+      </subTags>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>12</item>
+      </tags>
+      <names>
+        <item>mcContinue</item>
+      </names>
+    </item>
+    <item type="DoActionTag" actionBytes="8813011a00736861646f775374796c6500737b312c317d7b312c2d317d7b2d312c317d7b2d312c2d317d00736861646f77436f6c6f7200747874446174610068746d6c54657874005f76697369626c6500636f6d0053465853637265656e004765744f726967696e616c52656374004765745361666552656374007769647468005f787363616c65005f797363616c6500686569676874005f79006e4f726967696e616c59005374616765007363616c654d6f6465006e6f426f72646572005f676c6f62616c00676678457874656e73696f6e73006e6f496e76697369626c65416476616e636500546f70526967687447726f757000746578744175746f53697a6500736872696e6b00536574536861646f776564008e1800536574536861646f776564000100022a00017478740017009606000401080008014f960900040108020772301c004f8e3b0073657454697044617461000300032a0001695f737472426f64790000695f7374724c6f6164696e6700026253686f7753637265656e546970001c0096020008031c960400080404014f96020008031c960400080504024f8e32007365745469705363616c696e670002000e2a000b6e53637265656e576964746800086e53637265656e48656967687400b303960b0006000000000000000008061c96020008074e9602000808528701000717960b0006000000000000000008061c96020008074e9602000809528701000d179609000600000000000000008701000217960400040b04080d870100051796090006c771fc3f1cc7711c87010009179604000407080a4e8701000617960400040604090d8701000417960400040604050d8701000c17960400040c04040b870100021796010003870100011796010003870100031796050007010000008701000a17960400040404086712129d02000d0096050007ffffffff8701000a179604000405040967129d0200e6019604000406040b0d96050007640000000c8701000117960400040404080d96050007640000000c87010003179604000406040b67129d02005c00960e0004020701000000040107640000000d0b0c87010002179607000401076400000067129d02000d009605000764000000870100011796020008031c960400080b08031c960400080c0401870100004f96020004004f9902004b01960400040404084812129d02009b00960e0004020701000000040307640000000d0b0c8701000217960e0004020701000000040107640000000d0b0c87010002179607000403076400000067129d020000009607000401076400000067129d02000d009605000764000000870100011796020008031c960400080b08031c960e00080c0701000000076400000004030d0b96050007640000000c870100004f96020004004f990200a100960e0004020701000000040107640000000d0b0c87010002179609000402040307640000000d0c8701000217960700040207050000000b87010002179607000403076400000067129d02000d00960500076400000087010003179607000401076400000067129d02000d009605000764000000870100011796020008031c960400080b08031c960b00080c0401076400000004030d0c870100004f96020004004f9902006900960600040b0407080a4e0d96050007640000000c870100011796060004080407080d4e0d96050007640000000c870100031796020008031c960400080b08031c960700080c0764000000870100004f96020004004f960b0004020600000000000000000c8701000217960b00040506d148fc3ff36ae259674c129d0200100017960b00040506bc9afc3f452301df48129d02003400960900060000000000000000870100021796020008031c960400080b08031c960700080c0764000000870100004f96020004004f96020008031c960400080e080f1c9604000402040a0c474f96020008101c960400081108124f96020008131c960400081405014f96020008131c960400081505014f960200081641960700080f07f70000003c96020008031c960400081708184f96020008031c960700070100000008193d17070700" forceWriteAsLong="true"/>
+    <item type="DefineEditTextTag" align="0" autoSize="false" border="false" characterID="13" fontHeight="440" fontId="3" forceWriteAsLong="true" hasFont="true" hasFontClass="false" hasLayout="true" hasMaxLength="false" hasText="true" hasTextColor="true" html="true" indent="0" initialText="&lt;p align=&quot;left&quot;&gt;&lt;font face=&quot;AeroLight Shared&quot; size=&quot;22&quot; color=&quot;#89e7ff&quot; letterSpacing=&quot;0.000000&quot; kerning=&quot;1&quot;&gt;The Citadel is under attack by Cerberus forces. Work with Commander Bailey to stop Cerberus&lt;/font&gt;&lt;/p&gt;&lt;p align=&quot;left&quot;&gt;&lt;/p&gt;&lt;p align=&quot;left&quot;&gt;&lt;/p&gt;&lt;p align=&quot;left&quot;&gt;&lt;/p&gt;&lt;p align=&quot;left&quot;&gt;&lt;/p&gt;" leading="20" leftMargin="0" multiline="true" noSelect="true" password="false" readOnly="true" rightMargin="0" useOutlines="true" variableName="" wasStatic="false" wordWrap="true">
+      <bounds type="RECT" Xmax="10560" Xmin="-40" Ymax="4860" Ymin="-40" nbits="15"/>
+      <textColor type="RGBA" alpha="255" blue="255" green="231" red="137"/>
+    </item>
+    <item type="CSMSettingsTag" forceWriteAsLong="true" gridFit="2" reserved="0" reserved2="0" sharpness="0.0" textID="13" thickness="0.0" useFlashType="1"/>
+    <item type="PlaceObject2Tag" characterId="13" depth="1" forceWriteAsLong="true" name="txtData" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="true" placeFlagHasRatio="false" placeFlagMove="false">
+      <matrix type="MATRIX" hasRotate="false" hasScale="false" nRotateBits="0" nScaleBits="0" nTranslateBits="15" translateX="12159" translateY="5100"/>
+    </item>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="14">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>14</item>
+      </tags>
+      <names>
+        <item>__Packages.com.XPlatform</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="88cf0015005f676c6f62616c00636f6d004f626a6563740058506c6174666f726d0070726f746f74797065005f5f6765745f5f506c6174666f726d006d5f506c6174666f726d00464c4153480053465800504300506c6174666f726d4c61796f75740069734e614e005f5f7365745f5f506c6174666f726d004973436f6e736f6c650058426f7800505333004973436f6e736f6c654c61796f757400497352756e6e696e67496e456e67696e6500506c6174666f726d0061646450726f706572747900415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d0200c80296020008011c96020008039b05000000000000870100014f960400040108044e8701000217960400040208058e0800000000032901b000960400040108064e96010003494c9d02001c0017960400040108064e96020008011c96020008034e96020008074e49129d02007200960400040208084e9601000349129d02001c009606000401080608011c96020008034e96020008094e4f990200130096080004010806040208084e960200080a4e4f960400040108064e9607000701000000080b3d129d020017009606000401080608011c96020008034e96020008074e4f960400040108064e3e4f9604000402080c8e120000010003290002706c6174666f726d001d009606000401080604024f960d0006000000000000000004010805523e174f9604000402080d8e08000000000229007b00960d00060000000000000000040108055296020008011c96020008034e960200080e4e494c9d0200250017960d00060000000000000000040108055296020008011c96020008034e960200080f4e494c9d0200250017960d00060000000000000000040108055296020008011c96020008034e96020008074e493e4f960400040108108e1500000100022a00016e4c61796f7574436f6465005c00960400040108011c96020008034e960200080e4e494c9d0200160017960400040108011c96020008034e960200080f4e494c9d0200160017960400040108011c96020008034e96020008074e494c9d0200080017960300040103493e4f960400040108118e0800000000022a010f00960400040108084e9601000349123e4f9609000401080707ffffffff4f960d00040108090600000000000000004f9609000401080e07010000004f9609000401080f07020000004f9604000402080c4e960400040208054e960b0008120703000000040208135296080007010000000208011c96020008034e96020008044e960700070300000008143d1700" forceWriteAsLong="true" spriteId="14"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="15">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>15</item>
+      </tags>
+      <names>
+        <item>__Packages.com.SFXPositionHelper</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="88410127005f676c6f62616c00636f6d004f626a65637400534658506f736974696f6e48656c706572004d656d6265727300417272617900476c6f62616c5265637400666c6173680067656f6d0052656374616e676c650053465853637265656e004765744f726967696e616c52656374006c656e677468005f79005f7800506f696e7400780079006c65667400746f70007269676874005f776964746800626f74746f6d005f686569676874004d617468006d696e006d6178007769647468006865696768740047726f75704f666673657400476c6f62616c4f66667365740070726f746f7479706500536e6170526967687400536e61704c65667400536e6170546f7000536e6170426f74746f6d0043656e746572486f72697a6f6e74616c6c790043656e746572566572746963616c6c7900415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d02001c0b96020008011c96020008038e08000000000b25003904960f00040108040600000000000000000805404f960f000401080606000000000000000008071c96020008084e9602000809534f960100038701000317960b0006000000000000000008011c960200080a4e960200080b528701000617960900060000000000000000870100051796060004050402080c4e48129d02000f02960400040204054e870100031796030004030349129d02000500990200e0019604000403080d4e9604000403080e4e960700070200000008071c96020008084e960200080f538701000417960300040403494c9d02000e0017960400040408104e96010003494c9d02000e0017960400040408114e9601000349129d020005009902007a01960400040108044e960200080c4e96090006000000000000000049129d02006300960400040108064e9606000812040408104e4f960400040108064e9606000813040408114e4f960400040108064e9606000814040408104e960400040308154e474f960400040108064e9606000816040408114e960400040308174e474f990200da00960400040108064e9606000812040108064e96020008124e960400040408104e960700070200000008181c9602000819524f960400040108064e9606000813040108064e96020008134e960400040408114e960700070200000008181c9602000819524f960400040108064e9606000814040108064e96020008144e960400040408104e960400040308154e47960700070200000008181c960200081a524f960400040108064e9606000816040108064e96020008164e960400040408114e960400040308174e47960700070200000008181c960200081a524f960400040108044e960400040108044e960200080c4e96020004034f9602000405508701000517990200e0fd960400040108064e960600081b040108064e96020008144e960400040108064e96020008124e0b4f960400040108064e960600081c040108064e96020008164e960400040108064e96020008134e0b4f96090006000000000000000087010005179606000405040108044e960200080c4e48129d0200c100960400040108044e96020004054e87010003179604000403080d4e9604000403080e4e960700070200000008071c96020008084e960200080f538701000417960a000403081d0812040408104e960400040108064e96020008124e0b9606000813040408114e960400040108064e96020008134e0b9606000814040108064e96020008144e960400040408104e0b9606000816040108064e96020008164e960400040408114e0b9605000704000000434f960200040550870100051799020028ff960a000401081e0812040108064e96020008124e960400040608124e0b9606000813040108064e96020008134e960400040608134e0b9606000814040608144e960400040108064e96020008144e0b9606000816040608164e960400040108064e96020008164e0b9605000704000000434f870100014f9604000401081f4e8701000217960400040208208e1b0000020006290005626f756e6461727900046e4f666673657400e300960300040403499d02000a0096020004049902000c009609000600000000000000008701000417961900060000000000000000060000000000000000070200000008071c96020008084e960200080f53870100031796090006000000000000000087010002179606000402040108044e960200080c4e48129d0200660096080004030810040508144e9604000401081e4e96020008144e0b960400040108044e96020004024e960200081d4e96020008144e0b4f960400040108044e96020004024e960600080e040308104e9602000404474f960200040250870100021799020083ff4f960400040208218e1b0000020006290005626f756e6461727900046e4f666673657400e300960300040403499d02000a0096020004049902000c009609000600000000000000008701000417961900060000000000000000060000000000000000070200000008071c96020008084e960200080f53870100031796090006000000000000000087010002179606000402040108044e960200080c4e48129d0200660096080004030810040508124e9604000401081e4e96020008124e47960400040108044e96020004024e960200081d4e96020008124e474f960400040108044e96020004024e960600080e040308104e9602000404474f960200040250870100021799020083ff4f960400040208228e1b0000020006290005626f756e6461727900046e4f666673657400e300960300040403499d02000a0096020004049902000c009609000600000000000000008701000417961900060000000000000000060000000000000000070200000008071c96020008084e960200080f53870100031796090006000000000000000087010002179606000402040108044e960200080c4e48129d0200660096080004030811040508134e9604000401081e4e96020008134e47960400040108044e96020004024e960200081d4e96020008134e474f960400040108044e96020004024e960600080d040308114e9602000404474f960200040250870100021799020083ff4f960400040208238e1b0000020006290005626f756e6461727900046e4f666673657400e300960300040403499d02000a0096020004049902000c009609000600000000000000008701000417961900060000000000000000060000000000000000070200000008071c96020008084e960200080f53870100031796090006000000000000000087010002179606000402040108044e960200080c4e48129d0200660096080004030811040508164e9604000401081e4e96020008164e0b960400040108044e96020004024e960200081d4e96020008164e0b4f960400040108044e96020004024e960600080d040308114e9602000404474f960200040250870100021799020083ff4f960400040208248e1b0000020008290007626f756e6461727900046e4f6666736574001401960300040403499d02000a0096020004049902000c009609000600000000000000008701000417961900060000000000000000060000000000000000070200000008071c96020008084e960200080f538701000317960400040708124e9604000407081b4e960900060000e03f000000000c4787010006179606000406040108064e960200081b4e960900060000e03f000000000c0b870100051796090006000000000000000087010002179606000402040108044e960200080c4e48129d02005100960a00040308100405040108044e96020004024e960200081d4e96020008124e474f960400040108044e96020004024e960600080e040308104e9602000404474f960200040250870100021799020098ff4f960400040208258e1b0000020008290007626f756e6461727900046e4f6666736574001401960300040403499d02000a0096020004049902000c009609000600000000000000008701000417961900060000000000000000060000000000000000070200000008071c96020008084e960200080f538701000317960400040708134e9604000407081c4e960900060000e03f000000000c4787010006179606000406040108064e960200081c4e960900060000e03f000000000c0b870100051796090006000000000000000087010002179606000402040108044e960200080c4e48129d02005100960a00040308110405040108044e96020004024e960200081d4e96020008134e474f960400040108044e96020004024e960600080d040308114e9602000404474f960200040250870100021799020098ff4f96080007010000000208011c96020008034e960200081f4e960700070300000008263d1700" forceWriteAsLong="true" spriteId="15"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="16">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>16</item>
+      </tags>
+      <names>
+        <item>__Packages.com.SFXMovieClip</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="88b9012b005f676c6f62616c00636f6d004f626a656374005346584d6f766965436c6970004d6f766965436c69700070726f746f74797065006f6e4c6f6164006d5f6249734c6f616465640049734c6f61646564007665726966794576656e7444697370617463686572006d5f44697370617463684f626a656374006d78006576656e7473004576656e744469737061746368657200696e697469616c697a650064697370617463684576656e7400747970650048616e646c657200456d70747946756e6374696f6e48616e646c6572006164644576656e744c697374656e65720052656769737465724c697374656e65720072656d6f76654576656e744c697374656e657200556e52656769737465724c697374656e657200524546004d617468006d6178006861734576656e744c697374656e6572004d616b6544656c6567617465007574696c730044656c6567617465006372656174650044726177426f756e64696e67426f7800676574526563740044726177426f7800636c656172006c696e655374796c6500794d696e00784d696e006d6f7665546f00784d6178006c696e65546f00794d617800415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d02006c0696020008011c96020008038e0800000000021a001100960c000600000000000000000401035217870100014f96020008011c96020008034e96020008041c69960400040108054e8701000217960400040208068e08000000000319001c00960d000600000000000000000402080652179606000401080705014f4f960400040208088e08000000000229000900960400040108074e3e4f960400040208098e080000000002290053009604000401080a4e9601000349129d02003a00960f000401080a0600000000000000000802404f9604000401080a4e9607000701000000080b1c960200080c4e960200080d4e960200080e521796020005013e4f9604000402080f8e0f00000100032900026f4172677300a300960d000600000000000000000401080952129d02008c009604000401080a4e960400040208104e9602000811474e9601000349129d020054009604000401080a4e96020008124e9601000349129d020016009604000401080a4e96020008129b050000000000004f9604000401080a4e960400040208104e9602000811479604000401080a4e96020008124e4f960b00040207010000000401080a4e960200080f52174f960400040208138e1e00000200042900036964656e746966696572000263616c6c6261636b004100960d000600000000000000000401080952129d02002a00960d000402040307020000000401080a4e96020008135217960d000402040307020000000401081452174f960400040208158e1e00000200042900036964656e746966696572000263616c6c6261636b004100960d000600000000000000000401080952129d02002a00960d000402040307020000000401080a4e96020008155217960d000402040307020000000401081652174f960400040208148e1e00000200042900036964656e746966696572000063616c6c6261636b005700960400081704034787010002179604000401080a4e96020004024e9601000349129d020017009604000401080a4e960b0004020600000000000000004f9604000401080a4e96060004020401080a4e96020004024e504f4f960400040208168e1e00000200052900046964656e746966696572000063616c6c6261636b008c00960400081704044787010002179604000401080a4e96020004024e9601000349129d020017009604000401080a4e960b0004020600000000000000004f9604000401080a4e96060004020401080a4e96020004024e51870100004f960200040087010003179604000401080a4e96140004020403060000000000000000070200000008181c9602000819524f4f9604000402081a8e1400000100052900046964656e746966696572004700960400081704044787010003179604000401080a4e96020004034e870100021796030004020349129d02000a0096020005009902000f00960b000402060000000000000000673e4f9604000402081b8e2000000200052900036f46756e6300046f5461726765744f7074696f6e616c0043009602000404870100021796030004020349129d02000a0096020004018701000217960b00040304020702000000080b1c960200081c4e960200081d4e960200081e523e4f9604000402081f8e2a00000300062900046e4c696e65546869636b6e65737300036e436f6c6f7200056e4f706163697479002a00960b000401070100000004010820528701000217961100040504030404040207040000000401082152174f960400040208218e3f00000500072900036f5265637400066e4c696e65546869636b6e65737300056e436f6c6f7200046e4f70616369747900026f44726177436f6e7465787400ff00960300040403499d02000a009602000404990200080096050007640000008701000417960300040203499d02000a009602000402990200050096020004018701000217960d00060000000000000000040208225217960f000404040504060703000000040208235217960400040308244e960400040308254e9609000702000000040208265217960400040308244e960400040308274e9609000702000000040208285217960400040308294e960400040308274e9609000702000000040208285217960400040308294e960400040308254e9609000702000000040208285217960400040308244e960400040308254e96090007020000000402082852174f9606000402080705004f96080007010000000208011c96020008034e96020008054e9607000703000000082a3d1700" forceWriteAsLong="true" spriteId="16"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="17">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>17</item>
+      </tags>
+      <names>
+        <item>__Packages.mx.events.EventDispatcher</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="8826011e005f676c6f62616c006d78004f626a656374006576656e7473004576656e74446973706174636865720070726f746f74797065005f72656d6f76654576656e744c697374656e6572006c656e6774680073706c69636500696e697469616c697a65005f664576656e7444697370617463686572006164644576656e744c697374656e65720072656d6f76654576656e744c697374656e65720064697370617463684576656e740064697370617463685175657565005f5f715f0074797065006f626a656374006d6f766965636c69700068616e646c654576656e7400657863657074696f6e73006170706c79007461726765740048616e646c657200417272617900415353657450726f70466c6167730070757368006d6f76650064726177006c6f61640096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d02001e0096020008001c96020008014e960d0008030600000000000000000802404f1796020008001c96020008014e96020008034e96020008044e12129d0200e60496020008011c96020008034e96020008049b05000000000000870100014f960400040108054e8701000217960400040108068e1f00000300062a0003717565756500006576656e74000568616e646c65720088009603000403034912129d02007a00960400040308074e870100041796010003870100011796090006000000000000000087010001179604000401040448129d02004500960400040304014e87010002179604000402040549129d02001a00961000070100000004010702000000040308085217960100033e9602000401508701000117990200adff4f960400040108098e1000000100022a00016f626a65637400df0096020008011c96020008034e96020008044e960200080a4e9601000349129d0200300096020008011c96020008034e96020008044e960d00080a06000000000000000008011c96020008034e9602000804534f9606000401080b08011c96020008034e96020008044e960200080a4e960200080b4e4f9606000401080c08011c96020008034e96020008044e960200080a4e960200080c4e4f9606000401080d08011c96020008034e96020008044e960200080a4e960200080d4e4f9606000401080e08011c96020008034e96020008044e960200080a4e960200080e4e4f4f9604000402080e8e1c00000200082a000671756575654f626a00026576656e744f626a002601960600080f040208104e478701000717960400040604074e87010004179603000404034912129d0200fb009601000387010005179602000404558701000096010002499d0200de0096020004008701000517960400040404054e8701000117960200040144870100031796040004030811494c9d02000900179604000403081249129d02007f00960400040108134e960100034912129d02001000960b00040207010000000401081352179606000401040208104e4e960100034912129d02003f0096020008011c96020008034e96020008044e96020008144e960400040208104e4e9601000349129d02001300960d00040207010000000401040208104e52179902001b009607000402070100000042960b000406070200000004010815521799020014ff4f9604000402080d8e1200000100032900026576656e744f626a004800960400040208164e9601000349129d02000a009606000402081604014f960d00040207010000000401040208104e9602000817475217960d000402040107020000000401080e52174f9604000402080b8e1800000200062901046576656e74000568616e646c6572008b00960400080f0404478701000317960400040104034e9601000349129d02001400960f00040104030600000000000000000818404f961200070100000004030401070300000004020819521796080004050404040104034e960700070300000008011c96020008034e96020008044e96020008065217960b0004050701000000040104034e960200081a52174f9604000402080c8e1800000200052900036576656e74000468616e646c6572003700960400080f040347870100021796080004040403040104024e960700070300000008011c96020008034e96020008044e960200080652174f9605000401080a034f961e0004010814081b0701000000081c0701000000081d07010000000703000000434f96080007010000000208011c96020008034e96020008044e96020008054e960700070300000008193d1700" forceWriteAsLong="true" spriteId="17"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="18">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>18</item>
+      </tags>
+      <names>
+        <item>__Packages.mx.utils.Delegate</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="886b000d005f676c6f62616c006d78004f626a656374007574696c730044656c65676174650066756e630070726f746f74797065006372656174650063616c6c656500746172676574006170706c790063726561746544656c656761746500415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d02001e0096020008001c96020008014e960d0008030600000000000000000802404f1796020008001c96020008014e96020008034e96020008044e12129d02004e0196020008011c96020008034e96020008048e0b000001000419000366001b00960c0006000000000000000004020352179606000401080504034f870100014f96020008011c96020008034e96020008044e96020008021c69960400040108064e8701000217960400040108078e1300000200062600056f626a000366756e630062008e08000000000426003800960400040108084e96020008094e8701000217960400040108084e96020008054e8701000317960d000401040207020000000403080a523e87010002179606000402080904054f9606000402080504034f96020004023e4f9604000402080b8e0d00000100032900026f626a002800960400040108054e9609000402070200000008011c96020008034e96020008044e9602000807523e4f96080007010000000208011c96020008034e96020008044e96020008064e9607000703000000080c3d1700" forceWriteAsLong="true" spriteId="18"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="19">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>19</item>
+      </tags>
+      <names>
+        <item>__Packages.com.SFXScreen</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="88d0044e005f676c6f62616c00636f6d004f626a6563740053465853637265656e005346584d6f766965436c69700070726f746f7479706500526567697374657243616c6c6261636b5f48616e646c65496e707574436f6e66696775726174696f6e7300635f5265676973746572656443616c6c6261636b5f48616e646c65496e707574436f6e66696775726174696f6e735f66756e6300635f5265676973746572656443616c6c6261636b5f48616e646c65496e707574436f6e66696775726174696f6e735f6f626a0048616e646c65496e707574436f6e66696775726174696f6e730063616c6c005072657061726553637265656e00676678457874656e73696f6e73006e6f426f7264657200534658005365745363616c654d6f6465005374616765007363616c654d6f6465006f6e4c6f6164004f6e48616e646c65496e707574436f6e66696775726174696f6e730053637265656e4c61796f75740047657453637265656e4c61796f757400666c6173680065787465726e616c0045787465726e616c496e746572666163650049734d50436c69656e74005072696e744d6f766965486965726172636879005574696c69746965730047657456697369626c65526563740076697369626c6552656374006865696768740077696474680067656f6d0052656374616e676c65004765745361666552656374007361666552656374004765744f726967696e616c52656374006f726967696e616c5265637400436865636b65645363616c65557064617465006e6f5363616c6500616c69676e00544c0047657456696577706f7274005365744d6f7669655363616c65005f5f7365745f5f4f6e526573697a6500635f5265676973746572656443616c6c6261636b5f4f6e5374616765526573697a6500635f526573697a654c697374656e6572006f6e526573697a65006164644c697374656e6572005f5f6765745f5f4f6e526573697a6500476574506c6174666f726d4c61796f75740053465853637265656e3a3a476574506c6174666f726d4c61796f75743a204661696c656420746f2066696e6420534658204f626a656374202849676e6f72652074686973206d65737361676520647572696e67202e737766207075626c697368696e67290058506c6174666f726d00504300506c6174666f726d4c61796f757400506c6179475549536f756e640053465853637265656e3a3a506c6179475549536f756e643a204661696c656420746f2066696e6420534658204f626a656374202849676e6f72652074686973206d65737361676520647572696e67202e737766207075626c697368696e672900506c61794755494572726f72004973436f6e736f6c654c61796f75740058426f7800505333004f626a656374546f4172726179006c656e67746800417272617900497348440048445f57494454480048445f484549474854005265676973746572466f72547269676765725374617465557064617465005472696767657255706461746543616c6c6261636b73006152656769737472616e74730043616c6c007075736800556e726567697374657246726f6d54726967676572537461746555706461746500615472696767657255706461746543616c6c6261636b730073706c696365004f6e526573697a650061646450726f706572747900415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d0200b10b96020008011c96020008038e0800000000021a001100960c000600000000000000000401035217870100014f96020008011c96020008034e96020008011c96020008044e69960400040108054e8701000217960400040108068e1700000200032a0001695f6f626a0002695f66756e6300280096020008011c96020008034e960400080704024f96020008011c96020008034e960400080804014f4f960400040108098e5a00000400076a0005624d656e75416476616e636553776170706564000662537469636b536f75746870617700046254726967676572536f757468706177000362547269676765727353686f756c646572735377617070656400830096020008011c96020008034e96020008074e960100024912129d0200650096020008011c96020008034e96020008084e96010002499d0200170096020008011c96020008034e96020008084e99020005009602000401870100021796110004030404040604050402070500000008011c96020008034e96020008074e960200080a52174f9604000401080b8e1400000100032a0102735363616c654d6f64650067009606000401080c05014f960300040203499d02000a0096020004029902000500960200080d87010002179604000401080e4e960100034912129d02001b00960b00040207010000000401080e4e960200080f52179902000e0096020008101c960400081104024f4f960400040208128e0800000000046901a100960b0006000000000000000008011c96020008034e960200080b5217960400040108134e9609000401070200000008011c96020008034e9602000806521796020008011c96020008034e960b0008140815070100000008161c96020008174e96020008184e960200080a524a4f96020008011c96020008034e96060008190403080e4e96020008194e4f9606000402081a08011c960200081b4e960200081a4e4f4f960400040208139b5300000400624d656e75416476616e6365537761707065640062537469636b536f757468706177006254726967676572536f7574687061770062547269676765727353686f756c64657273537761707065640000004f9604000401081c9b0500000000660096020008101c960200081d4e9601000349129d0200420096020008101c960200081e4e96020008101c960200081f4e961900060000000000000000060000000000000000070400000008161c96020008204e9602000821533e96020008101c960200081d4e3e4f960400040108229b0500000000660096020008101c96020008234e9601000349129d0200420096020008101c960200081e4e96020008101c960200081f4e961900060000000000000000060000000000000000070400000008161c96020008204e9602000821533e96020008101c96020008234e3e4f960400040108249b05000000006e0096020008101c96020008254e9601000349129d02004a0096020008101c960400082508101c960200081e4e96020008101c960200081f4e961900060000000000000000060000000000000000070400000008161c96020008204e9602000821534f96020008101c96020008254e3e4f960400040108268e0800000000052a01d50096020008101c96020008114e960200082749129d0200b7009604000401080e4e9601000349129d0200060096020005003e96020008101c960400082808294f960d000600000000000000000401080e4e960200082a528701000317960b0006000000000000000008011c96020008034e9602000824528701000417960900066800f03f71ac8bdb87010002179604000403081f4e9604000404081f4e48129d020016009604000404081f4e9604000403081f4e0d8701000217960b00040207010000000401080e4e960200082b523e96020005003e4f9604000401082c8e1200000100022a000163616c6c6261636b00ea0096020008011c96020008034e960400082d04014f96020008011c96020008034e960200082e4e9601000249129d02009c0096020008011c96020008034e960d00082e0600000000000000000802404f96020008011c96020008034e960200082e4e960200082f9b05000000003a0096020008011c96020008034e960200082d4e960100024912129d02001c00960b0006000000000000000008011c96020008034e960200082d52174f96020008011c96020008034e960200082e4e960700070100000008101c96020008305217960b0006000000000000000008011c96020008034e9602000831523e174f960400040108319b0500000000130096020008011c96020008034e960200082d4e3e4f960400040108328e0800000000022a013b009604000401080e4e9601000349129d0200190096020008332696020008011c96020008344e96020008354e3e9604000401080e4e96020008364e3e4f960400040108378e1000000100032a010273536f756e640034009604000401080e4e9601000349129d02000b00960200083826960100033e960b00040207010000000401080e4e960200083752174f960400040108398e0800000000022a011800960d000600000000000000000401080e4e960200083952174f9604000401083a8e0800000000022a005200960b0006000000000000000008011c96020008034e9602000832528701000117960400040108011c96020008344e960200083b4e494c9d0200160017960400040108011c96020008344e960200083c4e493e4f9604000401083d8e2000000100042a00026f626a6563745769746841727261794d656d62657273005d009604000402083e4e9607000701000000083f408701000317960900060000000000000000870100011796060004010402083e4e48129d02001d0096080004030401040204014e4f9602000401508701000117990200d2ff96020004033e4f960400040108408e0800000000032a017800960d000600000000000000000401080e4e960200082a5287010002179604000402081f4e9604000402081e4e0d96020008011c96020008034e96020008414e96020008011c96020008034e96020008424e0d494c129d02001d00179604000402081f4e96020008011c96020008034e96020008414e48123e4f960400040108438e0f00000100042a01036f46756e630071019604000401080e4e96020008444e9601000349129d0200c7009604000401080e4e960d0008440600000000000000000802404f9604000401080e4e96020008444e960d000845060000000000000000083f404f9604000401080e4e96020008444e96020008468e0800000000032a016e00960900060000000000000000870100021796060004020401080e4e96020008444e96020008454e960200083e4e48129d02003a00960d000600000000000000000401080e4e96020008444e96020008454e96020004024e960200080a52179602000402508701000217990200a3ff4f960900060000000000000000870100021796060004020401080e4e96020008444e96020008454e960200083e4e48129d02003b009604000401080e4e96020008444e96020008454e96020004024e960200040349129d02000500960100033e9602000402508701000217990200a2ff960b00040307010000000401080e4e96020008444e96020008454e960200084752174f960400040108488e0f00000100042a01036f46756e6300b4009604000401080e4e96020008494e9601000349129d02000500960100033e960900060000000000000000870100021796060004020401080e4e96020008444e96020008454e960200083e4e48129d020062009604000401080e4e96020008444e96020008454e96020004024e960200040349129d02002c009610000701000000040207020000000401080e4e96020008444e96020008454e960200084a5217960100033e96020004025087010002179902007bff4f9609000401084107000500004f9609000401084207d00200004f96050004010807024f96050004010808024f9605000401082e024f9605000401082d024f9604000401082c4e960400040108314e960b00084b07030000000401084c5296080007010000000208011c96020008034e96020008054e9607000703000000084d3d1700" forceWriteAsLong="true" spriteId="19"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="20">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>20</item>
+      </tags>
+      <names>
+        <item>__Packages.com.Utilities</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="8839011f005f676c6f62616c00636f6d004f626a656374005574696c69746965730070726f746f7479706500436c616d70004d617468006d696e006d617800476574436f6c6f72005072696e744d6f766965486965726172636879003d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d005f5072696e744d6f766965486965726172636879006d6f766965636c6970005f706172656e740046696e64496e646578006c656e677468005072696e744f626a6563744d656d6265727300005072696e744f626a6563744d656d62657273496d706c006f626a65637400617272617900203a00202000203a2000466f726d617454696d65537472696e674d696e757465735365636f6e647300303a303000666c6f6f72003a003000415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d02002f0496020008011c96020008039b05000000000000870100014f960400040108044e8701000217960400040108058e1c00000300042a00027800016e4c6f77657200036e486967686572002900960b0004030402070200000008061c9602000807529609000401070200000008061c9602000808523e4f960400040108098e1100000300042a000252000347000142008a0096170007ff0000000600000000000000000402070300000008011c96020008034e96020008055296050007100000006396170007ff0000000600000000000000000403070300000008011c96020008034e9602000805529605000708000000636196170007ff0000000600000000000000000401070300000008011c96020008034e960200080552613e4f9604000401080a8e0800000000026a002600960200080b269609000401070100000008011c96020008034e960200080c5217960200080b264f9604000401080c8e0c00000100032a00016d63007a009602000401269602000401558701000096010002499d0200600096020004008701000217960400040104024e44960200080d494c129d0200150017960400040104024e960200080e4e960200040149129d02002000960400040104024e960700070100000008011c96020008034e960200080c521799020092ff4f9604000401080f8e1700000200042a0002617272617900036f626a65637400550096090006000000000000000087010001179606000401040208104e48129d02002a00960400040204014e960200040349129d0200060096020004013e9602000401508701000117990200c5ff96050007ffffffff3e4f960400040108118e0b00000100022a00016f001c00960b0008120401070200000008011c96020008034e960200081352174f960400040108138e1300000200042a00016f0002696e64656e7400a1009602000401558701000096010002499d02008d0096020004008701000317960400040104034e44870100009602000814669d0200120096040004000815669d020005009902003c009604000402040347960200081647269604000402081747960400040104034e960700070200000008011c96020008034e9602000813521799020018009604000402040347960200081847960400040104034e472699020065ff4f960400040108198e0f00000100052a00036e54696d6500a500960100038701000117960b00040306000000000000000049129d02000f00960200081a870100011799020072009607000403073c0000000d960700070100000008061c960200081b5287010004179607000403073c0000003f87010002179604000404081c4787010001179607000402070a00000048129d020015009606000401081d0402474787010001179902000e00960400040104024b47870100011796020004013e4f96080007010000000208011c96020008034e96020008044e9607000703000000081e3d1700" forceWriteAsLong="true" spriteId="20"/>
+    <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="21">
+      <subTags/>
+    </item>
+    <item type="ExportAssetsTag" forceWriteAsLong="true">
+      <tags>
+        <item>21</item>
+      </tags>
+      <names>
+        <item>__Packages.com.bioware.masseffect.controls.ScreenTipTitle</item>
+      </names>
+    </item>
+    <item type="DoInitActionTag" actionBytes="88980011005f676c6f62616c00636f6d004f626a6563740062696f77617265006d61737365666665637400636f6e74726f6c730053637265656e5469705469746c65006d5f426f64790068746d6c006175746f53697a650063656e74657200776f726457726170004d6f766965436c69700070726f746f74797065005365745469700068746d6c5465787400415353657450726f70466c6167730096020008001c96020008014e12129d0200180096020008001c960d0008010600000000000000000802404f1796020008001c96020008014e96020008034e12129d02001e0096020008001c96020008014e960d0008030600000000000000000802404f1796020008001c96020008014e96020008034e96020008044e12129d0200240096020008001c96020008014e96020008034e960d0008040600000000000000000802404f1796020008001c96020008014e96020008034e96020008044e96020008054e12129d02002a0096020008001c96020008014e96020008034e96020008044e960d0008050600000000000000000802404f1796020008001c96020008014e96020008034e96020008044e96020008054e96020008064e12129d0200030196020008011c96020008034e96020008044e96020008054e96020008068e08000000000319004100960c000600000000000000000402035217960400040108074e960400080805014f960400040108074e9604000809080a4f960400040108074e960400080b05014f870100014f96020008011c96020008034e96020008044e96020008054e96020008064e960200080c1c699604000401080d4e87010002179604000402080e8e130000010003290002695f737472426f6479001000960400040108074e960400080f04024f4f96080007010000000208011c96020008034e96020008044e96020008054e96020008064e960200080d4e960700070300000008103d1700" forceWriteAsLong="true" spriteId="21"/>
+    <item type="DoInitActionTag" actionBytes="96300000636f6d2e62696f776172652e6d6173736566666563742e636f6e74726f6c732e53637265656e5469705469746c65001c96120000546970000702000000004f626a656374001c960f00007265676973746572436c61737300521700" forceWriteAsLong="true" spriteId="5"/>
+    <item type="ShowFrameTag" forceWriteAsLong="false"/>
+  </tags>
+</swf>
