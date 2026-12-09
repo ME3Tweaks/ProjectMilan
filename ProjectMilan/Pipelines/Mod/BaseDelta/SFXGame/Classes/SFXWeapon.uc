@@ -378,6 +378,9 @@ var(SFXWeapon) config bool bZoomSnapEnabled;
 // Allow configuring the delay for storm resuming after it gets interrupted from a weapon firing
 var config float fStormResumeAfterFireDelay;
 // MILAN END
+// MILAN CHANGE - Mgamerz - 12/07/2026
+var transient int PassiveBonusRetryCount;
+// END MILAN CHANGE
 var bool bScaleAnimDurationByFireRate;
 var protectedwrite transient bool bWeaponAndEffectsHidden;
 var transient bool bNoAmmoPowerTracers;
@@ -2561,7 +2564,40 @@ public simulated function InitializeWeapon()
         }
     }
     bIsInitialized = TRUE;
+    // MILAN CHANGE - Mgamerz - 12/17/2026
+    PassiveBonusRetryCount = 0;
+    ApplyOwnerPassiveBonuses();
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - Mgamerz - 12/17/2026
+// Apply owner passives with retry if power manager isn't ready yet
+public final simulated function ApplyOwnerPassiveBonuses()
+{
+    local SFXPawn_Player Pawn;
+    local SFXInventoryManager Manager;
+
+    if (bDummyFireWeapon || bDeleteMe || SFXHeavyWeapon(Self) != None)
+    {
+        return;
+}
+    Pawn = SFXPawn_Player(Instigator);
+    if (Pawn == None || Pawn.bDeleteMe)
+    {
+        return;
+    }
+    Manager = SFXInventoryManager(Pawn.InvManager);
+    if (Pawn.PowerManager == None || Manager == None || Manager.GetInventoryIndex(Self) == -1)
+    {
+        PassiveBonusRetryCount++;
+        if (PassiveBonusRetryCount <= 120)
+        {
+            SetTimer(0.25, FALSE, 'ApplyOwnerPassiveBonuses');
+        }
+        return;
+    }
+    Pawn.PowerManager.OnPawnEquippedNewWeapon();
+}
+// END MILAN CHANGE
 public simulated function Internal_AssignToSlot()
 {
     local BioPawn Pawn;
