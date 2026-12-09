@@ -254,7 +254,7 @@ Selecciona tu preferencia de búsqueda:</String>
 	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
 	<String id="49875998">v&lt;CUSTOM0&gt;</String>
 	<String id="49875999">Combatientes activos: &lt;CUSTOM0&gt;</String>
-	<String id="49876000">Missiones: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Misiones: &lt;CUSTOM0&gt;</String>
 	<!-- GUI visibility: Nearest teammate option -->
 	<String id="49876001">Distancia al compañero más próximo</String>
 	<String id="49876002">Muestra la distancia al compañero de equipo más cercano mientras estás fuera de combate.</String>
