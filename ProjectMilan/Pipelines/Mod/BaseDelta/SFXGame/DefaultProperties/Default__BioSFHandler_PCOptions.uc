@@ -1072,6 +1072,16 @@ defaultproperties
                  Alias = "PC_HotKey8",
                  GameMode = EGameModes.GameMode_Default
                 },
+                // MILAN CHANGE - 12/08/2026 - Mgamerz - Downed and spectator bind categories
+                {
+                 Keys[0] = {Name = 'None'},
+                 Keys[1] = {Name = 'None'},
+                 Subordinates = (),
+                 Name = $49876026,
+                 bCategory = TRUE,
+                 Alias = "",
+                 GameMode = EGameModes.GameMode_Default
+                },
                 {
                  Keys[0] = {Name = 'None'},
                  Keys[1] = {Name = 'None'},
@@ -1080,6 +1090,15 @@ defaultproperties
                  bCategory = FALSE,
                  Alias = "PC_ProlongLife",
                  GameMode = EGameModes.GameMode_Dying
+                },
+                {
+                 Keys[0] = {Name = 'None'},
+                 Keys[1] = {Name = 'None'},
+                 Subordinates = (),
+                 Name = $49876027,
+                 bCategory = TRUE,
+                 Alias = "",
+                 GameMode = EGameModes.GameMode_Default
                 },
                 {
                  Keys[0] = {Name = 'None'},
@@ -1108,6 +1127,7 @@ defaultproperties
                  Alias = "Shared_SpectatorPhotoMode",
                  GameMode = EGameModes.GameMode_Spectator
                 },
+                // END MILAN CHANGE
                 {
                  Keys[0] = {
                             Command = "", 
