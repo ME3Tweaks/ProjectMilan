@@ -510,9 +510,7 @@ defaultproperties
     // END MILAN CHANGE
     BounceSound = WwiseEvent'Wwise_Weapons_S_GrenLauncher.Play_wep_s_grenadelauncher_bounce'
     CoefficientOfRestitution = 0.75
-    // MILAN CHANGE - 12/01/2026 - Mgamerz
-    bArcing = FALSE
-    // END MILAN CHANGE
+    bArcing = TRUE
     bBouncing = TRUE
     CylinderComponent = CollisionCylinder
     // MILAN CHANGE - 12/05/2026 - Mgamerz
