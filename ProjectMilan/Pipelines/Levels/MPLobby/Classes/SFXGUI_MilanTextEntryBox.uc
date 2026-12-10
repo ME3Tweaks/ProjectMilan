@@ -97,8 +97,18 @@ public event function bool HandleInputEvent(BioGuiEvents Event, optional float f
         switch (Event)
         {
             case BioGuiEvents.BIOGUI_EVENT_BUTTON_A_RELEASE:
-                // Open keyboard on A
-                OpenKeyboard();
+                if (m_bKeyboardOpen)
+                {
+                    return TRUE;
+                }
+                if (AS_GetTextEntryText() != "")
+                {
+                    oPanel.InvokeMethod("AcceptTextEntry");
+                }
+                else
+                {
+                    OpenKeyboard();
+                }
                 return TRUE;
             case BioGuiEvents.BIOGUI_EVENT_BUTTON_B_RELEASE:
                 // Abort
