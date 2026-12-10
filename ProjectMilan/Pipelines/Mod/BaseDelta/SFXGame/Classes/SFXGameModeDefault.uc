@@ -1313,6 +1313,11 @@ public final function bool CanStormMelee(BioPawn oPawn)
         // Already running
         return TRUE;
     }
+    // Melee pressed right after a charged shot (set by MeleePressAction)
+    if (IsTimerActive('StormMeleeGrace'))
+    {
+        return TRUE;
+    }
     // Not currently marked storming
     return IsStormResumePending();
 }

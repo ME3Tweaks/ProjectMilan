@@ -306,7 +306,9 @@
 				<Value type="2">( Name="PC_Sprint", Command="OnRelease StormOff | OnHold 0.2 StormOn | Exclusive MilanSprintPressAction | OnTap 0.3 MilanSprintTapAction" )</Value>
 				<Value type="2">( Name="PC_Cover", Command="Exclusive TryStandingJump | Exclusive MilanCoverPressAction | OnTap 0.3 MilanCoverTapAction | OnHold 0.3 HoldAction" )</Value>
 				<!-- END MILAN CHANGE -->
-				<Value type="2">( Name="Shared_Melee", Command="OnTap 0.3 TryMelee | LeaveWorld | OnHold 0.3 TryHeavyMelee" )</Value>
+				<!-- MILAN CHANGE - Mgamerz - 12/08/2026 - Sprint melee grace after a charged shot -->
+				<Value type="2">( Name="Shared_Melee", Command="MeleePressAction | OnTap 0.3 TryMelee | LeaveWorld | OnHold 0.3 TryHeavyMelee" )</Value>
+				<!-- END MILAN CHANGE -->
 				<Value type="2">( Name="Console_Weapon", Command="OnTap 0.3 SwapWeaponIfEmpty | OnTap 0.3 TryReload | OnHold 0.3 TrySwapWeapon" )</Value>
 				<Value type="2">( Name="Console_ExitPowerWheel", Command="OnRelease ExitPowerWheel" )</Value>
 				<Value type="2">( Name="Console_ExitWeaponWheel", Command="OnRelease ExitWeaponWheel" )</Value>
