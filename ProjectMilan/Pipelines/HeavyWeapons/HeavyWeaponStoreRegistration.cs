@@ -63,7 +63,7 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.FRA] = "Vous pouvez désormais porter <CUSTOM1> charges de munitions pour arme lourde en mission.",
         [MELocalization.POL] = "Możesz teraz zabrać ze sobą na misję <CUSTOM1> amunicji broni ciężkiej.",
         [MELocalization.RUS] = "Вы теперь можете брать <CUSTOM1> зарядов тяжелого оружия на миссию.",
-        [MELocalization.ITA] = "Ora puoi trasportare  <CUSTOM1> munizioni per le armi pesanti in una missione.",
+        [MELocalization.ITA] = "Ora puoi trasportare <CUSTOM1> munizioni per le armi pesanti in una missione.",
         [MELocalization.JPN] = "ミッションにヘビーウェポン弾薬を <CUSTOM1> 個持ち込めるようになりました。",
     };
     private static readonly LocalizedString GearDescriptionText = new()

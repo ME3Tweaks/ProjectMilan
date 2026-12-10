@@ -286,7 +286,10 @@ Wähle deine Suchpräferenz aus:</String>
 	<String id="49876025">Die Milan Host ASI Version {1} ist installiert, aber diese Version von Legendary Edition Multiplayer benötigt Version {0} oder neuer.
 
 Um dies zu beheben, ist eine Neuinstallation von Legendary Edition Multiplayer erforderlich. Das Spiel wird nun beendet.</String>
-	
+	<!-- PC keybind categories -->
+	<String id="49876026">Verblutungsbelegung</String>
+	<String id="49876027">Zuschauerbelegung</String>
+
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Erhöht allen Kopfschussschaden um {Evolve_HeadshotBonus%p}%.
 Reduziert die Wirksamkeit des Schild-Gates des Ziels um {Evolve_ShieldGateReduction%p}%.</String>

@@ -287,6 +287,8 @@ Selecciona tu preferencia de búsqueda:</String>
 
 Para corregir este problema, es necesario reinstalar Legendary Edition Multiplayer. El juego se cerrará ahora.</String>
 	<!-- PC keybind categories -->
+	<String id="49876026">Asignaciones de incapacitado</String>
+	<String id="49876027">Asignaciones de espectador</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta todo el daño de los tiros a la cabeza por {Evolve_HeadshotBonus%p}%.

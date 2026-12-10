@@ -67,7 +67,7 @@
     <String id="49875701">Codice d’invito: {0} (link d’invito copiato)</String>
     <String id="49875702">Codice d’invito non disponibile (non connesso al server di matchmaking)</String>
     <String id="49875703">L’invito non è più valido. L’host può essersene andato o la sala d’attesa può essere stata chiusa.</String>
-    <String id="49875704">La sal a d’attesa è piena.</String>
+    <String id="49875704">La sala d’attesa è piena.</String>
     <String id="49875705">Questa sala d’attesa non accetta giocatori al momento. Potrebbe star cambiando host o finendo una partita. Riprova a breve.</String>
     <String id="49875706">L’host sta usando una versione diversa del gioco. Dovete avere la stessa versione per giocare assieme.</String>
     <String id="49875707">Ci sono troppi tentativi di unirsi alla tua rete in corso.Aspetta un minuto e riprova.</String>
@@ -254,7 +254,7 @@ Seleziona la tua preferenza di ricerca:</String>
 	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
 	<String id="49875998">v&lt;CUSTOM0&gt;</String>
 	<String id="49875999">Combattenti attivi: &lt;CUSTOM0&gt;</String>
-	<String id="49876000">Missioni : &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missioni: &lt;CUSTOM0&gt;</String>
 	<!-- GUI visibility: Nearest teammate option -->
 	<String id="49876001">Distanza dall'alleato più vicino</String>
 	<String id="49876002">Mostra la distanza dal compagno di squadra ancora in vita più vicino mentre sei a terra.</String>

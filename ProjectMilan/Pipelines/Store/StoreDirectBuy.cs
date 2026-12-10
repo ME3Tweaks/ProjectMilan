@@ -93,7 +93,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.RUS] = "Экипировка оружия",
             [MELocalization.DEU] = "Waffenausrüstung",
             [MELocalization.ESN] = "Equipamiento de arma",
-            [MELocalization.ITA] = "Equipaggiamento munizioni",
+            [MELocalization.ITA] = "Equipaggiamento armi",
         };
 
         private static readonly LocalizedString ArmorEquipmentTitle = new()
@@ -140,7 +140,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.RUS] = "<CUSTOM0> x<CUSTOM1>",
             [MELocalization.DEU] = "<CUSTOM0> x<CUSTOM1>",
             [MELocalization.ESN] = "<CUSTOM0> x<CUSTOM1>",
-            [MELocalization.ITA] = "<CUSTOM0> x<CUSTOM1>",
+            [MELocalization.ITA] = "<CUSTOM0> x <CUSTOM1>",
         };
         /// <summary>
         /// XP booster cards
@@ -151,6 +151,9 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.RUS] = "Товар уже разблокирован. Повторная покупка дает классу <CUSTOM0> опыт.",
             [MELocalization.ITA] = "Già sbloccato. Acquistandolo di nuovo otterrai <CUSTOM0> PE per questa classe",
             [MELocalization.POL] = "Już odblokowane. Ponowny zakup daje klasie <CUSTOM0> PD.",
+            [MELocalization.ESN] = "Ya desbloqueado. Si lo compras de nuevo, recibirás XP de <CUSTOM0>.",
+            [MELocalization.DEU] = "Bereits freigeschaltet. Ein erneuter Kauf gewährt dieser Klasse <CUSTOM0> XP.",
+            [MELocalization.FRA] = "Déjà débloqué. Un nouvel achat donne <CUSTOM0> XP à cette classe.",
         };
         /// <summary>
         /// Number of owned consumables
@@ -161,6 +164,9 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.RUS] = "Приобретено: <CUSTOM0>",
             [MELocalization.ITA] = "Posseduti: <CUSTOM0>",
             [MELocalization.POL] = "Posiadane: <CUSTOM0>",
+            [MELocalization.ESN] = "Tienes: <CUSTOM0>",
+            [MELocalization.DEU] = "Im Besitz: <CUSTOM0>",
+            [MELocalization.FRA] = "Possédés : <CUSTOM0>",
         };
         private static readonly LocalizedString RespecDescription = new() {
             [MELocalization.INT] = "Resets one character's powers, allowing their power points to be reassigned.",

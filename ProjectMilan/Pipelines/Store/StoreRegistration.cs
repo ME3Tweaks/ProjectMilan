@@ -37,7 +37,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.FRA] = "Débloque cette bannière pour la salle d'attente multijoueurs.",
             [MELocalization.POL] = "Odblokowuje ten baner do użycia w lobby trybu wieloosobowego.",
             [MELocalization.RUS] = "Открывает этот баннер для использования в многопользовательском лобби.",
-            [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore",
+            [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore.",
             [MELocalization.JPN] = "このバナーをアンロックし、マルチプレイヤーのロビーで使用できるようにします。",
         };
 

@@ -66,7 +66,7 @@ public static partial class StorePacks
         [MELocalization.ESN] = "Pack Legendario",
         [MELocalization.FRA] = "Ensemble légendaire",
         [MELocalization.POL] = "Pakiet legendarny",
-        [MELocalization.ITA] = "Pack Leggendario",
+        [MELocalization.ITA] = "Pacchetto Leggendario",
         [MELocalization.RUS] = "Легендарный набор",
         [MELocalization.JPN] = "伝説のパック",
     };
@@ -110,7 +110,7 @@ public static partial class StorePacks
         [MELocalization.ESN] = "Salva Mass Effect Pack",
         [MELocalization.FRA] = "Ensemble Save Mass Effect",
         [MELocalization.POL] = "Pakiet Ratujmy Mass Effect",
-        [MELocalization.ITA] = "Pack Save Mass Effect",
+        [MELocalization.ITA] = "Pacchetto Save Mass Effect",
         [MELocalization.RUS] = "Набор \"Спасение Mass Effect\"",
         [MELocalization.JPN] = "Save Mass Effect パック",
     };
@@ -122,7 +122,7 @@ public static partial class StorePacks
         [MELocalization.ESN] = "Contiene el Salva Mass Effect banner.",
         [MELocalization.FRA] = "Contient la bannière Save Mass Effect.",
         [MELocalization.POL] = "Zawiera baner Ratujmy Mass Effect.",
-        [MELocalization.ITA] = "Contiene il banner Save Mass Effect",
+        [MELocalization.ITA] = "Contiene il banner Save Mass Effect.",
         [MELocalization.RUS] = "Содержит баннер \"Спасение Mass Effect\"",
         [MELocalization.JPN] = "「Save Mass Effect」バナーが含まれています。",
     };
