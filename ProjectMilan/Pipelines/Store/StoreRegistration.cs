@@ -36,9 +36,9 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.ESN] = "Desbloquea este banner para utilizarlo en el lobby multijugador.",
             [MELocalization.FRA] = "Débloque cette bannière pour la salle d'attente multijoueurs.",
             [MELocalization.POL] = "Odblokowuje ten baner do użycia w lobby trybu wieloosobowego.",
-            [MELocalization.RUS] = "Открывает данный баннер для использования в многопользовательстком лобби.",
+            [MELocalization.RUS] = "Открывает этот баннер для использования в многопользовательском лобби.",
             [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore",
-            [MELocalization.JPN] = "このバナーをアンロックし、マルチプレイヤーのロビーで使えるようにする",
+            [MELocalization.JPN] = "このバナーをアンロックし、マルチプレイヤーのロビーで使用できるようにします。",
         };
 
         private static readonly LocalizedString PromotionSaveFailed = new() {
@@ -46,9 +46,10 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.JPN] = "昇進の報酬を保存できませんでした。もう一度試しますか？",
             [MELocalization.POL] = "Nie udało się zapisać nagród za awans. Spróbować ponownie?",
             [MELocalization.FRA] = "Vos récompenses de promotion n'ont pas pu être sauvegardées. Réessayer ?",
-            [MELocalization.RUS] = "Ваши награды за продвижение не могут быть сохранены. Повторить попытку?",
+            [MELocalization.RUS] = "Невозможно сохранить награды за продвижение. Повторить попытку?",
             [MELocalization.DEU] = "Deine Beförderungsbelohnungen konnten nicht gespeichert werden. Erneut versuchen?",
             [MELocalization.ESN] = "No se han podido guardar tus recompensas de la promoción. ¿Quieres volver a intentarlo?",
+            [MELocalization.ITA] = "La ricompensa per la promozione non è stata salvata correttamente. Riprovare?",
         };
         private static readonly LocalizedString PromotionSaveRetry = new() {
             [MELocalization.INT] = "Retry",
@@ -58,6 +59,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.RUS] = "Повторить",
             [MELocalization.DEU] = "Wiederholen",
             [MELocalization.ESN] = "Reintentar",
+            [MELocalization.ITA] = "Riprova",
         };
 
         /// <param name="builtImages">Images ImagePackageBuilder built, to check the packs that use them.</param>

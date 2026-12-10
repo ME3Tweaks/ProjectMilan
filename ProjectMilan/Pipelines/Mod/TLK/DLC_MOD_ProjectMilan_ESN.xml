@@ -70,7 +70,7 @@
     <String id="49875704">El lobby está lleno.</String>
     <String id="49875705">El lobby no accepta jugadores en este momento. Puede que este cambiando hosts o finalizando un juego. Inténtelo más tarde.</String>
     <String id="49875706">La version de juego del host es differente. Los dos necesitais la misma version para jugar junto.</String>
-    <String id="49875707">Hay demasiados intentos para unir de su red. Inténtelo en unos minutos. </String>
+    <String id="49875707">Hay demasiados intentos para unir de su red. Inténtelo en unos minutos.</String>
     <String id="49875708">El servidor de matchmaking está ocupado. Inténtelo más tarde.</String>
     <String id="49875709">No se ha podido conectar con el servidor de matchmaking. Comprueba tu conexión e inténtalo de nuevo.</String>
     <String id="49875710">No se ha podido entrar este lobby ({0}).</String>
@@ -164,7 +164,7 @@
     <String id="49875827">Utiliza munición de polonio en una misión. Disparos repetidos acumulan el daño y actualizan la duración.
 Daño por disparo: &lt;CUSTOM0&gt;% de daño de arma
 Duración: &lt;CUSTOM3&gt; segundos</String>
-	<String id="49875828">Se consigue al obtener el logro de Edición Legendaria.</String>
+	<String id="49875828">Se consigue al obtener el logro de Legendary Edition.</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} intento traicionarlos</String>
 	<String id="49875830">Unirse a una partida</String>
@@ -286,7 +286,8 @@ Selecciona tu preferencia de búsqueda:</String>
 	<String id="49876025">La versión {1} de Milan Host ASI está instalada, pero esta versión de Legendary Edition Multiplayer requiere la versión {0} o una superior.
 
 Para corregir este problema, es necesario reinstalar Legendary Edition Multiplayer. El juego se cerrará ahora.</String>
-	
+	<!-- PC keybind categories -->
+
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta todo el daño de los tiros a la cabeza por {Evolve_HeadshotBonus%p}%.
 Disminuye la eficacia de shield gate del objetivo por {Evolve_ShieldGateReduction%p}%.</String>

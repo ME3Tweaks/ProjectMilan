@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">Arvuna</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">Promuovere la classe &lt;CUSTOM0&gt; al fronte della guerra riporterà il progresso della classe &lt;CUSTOM0&gt; al livello 1. Come ricompensa del tuo duro lavoro, riceverai un Pacchetto Promozione.</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">Il tuo acquisto non è andato a buon fine. Riprova più tardi.</String>
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">it-it</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
@@ -75,7 +84,9 @@
     <String id="49875718">La password del server di matchmaking non è impostata o è sbagliata. Controllala in Opzioni &gt; Rete</String>
     <String id="49875719">Le partite rapide non sono disponibili quando il matchmaking è disabilitato.</String>
     <String id="49875720">Le partite rapide non sono disponibili perché il server di matchmaking non è raggiungibile.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Multigiocatore della Legendary Edition {0} è disponibile. Aggiorna per trovare più giocatori.</String>
+	<String id="49875722">Sei stato rimosso da questa lobby. Riprova più tardi.</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Rete</String>
     <String id="49875741">Scegli il nome che vedranno gli altri giocatori e come il gioco cerca le partite.</String>
@@ -148,6 +159,7 @@
     <String id="49875824">Usa l’intensità originale di questo effetto a schermo.</String>
     <String id="49875825">Usa una intensità ridotta di questo effetto a schermo.</String>
     <String id="49875826">Nascondi l’effetto a schermo. Questa abilità e i suoi vantaggi di gioco resteranno attivi.</String>
+    <String id="49875831">Regola l'intensità della sovrapposizione su schermo mentre questa abilità è attiva.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Utilizza le munizioni al polonio per una missione. I colpi ripetuti accumulano il danno e ripristinano la durata.
 Danni per colpo: &lt;CUSTOM0&gt;% del danno dell’arma
@@ -155,6 +167,7 @@ Durata : &lt;CUSTOM3&gt; secondi</String>
 	<String id="49875828">Sbloccato con l’ottenimento del trofeo “Edizione Leggendaria”.</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} ha cercato di tradire la squadra</String>
+	<String id="49875830">Unisciti a una partita</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -206,6 +219,77 @@ Durata : &lt;CUSTOM3&gt; secondi</String>
     
 	<!-- TLK changes -->
 	<String id="49875981">Chat testuale</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Compagno più vicino</String>
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">N/D</String>
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">Acquisto diretto</String>
+	<!-- Join Match strings -->
+	<String id="49875986">Inserisci il codice di invito fornito dall'host:</String>
+	<String id="49875987">Codice invito</String>
+	<String id="49875988">Partecipa</String>
+	<String id="49875989">Codice di invito non valido.</String>
+	<String id="49875990">Non è possibile partecipare tramite codice. Verifica che la modalità multigiocatore di Legendary Edition sia installata correttamente.</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Comandante dell'Alleanza</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Scatto / Schivata</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Impostazioni di ricerca</String>
+	<String id="49875994">Le lobby estese consentono la partecipazione di più di quattro giocatori a una partita e variano per prestazioni, stabilità e difficoltà. Le lobby estese sono una funzionalità sperimentale e incompleta.
+
+L'impostazione attuale include solo le lobby classiche.
+
+Seleziona la tua preferenza di ricerca:</String>
+	<String id="49875995">Le lobby estese consentono la partecipazione di più di quattro giocatori a una partita e variano per prestazioni, stabilità e difficoltà. Le lobby estese sono una funzionalità sperimentale e incompleta.
+
+L'impostazione attuale include solo le lobby classiche.
+
+Seleziona la tua preferenza di ricerca:</String>
+	<String id="49875996">Lobby estese</String>
+	<String id="49875997">Lobby classiche</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Combattenti attivi: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missioni : &lt;CUSTOM0&gt;</String>
+	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Distanza dall'alleato più vicino</String>
+	<String id="49876002">Mostra la distanza dal compagno di squadra ancora in vita più vicino mentre sei a terra.</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">Il nemico ha schierato rinforzi</String>
+	<String id="49876004">Il nemico si rafforza</String>
+	<String id="49876005">Il nemico si indebolisce</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">Moltiplicatore di crediti</String>
+	<String id="49876007">Moltiplica i crediti guadagnati nelle partite. Influisce solo sulle tue ricompense. ATTENZIONE: questa opzione può alterare significativamente l'esperienza di progressione del gioco.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">Novità</String>
+	<String id="49876019">Leggi le note complete</String>
+	<String id="49876020">Visualizza MOTD</String>
+	<String id="49876021">Visualizza note della patch</String>
+	<String id="49876022">Messaggio del giorno</String>
+	<String id="49876023">Chiudi</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">È installata la versione {1} di Milan Host ASI, ma questa versione di Legendary Edition Multiplayer richiede la versione {0} o successiva.
+
+È necessaria reinstallare Legendary Edition Multiplayer per risolvere il problema. Il gioco verrà ora chiuso.</String>
+	<!-- PC keybind categories -->
+	<String id="49876026">Comandi dissanguamento</String>
+	<String id="49876027">Comandi spettatore</String>
+
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta il danno di tutti i colpi in testa del {Evolve_HeadshotBonus%p}%. Riduce l’efficacia dello shield gate del bersaglio del {Evolve_ShieldGateReduction%p}%.</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->
@@ -240,7 +324,7 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
+
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>

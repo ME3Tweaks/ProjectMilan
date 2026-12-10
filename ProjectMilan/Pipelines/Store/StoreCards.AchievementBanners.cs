@@ -42,9 +42,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Medalla al Honor\". $49875828",
         [MELocalization.FRA] = "Contient la bannière Médaille du mérite. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Medalu honoru\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Медаль Почета. $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Медаль Почета\". $49875828",
         [MELocalization.ITA] = "Contiene il banner Medaglia al valore: $49875828",
-        [MELocalization.JPN] = "「名誉勲章」バナーが含まれる。$49875828",
+        [MELocalization.JPN] = "「名誉勲章」バナーが含まれています。$49875828",
     };
     private static readonly LocalizedString ColonialSaviorTitle = new() {
         [MELocalization.INT] = "Colonial Savior",
@@ -63,9 +63,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Esperanza de la colonia\". $49875828",
         [MELocalization.FRA] = "Contient la bannière Sauveur des colonies. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Zbawca kolonii\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Спаситель Колоний. $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Спаситель Колоний\". $49875828",
         [MELocalization.ITA] = "Contiene il banner Salvatore di colonie: $49875828",
-        [MELocalization.JPN] = "「入植者の救世主」バナーが含まれる。$49875828",
+        [MELocalization.JPN] = "「入植者の救世主」バナーが含まれています。$49875828",
     };
     private static readonly LocalizedString MissionAccomplishedTitle = new() {
         [MELocalization.INT] = "Mission Accomplished",
@@ -83,9 +83,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Misión cumplida\" (Mass Effect 2). $49875828",
         [MELocalization.FRA] = "Contient la bannière Mission accomplie (Mass Effect 2). $49875828",
         [MELocalization.POL] = "Zawiera baner \"Misja zakończona sukcesem (Mass Effect 2)\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Миссия Выполнена (Mass Effect 2). $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Миссия Выполнена\" (Mass Effect 2). $49875828",
         [MELocalization.ITA] = "Contiene il banner Missione completata (Mass Effect 2). $49875828",
-        [MELocalization.JPN] = "「任務達成」バナー (マスエフェクト 2) が含まれる。$49875828",
+        [MELocalization.JPN] = "「任務達成」バナー (Mass Effect 2) が含まれています。$49875828",
     };
     private static readonly LocalizedString MercilessTitle = new() {
         [MELocalization.INT] = "Merciless",
@@ -93,7 +93,7 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Implacable",
         [MELocalization.FRA] = "Impitoyable",
         [MELocalization.POL] = "Bez litości",
-        [MELocalization.RUS] = "Без Пощады",
+        [MELocalization.RUS] = "Без пощады",
         [MELocalization.ITA] = "Spietato",
         [MELocalization.JPN] = "冷血",
     };
@@ -103,9 +103,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Implacable\". $49875828",
         [MELocalization.FRA] = "Contient la bannière Impitoyable. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Bez litości\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Без Пощады. $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Без Пощады\". $49875828",
         [MELocalization.ITA] = "Contiene il banner Spietato. $49875828",
-        [MELocalization.JPN] = "「冷血」バナーが含まれる。$49875828",
+        [MELocalization.JPN] = "「冷血」バナーが含まれています。$49875828",
     };
     private static readonly LocalizedString MissionAccomplishedLE3PackDescription = new() {
         [MELocalization.INT] = "Contains the Mission Accomplished (Mass Effect 3) banner. $49875828",
@@ -113,9 +113,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Misión cumplida\" (Mass Effect 3). $49875828",
         [MELocalization.FRA] = "Contient la bannière Mission accomplie (Mass Effect 3). $49875828",
         [MELocalization.POL] = "Zawiera baner \"Misja zakończona sukcesem (Mass Effect 3)\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Миссия Выполнена (Mass Effect 3). $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Миссия Выполнена\" (Mass Effect 3). $49875828",
         [MELocalization.ITA] = "Contiene il banner Missione completata (Mass Effect 3). $49875828",
-        [MELocalization.JPN] = "「任務達成」バナー (マスエフェクト 3) が含まれる。$49875828",
+        [MELocalization.JPN] = "「任務達成」バナー (Mass Effect 3) が含まれています。$49875828",
     };
     private static readonly LocalizedString TheOneAndOnlyTitle = new() {
         [MELocalization.INT] = "The One and Only",
@@ -133,9 +133,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Sin paragón\" (Mass Effect 3). $49875828",
         [MELocalization.FRA] = "Contient la bannière Le seul, l'unique. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Jedyny w swoim rodzaju\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Великая Победа. $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Великая Победа\". $49875828",
         [MELocalization.ITA] = "Contiene il banner del Solo e l’Unico: $49875828",
-        [MELocalization.JPN] = "「唯一の存在」バナーが含まれる。$49875828",
+        [MELocalization.JPN] = "「唯一の存在」バナーが含まれています。$49875828",
     };
     private static readonly LocalizedString InsaneTitle = new() {
         [MELocalization.INT] = "Insane",
@@ -145,7 +145,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Obłąkany",
         [MELocalization.RUS] = "Безумие",
         [MELocalization.ITA] = "Follia",
-        [MELocalization.JPN] = "インセイン",
+        [MELocalization.JPN] = "超越者",
     };
     private static readonly LocalizedString InsanePackDescription = new() {
         [MELocalization.INT] = "Contains the Insane banner. $49875828",
@@ -153,9 +153,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Contiene el banner \"Loco\". $49875828",
         [MELocalization.FRA] = "Contient la bannière Dément. $49875828",
         [MELocalization.POL] = "Zawiera baner \"Obłąkany\". $49875828",
-        [MELocalization.RUS] = "Содержит баннер Безумие. $49875828",
+        [MELocalization.RUS] = "Содержит баннер \"Безумие\". $49875828",
         [MELocalization.ITA] = "Contiene il banner Follia. $49875828",
-        [MELocalization.JPN] = "「インセイン」バナーが含まれる。$49875828",
+        [MELocalization.JPN] = "「超越者」バナーが含まれています。$49875828",
     };
 
     // Rare is the reveal frame, not random availability: these never join generic rarity pools.

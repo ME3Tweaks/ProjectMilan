@@ -284,7 +284,10 @@ Wybierz preferowany sposób wyszukiwania:</String>
 	<String id="49876025">Zainstalowano wtyczkę Milan Host ASI w wersji {1}, ale ta wersja trybu wieloosobowego Edycji Legendarnej wymaga wersji {0} lub nowszej.
 
 Zainstaluj ponownie tryb wieloosobowy Edycji Legendarnej, aby rozwiązać ten problem. Gra zostanie teraz zamknięta.</String>
-	
+	<!-- PC keybind categories -->
+	<String id="49876026">Przypisania klawiszy w stanie powalenia</String>
+	<String id="49876027">Przypisania klawiszy w trybie obserwatora</String>
+
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Zwiększ wszystkie obrażenia od strzału w głowę o {Evolve_HeadshotBonus%p}%. Zmniejsza skuteczność bramy tarczy celu o {Evolve_ShieldGateReduction%p}%.</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->

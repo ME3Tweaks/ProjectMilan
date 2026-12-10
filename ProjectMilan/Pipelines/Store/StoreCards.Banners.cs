@@ -25,7 +25,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Berserk",
         [MELocalization.RUS] = "Берсерк",
         [MELocalization.ITA] = "Berserk",
-        [MELocalization.JPN] = "バーサーク",
+        [MELocalization.JPN] = "ベルセルク",
     };
     private static readonly LocalizedString BustedTitle = new() {
         [MELocalization.INT] = "Busted",
@@ -33,9 +33,9 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Pillado",
         [MELocalization.FRA] = "Grillé",
         [MELocalization.POL] = "Przyłapany",
-        [MELocalization.RUS] = "Пойман с поличным",
+        [MELocalization.RUS] = "Пойман с Поличным",
         [MELocalization.ITA] = "Fregato",
-        [MELocalization.JPN] = "御用",
+        [MELocalization.JPN] = "現行犯",
     };
     private static readonly LocalizedString DiplomatTitle = new() {
         [MELocalization.INT] = "Diplomat",
@@ -65,7 +65,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Mass Effect",
         [MELocalization.RUS] = "Mass Effect",
         [MELocalization.ITA] = "Mass Effect",
-        [MELocalization.JPN] = "マスエフェクト",
+        [MELocalization.JPN] = "Mass Effect",
     };
     private static readonly LocalizedString KeyartLE1AltTitle = new() {
         [MELocalization.INT] = "Mass Effect",
@@ -75,7 +75,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Mass Effect",
         [MELocalization.RUS] = "Mass Effect",
         [MELocalization.ITA] = "Mass Effect",
-        [MELocalization.JPN] = "マスエフェクト",
+        [MELocalization.JPN] = "Mass Effect",
     };
     private static readonly LocalizedString KeyartLE2Title = new() {
         [MELocalization.INT] = "Mass Effect 2",
@@ -85,7 +85,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Mass Effect 2",
         [MELocalization.RUS] = "Mass Effect 2",
         [MELocalization.ITA] = "Mass Effect 2",
-        [MELocalization.JPN] = "マスエフェクト 2",
+        [MELocalization.JPN] = "Mass Effect 2",
     };
     private static readonly LocalizedString CaretakerTitle = new() {
         [MELocalization.INT] = "Caretaker",
@@ -165,7 +165,7 @@ public static partial class StoreCards
         [MELocalization.POL] = "Trylogia Mass Effect",
         [MELocalization.RUS] = "Трилогия Mass Effect",
         [MELocalization.ITA] = "Trilogia di Mass Effect",
-        [MELocalization.JPN] = "マスエフェクト トリロジー",
+        [MELocalization.JPN] = "Mass Effect Trilogy",
     };
     private static readonly LocalizedString ClubTitle = new() {
         [MELocalization.INT] = "Neon",
@@ -203,7 +203,7 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Mass Effect Modding",
         [MELocalization.FRA] = "Mass Effect Modding",
         [MELocalization.POL] = "Mass Effect Modding",
-        [MELocalization.RUS] = "Mass Effect Моддинг",
+        [MELocalization.RUS] = "Mass Effect Modding",
         [MELocalization.ITA] = "Mass Effect Modding",
         [MELocalization.JPN] = "Mass Effect Modding",
     };
@@ -250,12 +250,12 @@ public static partial class StoreCards
     private static readonly LocalizedString DAFromTrickleToFloodTitle = new() {
         [MELocalization.INT] = "From a Trickle to a Flood",
         [MELocalization.DEU] = "Vom Rinnsal zur Flut",
-        [MELocalization.ESN] = "De un chorrito a una inundación",
+        [MELocalization.ESN] = "De una gota a un diluvio",
         [MELocalization.FRA] = "De la Goutte au déluge",
         [MELocalization.POL] = "Od strużki do powodzi",
         [MELocalization.RUS] = "От Капели до Потопа",
         [MELocalization.ITA] = "Da una goccia all’alluvione",
-        [MELocalization.JPN] = "一滴から奔流へ",
+        [MELocalization.JPN] = "一滴から洪水へ",
     };
     private static readonly LocalizedString DATheDeepRoadsTitle = new() {
         [MELocalization.INT] = "The Deep Roads",
@@ -263,28 +263,28 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Caminos de las Profundidades",
         [MELocalization.FRA] = "Les Tréfonds",
         [MELocalization.POL] = "Głębokie Ścieżki",
-        [MELocalization.RUS] = "Дальние Дороги",
+        [MELocalization.RUS] = "Глубинные Тропы",
         [MELocalization.ITA] = "Le profondità",
-        [MELocalization.JPN] = "ディープ ロード",
+        [MELocalization.JPN] = "ディープロード",
     };
     // private static readonly LocalizedString DATheLastStraw1Title = new() { [MELocalization.INT] = "The Last Straw" };
     private static readonly LocalizedString DATheLastStraw2Title = new() {
         [MELocalization.INT] = "The Last Straw",
         [MELocalization.DEU] = "Der letzte Tropfen",
-        [MELocalization.ESN] = "La última gota",
+        [MELocalization.ESN] = "La gota que colma el vaso",
         [MELocalization.FRA] = "La Goutte d'eau",
         [MELocalization.POL] = "Ostatnia kropla",
-        [MELocalization.RUS] = "Последняя Соломинка",
+        [MELocalization.RUS] = "Последняя Капля",
         [MELocalization.ITA] = "L’ultima goccia",
         [MELocalization.JPN] = "我慢の限界",
     };
     private static readonly LocalizedString DATheWrathOfHeavenTitle = new() {
         [MELocalization.INT] = "The Wrath of Heaven",
         [MELocalization.DEU] = "Der Zorn des Himmels",
-        [MELocalization.ESN] = "La ira del paraíso",
+        [MELocalization.ESN] = "La cólera del cielo",
         [MELocalization.FRA] = "La Colère du ciel",
         [MELocalization.POL] = "Gniew niebios",
-        [MELocalization.RUS] = "Ярость Небес",
+        [MELocalization.RUS] = "Гнев Небес",
         [MELocalization.ITA] = "L’ira del paradiso",
         [MELocalization.JPN] = "天の怒り",
     };
@@ -295,7 +295,7 @@ public static partial class StoreCards
         [MELocalization.FRA] = "Save Mass Effect",
         [MELocalization.POL] = "Ratujmy Mass Effect",
         [MELocalization.ITA] = "Save Mass Effect",
-        [MELocalization.RUS] = "Спасение Mass Effect",
+        [MELocalization.RUS] = "Спасём Mass Effect",
         [MELocalization.JPN] = "Save Mass Effect",
     };
     private static readonly LocalizedString DATrespasserTitle = new() {
@@ -304,36 +304,39 @@ public static partial class StoreCards
         [MELocalization.ESN] = "Intruso",
         [MELocalization.FRA] = "Effraction",
         [MELocalization.POL] = "Intruz",
-        [MELocalization.RUS] = "Нарушитель",
+        [MELocalization.RUS] = "Чужак",
         [MELocalization.ITA] = "Intruso",
         [MELocalization.JPN] = "侵入者",
     };
     private static readonly LocalizedString FrostKnightTitle = new() {
         [MELocalization.INT] = "Frost Knight",
-        [MELocalization.JPN] = "フロスト ナイト",
+        [MELocalization.JPN] = "フロストナイト",
         [MELocalization.POL] = "Mroźny rycerz",
         [MELocalization.FRA] = "Chevalier de glace",
         [MELocalization.RUS] = "Ледяной Рыцарь",
         [MELocalization.DEU] = "Frostritter",
         [MELocalization.ESN] = "Caballero de las Heladas",
+        [MELocalization.ITA] = "Cavaliere del gelo",
     };
     private static readonly LocalizedString GethPlatformTitle = new() {
         [MELocalization.INT] = "Geth Platform",
-        [MELocalization.JPN] = "ゲス プラットフォーム",
+        [MELocalization.JPN] = "ゲスプラットフォーム",
         [MELocalization.POL] = "Platforma Gethów",
         [MELocalization.FRA] = "Plateforme Geth",
         [MELocalization.RUS] = "Платформа Гетов",
         [MELocalization.DEU] = "Geth-Platform",
         [MELocalization.ESN] = "Plataforma Geth",
+        [MELocalization.ITA] = "Piattaforma Geth",
     };
     private static readonly LocalizedString HeavyWeaponsGuyTitle = new() {
         [MELocalization.INT] = "Heavy Weapons Guy",
-        [MELocalization.JPN] = "ヘビー ウェポン ガイ",
+        [MELocalization.JPN] = "ヘビーウェポンガイ",
         [MELocalization.POL] = "Spec od broni ciężkiej",
         [MELocalization.FRA] = "Porteur d'arme lourde",
         [MELocalization.RUS] = "Любитель Больших Пушек",
         [MELocalization.DEU] = "Schwerwaffenspezialist",
         [MELocalization.ESN] = "Tipo de armas pesadas",
+        [MELocalization.ITA] = "Esperto di armi pesanti",
     };
     private static readonly LocalizedString HereComesHavocTitle = new() {
         [MELocalization.INT] = "Here Comes Havoc",
@@ -343,6 +346,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Да Будет Хаос",
         [MELocalization.DEU] = "Die Verwüstung Naht",
         [MELocalization.ESN] = "Aquí llega el estrago",
+        [MELocalization.ITA] = "Ecco il devastatore",
     };
     private static readonly LocalizedString MastermindTitle = new() {
         [MELocalization.INT] = "Mastermind",
@@ -352,6 +356,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Стратег",
         [MELocalization.DEU] = "Mastermind",
         [MELocalization.ESN] = "Mente maestra",
+        [MELocalization.ITA] = "Stratega",
     };
     private static readonly LocalizedString ParagadeTitle = new() {
         [MELocalization.INT] = "Paragade",
@@ -361,6 +366,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Герой-Отступник",
         [MELocalization.DEU] = "Paragade",
         [MELocalization.ESN] = "Rebelde Virtuoso",
+        [MELocalization.ITA] = "Eroegato",
     };
     private static readonly LocalizedString ParagonTitle = new() {
         [MELocalization.INT] = "Paragon",
@@ -370,6 +376,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Герой",
         [MELocalization.DEU] = "Vorbild",
         [MELocalization.ESN] = "Virtuoso",
+        [MELocalization.ITA] = "Eroe",
     };
     private static readonly LocalizedString RenegadeTitle = new() {
         [MELocalization.INT] = "Renegade",
@@ -379,15 +386,17 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Отступник",
         [MELocalization.DEU] = "Abtrünniger",
         [MELocalization.ESN] = "Rebelde",
+        [MELocalization.ITA] = "Rinnegato",
     };
     private static readonly LocalizedString SpaceHamsterTitle = new() {
         [MELocalization.INT] = "Space Hamster's Night Out",
-        [MELocalization.JPN] = "スペース ハムスターの夜遊び",
+        [MELocalization.JPN] = "スペースハムスターの夜遊び",
         [MELocalization.POL] = "Kosmiczny Chomik na mieście",
         [MELocalization.FRA] = "Soirée de folie pour le hamster de l'espace",
         [MELocalization.RUS] = "Ночь Космического Хомяка",
         [MELocalization.DEU] = "Nachtausflug des Weltraumhamsters",
         [MELocalization.ESN] = "La noche de juerga del hámster espacial",
+        [MELocalization.ITA] = "Notte brava del criceto spaziale",
     };
     private static readonly LocalizedString FrontierDivisionTitle = new() {
         [MELocalization.INT] = "Frontier Division",
@@ -397,6 +406,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Передовая Дивизия",
         [MELocalization.DEU] = "Grenzdivision",
         [MELocalization.ESN] = "División Frontera",
+        [MELocalization.ITA] = "Divisione di frontiera",
     };
     private static readonly LocalizedString SoleSurvivorTitle = new() {
         [MELocalization.INT] = "Sole Survivor",
@@ -406,6 +416,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Единственный Выживший",
         [MELocalization.DEU] = "Einziger Überlebender",
         [MELocalization.ESN] = "Único superviviente",
+        [MELocalization.ITA] = "Unico sopravvissuto",
     };
     private static readonly LocalizedString ProudOfYouTitle = new() {
         [MELocalization.INT] = "... I'm Proud of You",
@@ -415,6 +426,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "... Я Горжусь Тобой",
         [MELocalization.DEU] = "... Ich bin stolz auf dich",
         [MELocalization.ESN] = "... Estoy orgulloso de ti",
+        [MELocalization.ITA] = "... Sono fiero di te",
     };
     private static readonly LocalizedString CheeseburgerTitle = new() {
         [MELocalization.INT] = "Delicious",
@@ -424,6 +436,7 @@ public static partial class StoreCards
         [MELocalization.RUS] = "Вкуснота",
         [MELocalization.DEU] = "Lecker",
         [MELocalization.ESN] = "Delicioso",
+        [MELocalization.ITA] = "Delizioso",
     };
 
     // Add custom milan banners here that have drops.

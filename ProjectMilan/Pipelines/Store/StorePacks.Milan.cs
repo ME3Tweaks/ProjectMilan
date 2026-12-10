@@ -67,8 +67,8 @@ public static partial class StorePacks
         [MELocalization.FRA] = "Ensemble légendaire",
         [MELocalization.POL] = "Pakiet legendarny",
         [MELocalization.ITA] = "Pack Leggendario",
-        [MELocalization.RUS] = "Легендарный Комплект",
-        [MELocalization.JPN] = "レジェンダリー パック",
+        [MELocalization.RUS] = "Легендарный набор",
+        [MELocalization.JPN] = "伝説のパック",
     };
 
     private static readonly LocalizedString LegendaryBannerPackDescription = new() {
@@ -111,7 +111,7 @@ public static partial class StorePacks
         [MELocalization.FRA] = "Ensemble Save Mass Effect",
         [MELocalization.POL] = "Pakiet Ratujmy Mass Effect",
         [MELocalization.ITA] = "Pack Save Mass Effect",
-        [MELocalization.RUS] = "Комплект \"Спасение Mass Effect\"",
+        [MELocalization.RUS] = "Набор \"Спасение Mass Effect\"",
         [MELocalization.JPN] = "Save Mass Effect パック",
     };
 
@@ -124,7 +124,7 @@ public static partial class StorePacks
         [MELocalization.POL] = "Zawiera baner Ratujmy Mass Effect.",
         [MELocalization.ITA] = "Contiene il banner Save Mass Effect",
         [MELocalization.RUS] = "Содержит баннер \"Спасение Mass Effect\"",
-        [MELocalization.JPN] = "「Save Mass Effect」バナーが含まれる。",
+        [MELocalization.JPN] = "「Save Mass Effect」バナーが含まれています。",
     };
 
     /// <summary>
@@ -165,7 +165,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Przemyt z czarnego rynku",
             [MELocalization.RUS] = "Груз \"Черный Рынок\"",
             [MELocalization.ITA] = "Consegna del mercato nero",
-            [MELocalization.JPN] = "ブラック マーケットの積荷",
+            [MELocalization.JPN] = "ブラックマーケットの積荷",
         }),
         DescriptionStrRefId = MilanPipelinesShared.AssignTLK(new()
         {
@@ -174,9 +174,9 @@ public static partial class StorePacks
             [MELocalization.ESN] = "Un envío sospechosamente colosal de equipo de alot nivel, agentes de élite y armamentos de gran potencia. Probablemente por completo revolucionará tu equipo. Incluye 100 artículos.",
             [MELocalization.FRA] = "Une cargaison curieusement massive, d'équipement de haute volée, d'agents d'élite, et d'atouts destructeurs, fort susceptible de révolutionner complètement vos personnages. Contient 100 objets.",
             [MELocalization.POL] = "Tajemnicza, ogromna dostawa najwyższej klasy wyposażenia, elitarnych agentów i ciężkiej broni, która prawdopodobnie całkowicie przeobrazi twój ekwipunek. Zawiera 100 przedmiotów.",
-            [MELocalization.RUS] = "Загадочный, невероятно масштабный груз: первоклассное снаряжение, элитные оперативники и мощное вооружение — всё это способно полностью преобразить ваш арсенал. Включает 100 предметов.",
+            [MELocalization.RUS] = "Невероятно загадочный и масштабный груз с первоклассным снаряжением, элитными оперативниками и мощным вооружением — всё это способно полностью преобразить ваш арсенал. Включает 100 предметов.",
             [MELocalization.ITA] = "Una misteriosa consegna colossale di equipaggiamento di alto livello, agenti elite e armamenti di grande potenza. Probabilmente rivoluzionerà il tuo equipaggiamento. Include 100 articoli.",
-            [MELocalization.JPN] = "上位の装備や精鋭のオペレイティブ、強力な兵器を詰め込んだ謎めいた巨大な積荷。装備構成をがらりと変えてくれるだろう。100 個のアイテムが含まれる。",
+            [MELocalization.JPN] = "上位の装備や精鋭の兵士、強力な兵器を詰め込んだ謎めいた巨大な積荷。装備構成をがらりと変えてくれるだろう。100 個のアイテムが含まれています。",
         }),
         CreditCost = 1_400_000,
         Image = "Packs.grindbreakerBG",
@@ -225,7 +225,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Wyposażenie dla całego plutonu dostarczane bezpośrednio pod Twoje drzwi. Zawiera 200 losowych przedmiotów - od środków zaopatrzenia po rzadkie przedmioty.",
             [MELocalization.RUS] = "Снаряжение целого взвода — прямо к вашему порогу. В комплекте 200 случайных предметов: от припасов до редких находок.",
             [MELocalization.ITA] = "Una consegna di equipaggiamento degna di un plotone direttamente alla tua porta. Include 200 oggetti casuali che vanno dalle munizioni agli oggetti rari.",
-            [MELocalization.JPN] = "1 小隊分の装備をお手元に直送。物資から希少レベルまで、ランダムな 200 個のアイテムが含まれる。",
+            [MELocalization.JPN] = "小隊分の装備をお手元に直送。物資から希少レベルまで、ランダムな 200 個のアイテムが含まれています。",
         }),
         CreditCost = 400_000,
         Image = "Packs.grindbreakerequipmentBG",
@@ -250,9 +250,10 @@ public static partial class StorePacks
         [MELocalization.JPN] = "昇進パック",
         [MELocalization.POL] = "Pakiet awansu",
         [MELocalization.FRA] = "Ensemble promotionnel",
-        [MELocalization.RUS] = "Промо-Комплект",
+        [MELocalization.RUS] = "Набор продвижения",
         [MELocalization.DEU] = "Beförderungspaket",
         [MELocalization.ESN] = "Pack promocional",
+        [MELocalization.ITA] = "Pacchetto Promozione",
     };
 
     /// <summary>
@@ -261,12 +262,13 @@ public static partial class StorePacks
     private static readonly LocalizedString ClassPromotionPackDescription = new()
     {
         [MELocalization.INT] = "Awarded for promoting a team to the front lines.",
-        [MELocalization.JPN] = "部隊を昇進させて前線へ送ると受け取れる。",
+        [MELocalization.JPN] = "部隊を昇進させて前線へ送ると受け取れます。",
         [MELocalization.POL] = "Przyznawane za skierowanie oddziału na linię frontu.",
         [MELocalization.FRA] = "Offert pour avoir promu une équipe au front.",
         [MELocalization.RUS] = "Дается за продвижение команды к линиям фронта.",
         [MELocalization.DEU] = "Verliehen für die Beförderung eines Teams an die Front.",
         [MELocalization.ESN] = "Concedida por haber ascendido a un equipo a primera línea.",
+        [MELocalization.ITA] = "Ottenuto per aver promosso una squadra in prima linea.",
     };
 
     /// <summary>

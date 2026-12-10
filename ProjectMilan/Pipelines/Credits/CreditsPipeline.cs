@@ -87,11 +87,11 @@ namespace ProjectMilan.Pipelines.Credits
         {
             [MELocalization.INT] = "Legendary Edition Multiplayer",
             [MELocalization.DEU] = "Legendary Edition Multiplayer",
-            [MELocalization.ESN] = "Multijugador de Edición Legendaria",
+            [MELocalization.ESN] = "Legendary Edition Multiplayer",
             [MELocalization.FRA] = "Multijoueurs Édition Légendaire",
             [MELocalization.ITA] = "Multigiocatore della Legendary Edition",
             [MELocalization.POL] = "Tryb wieloosobowy Edycji Legendarnej",
-            [MELocalization.RUS] = "Сетевая Игра Легендарного Издания",
+            [MELocalization.RUS] = "Legendary Edition Multiplayer",
             [MELocalization.JPN] = "Legendary Edition Multiplayer",
         };
 
@@ -103,8 +103,8 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.FRA] = "Présenté par ME3Tweaks",
             [MELocalization.ITA] = "Presentato da ME3Tweaks",
             [MELocalization.POL] = "Zrealizowane przez ME3Tweaks",
-            [MELocalization.RUS] = "Сделано для вас командой ME3Tweaks",
-            [MELocalization.JPN] = "制作：ME3Tweaks",
+            [MELocalization.RUS] = "Сделано командой ME3Tweaks",
+            [MELocalization.JPN] = "制作　ME3Tweaks",
         };
 
         private static readonly LocalizedString ProjectLeadTitle = new()
@@ -115,8 +115,8 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.FRA] = "Chef projet",
             [MELocalization.ITA] = "Capo del progetto",
             [MELocalization.POL] = "Kierownik projektu",
-            [MELocalization.RUS] = "Руководитель Проекта",
-            [MELocalization.JPN] = "プロジェクト リード",
+            [MELocalization.RUS] = "Руководитель проекта",
+            [MELocalization.JPN] = "プロジェクトリード",
         };
 
         private static readonly LocalizedString TexturesTitle = new()
@@ -164,7 +164,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.ITA] = "Interfaccia utente",
             [MELocalization.POL] = "Interfejs użytkownika",
             [MELocalization.RUS] = "Пользовательский интерфейс",
-            [MELocalization.JPN] = "ユーザー インターフェイス",
+            [MELocalization.JPN] = "ユーザーインターフェイス",
         };
 
         private static readonly LocalizedString TechnicalTitle = new()
@@ -175,7 +175,7 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.FRA] = "Technicités",
             [MELocalization.ITA] = "Comparto tecnico",
             [MELocalization.POL] = "Prace techniczne",
-            [MELocalization.RUS] = "Техническая помощь",
+            [MELocalization.RUS] = "Техническая разработка",
             [MELocalization.JPN] = "技術",
         };
 
@@ -302,11 +302,13 @@ namespace ProjectMilan.Pipelines.Credits
         private static readonly LocalizedString UnofficialPatchTitle = new()
         {
             [MELocalization.INT] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
-            [MELocalization.RUS] = "Неофициальный патч сетевой игры (Mass Effect 3)",
+            [MELocalization.RUS] = "Неофициальный патч с исправлением ошибок и согласованности сетевой игры (Mass Effect 3)",
             [MELocalization.FRA] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
             [MELocalization.POL] = "Nieoficjalna łatka trybu wieloosobowego poprawiająca błędy i spójność (Mass Effect 3)",
             [MELocalization.DEU] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
             [MELocalization.ESN] = "MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)",
+            [MELocalization.JPN] = "Mass Effect 3 Multiplayer 非公式バグ修正と整合性修正パッチ",
+            [MELocalization.ITA] = "Patch non ufficiale per la correzione di bug e la coerenza in modalità multigiocatore (Mass Effect 3)",
         };
 
         private static readonly LocalizedString OriginalGameCreditsTitle = new()
@@ -315,9 +317,10 @@ namespace ProjectMilan.Pipelines.Credits
             [MELocalization.JPN] = "オリジナル版のクレジット",
             [MELocalization.POL] = "Twórcy oryginalnej gry",
             [MELocalization.FRA] = "Crédits du jeu original",
-            [MELocalization.RUS] = "Оригинальные Титры Игры",
+            [MELocalization.RUS] = "Оригинальные титры игры",
             [MELocalization.DEU] = "Original-Spielcredits",
             [MELocalization.ESN] = "Créditos del juego originales",
+            [MELocalization.ITA] = "Crediti della versione originale",
         };
         #endregion
 

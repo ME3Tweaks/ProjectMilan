@@ -31,7 +31,7 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.POL] = "Amunicja do wyposażonej broni ciężkiej.",
         [MELocalization.RUS] = "Боеприпасы для снаряженного тяжелого оружия.",
         [MELocalization.ITA] = "Munizioni per le armi pesanti che hai equipaggiato.",
-        [MELocalization.JPN] = "装備中のヘビー ウェポン用の弾薬",
+        [MELocalization.JPN] = "装備中のヘビーウェポン用の弾薬",
     };
     private static readonly LocalizedString GroupedAmmoText = new()
     {
@@ -51,9 +51,9 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.ESN] = "Capazidad de municiónes de arma pesada +<CUSTOM2>",
         [MELocalization.FRA] = "Capacité munitions arme lourde +<CUSTOM2>",
         [MELocalization.POL] = "Pojemność amunicji broni ciężkiej +<CUSTOM2>",
-        [MELocalization.RUS] = "Боезапас Тяжелого Оружия +<CUSTOM2>",
+        [MELocalization.RUS] = "Боезапас тяжелого оружия +<CUSTOM2>",
         [MELocalization.ITA] = "Capacità delle munizioni per le armi pesanti +<CUSTOM2>",
-        [MELocalization.JPN] = "ヘビー ウェポンの予備弾薬 +<CUSTOM2>",
+        [MELocalization.JPN] = "ヘビーウェポンの予備弾薬 +<CUSTOM2>",
     };
     private static readonly LocalizedString AmmoCapacityDescriptionText = new()
     {
@@ -64,7 +64,7 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.POL] = "Możesz teraz zabrać ze sobą na misję <CUSTOM1> amunicji broni ciężkiej.",
         [MELocalization.RUS] = "Вы теперь можете брать <CUSTOM1> зарядов тяжелого оружия на миссию.",
         [MELocalization.ITA] = "Ora puoi trasportare  <CUSTOM1> munizioni per le armi pesanti in una missione.",
-        [MELocalization.JPN] = "ミッションにヘビー ウェポン弾薬を <CUSTOM1> 個持ち込めるようになりました",
+        [MELocalization.JPN] = "ミッションにヘビーウェポン弾薬を <CUSTOM1> 個持ち込めるようになりました。",
     };
     private static readonly LocalizedString GearDescriptionText = new()
     {
@@ -73,9 +73,9 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.ESN] = "Almacena cargadores térmicos adicionales y munición para armas pesadas en compartimentos blindados para protegerlos del fuego enemigo.\nCapacidad de munición para armas pesadas: +<CUSTOM3>\nCapacidad de munición: +<CUSTOM0>%",
         [MELocalization.FRA] = "Emmagasine des cartouches thermiques supplémentaires et des munitions pour arme lourde dans des compartiments armurés pour les protéger contre le feu ennemi.\nCapacité munitions arme lourde : +<CUSTOM3>\nCapacité munitions : +<CUSTOM0> %",
         [MELocalization.POL] = "Przechowuje dodatkowe pochłaniacze ciepła i amunicję do broni ciężkiej w pancernych schowkach, chroniąc je przed ostrzałem. Pojemność amunicji broni ciężkiej: +<CUSTOM3> Pojemność amunicji: +<CUSTOM0>%",
-        [MELocalization.RUS] = "Хранит дополнильные термозаряды и боеприпасы тяжелого оружия в бронированных отсеках для защиты от входящего огня.\nБоезапас Тяжелого Оружия: +<CUSTOM3>\nБоезапас: +<CUSTOM0>%",
+        [MELocalization.RUS] = "Хранит дополнильные термозаряды и боеприпасы тяжелого оружия в бронированных отсеках для защиты от входящего огня.\nБоезапас тяжелого оружия: +<CUSTOM3>\nБоезапас: +<CUSTOM0>%",
         [MELocalization.ITA] = "Immagazzina clip termiche agiuntive e munizioni per le armi pesanti in scomparti corazzati per proteggerle dal fuoco nemico.\nCapacità delle munizioni per le armi pesanti: +<CUSTOM3>\nCapacità delle munizioni: +<CUSTOM0>%",
-        [MELocalization.JPN] = "予備のサーマル クリップとヘビー ウェポン弾薬を装甲付きの収納部に入れ、敵の攻撃から守る\nヘビー ウェポンの予備弾薬：+<CUSTOM3>\n予備弾薬：+<CUSTOM0>％",
+        [MELocalization.JPN] = "予備のサーマルクリップとヘビーウェポン弾薬を装甲付きの収納部に入れ、敵の攻撃から守ります。\nヘビーウェポンの予備弾薬：+<CUSTOM3>\n予備弾薬：+<CUSTOM0>％",
     };
     private static readonly LocalizedString HiddenText = new()
     {
@@ -86,17 +86,18 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.POL] = "Ukryta broń znika po jej schowaniu.",
         [MELocalization.RUS] = "Тяжелое оружие скрывается при убирании",
         [MELocalization.ITA] = "Le armi nascoste scompaiono quando riposte.",
-        [MELocalization.JPN] = "非表示の武器は、収納すると見えなくなる",
+        [MELocalization.JPN] = "非表示の武器は、収納すると見えなくなります。",
     };
     private static readonly LocalizedString CobraCardDescriptionText = new()
     {
         [MELocalization.INT] = "Fast, reliable missile launcher that destroys everything within a small radius.",
-        [MELocalization.JPN] = "狭い範囲のあらゆるものを破壊する、高速で信頼性の高いミサイル ランチャー",
+        [MELocalization.JPN] = "狭い範囲のあらゆるものを破壊する、高速で信頼性の高いミサイルランチャー。",
         [MELocalization.POL] = "Szybka, niezawodna wyrzutnia rakiet, która niszczy wszystko w niewielkim promieniu rażenia.",
         [MELocalization.FRA] = "Lance-missile fiable et rapide capable de tout détruire dans un périmètre restreint.",
         [MELocalization.RUS] = "Быстрый, надежный ракетомет, уничтожающий все в небольшом радиусе.",
         [MELocalization.DEU] = "Schneller, zuverlässiger Raketenwerfer, der alles in einem kleinen Umkreis zerstört.",
         [MELocalization.ESN] = "Lanzamisiles rápido y confiable que destruye todo lo que se encuentra en una área pequeña.",
+        [MELocalization.ITA] = "Lanciamissili rapido e affidabile che distrugge ogni cosa nel raggio di una piccola area.",
     };
     private static readonly LocalizedString HiddenCobraTitleText = new()
     {
@@ -105,9 +106,9 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.ESN] = "Lanzamisiles Cobra (oculto)",
         [MELocalization.FRA] = "Lance-missile Cobra (Caché)",
         [MELocalization.POL] = "Wyrzutnia rakiet Cobra (ukryta)",
-        [MELocalization.RUS] = "М-560 Кобра",
+        [MELocalization.RUS] = "Пусковая установка \"Кобра\" (Скрыто)",
         [MELocalization.ITA] = "Lanciamissili Cobra (nascosto)",
-        [MELocalization.JPN] = "コブラ ミサイル ランチャー (非表示)",
+        [MELocalization.JPN] = "コブラミサイルランチャー (非表示)",
     };
     private static readonly LocalizedString CardTypeText = new()
     {
@@ -116,9 +117,9 @@ internal static class HeavyWeaponStoreRegistration
         [MELocalization.ESN] = "Arma pesada",
         [MELocalization.FRA] = "Arme lourde",
         [MELocalization.POL] = "Broń ciężka",
-        [MELocalization.RUS] = "Тяжелое Оружие",
+        [MELocalization.RUS] = "Тяжелое оружие",
         [MELocalization.ITA] = "Arma pesante",
-        [MELocalization.JPN] = "ヘビー ウェポン",
+        [MELocalization.JPN] = "ヘビーウェポン",
     };
 
     // Cobra is unlocked by deafult, so it doesn't have anything unlock for it. So we have to fill out the

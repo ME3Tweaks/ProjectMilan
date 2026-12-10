@@ -35,21 +35,23 @@ namespace ProjectMilan.Pipelines.Gear
 
         private static readonly LocalizedString RegenName = new() {
             [MELocalization.INT] = "Regeneration Module <CUSTOM0>",
-            [MELocalization.JPN] = "リジェネレーション モジュール <CUSTOM0>",
+            [MELocalization.JPN] = "リジェネレーションモジュール <CUSTOM0>",
             [MELocalization.POL] = "Moduł regeneracji <CUSTOM0>",
             [MELocalization.FRA] = "Module de régénération <CUSTOM0>",
-            [MELocalization.RUS] = "Модуль Регенерации <CUSTOM0>",
+            [MELocalization.RUS] = "Модуль регенерации <CUSTOM0>",
             [MELocalization.DEU] = "Regenerationsmodul <CUSTOM0>",
             [MELocalization.ESN] = "Módulo de regeneración <CUSTOM0>",
+            [MELocalization.ITA] = "Modulo di rigenerazione<CUSTOM0>",
         };
         private static readonly LocalizedString RegenDescription = new() {
             [MELocalization.INT] = "Augment your armor with a timed medigel doser that automatically regenerates your health over time.\nRegeneration Delay: <CUSTOM0> seconds",
-            [MELocalization.JPN] = "一定の間隔でメディ ジェルを投与する装置をアーマーに組み込み、時間とともに HP を回復させる\n回復が始まるまでの時間：<CUSTOM0> 秒",
+            [MELocalization.JPN] = "一定の間隔でメディジェルを投与する装置をアーマーに組み込み、時間とともにHPを回復させます。\n回復が始まるまでの時間：<CUSTOM0> 秒",
             [MELocalization.POL] = "Wzbogać swój pancerz o dozownik medi-żelu z funkcją czasową, który z upływem czasu automatycznie regeneruje twoje zdrowie.\nOpóźnienie regeneracji: <CUSTOM0> sekund",
             [MELocalization.FRA] = "Augmente votre armure par des doses de médigel régulières qui régénérent progressivement votre santé de façon automatique.\nDélai de régénération : <CUSTOM0> secondes",
-            [MELocalization.RUS] = "Усовершенствуйте вашу броню установкой автоматического дозатора медигеля, восстанавливающего ваше здоровье со временем. Задержка Регенерации: <CUSTOM0> секунд",
+            [MELocalization.RUS] = "Усовершенствуйте вашу броню установкой автоматического дозатора медигеля, восстанавливающего ваше здоровье со временем. Задержка регенерации: <CUSTOM0> секунд",
             [MELocalization.DEU] = "Verbessere deine Rüstung mit einem zeitgesteuerten Medigel-Dosierer, der deine Gesundheit automatisch mit der Zeit regeneriert. Regenerationsverzögerung: <CUSTOM0> Sekunden",
             [MELocalization.ESN] = "Mejora tu protección con un dosificador de medigel automático que regenera tu salud de automáticamente con el paso del tiempo.\nTiempo de regeneración: <CUSTOM0> segundos",
+            [MELocalization.ITA] = "Potenzia la corazza con un dosatore temporizzato di medi-gel che rigenera automaticamente la salute nel tempo.\nRitardo rigenerazione: <CUSTOM0> secondi",
         };
 
         /// <summary>
