@@ -142,6 +142,26 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.ESN] = "<CUSTOM0> x<CUSTOM1>",
             [MELocalization.ITA] = "<CUSTOM0> x<CUSTOM1>",
         };
+        /// <summary>
+        /// XP booster cards
+        /// </summary>
+        private static readonly LocalizedString DuplicateXPText = new() {
+            [MELocalization.INT] = "Already unlocked. Buying again gives this class <CUSTOM0> XP.",
+            [MELocalization.JPN] = "すでにアンロックされています。もう一度購入するとこのクラス<CUSTOM0>のXPを与えます。",
+            [MELocalization.RUS] = "Товар уже разблокирован. Повторная покупка дает классу <CUSTOM0> опыт.",
+            [MELocalization.ITA] = "Già sbloccato. Acquistandolo di nuovo otterrai <CUSTOM0> PE per questa classe",
+            [MELocalization.POL] = "Już odblokowane. Ponowny zakup daje klasie <CUSTOM0> PD.",
+        };
+        /// <summary>
+        /// Number of owned consumables
+        /// </summary>
+        private static readonly LocalizedString OwnedCountText = new() {
+            [MELocalization.INT] = "Owned: <CUSTOM0>",
+            [MELocalization.JPN] = "所有中：<CUSTOM0>",
+            [MELocalization.RUS] = "Приобретено: <CUSTOM0>",
+            [MELocalization.ITA] = "Posseduti: <CUSTOM0>",
+            [MELocalization.POL] = "Posiadane: <CUSTOM0>",
+        };
         private static readonly LocalizedString RespecDescription = new() {
             [MELocalization.INT] = "Resets one character's powers, allowing their power points to be reassigned.",
             [MELocalization.JPN] = "キャラクター１人のアビリティをリセットし、アビリティポイントを振り直せるようにします。",
@@ -243,6 +263,8 @@ namespace ProjectMilan.Pipelines.Store
             ReplaceArray(section, "priceoverrides", DirectBuyPricing.GetPriceOverrides().Select(o => DirectBuyPricing.SerializePriceOverride(o.Key, o.Value.Cost, o.Value.CostPerRank)));
             SetValue(section, "srrequires", MilanPipelinesShared.AssignTLK(RequiresText));
             SetValue(section, "srbundlename", MilanPipelinesShared.AssignTLK(BundleNameText));
+            SetValue(section, "srduplicatexp", MilanPipelinesShared.AssignTLK(DuplicateXPText));
+            SetValue(section, "srownedcount", MilanPipelinesShared.AssignTLK(OwnedCountText));
             // Read by the movie via GetIniString
             SetValue(section, "srcreditstitle", 346393);
             SetValue(section, "srcosttitle", 341340);
