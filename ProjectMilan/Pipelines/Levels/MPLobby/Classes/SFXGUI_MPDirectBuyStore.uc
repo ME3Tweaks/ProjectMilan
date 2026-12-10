@@ -72,6 +72,8 @@ var config stringref srCreditsTitle;
 var config stringref srCostTitle;
 var config stringref srRequires;
 var config stringref srBundleName;
+var config stringref srDuplicateXP;
+var config stringref srOwnedCount;
 var config stringref srPurchaseConfirmation;
 var config stringref srCancel;
 var config stringref srOK;
@@ -658,8 +660,15 @@ private final function bool IsOfferLocked(int OfferIndex)
 private final function string GetOfferDescription(int OfferIndex)
 {
     local string Result;
+    local string Status;
 
     Result = GetOfferBaseDescription(OfferIndex);
+    // Kits get repurchase description at the top as they have long text that would be off screen at the bottom
+    Status = GetDuplicateXPText(OfferIndex);
+    if (Status != "")
+    {
+        Result = Status $ "\n\n" $ Result;
+    }
     if (IsOfferLocked(OfferIndex))
     {
         ClearCustomTokens();
@@ -671,6 +680,77 @@ private final function string GetOfferDescription(int OfferIndex)
         Result $= GetTokenisedString(srRequires);
         ClearCustomTokens();
     }
+    Status = GetOwnedCountText(OfferIndex);
+    if (Status != "")
+    {
+        if (Result != "")
+        {
+            Result $= "\n\n";
+        }
+        Result $= Status;
+    }
+    return Result;
+}
+
+// Get text for character repurchasing - how much XP you get for buying it again so player doesn't get confused
+private final function string GetDuplicateXPText(int OfferIndex)
+{
+    local SFXGAWReinforcementBase Reinforcement;
+    local SFXGAWReinforcementKitUnlock KitUnlock;
+    local int CardIndex;
+    local int VersionIdx;
+    local string Result;
+
+    if (Offers[OfferIndex].PriceGroup != 'Character' || Offers[OfferIndex].Counter == "")
+    {
+        return "";
+    }
+    if (Class'SFXEngine'.static.GetSFXEngine().GetPlayerVariable(Name(Offers[OfferIndex].Counter)) <= 0)
+    {
+        return "";
+    }
+    if (GetOfferCost(OfferIndex) < 0)
+    {
+        return "";
+    }
+    if (!FindOfferCard(OfferIndex, Reinforcement, CardIndex))
+    {
+        return "";
+    }
+    KitUnlock = SFXGAWReinforcementKitUnlock(Reinforcement);
+    if (KitUnlock == None)
+    {
+        return "";
+    }
+    VersionIdx = KitUnlock.CardList[CardIndex].VersionIdx;
+    if (VersionIdx < 0 || VersionIdx >= KitUnlock.XPBonus.Length)
+    {
+        return "";
+    }
+    ClearCustomTokens();
+    SetCustomToken(0, string(KitUnlock.XPBonus[VersionIdx]));
+    Result = GetTokenisedString(srDuplicateXP);
+    ClearCustomTokens();
+    return Result;
+}
+
+// Get text for how many of a multi-item object the player has
+private final function string GetOwnedCountText(int OfferIndex)
+{
+    local string Result;
+
+    if (srOwnedCount == $0 || Offers[OfferIndex].Counter == "")
+    {
+        return "";
+    }
+    if (Offers[OfferIndex].PriceGroup != 'MatchConsumable' && Offers[OfferIndex].PriceGroup != 'Supply')
+    {
+        return "";
+    }
+    ClearCustomTokens();
+    SetCustomToken(0, string(Class'SFXEngine'.static.GetSFXEngine().GetPlayerVariable(Name(Offers[OfferIndex].Counter))));
+    Result = GetTokenisedString(srOwnedCount);
+    ClearCustomTokens();
     return Result;
 }
 
