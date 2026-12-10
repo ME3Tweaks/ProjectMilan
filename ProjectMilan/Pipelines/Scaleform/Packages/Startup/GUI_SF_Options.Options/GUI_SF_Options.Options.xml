@@ -3,7 +3,7 @@ WARNING: The structure of this XML is not final.
 In later versions of FFDec it can be changed.
 Make sure you use compatible reader/writer based on _xmlExportMajor/_xmlExportMinor keys.
 --><swf _xmlExportMajor="2" _xmlExportMinor="2" _generator="JPEXS Free Flash Decompiler v.26.2.1 nightly build 3544" type="SWF" charset="UTF-8" compression="NONE" encrypted="false" frameCount="1" frameRate="30.0" gfx="true" hasEndTag="true" version="8">
-<displayRect type="RECT" Xmax="25600" Xmin="0" Ymax="19200" Ymin="0" nbits="16"/>
+<displayRect type="RECT" Xmax="25600" Xmin="0" Ymax="14400" Ymin="0" nbits="16"/>
 <tags>
 <item type="ExporterInfo" bitmapFormat="13" flags="18" forceWriteAsLong="false" prefix="" swfName="Options" version="878"/>
 <item type="DefineExternalGradient" bitmapsFormat="13" fileName="Options_G16.tga" forceWriteAsLong="false" gradientId="22" gradientSize="256"/>
@@ -6272,7 +6272,7 @@ Make sure you use compatible reader/writer based on _xmlExportMajor/_xmlExportMi
 </item>
 <item type="DoActionTag" actionBytes="88440006005374616765007363616c654d6f6465006e6f426f72646572005f676c6f62616c00676678457874656e73696f6e73006e6f496e76697369626c65416476616e63650096020008001c960400080108024f96020008031c960400080405014f96020008031c960400080505004f00" forceWriteAsLong="true"/>
 <item type="PlaceObject2Tag" characterId="168" depth="1" forceWriteAsLong="true" name="options" placeFlagHasCharacter="true" placeFlagHasClipActions="false" placeFlagHasClipDepth="false" placeFlagHasColorTransform="false" placeFlagHasMatrix="true" placeFlagHasName="true" placeFlagHasRatio="false" placeFlagMove="false">
-<matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="18" nTranslateBits="13" scaleX="1.0" scaleY="0.9999237" translateX="-1" translateY="2400"/>
+<matrix type="MATRIX" hasRotate="false" hasScale="true" nRotateBits="0" nScaleBits="18" nTranslateBits="13" scaleX="1.0" scaleY="0.9999237" translateX="-1" translateY="0"/>
 </item>
 <item type="DefineSpriteTag" forceWriteAsLong="true" frameCount="0" hasEndTag="true" spriteId="169">
 <subTags/>
