@@ -283,7 +283,9 @@ Sélectionnez votre préférence de recherche :</String>
 	<String id="49876022">Message du jour</String>
 	<String id="49876023">Fermer</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
-	<String id="49876025">L'ASI Milan Host version {1} est installé, mais cette version de Legendary Edition Multiplayer nécessite la version {0} ou plus récent. Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.</String>
+	<String id="49876025">L'ASI Milan Host version {1} est installé, mais cette version de Legendary Edition Multiplayer nécessite la version {0} ou plus récent.
+
+Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.</String>
 	
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Augmente tous les dégâts de tir en pleine tête de {Evolve_HeadshotBonus%p} %.

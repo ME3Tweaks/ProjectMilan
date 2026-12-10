@@ -285,7 +285,7 @@
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
 	<String id="49876025">Установлен Milan Host ASI версии {1}, но данная версия Legendary Edition Multiplayer требует версию {0} или выше.
 
-Для иправления этой ошибки требуется переустановка Legendary Edition Multiplayer. Игра сейчас закроется.</String>
+Для исправления этой ошибки требуется переустановка Legendary Edition Multiplayer. Игра сейчас закроется.</String>
 	<!-- PC keybind categories -->
 	<String id="49876026">Назначение клавиш в режиме выхода из строя</String>
 	<String id="49876027">Назначение клавиш в режиме зрителя</String>

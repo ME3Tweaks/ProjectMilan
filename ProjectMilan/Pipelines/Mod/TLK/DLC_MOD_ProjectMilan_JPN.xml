@@ -283,7 +283,9 @@
 	<String id="49876022">お知らせ</String>
 	<String id="49876023">閉じる</String>
 	<!-- MilanHost version check {0} = required version, 1 = installed version -->
-	<String id="49876025">Milan Host ASI のバージョン {1} がインストールされていますが、このバージョンの Legendary Edition Multiplayer にはバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します。</String>
+	<String id="49876025">Milan Host ASI のバージョン {1} がインストールされていますが、このバージョンの Legendary Edition Multiplayer にはバージョン {0} 以降が必要です。
+
+Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します。</String>
 	<!-- PC keybind categories -->
 	<String id="49876026">戦闘不能モードのキーバインド</String>
 	<String id="49876027">観察モードのキーバインド</String>
