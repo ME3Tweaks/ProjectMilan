@@ -6,17 +6,19 @@ public event function OnStart()
 
     local float AspectRatio;
     local InterpActor UIWorldBackground;
-    local Object.Vector DrawScale;
+    local Vector DrawScale;
+    local Vector2D viewportSize;
     
     // find the mesh interp actor, if it is loaded
     UIWorldBackground = InterpActor(FindObject("BIOG_UIWorld.TheWorld.PersistentLevel.InterpActor_4", Class'InterpActor'));
     if (UIWorldBackground != None)
     {
         // get the viewport aspect ratio
-        AspectRatio = GetViewportAspectRatio();
+        GetLP().ViewportClient.GetViewportSize(viewportSize);
+        AspectRatio = viewportSize.X / viewportSize.Y;
         // the vanilla drawScale3D
         DrawScale = vect(-1.0, -2.0, 1.0);
-        // if wider than 21:9, scale the mesh as neededf to fill the whole screen
+        // if wider than 21:9, scale the mesh as needed to fill the whole screen
         if (AspectRatio > 2.4)
         {
             // scale it up as needed for this aspect ratio
