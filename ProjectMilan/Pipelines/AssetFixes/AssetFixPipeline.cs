@@ -7,7 +7,7 @@ using ProjectMilan.Pipelines.Startups;
 
 namespace ProjectMilan.Pipelines;
 
-/// <summary>Applies property/mesh fixes and GUI texture mip/residency policy across the generated mod.</summary>
+/// <summary>Applies weapon muzzle light, property and mesh fixes and GUI texture mip/residency policy across the generated mod.</summary>
 internal static class AssetFixPipeline
 {
     private const string LogCategory = "MILAN-AssetFix";
@@ -15,6 +15,8 @@ internal static class AssetFixPipeline
 
     public static void RunPipeline()
     {
+        WeaponMuzzleLightFix.Run(Program.Settings.OutputModPath);
+
         if (!Directory.Exists(FixFolder))
         {
             MilanLog.Information($"No asset fix folder at {FixFolder}", customPrefix: LogCategory);
