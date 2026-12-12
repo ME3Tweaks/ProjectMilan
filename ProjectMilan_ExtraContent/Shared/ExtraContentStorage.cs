@@ -145,7 +145,8 @@ namespace ProjectMilan_ExtraContent.Shared
         private const string LOG_CATEGORY = @"MILAN-ExtraContent-INIT";
 
         /// <summary>
-        /// Since we are pulling in content from SP DLC we must compact the TFC or the texture data will not be valid.
+        /// Since we are pulling in content from SP DLC and the basegame we must compact the TFC or the texture data will not be valid.
+        /// EC builds only: in a full Project Milan build, Slash repoints the same textures.
         /// </summary>
         /// <param name="content"></param>
         public static void CompactTFC(EExtraContent content, bool lighting)
@@ -177,7 +178,7 @@ namespace ProjectMilan_ExtraContent.Shared
                 BaseCompactionPath = inputFolder,
                 DLCName = SharedECPipelines.GetDLCFolderName(content),
                 GamePath = LE3Directory.DefaultGamePath,
-                TFCsToCompact = sourcePacks.SelectMany(p => new[] { $"Textures_{p}", $"Lighting_{p}" }).ToList(),
+                TFCsToCompact = sourcePacks.SelectMany(p => new[] { $"Textures_{p}", $"Lighting_{p}" }).Concat(BasegameTFCs()).ToList(),
                 UseIndexing = false,
                 IncludeNumberedSourceTFCs = true,
                 StagingPath = staging,
@@ -202,6 +203,12 @@ namespace ProjectMilan_ExtraContent.Shared
                 }
             });
         }
+
+        /// <summary>
+        /// LE3's basegame TFCs (Textures0-7, CharTextures0-7, Lighting0-7, Movies). Slash folds them into the _LMP TFCs and
+        /// deletes them, so a standalone EC DLC must carry the textures it uses from them.
+        /// </summary>
+        private static IEnumerable<string> BasegameTFCs() => Directory.EnumerateFiles(LE3Directory.CookedPCPath, "*.tfc").Select(x => Path.GetFileNameWithoutExtension(x));
 
         /// <summary>
         /// Since we are pulling in content from SP DLC we must compact the AFC or the audio data will not be valid.
