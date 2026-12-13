@@ -207,6 +207,11 @@
 				<!-- MILAN CHANGE - Mgamerz - 2026-10-21: Banner selector UI -->
 				<Value type="3">(Tag=MilanBannerSelect,\tZOrder=275,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanBannerSelect",\tGFxResource="GUI_SF_MilanBannerSelect.LoadSave", bRequiresScaling=true)</Value>
 				<!-- END MILAN -->
+				<!-- MILAN CHANGE - DropTheSquid 12/13/2026 -->
+				<!-- need to remove the bRequiresSCaling (and rework the UI slightly) to get the black background to fill the whole screen and not look bad on ultrawide -->
+				<Value type="4">(Tag=Splash,\t\tZOrder=170,\tMovieClass="SFXGame.SFXGUI_PCSplashScreen",\t\tGFxResource="GUI_SF_Splash.Splash", bRequiresScaling=true)</Value>
+				<Value type="3">(Tag=Splash,\t\tZOrder=170,\tMovieClass="SFXGame.SFXGUI_PCSplashScreen",\t\tGFxResource="GUI_SF_Splash.Splash")</Value>
+				<!-- END MILAN -->
 			</Property>
 		</Section>
 		<Section name="sfxgame.sfxguivalue_markerplayer">
