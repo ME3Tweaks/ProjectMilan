@@ -3,6 +3,7 @@ using LegendaryExplorerCore.Packages.NetIndexing;
 using LegendaryExplorerCore.Unreal;
 using ProjectMilan.Pipelines.Finalize;
 using ProjectMilanCore;
+using ProjectMilanCore.NetIndexing;
 
 namespace ProjectMilan.Pipelines.Mod.BaseDelta
 {

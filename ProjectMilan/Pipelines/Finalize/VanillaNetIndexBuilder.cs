@@ -3,7 +3,9 @@ using System.Text;
 using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.NetIndexing;
 using ProjectMilanCore;
-using static ProjectMilan.Pipelines.Finalize.VanillaNetIndexCache;
+using ProjectMilanCore.NetIndexing;
+using static ProjectMilanCore.NetIndexing.VanillaNetIndexCache;
+using static ProjectMilan.Pipelines.Finalize.VanillaNetIndexCacheWriter;
 
 namespace ProjectMilan.Pipelines.Finalize
 {
