@@ -1,4 +1,4 @@
-﻿using LegendaryExplorerCore.Gammtek.Extensions;
+using LegendaryExplorerCore.Gammtek.Extensions;
 using LegendaryExplorerCore.GameFilesystem;
 using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
@@ -36,8 +36,8 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         private static readonly string MPMapPackSourceFolder = Path.Combine(Utilities.GetModManagerLibraryPath(), @"ME3", "Redemption MP Map Pack", "DLC_MOD_MPMapPack", "CookedPCConsole");
 
         private static string[] EnabledLevels = [
-            //"MPMars",
-            //"MPSnct",
+            "MPMars",
+            "MPSnct",
             //"Classic",
             "Spin",
             //"Glitch"
@@ -81,7 +81,17 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             MilanLog.Information($"Building level {manifest.MasterPackage} from manifest {manifest.SourceFile}", customPrefix: LOG_CATEGORY);
             var outputFolder = Path.Combine(MilanPipelinesShared.OutputModPath, "CookedPCConsole", "Levels", manifest.MasterPackage);
             Directory.CreateDirectory(outputFolder);
-            BuildLevelMaster(manifest, outputFolder);
+            TrackBuiltLevelFolder(outputFolder);
+            TrackBuiltLevelFolder(Path.Combine(outputFolder, "..", "Shared")); // Where shared sublevels get moved
+            if (Armax.IsArmaxMap(manifest))
+            {
+                BuildLevelMaster(manifest, outputFolder, manifest.GetSublevelMappings().Select(x => x.Name).Append(Armax.SharedLevelName).ToList());
+                Armax.BuildSharedLevel(outputFolder, copiedFiles, LOG_CATEGORY);
+            }
+            else
+            {
+                BuildLevelMaster(manifest, outputFolder);
+            }
             CopySublevels(manifest, outputFolder, copiedFiles);
             CopyMapImage(manifest);
             RegisterMap(manifest);
@@ -139,6 +149,17 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         }
 
         /// <summary>
+        /// Finds a Sublevels entry's OT data and its LE3 source file
+        /// </summary>
+        private static (SublevelManifest? Data, string SourceFileName) ResolveSublevel(MapManifest manifest, SublevelMapping mapping)
+        {
+            var data = manifest.SublevelData.FirstOrDefault(x => x.PackageName.Equals(mapping.Name, StringComparison.OrdinalIgnoreCase)) ?? manifest.SublevelData.FirstOrDefault(x => x.PackageName.Equals(mapping.Source, StringComparison.OrdinalIgnoreCase)
+                                                                   || Path.GetFileNameWithoutExtension(x.SourceFile).Equals(mapping.Source, StringComparison.OrdinalIgnoreCase));
+            var sourceFileName = mapping.IsRenamed ? $"{mapping.Source}.pcc" : data?.SourceFile ?? $"{mapping.Name}.pcc";
+            return (data, sourceFileName);
+        }
+
+        /// <summary>
         /// Locates each of the manifest's sublevels in the vanilla LE3 game files and copies it into the level's
         /// output folder under its (possibly renamed) manifest package name. Some sublevels were renamed by the
         /// original Redemption mod from their original shipping LE3 package name - <see cref="SublevelManifest.SourceFile"/>
@@ -148,13 +169,12 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         private static void CopySublevels(MapManifest manifest, string outputFolder, CaseInsensitiveDictionary<string> copiedFiles)
         {
             var loadedFiles = MELoadedFiles.GetFilesLoadedInGame(MEGame.LE3);
-            var sublevelDataByName = manifest.SublevelData.ToDictionary(x => x.PackageName, x => x, StringComparer.OrdinalIgnoreCase);
             var missing = new List<string>();
 
-            foreach (var sublevel in manifest.Sublevels)
+            foreach (var mapping in manifest.GetSublevelMappings())
             {
-                var sublevelData = sublevelDataByName.GetValueOrDefault(sublevel);
-                var sourceFileName = sublevelData?.SourceFile ?? $"{sublevel}.pcc";
+                var sublevel = mapping.Name;
+                var (sublevelData, sourceFileName) = ResolveSublevel(manifest, mapping);
 
                 if (!loadedFiles.TryGetValue(sourceFileName, out var sourcePath))
                 {
@@ -179,6 +199,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
                         Directory.CreateDirectory(shared);
                         var finalShared = Path.Combine(shared, Path.GetFileName(existingDest));
                         File.Move(existingDest, finalShared);
+                        ECNetIndexSources.Move(existingDest, finalShared);
                         copiedFiles[sourceFileName] = finalShared; // Update target to shared for future copies
                     }
 
@@ -188,9 +209,17 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
                 var destPath = Path.Combine(outputFolder, $"{sublevel}.pcc");
                 MilanLog.Information($"  Copying sublevel {sourceFileName} -> {Path.GetFileName(destPath)}", customPrefix: LOG_CATEGORY);
                 File.Copy(sourcePath, destPath, true);
+                ECNetIndexSources.Register(destPath, sourcePath);
                 copiedFiles[sourceFileName] = destPath;
+                ExtraContentStorage.AddMissingAFCs(destPath, LOG_CATEGORY);
+
+                if (Armax.IsArmaxMap(manifest))
+                {
+                    Armax.TagClockEmitters(destPath, LOG_CATEGORY); // Before the sequence is cleared
+                }
 
                 ClearMainSequence(destPath);
+                ManifestLevelEdits.Apply(manifest, Path.GetFileNameWithoutExtension(sourceFileName), sublevel, destPath, LOG_CATEGORY);
 
                 if (sublevelData is { EnemySpawnPoints.Count: > 0 })
                 {
@@ -406,6 +435,15 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         }
 
         /// <summary>
+        /// Copies the sublevel's RefShaderCache shader maps into its own cache, since we slash them
+        /// </summary>
+        /// <summary>
+        /// Level folders built this run, for <see cref="MoveShadersToLocalCache"/>
+        /// </summary>
+        private static readonly HashSet<string> BuiltLevelFolders = new(StringComparer.OrdinalIgnoreCase);
+
+        internal static void TrackBuiltLevelFolder(string folder) => BuiltLevelFolders.Add(Path.GetFullPath(folder));
+
         /// <summary>
         /// Moves RefShaderCache shaders of every level built this run. This MUST not be run when run through ProjectMilan
         /// </summary>
@@ -430,9 +468,8 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
                 package.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
             }
         }
-                package.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
-            }
-        }
+
+        /// <summary>
         /// Multiplayer doesn't use Kismet on these levels for now - clears out the sequence objects on the
         /// copied sublevel's Main_Sequence.
         /// </summary>
@@ -459,13 +496,18 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// <returns>Path of the built master</returns>
         internal static string BuildLevelMaster(MapManifest manifest, string outputFolder, IReadOnlyList<string> sublevels = null)
         {
+            sublevels ??= manifest.GetSublevelMappings().Select(x => x.Name).ToList();
+
             // use MPLevel.pcc - it's already set up for MP wwise stuff, and has the correct archetypes for BioStartLocationMP
             var biopPath = Path.Combine(outputFolder, $"{manifest.MasterPackage}.pcc");
             var templateBioP = Path.Combine(SharedECPipelines.ECPipelineRoot, "Redemption", "Assets", "Templates", "MPLevel.pcc");
             File.Copy(templateBioP, biopPath, true);
+            ECNetIndexSources.Register(biopPath, templateBioP);
             var mapPackage = MEPackageHandler.OpenMEPackage(biopPath);
 
             mapPackage.LECLTagData.ImportHintFiles.Add(MilanShared.MP_STARTUP_FILENAME); // Hint this file
+            mapPackage.LECLTagData.IsPostLoadFile = false;
+            mapPackage.replaceName(mapPackage.FindNameOrAdd("MPTemplate"), manifest.MasterPackage); 
 
             var persistentLevel = mapPackage.GetLevel();
             var theWorld = mapPackage.FindEntry("TheWorld");
@@ -477,13 +519,13 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             }
 
             // LevelStreamingKismet lives under TheWorld directly (not PersistentLevel) for our level masters.
-            foreach (var sublevel in manifest.Sublevels)
+            foreach (var sublevel in sublevels)
             {
                 var kismet = ExportCreator.CreateExport(mapPackage, "LevelStreamingKismet", "LevelStreamingKismet", theWorld);
                 kismet.WriteProperty(new NameProperty(sublevel, "PackageName"));
             }
 
-            BuildTriggerStream(mapPackage, persistentLevel, manifest.Sublevels);
+            BuildTriggerStream(mapPackage, persistentLevel, sublevels);
 
             // Set respawn floor
             var bwi = mapPackage.GetBioWorldInfo();
@@ -491,11 +533,20 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
 
 
             MilanLevelTools.SetupHordeModes(mapPackage, false); // GameTypesSupportedOnThisMap = SFXGameInfoMP, SFXGameType_Horde_Operation
+            OTPickups.AddToMaster(manifest, mapPackage, LOG_CATEGORY);
 
             MilanLevelTools.RebuildStreamingLevels(mapPackage, LOG_CATEGORY);
             MilanLevelTools.RebuildPersistentLevelChildren(persistentLevel);
 
+            // Update additionalpackagegstocook
+            if (mapPackage is MEPackage mePackage)
+            {
+                mePackage.AdditionalPackagesToCook.Clear();
+                mePackage.AdditionalPackagesToCook.AddRange(sublevels);
+            }
+
             mapPackage.Save();
+            return biopPath;
         }
 
         /// <summary>
@@ -523,8 +574,6 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// </summary>
         private static void BuildTriggerStream(IMEPackage package, IEntry persistentLevel, IEnumerable<string> sublevels)
         {
-            var triggerStream = ExportCreator.CreateExport(package, "BioTriggerStream", "BioTriggerStream", persistentLevel);
-
             var streamingState = new PropertyCollection
             {
                 new NameProperty("None", "StateName"),
@@ -533,7 +582,16 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
                 new ArrayProperty<NameProperty>("VisibleSoonChunkNames"),
                 new ArrayProperty<NameProperty>("LoadChunkNames"),
             };
-            triggerStream.WriteProperty(new ArrayProperty<StructProperty>([new StructProperty("BioStreamingState", streamingState)], "StreamingStates"));
+            var streamingStates = new ArrayProperty<StructProperty>([new StructProperty("BioStreamingState", streamingState)], "StreamingStates");
+            var existingStream = package.Exports.FirstOrDefault(x => x.ClassName == "BioTriggerStream");
+            if (existingStream != null)
+            {
+                existingStream.WriteProperty(streamingStates);
+                return;
+            }
+
+            var triggerStream = ExportCreator.CreateExport(package, "BioTriggerStream", "BioTriggerStream", persistentLevel);
+            triggerStream.WriteProperty(streamingStates);
             triggerStream.WriteProperty(new NameProperty("TIER_Global", "TierName"));
             triggerStream.WriteProperty(new NameProperty("BioTriggerStream", "Tag"));
 
