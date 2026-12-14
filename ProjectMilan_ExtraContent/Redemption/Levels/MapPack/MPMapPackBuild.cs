@@ -35,6 +35,14 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// </summary>
         private static readonly string MPMapPackSourceFolder = Path.Combine(Utilities.GetModManagerLibraryPath(), @"ME3", "Redemption MP Map Pack", "DLC_MOD_MPMapPack", "CookedPCConsole");
 
+        private static string[] EnabledLevels = [
+            //"MPMars",
+            //"MPSnct",
+            //"Classic",
+            "Spin",
+            //"Glitch"
+        ];
+
         internal static void BuildLevels()
         {
             if (!Directory.Exists(MPMapPackSourceFolder))
@@ -49,6 +57,17 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             var copiedFiles = new CaseInsensitiveDictionary<string>(); // List of copied sublevels to prevent dupes
             foreach (var manifest in manifests)
             {
+                if (EnabledLevels.Length > 0 && !EnabledLevels.Any(x=> manifest.MasterPackage.EndsWith(x)))
+                {
+                    MilanLog.Warning($"Level skipped: {manifest.MasterPackage}, not selected for build");
+                    continue;
+                }
+                if (SPBased.SPBasedLevel.Find(manifest.MasterPackage) is { } spBasedLevel)
+                {
+                    spBasedLevel.Build(manifest);
+                    continue;
+                }
+
                 BuildSingleLevel(manifest, copiedFiles);
             }
         }
@@ -68,7 +87,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             RegisterMap(manifest);
         }
 
-        private static void CopyMapImage(MapManifest manifest)
+        internal static void CopyMapImage(MapManifest manifest)
         {
             var sourceImage = manifest.DisplayInfo?.Image;
             if (sourceImage == null)
@@ -78,7 +97,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             }
             var sourceImageParts = sourceImage.Split('.');
             var sourcePackagePath = Path.Combine(MPMapPackSourceFolder, "SFXMPImagesMatchSettings.pcc");
-            if(File.Exists(sourcePackagePath))
+            if (File.Exists(sourcePackagePath))
             {
                 MilanLog.Information($"  Transfering map image {sourceImage}", customPrefix: LOG_CATEGORY);
                 using var sourcePackage = MEPackageHandler.UnsafePartialLoad(sourcePackagePath, x => x.ObjectName == sourceImageParts.Last());
@@ -106,7 +125,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// Coalesced config + TLK. New StrRef IDs are assigned via RedemptionShared's existing counter rather
         /// than reusing the OT mod's own IDs, which are far too high to be safe for this project's own content.
         /// </summary>
-        private static void RegisterMap(MapManifest manifest)
+        internal static void RegisterMap(MapManifest manifest)
         {
             var info = new ECLevelInfo
             {
@@ -200,7 +219,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// other NavigationPoint-derived pathfinding nodes) so we don't accidentally grab an unrelated actor -
         /// like a BioBlockingVolume - that happens to sit at the same spot as a node.
         /// </summary>
-        private static void ConvertEnemySpawnPoints(string packagePath, List<EnemySpawnPointEntry> entries)
+        internal static void ConvertEnemySpawnPoints(string packagePath, List<EnemySpawnPointEntry> entries)
         {
             using var package = MEPackageHandler.OpenMEPackage(packagePath, diskIOSyncLock: MilanShared.DiskIOSyncLock);
             var rop = new RelinkerOptionsPackage { ImportExportDependencies = true };
@@ -342,7 +361,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// BuildStartLocationMP's actor+CylinderComponent pattern) and let MilanLevelTools.RebuildPersistentLevelChildren
         /// pick them up into the level's Actors list afterward.
         /// </summary>
-        private static void CreateObjectiveSpawnPoints(string packagePath, List<ObjectiveSpawnPointEntry> entries)
+        internal static void CreateObjectiveSpawnPoints(string packagePath, List<ObjectiveSpawnPointEntry> entries)
         {
             using var package = MEPackageHandler.OpenMEPackage(packagePath, diskIOSyncLock: MilanShared.DiskIOSyncLock);
             var persistentLevel = package.GetLevel();
@@ -417,7 +436,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// Multiplayer doesn't use Kismet on these levels for now - clears out the sequence objects on the
         /// copied sublevel's Main_Sequence.
         /// </summary>
-        private static void ClearMainSequence(string packagePath)
+        internal static void ClearMainSequence(string packagePath)
         {
             using var package = MEPackageHandler.OpenMEPackage(packagePath, diskIOSyncLock: MilanShared.DiskIOSyncLock);
             var mainSequence = package.FindExport("TheWorld.PersistentLevel.Main_Sequence");
@@ -435,7 +454,10 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// Builds the BioP_ for the given manifest
         /// </summary>
         /// <param name="manifest"></param>
-        internal static void BuildLevelMaster(MapManifest manifest, string outputFolder)
+        /// <param name="outputFolder"></param>
+        /// <param name="sublevels">Levels to stream. Uses the manifest's sublevels if null</param>
+        /// <returns>Path of the built master</returns>
+        internal static string BuildLevelMaster(MapManifest manifest, string outputFolder, IReadOnlyList<string> sublevels = null)
         {
             // use MPLevel.pcc - it's already set up for MP wwise stuff, and has the correct archetypes for BioStartLocationMP
             var biopPath = Path.Combine(outputFolder, $"{manifest.MasterPackage}.pcc");
@@ -499,7 +521,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// Builds the BioTriggerStream that controls sublevel streaming, with a single always-active TIER_Global
         /// state (no touch required) listing every sublevel in VisibleChunkNames.
         /// </summary>
-        private static void BuildTriggerStream(IMEPackage package, IEntry persistentLevel, List<string> sublevels)
+        private static void BuildTriggerStream(IMEPackage package, IEntry persistentLevel, IEnumerable<string> sublevels)
         {
             var triggerStream = ExportCreator.CreateExport(package, "BioTriggerStream", "BioTriggerStream", persistentLevel);
 
