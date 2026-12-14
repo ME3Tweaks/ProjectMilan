@@ -8,6 +8,7 @@
     "BioS_MPTest",
     "BioA_CitApt_BSP"
   ],
+  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 1,
@@ -53,9 +54,11 @@
     {
       "PackageName": "BioA_CitApt_BSP",
       "SourceFile": "BioA_CitApt_BSP.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": null

@@ -6,6 +6,7 @@
     "BioD_CitSim_Layout007",
     "BioSnd_CitSim"
   ],
+  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 0,
@@ -64,6 +65,7 @@
     {
       "PackageName": "BioD_CitSim_Layout007",
       "SourceFile": "BioD_CitSim_Layout007.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [
         {
           "Tag": "FLOOR: Disarm; Retrieve; SupplyDrop",
@@ -728,14 +730,17 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     },
     {
       "PackageName": "BioSnd_CitSim",
       "SourceFile": "BioSnd_CitSim.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": {

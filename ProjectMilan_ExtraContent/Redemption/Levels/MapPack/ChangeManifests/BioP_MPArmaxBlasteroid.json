@@ -6,6 +6,7 @@
     "BioD_CitSim_Blasteroid",
     "BioSnd_CitSim"
   ],
+  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 0,
@@ -64,6 +65,7 @@
     {
       "PackageName": "BioD_CitSim_Blasteroid",
       "SourceFile": "BioD_CitSim_Layout004.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [
         {
           "Tag": "FLOOR: ExtractionPoint; SupplyDrop; DropOff",
@@ -964,14 +966,17 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     },
     {
       "PackageName": "BioSnd_CitSim",
       "SourceFile": "BioSnd_CitSim.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": {

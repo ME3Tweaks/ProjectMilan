@@ -6,6 +6,7 @@
     "BioD_CitSim_LayoutBss",
     "BioSnd_CitSim"
   ],
+  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 0,
@@ -64,6 +65,7 @@
     {
       "PackageName": "BioD_CitSim_LayoutBss",
       "SourceFile": "BioD_CitSim_LayoutBss.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [
         {
           "Tag": "TABLE: Annex; Disarm",
@@ -947,14 +949,17 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     },
     {
       "PackageName": "BioSnd_CitSim",
       "SourceFile": "BioSnd_CitSim.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": {

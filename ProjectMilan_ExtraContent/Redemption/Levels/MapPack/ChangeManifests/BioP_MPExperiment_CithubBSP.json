@@ -5,6 +5,7 @@
   "Sublevels": [
     "BioA_CitHub_000BSP"
   ],
+  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 1,
@@ -50,6 +51,7 @@
     {
       "PackageName": "BioA_CitHub_000BSP",
       "SourceFile": "BioA_CitHub_000BSP.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
       "EnemySpawnPoints": [
@@ -367,7 +369,8 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": null
