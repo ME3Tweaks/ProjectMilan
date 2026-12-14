@@ -24,6 +24,10 @@ namespace ProjectMilan_ExtraContent.Redemption
         {
             ExtraContentStorage.PrepareContent(EExtraContent.Redemption);
             RunPipeline();
+
+            // EC only: pull in shader maps to local file as slash won't have them
+            MPMapPackBuild.LocalizeBuiltLevelShaders();
+
             // In EC we should move textures to TFC as well as compact them
             MilanShared.MoveTexturesToTFC("Textures", MilanShared.REDEMPTION_DLC_NAME, false, @"MILANEC-TFC");
             MilanShared.MoveTexturesToTFC("Lighting", MilanShared.REDEMPTION_DLC_NAME, true, @"MILANEC-TFC");

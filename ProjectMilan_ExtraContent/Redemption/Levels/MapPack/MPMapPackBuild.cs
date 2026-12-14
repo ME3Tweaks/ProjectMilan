@@ -387,6 +387,33 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         }
 
         /// <summary>
+        /// <summary>
+        /// Moves RefShaderCache shaders of every level built this run. This MUST not be run when run through ProjectMilan
+        /// </summary>
+        internal static void MoveShadersToLocalCache()
+        {
+            foreach (var folder in BuiltLevelFolders.Where(Directory.Exists))
+            {
+                foreach (var file in Directory.GetFiles(folder, "*.pcc"))
+                {
+                    MoveRefShadersToLocalCache(file);
+                }
+            }
+
+            BuiltLevelFolders.Clear();
+        }
+
+        private static void MoveRefShadersToLocalCache(string packagePath)
+        {
+            using var package = MEPackageHandler.OpenMEPackage(packagePath, diskIOSyncLock: MilanShared.DiskIOSyncLock);
+            if (MilanShaders.CopyRefShadersToLocalCache(package, LOG_CATEGORY) > 0)
+            {
+                package.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
+            }
+        }
+                package.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
+            }
+        }
         /// Multiplayer doesn't use Kismet on these levels for now - clears out the sequence objects on the
         /// copied sublevel's Main_Sequence.
         /// </summary>
