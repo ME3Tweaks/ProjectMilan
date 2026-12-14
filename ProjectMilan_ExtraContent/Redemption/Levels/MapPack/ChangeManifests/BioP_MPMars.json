@@ -8,11 +8,8 @@
     "BioA_ProMar_200Facility -> BioA_MPMars_200Facility",
     "BioD_ProMar_110Shuttle -> BioD_MPMars_110Shuttle",
     "BioD_ProMar_120Gatehouse -> BioD_MPMars_120Gatehouse",
-    "BioD_ProMar_125Elevator -> BioD_MPMars_125Elevator"
-  ],
-  "NestedSublevels": [
-    "BioSnd_MPMars",
-    "BioD_LevelGrenades_MPMars"
+    "BioD_ProMar_125Elevator -> BioD_MPMars_125Elevator",
+    "BioSnd_ProMar -> BioSnd_MPMars"
   ],
   "PropertyEdits": [
     {

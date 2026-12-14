@@ -3,9 +3,6 @@
   "SourceFile": "BioP_MPCron2.pcc",
   "KillZ": 18000,
   "Sublevels": [
-    "BioD_MPCron_SubMaster"
-  ],
-  "NestedSublevels": [
     "BioA_Cat004_100HangarBay",
     "BioSnd_MPCron",
     "BioD_Cat004_100HangarBay",
@@ -68,15 +65,6 @@
     }
   ],
   "SublevelData": [
-    {
-      "PackageName": "BioD_MPCron_SubMaster",
-      "SourceFile": "Biop_Cat004.pcc",
-      "StreamedBy": null,
-      "ObjectiveSpawnPoints": [],
-      "TriggerVolumes": [],
-      "EnemySpawnPoints": [],
-      "PickupContainers": []
-    },
     {
       "PackageName": "BioA_Cat004_100HangarBay",
       "SourceFile": "BioA_Cat004_100HangarBay.pcc",

@@ -7,6 +7,7 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Textures;
 using LegendaryExplorerCore.TLK;
 using LegendaryExplorerCore.TLK.ME2ME3;
+using LegendaryExplorerCore.Unreal;
 using ProjectMilan;
 using ProjectMilan.Utility;
 using ProjectMilan_ExtraContent.Shared;
@@ -211,6 +212,32 @@ namespace ProjectMilan_ExtraContent.Shared
         private static IEnumerable<string> BasegameTFCs() => Directory.EnumerateFiles(LE3Directory.CookedPCPath, "*.tfc").Select(x => Path.GetFileNameWithoutExtension(x));
 
         /// <summary>
+        /// Basegame AFCs that need pulled in
+        /// </summary>
+        private static readonly HashSet<string> BasegameAFCsToCompact = new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Basegame AFC names LMP ships
+        /// </summary>
+        private static readonly Lazy<HashSet<string>> LMPAFCs = new(() => MELoadedFiles.GetFilesLoadedInGame(MEGame.LMP, includeAFCs: true, includeModDLC: false).Keys.Where(x => x.EndsWith(".afc", StringComparison.OrdinalIgnoreCase)).Select(x => Path.GetFileNameWithoutExtension(x)!).ToHashSet(StringComparer.OrdinalIgnoreCase));
+
+        /// <summary>
+        /// Adds missing AFCs from Milan to the list of AFCs to compact
+        /// </summary>
+        public static void AddMissingAFCs(string packagePath, string logCategory)
+        {
+            using var package = MEPackageHandler.UnsafePartialLoad(packagePath, x => x.ClassName == "WwiseStream");
+            foreach (var stream in package.Exports.Where(x => x.ClassName == "WwiseStream"))
+            {
+                var afc = stream.GetProperty<NameProperty>("Filename")?.Value.Instanced;
+                if (afc != null && !LMPAFCs.Value.Contains(afc) && BasegameAFCsToCompact.Add(afc))
+                {
+                    MilanLog.Information($"  {Path.GetFileName(packagePath)} references {afc} - will be included in compaction", customPrefix: logCategory);
+                }
+            }
+        }
+
+        /// <summary>
         /// Since we are pulling in content from SP DLC we must compact the AFC or the audio data will not be valid.
         /// </summary>
         /// <param name="content"></param>
@@ -229,7 +256,7 @@ namespace ProjectMilan_ExtraContent.Shared
             MilanLog.Information("Compacting AFC", customPrefix: LOG_CATEGORY);
             // I don't know if it matters but technically to follow game this should be split up into localized files.
             AFCCompactor.CompactAFC(MEGame.LE3, inputFolder, $"{SharedECPipelines.GetDLCFolderName(content)}_Audio",
-                referencedAudio.availableAFCReferences.Where(x => x.AFCName.Contains("DLC_EXP", StringComparison.OrdinalIgnoreCase)).ToList(), null,
+                referencedAudio.availableAFCReferences.Where(x => x.AFCName.Contains("DLC_EXP", StringComparison.OrdinalIgnoreCase) || BasegameAFCsToCompact.Contains(x.AFCName)).ToList(), null,
                 (done, total) =>
             {
                 MilanLog.Information($"Progress: {done}/{total}", customPrefix: LOG_CATEGORY);

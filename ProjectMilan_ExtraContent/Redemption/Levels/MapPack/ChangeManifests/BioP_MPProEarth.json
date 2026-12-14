@@ -11,10 +11,8 @@
     "BioD_ProEar_VistaReapers",
     "BioD_ProEar_Hazard",
     "BioD_ProEar_FinalWave",
-    "BioD_LevelGrenades_MPProEarth",
     "BioD_ProEar_Hazard_Shockwave"
   ],
-  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 0,

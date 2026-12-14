@@ -21,14 +21,9 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
 
         /// <summary>
         /// Levels the master streams. Value can be a name or "Source -> NewName" to copy the Source package
-        /// under a new name
+        /// under a new name. An OT nested master is replaced by the levels it streamed
         /// </summary>
         public List<string> Sublevels { get; set; } = [];
-
-        /// <summary>
-        /// Levels streamed by a nested master. We should aim to remove these eventually, but this is how OT redemption did it
-        /// </summary>
-        public List<string> NestedSublevels { get; set; } = [];
 
         /// <summary>
         /// Custom property edits to exports
@@ -226,7 +221,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         public string SourceFile { get; set; } = "";
 
         /// <summary>
-        /// Nested master that streams this level, or null if the map's master streams it directly
+        /// OT nested master that streamed this level, or null if the map's master streamed it directly
         /// </summary>
         public string? StreamedBy { get; set; }
         public List<ObjectiveSpawnPointEntry> ObjectiveSpawnPoints { get; set; } = [];

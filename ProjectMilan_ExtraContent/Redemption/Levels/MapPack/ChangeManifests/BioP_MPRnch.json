@@ -9,10 +9,8 @@
     "BioD_GthN7a_900Global",
     "bioa_gthn7a_900global",
     "BioD_GthN7a_310Turret",
-    "BioSnd_MPRnch",
-    "BioD_LevelGrenades_MPRnch"
+    "BioSnd_MPRnch"
   ],
-  "NestedSublevels": [],
   "StartLocations": [
     {
       "Index": 0,

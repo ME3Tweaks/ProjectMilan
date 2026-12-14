@@ -110,7 +110,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         /// <param name="context">
         /// Error message prefix
         /// </param>
-        private static void ApplyProperties(ExportEntry export, Dictionary<string, object?> values, string context)
+        internal static void ApplyProperties(ExportEntry export, Dictionary<string, object?> values, string context)
         {
             var properties = export.GetProperties();
             foreach (var (name, value) in values)

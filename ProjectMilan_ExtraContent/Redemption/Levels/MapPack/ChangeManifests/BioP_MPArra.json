@@ -3,9 +3,6 @@
   "SourceFile": "BioP_MPArra.pcc",
   "KillZ": -4500,
   "Sublevels": [
-    "BioP_CerJcb"
-  ],
-  "NestedSublevels": [
     "BioSnd_CerJcb",
     "BioA_CerJcb_300Vista",
     "BioA_CerJcb_500Landing",
@@ -78,15 +75,6 @@
     }
   ],
   "SublevelData": [
-    {
-      "PackageName": "BioP_CerJcb",
-      "SourceFile": "BioP_CerJcb.pcc",
-      "StreamedBy": null,
-      "ObjectiveSpawnPoints": [],
-      "TriggerVolumes": [],
-      "EnemySpawnPoints": [],
-      "PickupContainers": []
-    },
     {
       "PackageName": "BioA_CerJcb_530LandEntry",
       "SourceFile": "BioA_CerJcb_530LandEntry.pcc",

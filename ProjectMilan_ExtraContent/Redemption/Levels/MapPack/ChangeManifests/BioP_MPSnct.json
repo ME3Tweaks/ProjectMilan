@@ -13,22 +13,7 @@
     "BioD_CerMir_125Land -> BioD_MPSnct_125Land",
     "BioD_CerMir_150Courtyard -> BioD_MPSnct_150Courtyard",
     //"BioD_CerMir_200Reception -> BioD_MPSnct_200Reception",
-    //"BioD_LevelGrenades_MPSnct",
-    "BioSnd_CerMir -> BioSnd_MPSnct",
-  ],
-  "NestedSublevels": [
-    "BioA_MPSnct",
-    "BioA_MPSnct_050LandGlobal",
-    "BioA_MPSnct_100Landing",
-    "BioA_MPSnct_150Courtyard",
-    //"BioA_MPSnct_200Reception",
-    "BioA_MPSnct_250Pools",
-    "BioD_MPSnct_100Landing",
-    "BioD_MPSnct_125Land",
-    "BioD_MPSnct_150Courtyard",
-    //"BioD_MPSnct_200Reception",
-    // "BioD_LevelGrenades_MPSnct",
-    "BioSnd_MPSnct"
+    "BioSnd_CerMir -> BioSnd_MPSnct"
   ],
   "PropertyEdits": [
     {

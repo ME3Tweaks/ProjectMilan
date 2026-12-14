@@ -98,6 +98,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack.SPBased
                 var destPath = GetLevelPath(lmpName);
                 File.Copy(sourcePath, destPath, true);
                 ECNetIndexSources.Register(destPath, sourcePath);
+                ExtraContentStorage.AddMissingAFCs(destPath, LogCategory);
                 using (var package = MEPackageHandler.OpenMEPackage(destPath, diskIOSyncLock: MilanShared.DiskIOSyncLock))
                 {
                     // Update self-naming export
@@ -220,7 +221,8 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack.SPBased
                 }
                 else
                 {
-                    if (sublevel.EnemySpawnPoints.Count + sublevel.ObjectiveSpawnPoints.Count + sublevel.PickupContainers.Count > 0)
+                    // OT-made levels' pickups are in the master
+                    if (sublevel.EnemySpawnPoints.Count + sublevel.ObjectiveSpawnPoints.Count > 0)
                     {
                         // NEED TO FIX THIS!!
                         MilanLog.Error($"  {sublevel.PackageName} ({source}) isn't in the level map - sublevel data will not be applied", customPrefix: LogCategory);
