@@ -215,7 +215,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
 
                 if (Armax.IsArmaxMap(manifest))
                 {
-                    Armax.TagClockEmitters(destPath, LOG_CATEGORY); // Before the sequence is cleared
+                    Armax.PrepareSublevel(destPath, LOG_CATEGORY); // Before the sequence is cleared
                 }
 
                 ClearMainSequence(destPath);

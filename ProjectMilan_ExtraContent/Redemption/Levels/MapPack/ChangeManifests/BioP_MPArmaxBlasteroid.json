@@ -4,7 +4,7 @@
   "KillZ": -9000,
   "Sublevels": [
     "BioD_CitSim_Blasteroid",
-    "BioSnd_CitSim"
+    "BioSnd_CitSim -> BioSnd_MPArmax"
   ],
   "StartLocations": [
     {

@@ -4,7 +4,7 @@
   "KillZ": -8900,
   "Sublevels": [
     "BioD_CitSim_ShipOcean",
-    "BioSnd_CitSim"
+    "BioSnd_CitSim -> BioSnd_MPArmax"
   ],
   "StartLocations": [
     {
