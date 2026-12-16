@@ -12,6 +12,13 @@ struct SyncMovementFailsafe
     var transient bool ZDeltaPositive;
     var transient bool IsActive;
 };
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+struct DownedTeleportInfo
+{
+    var Object.Vector Location;
+    var byte Count;
+};
+// END MILAN CHANGE
 const MAX_WEAPON_MODS = 2;
 const MAX_POWERS = 6;
 const MAX_MP_WEAPONS = 2;
@@ -49,6 +56,9 @@ var transient bool bIsProcessingFellOutOfWorld;
 // MILAN CHANGE - Mgamerz - 2026-10-16
 // Local light actors belong to this pawn, while its inventory manager handles weapon transfers.
 var transient MilanWeaponFlashlight MapFlashlight;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+var transient repnotify DownedTeleportInfo DownedTeleport;
 // END MILAN CHANGE
 
 // Functions
@@ -225,6 +235,11 @@ public event simulated function ReplicatedEvent(Name VarName)
                 PlayerKilledMessage();
             }
             break;
+        // MILAN CHANGE - 12/15/2026 - Mgamerz
+        case 'DownedTeleport':
+            ApplyDownedTeleport(DownedTeleport.Location);
+            break;
+        // END MILAN CHANGE
         default:
     }
     Super.ReplicatedEvent(VarName);
@@ -1201,7 +1216,10 @@ public final function ResetSyncMovementFailsafeInfo()
 }
 public reliable server function ServerFellOutOfWorldImpl()
 {
-    if (Role == ENetRole.ROLE_Authority)
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    // Host's ragdoll decides for downed bodies
+    if (Role == ENetRole.ROLE_Authority && !IsInState('Downed', ))
+    // END MILAN CHANGE
     {
         FellOutOfWorldImpl();
     }
@@ -1264,6 +1282,19 @@ public event simulated function FellOutOfWorldImpl()
     
     if (Role == ENetRole.ROLE_Authority)
     {
+        // MILAN CHANGE - 12/15/2026 - Mgamerz
+        // A downed pawn falling out of world teleports rather than resets
+        // the teleportation method must run on the next tick or the game crashes
+        if (IsInState('Downed', ))
+        {
+            if (bIsProcessingFellOutOfWorld == FALSE)
+            {
+                bIsProcessingFellOutOfWorld = TRUE;
+                SetTimer(0.00100000005, FALSE, 'TeleportDownedBody', );
+            }
+            return;
+        }
+        // END MILAN CHANGE
         PC = PlayerController(Controller);
         if ((PC != None && WorldInfo.Game != None) && bIsProcessingFellOutOfWorld == FALSE)
         {
@@ -1274,6 +1305,12 @@ public event simulated function FellOutOfWorldImpl()
     }
     else if (Role == ENetRole.ROLE_AutonomousProxy)
     {
+        // MILAN CHANGE - 12/15/2026 - Mgamerz
+        if (IsInState('Downed', ))
+        {
+            return;
+        }
+        // END MILAN CHANGE
         ServerFellOutOfWorldImpl();
     }
 }
@@ -1292,6 +1329,61 @@ public simulated function FinalizeProcessFellOutOfWorld()
     bIsProcessingFellOutOfWorld = FALSE;
     bForceNetUpdate = TRUE;
 }
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+// Downed bodies teleport rather than a simple reset so they don't get a free revive
+public function TeleportDownedBody()
+{
+    local SFXPlayerControllerMP PC;
+    local NavigationPoint Spot;
+    local Object.Vector Dest;
+
+    PC = SFXPlayerControllerMP(Controller);
+    if ((PC == None || WorldInfo.Game == None) || !IsInState('Downed', ))
+    {
+        bIsProcessingFellOutOfWorld = FALSE;
+        return;
+    }
+    if (PC.BioStartSpot != None)
+    {
+        Dest = PC.BioStartSpot.location;
+    }
+    else
+    {
+        Spot = WorldInfo.Game.FindPlayerStart(PC);
+        if (Spot == None)
+        {
+            bIsProcessingFellOutOfWorld = FALSE;
+            return;
+        }
+        Dest = Spot.location;
+        if (DynamicAnchor(Spot) != None)
+        {
+            Spot.Destroy();
+        }
+    }
+    ApplyDownedTeleport(Dest);
+    DownedTeleport.Location = Dest;
+    DownedTeleport.Count++;
+    bForceNetUpdate = TRUE;
+    bIsProcessingFellOutOfWorld = FALSE;
+}
+public simulated function ApplyDownedTeleport(Object.Vector Dest)
+{
+    if (Physics == EPhysics.PHYS_RigidBody)
+    {
+        Mesh.SetRBPosition(Dest);
+        Mesh.SetRBLinearVelocity(vect(0.0, 0.0, 0.0));
+        Mesh.SetRBAngularVelocity(vect(0.0, 0.0, 0.0));
+        Mesh.WakeRigidBody();
+    }
+    else
+    {
+        SetLocation(Dest);
+        Velocity = vect(0.0, 0.0, 0.0);
+        MoveActorToFloor();
+    }
+}
+// END MILAN CHANGE
 public simulated function GetMPAppearanceVariables(out int Tint1, out int Tint2, out int Pattern, out int PatternColor, out int Phong, out int Emissive, out int SkinTone)
 {
     Tint1 = CustomizationMP.Tint1ID;
@@ -1525,6 +1617,10 @@ replication
 {
     if (bNetDirty && Role == ENetRole.ROLE_Authority)
         Executioner;
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    if (bNetDirty && !bNetInitial && Role == ENetRole.ROLE_Authority)
+        DownedTeleport;
+    // END MILAN CHANGE
     
 }
 
