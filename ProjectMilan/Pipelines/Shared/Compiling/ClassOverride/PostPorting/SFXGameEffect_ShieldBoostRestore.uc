@@ -65,6 +65,13 @@ public final function RestoreShields()
     {
         return;
     }
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    // Stop restoring once the target goes down
+    if (Pawn.IsInState('Downed', ))
+    {
+        return;
+    }
+    // END MILAN CHANGE
     Shields = Pawn.GetShields();
     if (Shields == None)
     {
