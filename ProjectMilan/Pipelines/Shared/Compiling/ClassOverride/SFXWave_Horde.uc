@@ -262,7 +262,10 @@ public function FinishWave()
     }
     // END MILAN CHANGE
     EndlessWave = FALSE;
-    if (BioWorldInfo != None && BioWorldInfo.Role == ENetRole.ROLE_Authority && GRI != None && GRI.NumLivingPlayers() > 0 && !GRI.IsGameOver())
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    // Removed NumLivingPlayers() > 0 as it prevents skipwave from killing wave enemies
+    if (BioWorldInfo != None && BioWorldInfo.Role == ENetRole.ROLE_Authority && GRI != None && !GRI.IsGameOver())
+    // END MILAN CHANGE
     {
         while (EnemiesSpawned.Length > 0)
         {
