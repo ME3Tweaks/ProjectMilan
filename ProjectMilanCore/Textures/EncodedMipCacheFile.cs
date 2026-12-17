@@ -2,19 +2,19 @@ using System.Text;
 using LegendaryExplorerCore.Textures;
 using LegendaryExplorerCore.Unreal.Classes;
 
-namespace ProjectMilan.Pipelines.Texture
+namespace ProjectMilanCore.Textures
 {
     /// <summary>
     /// What a cached encoded mip chain was made from. Every field must match for a file to be used.
     /// </summary>
-    internal readonly record struct EncodedMipCacheKey(uint SourceCrc, int Width, int Height, int SourceLength, string SourceFormat, PixelFormat Destination, uint Options);
+    public readonly record struct EncodedMipCacheKey(uint SourceCrc, int Width, int Height, int SourceLength, string SourceFormat, PixelFormat Destination, uint Options);
 
     /// <summary>
-    /// The on-disk format shared by <see cref="StaticLighting.LightmapMipCache"/> and <see cref="TextureEncodeCache"/>: one file
+    /// The on-disk format shared by <see cref="Lighting.LightmapMipCache"/> and ProjectMilan's TextureEncodeCache: one file
     /// holds one texture's whole encoded mip chain, its key, and a checksum of the data. Anything wrong with a file (cut short,
     /// different key, bad checksum) reads as a miss.
     /// </summary>
-    internal static class EncodedMipCacheFile
+    public static class EncodedMipCacheFile
     {
         private const uint FileMagic = 0x3743424D; // "MBC7"
         private const int FileVersion = 1;

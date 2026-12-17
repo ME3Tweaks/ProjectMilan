@@ -43,6 +43,15 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             //"Glitch"
         ];
 
+        /// <summary>
+        /// Loads every map's manifest, including the ones not enabled for build
+        /// </summary>
+        internal static IEnumerable<MapManifest> LoadManifests()
+        {
+            var manifestsFolder = Path.Combine(SharedECPipelines.ECPipelineRoot, "Redemption", "Levels", "MapPack", "ChangeManifests");
+            return Directory.GetFiles(manifestsFolder, "*.json", SearchOption.TopDirectoryOnly).Select(x => File.ReadAllText(x)).Select(JsonConvert.DeserializeObject<MapManifest>);
+        }
+
         internal static void BuildLevels()
         {
             if (!Directory.Exists(MPMapPackSourceFolder))
@@ -52,16 +61,16 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             }
 
             MilanLog.Information("Building Redemption DLC mod maps", customPrefix: LOG_CATEGORY);
-            var manifestsFolder = Path.Combine(SharedECPipelines.ECPipelineRoot, "Redemption", "Levels", "MapPack", "ChangeManifests");
-            var manifests = Directory.GetFiles(manifestsFolder, "*.json", SearchOption.TopDirectoryOnly).Select(x => File.ReadAllText(x)).Select(JsonConvert.DeserializeObject<MapManifest>);
+            var builtLevels = new List<string>();
             var copiedFiles = new CaseInsensitiveDictionary<string>(); // List of copied sublevels to prevent dupes
-            foreach (var manifest in manifests)
+            foreach (var manifest in LoadManifests())
             {
                 if (EnabledLevels.Length > 0 && !EnabledLevels.Any(x=> manifest.MasterPackage.EndsWith(x)))
                 {
                     MilanLog.Warning($"Level skipped: {manifest.MasterPackage}, not selected for build");
                     continue;
                 }
+                builtLevels.Add(manifest.MasterPackage);
                 if (SPBased.SPBasedLevel.Find(manifest.MasterPackage) is { } spBasedLevel)
                 {
                     spBasedLevel.Build(manifest);
@@ -70,6 +79,8 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
 
                 BuildSingleLevel(manifest, copiedFiles);
             }
+
+            ECLighting.LightLevels(builtLevels);
         }
 
         /// <summary>

@@ -7,7 +7,7 @@ using LegendaryExplorerCore.Helpers;
 using LegendaryExplorerCore.Misc.ME3Tweaks;
 using LegendaryExplorerCore.Packages;
 using Newtonsoft.Json;
-using ProjectMilan.MilanUDK;
+using ProjectMilanCore.MilanUDK;
 using ProjectMilan.Pipelines;
 using ProjectMilan.Pipelines.Audio;
 using ProjectMilan.Pipelines.EntryMenu;
@@ -31,6 +31,7 @@ using ProjectMilan.Pipelines.Weapons;
 using ProjectMilan.Settings;
 using ProjectMilan.Utility;
 using ProjectMilan_ExtraContent.Redemption;
+using ProjectMilan_ExtraContent.Redemption.Levels;
 using ProjectMilan_ExtraContent.Rejects;
 using ProjectMilanCore;
 using static ProjectMilanCore.ConsoleHelpers;
@@ -38,7 +39,7 @@ using Serilog;
 using Timer = System.Timers.Timer;
 using ProjectMilan.Pipelines.Shaders;
 using ProjectMilan.Pipelines.Slash;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 
 // MAKE SURE YOU SET YOUR SETTINGS PATH IN YOUR RUN CONFIGURATION
 // DO NOT EDIT OTHERS! MAKE YOUR OWN AND SET YOUR SETTINGS PATH.
@@ -54,27 +55,6 @@ namespace ProjectMilan
         /// The loaded settings configuration
         /// </summary>
         public static IMilanSettings Settings;
-
-        /// <summary>
-        /// If static lighting should be baked in UDK this run. A production build always bakes, regardless of
-        /// <see cref="IMilanSettings.IsStaticLightingBuild"/>, unless it was told to import the cached bakes
-        /// (<see cref="UseCachedLighting"/>). Check this rather than the setting directly.
-        /// </summary>
-        public static bool BuildStaticLighting => (Settings.IsStaticLightingBuild || Settings.ProductionBuild) && !UseCachedLighting;
-
-        /// <summary>
-        /// Which Lightmass this build bakes with, and so which cached bakes it writes and imports (--lightmass). See <see cref="StaticLightingCache"/>.
-        /// </summary>
-        public static LightmassSolver Lightmass { get; private set; } = LightmassSolver.UE4;
-
-        /// <summary>Import each level's cached bake from <see cref="Lightmass"/> rather than baking (--cached-lighting).</summary>
-        public static bool UseCachedLighting { get; private set; }
-
-        /// <summary>Keep exported UDK maps before Lightmass changes them during a static lighting build.</summary>
-        public static bool KeepPreBakeMaps { get; private set; }
-
-        /// <summary>UE4 Lightmass look tuning from the command line (--ue4-*), applied on top of every level's own.</summary>
-        public static UE4LightmassOverrides UE4LightmassOverrides { get; private set; } = new();
 
         static void Main(string[] args)
         {
@@ -208,20 +188,11 @@ namespace ProjectMilan
         /// <param name="obj"></param>
         private static void Init(CLIOptions obj)
         {
-            KeepPreBakeMaps = obj.KeepPreBakeMaps;
-            if (obj.UE4IndirectBounces < 0 || new[] { obj.UE4DiffuseBoostScale, obj.UE4LocalIndirectScale, obj.UE4DirectionalIndirectScale,
-                    obj.UE4EnvironmentColorScale, obj.UE4LocalBrightnessScale, obj.UE4LocalRadiusScale }.Any(x => x < 0))
-                throw new ArgumentException("--ue4-* lighting tuning values can't be negative");
-            var importanceBox = obj.UE4ImportanceBox?.ToArray() is { Length: > 0 } box ? box : null;
-            if (importanceBox != null && (importanceBox.Length != 6 || importanceBox[0] >= importanceBox[3] || importanceBox[1] >= importanceBox[4] || importanceBox[2] >= importanceBox[5]))
-                throw new ArgumentException("--ue4-importance-box takes minX,minY,minZ,maxX,maxY,maxZ with each min below its max");
-            UE4LightmassOverrides = new UE4LightmassOverrides(obj.UE4EnvironmentColorScale, obj.UE4DirectionalIndirectScale,
-                obj.UE4LocalIndirectScale, obj.UE4DiffuseBoostScale, obj.UE4IndirectBounces, obj.UE4LocalBrightnessScale, obj.UE4LocalRadiusScale,
-                importanceBox);
-            UseCachedLighting = obj.CachedLighting || obj.ImportCachedLighting;
-            if (!Enum.TryParse<LightmassSolver>(obj.Lightmass, ignoreCase: true, out var lightmass) || !Enum.IsDefined(lightmass))
-                throw new ArgumentException($"Unknown --lightmass {obj.Lightmass}; use UE3 or UE4");
-            Lightmass = lightmass;
+            StaticLightingConfig.ApplyOptions(obj);
+            StaticLightingConfig.UseCachedLighting |= obj.ImportCachedLighting;
+#if DEBUG
+            StaticLightingConfig.UdkInjConfiguration = "Debug";
+#endif
 #if DEBUG
             // Change to true to run the research() method, for quick research tasks. Like LEX experiments.
             bool researchMode = obj.ResearchMode;
@@ -246,6 +217,7 @@ namespace ProjectMilan
 
             MilanLog.Information("Welcome to Project Milan");
             Settings = LoadSettingsConfig(obj);
+            StaticLightingConfig.Settings = Settings;
 
             // One-off jobs on LE3 itself. They run before anything touches the output mod or sets up UDK.
             if (obj.BuildVanillaNetIndexCache || obj.CheckVanillaNetIndexCache)
@@ -277,7 +249,7 @@ namespace ProjectMilan
             }
 
             // Fail before UDK setup, output cleanup, or any pipeline work if lighting cannot start.
-            if ((!researchMode && BuildStaticLighting) || !string.IsNullOrWhiteSpace(obj.BakeLighting))
+            if ((!researchMode && StaticLightingConfig.BuildStaticLighting) || !string.IsNullOrWhiteSpace(obj.BakeLighting))
                 StaticLightingCompute.VerifyBuildDependencies();
 
             VerifySettings();
@@ -289,7 +261,7 @@ namespace ProjectMilan
                     throw new ArgumentException($"Unknown --bake-lighting-quality {obj.BakeLightingQuality}");
                 LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.Error($"Error saving package: {x}"), Log.Logger);
                 MEPackageHandler.GlobalSharedCacheEnabled = false;
-                StaticLightingCompute.BakeFromPreBakeMaps(obj.BakeLighting, quality, MPLevels.DefaultStaticMeshLightingRes);
+                StaticLightingCompute.BakeFromPreBakeMaps(obj.BakeLighting, (LitLevel)MPLevels.FindLevelPipeline(obj.BakeLighting) ?? ECLighting.FindLevel(obj.BakeLighting), quality, StaticLightingConfig.DefaultStaticMeshLightingRes);
                 MilanLog.LogSessionSummary();
                 MilanLog.CloseAndFlush();
                 return;
@@ -318,14 +290,14 @@ namespace ProjectMilan
                 return;
             }
 
-            if (KeepPreBakeMaps && !BuildStaticLighting)
+            if (StaticLightingConfig.KeepPreBakeMaps && !StaticLightingConfig.BuildStaticLighting)
                 MilanLog.Warning("--keep-prebake-maps has no effect because IsStaticLightingBuild is disabled in this configuration.");
             if (Settings.ProductionBuild)
-                MilanLog.Information("PRODUCTION BUILD: all kits, weapons and levels will be built, " + (UseCachedLighting
-                    ? $"lighting imported from the cached {Lightmass} bakes"
-                    : $"{Lightmass} lighting baked at Production quality"));
-            else if (UseCachedLighting || Lightmass != LightmassSolver.UE4)
-                MilanLog.Information($"Lightmass: {Lightmass}" + (UseCachedLighting ? " (cached bakes only, nothing is baked)" : ""));
+                MilanLog.Information("PRODUCTION BUILD: all kits, weapons and levels will be built, " + (StaticLightingConfig.UseCachedLighting
+                    ? $"lighting imported from the cached {StaticLightingConfig.Lightmass} bakes"
+                    : $"{StaticLightingConfig.Lightmass} lighting baked at Production quality"));
+            else if (StaticLightingConfig.UseCachedLighting || StaticLightingConfig.Lightmass != LightmassSolver.UE4)
+                MilanLog.Information($"Lightmass: {StaticLightingConfig.Lightmass}" + (StaticLightingConfig.UseCachedLighting ? " (cached bakes only, nothing is baked)" : ""));
 
             if (!researchMode)
             {
@@ -717,7 +689,7 @@ namespace ProjectMilan
             }
 
             // Set up UDK dependencies here
-            if (BuildStaticLighting)
+            if (StaticLightingConfig.BuildStaticLighting)
             {
                 UDKSetup.EnsureUDK();
             }

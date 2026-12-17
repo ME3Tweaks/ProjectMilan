@@ -1,6 +1,7 @@
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Where baked lighting is kept: StaticLighting\Levels\&lt;UE3|UE4&gt;\&lt;BioP&gt;\*.udk, one folder per Lightmass, so a build
@@ -8,7 +9,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
     /// The folder is the Lightmass the build asked for; a level that build solves with the other one
     /// (<see cref="UE4LightmassSettings.UseUE3"/>, or UE4 missing on this machine) is still stored there.
     /// </summary>
-    internal static class StaticLightingCache
+    public static class StaticLightingCache
     {
         private const string LOG_CATEGORY = "MILAN-StaticLightingCache";
 
@@ -16,7 +17,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
 
         /// <summary>The folder holding a level's maps baked with <paramref name="lightmass"/> (default: this build's).</summary>
         public static string GetLevelFolder(string bioP, LightmassSolver? lightmass = null) =>
-            Path.Combine(Root, (lightmass ?? Program.Lightmass).ToString(), bioP);
+            Path.Combine(Root, (lightmass ?? StaticLightingConfig.Lightmass).ToString(), bioP);
 
         /// <summary>A baked map of a level (the BioP itself or one of its sublevels) from this build's Lightmass.</summary>
         public static string GetMapPath(string bioP, string mapName) => Path.Combine(GetLevelFolder(bioP), $"{mapName}.udk");

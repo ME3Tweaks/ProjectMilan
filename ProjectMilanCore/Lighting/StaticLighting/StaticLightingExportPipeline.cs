@@ -4,13 +4,12 @@ using LegendaryExplorerCore.UDK;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
 using LegendaryExplorerCore;
-using ProjectMilan.MilanUDK;
+using ProjectMilanCore.MilanUDK;
 using ProjectMilan.Utility;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
-using ProjectMilan.Pipelines.Levels;
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Pipeline for exporting levels to UDK for static lighting build
@@ -36,7 +35,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
         }
 
         /// <summary>Applies bake-only corrections to generated maps or copies of saved pre-bake maps.</summary>
-        internal static void ApplyExportCorrections(LevelSpecificPipeline level, IEnumerable<string> mapPaths)
+        internal static void ApplyExportCorrections(LitLevel level, IEnumerable<string> mapPaths)
         {
             foreach (var path in mapPaths)
             {
@@ -44,7 +43,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
                 ClearForceDirectLightMap(udk);
                 ConvertShadowMappedLightsToToggleable(udk);
                 BakeVertexLighting.Apply(level, udk);
-                level.SpecialFixes?.CorrectUDKExport(level, udk);
+                level.CorrectUDKExport(udk);
                 if (udk.IsModified)
                     udk.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
             }
@@ -103,15 +102,14 @@ namespace ProjectMilan.Pipelines.StaticLighting
         /// <summary>
         /// Converts a level and its sublevels to UDK maps ready for a lighting bake.
         /// </summary>
+        /// <param name="levelMaster">The level's persistent package. Changed in memory by the conversion; sublevels are opened separately.</param>
         /// <param name="lightmapResolutionMultiplier">Scale on top of the restored per-component lightmap resolutions. See <see cref="LightmapResolutionOverrides"/>.</param>
         /// <param name="defaultStaticMeshLightingRes">The DefaultStaticMeshLightingRes the bake will use, so overrides are computed against what UDK would actually pick.</param>
-        public static bool ExportLevelToUDK(LevelSpecificPipeline level, float lightmapResolutionMultiplier, int defaultStaticMeshLightingRes)
+        public static bool ExportLevelToUDK(LitLevel level, IMEPackage levelMaster, float lightmapResolutionMultiplier, int defaultStaticMeshLightingRes)
         {
-            var levelMaster = level.LE3BioP;
-
             // Set UDK paths so we don't have to change LEC code. This doesn't persist.
-            UDKDirectory.DefaultGamePath = Program.Settings.MilanUDKPath;
-            LegendaryExplorerCoreLibSettings.Instance.UDKCustomDirectory = Program.Settings.MilanUDKPath;
+            UDKDirectory.DefaultGamePath = StaticLightingConfig.Settings.MilanUDKPath;
+            LegendaryExplorerCoreLibSettings.Instance.UDKCustomDirectory = StaticLightingConfig.Settings.MilanUDKPath;
 
             string persistentLevelFileName = levelMaster.FileNameNoExtension;
 
@@ -145,16 +143,17 @@ namespace ProjectMilan.Pipelines.StaticLighting
                         continue;
                     }
 
-                    if (loadedFiles.TryGetValue($"{additionalPackage}.pcc", out string loadedPath))
+                    // The built level comes first: Extra Content's map pack can keep the names of the LE3 levels it changes.
+                    // Its sublevels that several maps use are in the Shared folder beside the level's.
+                    var sublevelFile = $"{additionalPackage}.pcc";
+                    var builtPath = new[] { Path.Combine(masterFolder, sublevelFile), Path.Combine(masterFolder, "..", "Shared", sublevelFile) }.FirstOrDefault(File.Exists);
+                    if (builtPath != null)
+                    {
+                        sublevelPaths.Add((additionalPackage, Path.GetFullPath(builtPath)));
+                    }
+                    else if (loadedFiles.TryGetValue(sublevelFile, out string loadedPath))
                     {
                         sublevelPaths.Add((additionalPackage, loadedPath));
-                        continue;
-                    }
-
-                    string localPath = Path.Combine(masterFolder, additionalPackage + ".pcc");
-                    if (File.Exists(localPath))
-                    {
-                        sublevelPaths.Add((additionalPackage, localPath));
                     }
                     else
                     {

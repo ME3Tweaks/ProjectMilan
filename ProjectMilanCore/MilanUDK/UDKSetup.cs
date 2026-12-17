@@ -10,9 +10,10 @@ using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.Classes;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilan;
+using ProjectMilanCore.Lighting;
 
-namespace ProjectMilan.MilanUDK
+namespace ProjectMilanCore.MilanUDK
 {
     /// <summary>
     /// Sets up UDK for use with Milan. It is best to make a brand new installation of UDK, separate from the one you use for LEX.
@@ -24,11 +25,11 @@ namespace ProjectMilan.MilanUDK
     /// DecookGameToUDK or TestFixingUDKCrash is the superseded v1 decook-to-UDK path - unused, but unlike
     /// UDKSetupT3D it is not duplicated anywhere else, so it is kept rather than deleted.
     /// </remarks>
-    internal class UDKSetup
+    public class UDKSetup
     {
         public static void EnsureUDK()
         {
-            var udkDir = Program.Settings.MilanUDKPath;
+            var udkDir = StaticLightingConfig.Settings.MilanUDKPath;
             if (string.IsNullOrWhiteSpace(udkDir) || !Directory.Exists(udkDir))
             {
                 MilanLog.Error($"UDK Directory is not specified or is null: {udkDir}");
@@ -168,7 +169,7 @@ namespace ProjectMilan.MilanUDK
 
         private static string GetMilanDecookedMaterialsStagingDirectory()
         {
-            return Directory.CreateDirectory(Path.Combine(Program.Settings.MilanUDKPath, "MilanMaterialDecook")).FullName;
+            return Directory.CreateDirectory(Path.Combine(StaticLightingConfig.Settings.MilanUDKPath, "MilanMaterialDecook")).FullName;
         }
 
         /// <summary>
@@ -177,7 +178,7 @@ namespace ProjectMilan.MilanUDK
         /// <returns></returns>
         public static string GetMilanDecookedMaterialsDirectory()
         {
-            return Path.Combine(UDKDirectory.GetContentPath(Program.Settings.MilanUDKPath), "Shared", "Decooked", "LE3");
+            return Path.Combine(UDKDirectory.GetContentPath(StaticLightingConfig.Settings.MilanUDKPath), "Shared", "Decooked", "LE3");
         }
 
         private static void addExtraFilesToLoadedFiles(CaseInsensitiveDictionary<string> loadedFiles)
@@ -682,7 +683,7 @@ namespace ProjectMilan.MilanUDK
 
         private static void PortMaterialsToUDK(string stagingPath, TieredPackageCache chainNewCache)
         {
-            UDKMaterialPort.PortMaterialsIntoUDK(MEGame.LE3, stagingPath, "MilanMaterials", Program.Settings.MilanUDKPath, IsDecookAsset);
+            UDKMaterialPort.PortMaterialsIntoUDK(MEGame.LE3, stagingPath, "MilanMaterials", StaticLightingConfig.Settings.MilanUDKPath, IsDecookAsset);
         }
 
         public static void TestFixingUDKCrash()

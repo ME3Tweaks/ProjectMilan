@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using System.Text;
 using System.Text.RegularExpressions;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 using Serilog;
 
 namespace UDKLoadTest;

@@ -6,7 +6,7 @@ namespace ProjectMilan.Pipelines.Levels
 {
     /// <summary>
     /// How brightly a level's lights light characters. Characters are not lightmapped: each one's DynamicLightEnvironment
-    /// re-lights it at runtime from the level's light components, so a bake tuned darker (<see cref="StaticLighting.UE4LightmassSettings"/>)
+    /// re-lights it at runtime from the level's light components, so a bake tuned darker (<see cref="ProjectMilanCore.Lighting.UE4LightmassSettings"/>)
     /// leaves them as bright as before. 1 leaves a value as ported.
     /// </summary>
     /// <param name="LocalLightScale">Scales every point and spot light's Brightness and Radius. Match the bake's

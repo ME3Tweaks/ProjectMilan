@@ -88,7 +88,6 @@
     <ProjectReference Include="..\LegendaryExplorer\LegendaryExplorer\submodules\Wwiser.NET\ME3Tweaks.Wwiser\ME3Tweaks.Wwiser.csproj" />
     <ProjectReference Include="..\ProjectMilanCore\ProjectMilanCore.csproj" />
     <ProjectReference Include="..\ProjectMilan_ExtraContent\ProjectMilan_ExtraContent.csproj" />
-    <ProjectReference Include="..\UdkInj\UDKInj\UDKInj.csproj" />
     <!-- Lighting requires the native agent and shell, including the shell's Lightmass bridge.
          Build them in the same configuration even when only ProjectMilan.csproj is built. -->
     <ProjectReference Include="..\UdkInj\UDKAgent\UDKAgent.vcxproj" ReferenceOutputAssembly="false" SkipGetTargetFrameworkProperties="true" SetPlatform="Platform=x64" />

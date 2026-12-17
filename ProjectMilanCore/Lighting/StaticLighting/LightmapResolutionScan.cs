@@ -7,10 +7,9 @@ using LegendaryExplorerCore.UDK;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using ProjectMilan.Pipelines.Levels;
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Research scan comparing the lightmap resolution UDK will bake each static mesh component at against
@@ -24,7 +23,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
     /// record what they actually used though: the lightmap texture's size times its CoordinateScale is the
     /// region of the atlas the component was allocated, which is the resolution it was baked at.
     /// </summary>
-    internal static class LightmapResolutionScan
+    public static class LightmapResolutionScan
     {
         private const string LOG_CATEGORY = @"MILAN-LightmapResScan";
 
@@ -81,7 +80,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
 
                 var mapRows = new List<ComponentRow>();
                 mapRows.AddRange(ScanPackage(me3BioP));
-                foreach (var subLevel in LevelShared.GetSublevelPackages(me3BioP) ?? [])
+                foreach (var subLevel in (me3BioP as MEPackage)?.AdditionalPackagesToCook ?? [])
                 {
                     using var subPackage = MilanShared.GetME3Package($"{subLevel}.pcc");
                     if (subPackage != null)

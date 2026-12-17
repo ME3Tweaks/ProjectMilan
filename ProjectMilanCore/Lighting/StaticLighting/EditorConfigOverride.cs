@@ -1,6 +1,7 @@
 ﻿using System.Text;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Applies temporary overrides to a UDK .ini for the lifetime of an automation run, then puts

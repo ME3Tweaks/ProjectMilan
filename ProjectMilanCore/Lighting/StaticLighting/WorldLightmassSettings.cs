@@ -1,9 +1,9 @@
 using System.Drawing;
 using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Unreal;
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Per-level overrides for the UDK persistent map's WorldInfo.LightmassSettings, written when the level is

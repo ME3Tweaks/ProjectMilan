@@ -1,11 +1,12 @@
 ﻿using CommandLine;
+using ProjectMilanCore.Lighting;
 
 namespace ProjectMilan_ExtraContent
 {
     /// <summary>
-    /// Defines command line options for ProjectMilan
+    /// Defines command line options for ProjectMilan - Extra Content
     /// </summary>
-    internal class CLIOptions
+    internal class CLIOptions : StaticLightingOptions
     {
         [Option('c', "config", HelpText = "Specifies which developer configuration to use.", Required = true)]
         public string Config { get; set; } = string.Empty;

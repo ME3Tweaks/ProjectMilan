@@ -15,11 +15,11 @@ using LegendaryExplorerCore.Unreal.Collections;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
 using ME3Tweaks.Wwiser;
 using ME3Tweaks.Wwiser.BankConversion;
-using ProjectMilan.MilanUDK;
+using ProjectMilanCore.MilanUDK;
 using ProjectMilan.Pipelines.Audio;
 using ProjectMilan.Pipelines.Init;
 using ProjectMilan.Pipelines.Levels;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 using ProjectMilanCore;
 using System.Diagnostics;
 using System.Security.Cryptography;
@@ -613,7 +613,7 @@ namespace ProjectMilan.Utility
                 var lmpMasterF = Path.Combine(level, levelName, $"{levelName}.pcc");
                 using var lmpMaster = MEPackageHandler.OpenMEPackage(lmpMasterF);
                 MilanLog.Information($"Importing {bakeType} static lighting for {levelName} from {bakeFolder}");
-                if (!LevelShared.ImportStaticLighting(levelPipeline, lmpMaster, includeSublevels: true, bakeType))
+                if (!StaticLightingBuild.ImportStaticLighting(levelPipeline, lmpMaster, includeSublevels: true, bakeType))
                 {
                     MilanLog.Warning($"No {bakeType} bake for {levelName} in {bakeFolder}, skipping");
                     continue;

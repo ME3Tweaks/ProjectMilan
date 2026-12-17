@@ -7,10 +7,9 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using ProjectMilan.Pipelines.Init;
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.MilanUDK
+namespace ProjectMilanCore.MilanUDK
 {
     /// <summary>
     /// Relink policy used when porting Milan content into UDK packages.
@@ -23,7 +22,7 @@ namespace ProjectMilan.MilanUDK
     /// from commented-out lines in Program.cs and has been removed; this method is the only part still
     /// called, by StaticLightingExportPipeline as RelinkerOptionsPackage.CustomRelinkUIndex.
     /// </remarks>
-    internal class UDKRelinker
+    public class UDKRelinker
     {
         /// <summary>
         /// Relinks as imports for things outside of the linker. If the package that the linker references doesn't exist, this doesn't do anything - unless it is a static mesh, it will probably kill UDK

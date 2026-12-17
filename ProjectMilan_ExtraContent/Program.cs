@@ -5,11 +5,14 @@ using ProjectMilan;
 using ProjectMilan.Pipelines;
 using ProjectMilan.Utility;
 using ProjectMilan_ExtraContent.Redemption;
+using ProjectMilan_ExtraContent.Redemption.Levels;
 using ProjectMilan_ExtraContent.Redemption.Levels.CrossGenV.Audio;
 using ProjectMilan_ExtraContent.Rejects;
 using ProjectMilan_ExtraContent.Settings;
 using ProjectMilan_ExtraContent.Shared;
 using ProjectMilanCore;
+using ProjectMilanCore.Lighting;
+using ProjectMilanCore.MilanUDK;
 using Serilog;
 using System.Diagnostics;
 using System.Timers;
@@ -41,6 +44,10 @@ namespace ProjectMilan_ExtraContent
 
         private static void Init(CLIOptions obj)
         {
+            StaticLightingConfig.ApplyOptions(obj);
+#if DEBUG
+            StaticLightingConfig.UdkInjConfiguration = "Debug";
+#endif
             MilanLog.CreateLogger();
             MilanLog.Information("Welcome to Project Milan - Extra Content");
 
@@ -61,7 +68,29 @@ namespace ProjectMilan_ExtraContent
             }
 
             Settings = LoadSettingsConfig(obj);
+            StaticLightingConfig.Settings = Settings;
+            StaticLightingCache.MigrateLegacyLayout();
+
+            // Fail before the output mod is cleaned if lighting cannot start
+            var onlyBakeLighting = !string.IsNullOrWhiteSpace(obj.BakeLighting);
+            if (onlyBakeLighting || StaticLightingConfig.BuildStaticLighting)
+            {
+                StaticLightingCompute.VerifyBuildDependencies();
+                UDKSetup.EnsureUDK();
+            }
+
+            if (onlyBakeLighting)
+            {
+                BakeLighting(obj);
+                return;
+            }
+
             VerifySettings();
+            if (StaticLightingConfig.KeepPreBakeMaps && !StaticLightingConfig.BuildStaticLighting)
+            {
+                MilanLog.Warning("--keep-prebake-maps has no effect because this build does not bake lighting.");
+            }
+            MilanLog.Information($"Static lighting: {(StaticLightingConfig.BuildStaticLighting ? "baking with" : "importing cached bakes from")} {StaticLightingConfig.Lightmass} Lightmass");
 
             // Cleanup output directory before we start
             if (!Settings.DontDeleteModFolder)
@@ -110,6 +139,25 @@ namespace ProjectMilan_ExtraContent
                 _keepAwakeTimer.Stop();
                 SystemSleepManager.AllowSleep();
             }
+            MilanLog.LogSessionSummary();
+        }
+
+        /// <summary>
+        /// Bakes one level's lighting again from its kept pre-bake maps. Does not touch the output mod.
+        /// </summary>
+        private static void BakeLighting(CLIOptions obj)
+        {
+            var level = ECLighting.FindLevel(obj.BakeLighting) ?? throw new ArgumentException($"{obj.BakeLighting} is not an Extra Content level; bake ProjectMilan's own levels with ProjectMilan.exe");
+            if (!Enum.TryParse<LightmassBuildQuality>(obj.BakeLightingQuality, ignoreCase: true, out var quality))
+            {
+                throw new ArgumentException($"Unknown --bake-lighting-quality {obj.BakeLightingQuality}");
+            }
+
+            LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.Error($"Error saving package: {x}"), Log.Logger);
+            MEPackageHandler.GlobalSharedCacheEnabled = false;
+            StaticLightingCompute.BakeFromPreBakeMaps(level.BioP, level, quality, StaticLightingConfig.DefaultStaticMeshLightingRes);
+            MilanLog.LogSessionSummary();
+            MilanLog.CloseAndFlush();
         }
 
         private static void keepSystemAwake(object sender, ElapsedEventArgs e)

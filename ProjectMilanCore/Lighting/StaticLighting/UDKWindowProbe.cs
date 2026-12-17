@@ -1,13 +1,13 @@
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Lists a process's visible top-level windows with their text, for diagnosing a UDK that stopped
     /// responding: a modal dialog blocking the editor shows up here with its title and message.
     /// </summary>
-    internal static class UDKWindowProbe
+    public static class UDKWindowProbe
     {
         private delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 

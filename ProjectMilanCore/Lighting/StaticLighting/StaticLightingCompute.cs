@@ -4,11 +4,10 @@ using System.Text.RegularExpressions;
 using UDKInj;
 using LegendaryExplorerCore.GameFilesystem;
 using LegendaryExplorerCore.Packages;
-using ProjectMilanCore;
+using ProjectMilan;
 using ProjectMilan.Utility;
-using ProjectMilan.Pipelines.Levels;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Lightmass build quality, matching UDK's own Lighting Build Quality dropdown. Each step up
@@ -165,9 +164,9 @@ namespace ProjectMilan.Pipelines.StaticLighting
         /// <param name="ue4Lightmass">This level's UE4 Lightmass settings; null uses the defaults. Whether UE4
         /// Lightmass is used at all is decided before each run, see <see cref="UseLightmass"/>.</param>
         /// <param name="keepQuality">Use <paramref name="qualityLevel"/> even on a production build (test bakes).</param>
-        internal static void ComputeLighting(string mapName, bool allowLightmapCompression = false, int? defaultStaticMeshLightingRes = null, LightmassBuildQuality qualityLevel = LightmassBuildQuality.Medium, bool keepPreBakeMaps = false, UE4LightmassSettings ue4Lightmass = null, bool keepQuality = false)
+        public static void ComputeLighting(string mapName, bool allowLightmapCompression = false, int? defaultStaticMeshLightingRes = null, LightmassBuildQuality qualityLevel = LightmassBuildQuality.Medium, bool keepPreBakeMaps = false, UE4LightmassSettings ue4Lightmass = null, bool keepQuality = false)
         {
-            if (Program.Settings.ProductionBuild && qualityLevel != LightmassBuildQuality.Production && !keepQuality)
+            if (StaticLightingConfig.Settings.ProductionBuild && qualityLevel != LightmassBuildQuality.Production && !keepQuality)
             {
                 MilanLog.Information($"Production build: overriding lighting quality {qualityLevel} -> {LightmassBuildQuality.Production} for {mapName}", customPrefix: LOG_CATEGORY);
                 qualityLevel = LightmassBuildQuality.Production;
@@ -179,11 +178,10 @@ namespace ProjectMilan.Pipelines.StaticLighting
             var userSettingsPath = Path.Combine(path, "Config", "UDKEditorUserSettings.ini");
             var lightmassIniPath = Path.Combine(path, "Config", "UDKLightmass.ini");
 
-            // Kill any UDK left over from a previous run before touching its config or starting a
+            // Kill any Milan UDK left over from a previous run before touching its config or starting a
             // new one. A stray process holds the ini's config-on-exit rewrite hostage until it
-            // dies, and if it's still around when we start a new one, Process.GetProcesses() name
-            // lookups elsewhere in the pipeline can latch onto the wrong instance.
-            foreach (var stale in Process.GetProcessesByName("UDK"))
+            // dies. Other UDK installs are left alone; someone may be working in them.
+            foreach (var stale in Process.GetProcessesByName("UDK").Where(IsMilanUDK))
             {
                 MilanLog.Warning($"Killing stale UDK process {stale.Id} before starting a new build", customPrefix: LOG_CATEGORY);
                 try
@@ -235,7 +233,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
             // Boot UDK.
             var udkInfo = new ProcessStartInfo()
             {
-                FileName = UDKDirectory.GetExecutablePath(Program.Settings.MilanUDKPath),
+                FileName = UDKDirectory.GetExecutablePath(StaticLightingConfig.Settings.MilanUDKPath),
                 // Add -unattended if startup messages are getting in the way.
                 // -forcelogflush: Launch.log is otherwise buffered, so a hung or killed UDK loses its last minutes of log.
                 // -nosound - UDK is dumb
@@ -366,18 +364,31 @@ namespace ProjectMilan.Pipelines.StaticLighting
             }
         }
 
-        // The UdkInj submodule, built alongside ProjectMilan in the same configuration (see ProjectMilan.slnx).
+        /// <summary>
+        /// If a process runs from the Milan UDK install, rather than another UDK on this machine
+        /// </summary>
+        private static bool IsMilanUDK(Process process)
+        {
+            try
+            {
+                var milanUDK = Path.TrimEndingDirectorySeparator(Path.GetFullPath(StaticLightingConfig.Settings.MilanUDKPath)) + Path.DirectorySeparatorChar;
+                return process.MainModule?.FileName.StartsWith(milanUDK, StringComparison.OrdinalIgnoreCase) ?? false;
+            }
+            catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
+            {
+                MilanLog.Warning($"Could not tell which UDK process {process.Id} is, leaving it running: {ex.Message}", customPrefix: LOG_CATEGORY);
+                return false;
+            }
+        }
+
+        // The UdkInj submodule, built alongside the running executable in the same configuration (see ProjectMilan.slnx).
         private static string UdkInjRoot => Path.GetFullPath(Path.Combine(MilanShared.PipelineRoot, "..", "..", "UdkInj"));
-#if DEBUG
-        private const string UdkInjConfiguration = "Debug";
-#else
-        private const string UdkInjConfiguration = "Release";
-#endif
+        private static string UdkInjConfiguration => StaticLightingConfig.UdkInjConfiguration;
         private static string UdkAgentPath => Path.Combine(UdkInjRoot, "x64", UdkInjConfiguration, "UDKAgent.asi");
         private static string UdkInjShellPath => Path.Combine(UdkInjRoot, "UDKInj.Shell", "bin", UdkInjConfiguration, "net9.0", "UDKInj.Shell.exe");
 
         /// <summary>Checks lighting runtime dependencies before a build changes any output.</summary>
-        internal static void VerifyBuildDependencies()
+        public static void VerifyBuildDependencies()
         {
             var requiredFiles = new[]
             {
@@ -390,7 +401,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
                 throw new FileNotFoundException(
                     $"Static lighting cannot start: required {UdkInjConfiguration} UdkInj files are missing:" +
                     Environment.NewLine + string.Join(Environment.NewLine, missingFiles) +
-                    Environment.NewLine + "Build ProjectMilan.csproj with Visual Studio MSBuild and the C++ toolchain " +
+                    Environment.NewLine + "Build ProjectMilan.csproj or ProjectMilan_ExtraContent.csproj with Visual Studio MSBuild and the C++ toolchain " +
                     $"in {UdkInjConfiguration}|x64 before running a static lighting build.");
 
             MilanLog.Information($"Verified {UdkInjConfiguration} UdkInj lighting dependencies", customPrefix: LOG_CATEGORY);
@@ -409,14 +420,14 @@ namespace ProjectMilan.Pipelines.StaticLighting
         /// unless the level asks for UE3 or anything the bridge needs is missing on this machine (UE4
         /// Lightmass, the UdkInj Shell, Milan's UE4 reference bakes), in which case the build falls
         /// back to UE3 with a warning rather than failing. A UE3 build
-        /// (<see cref="Program.Lightmass"/>) uses UE3 for every level. Every UE4 build reinstalls the bridge from
+        /// (<see cref="StaticLightingConfig.Lightmass"/>) uses UE3 for every level. Every UE4 build reinstalls the bridge from
         /// Milan's reference bakes with this level's tuning (keeping the bridge's own Ue4Threads cap);
         /// every UE3 build removes a bridge left behind by an interrupted run.
         /// </summary>
         /// <returns>The solver UDK now has; UE4 must be undone with <see cref="RestoreUE3Lightmass"/>.</returns>
         private static LightmassSolver UseLightmass(UE4LightmassSettings settings, string mapName)
         {
-            if (Program.Lightmass == LightmassSolver.UE3)
+            if (StaticLightingConfig.Lightmass == LightmassSolver.UE3)
                 MilanLog.Information("Lightmass: UE3 (this build bakes with UE3, --lightmass UE3)", customPrefix: LOG_CATEGORY);
             else if (settings.UseUE3)
                 MilanLog.Information("Lightmass: UE3 (this level sets UE4Lightmass.UseUE3)", customPrefix: LOG_CATEGORY);
@@ -424,7 +435,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
                 MilanLog.Warning($"Lightmass: UE3, because UE4 Lightmass can't be used: {reason}", customPrefix: LOG_CATEGORY);
             else
             {
-                settings = Program.UE4LightmassOverrides.ApplyTo(settings);
+                settings = StaticLightingConfig.UE4Overrides.ApplyTo(settings);
                 MilanLog.Information($"Lightmass: UE4 ({ue4Lightmass}; environment color x{settings.EnvironmentColorScale}, " +
                     $"sun indirect x{settings.DirectionalIndirectLightingScale}, point/spot indirect x{settings.LocalIndirectLightingScale}, " +
                     $"point/spot brightness x{settings.LocalLightBrightnessScale}, point/spot radius x{settings.LocalLightRadiusScale}, " +
@@ -438,7 +449,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
                 }
                 else if (settings.AddImportanceVolume && GameplayImportanceVolume.Compute(StaticLightingExport.GetMapOutputPath(mapName), settings.ImportanceVolumeMargin) is var (min, max))
                     importanceBox = " --importance-box " + string.Join(",", new[] { min.X, min.Y, min.Z, max.X, max.Y, max.Z }.Select(v => v.ToString("0.###", culture)));
-                RunUdkInjShell($"install-lightmass-bridge \"{Program.Settings.MilanUDKPath}\" \"{UE4ReferencePath}\" \"{ue4Lightmass}\" " +
+                RunUdkInjShell($"install-lightmass-bridge \"{StaticLightingConfig.Settings.MilanUDKPath}\" \"{UE4ReferencePath}\" \"{ue4Lightmass}\" " +
                     $"--environment-color-scale {settings.EnvironmentColorScale.ToString(culture)} " +
                     $"--directional-indirect-scale {settings.DirectionalIndirectLightingScale.ToString(culture)} " +
                     $"--local-indirect-scale {settings.LocalIndirectLightingScale.ToString(culture)} " +
@@ -462,7 +473,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
         {
             // Without the Shell the bridge can't have been installed here, so UDK already has UE3.
             if (File.Exists(UdkInjShellPath))
-                RunUdkInjShell($"uninstall-lightmass-bridge \"{Program.Settings.MilanUDKPath}\"", "restore UDK's UE3 Lightmass");
+                RunUdkInjShell($"uninstall-lightmass-bridge \"{StaticLightingConfig.Settings.MilanUDKPath}\"", "restore UDK's UE3 Lightmass");
         }
 
         /// <summary>Runs <see cref="RestoreUE3Lightmass"/> on dispose after a UE4 build. A failure is only
@@ -542,7 +553,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
 
         /// <summary>
         /// UE4.27's UnrealLightmass.exe if the bridge can use it on this machine, else null with
-        /// <paramref name="reason"/>. <see cref="Settings.IMilanSettings.UE4LightmassPath"/> wins when set;
+        /// <paramref name="reason"/>. <see cref="IStaticLightingSettings.UE4LightmassPath"/> wins when set;
         /// otherwise the Epic launcher's UE_4.27 install is looked up (registry, then the launcher's
         /// install list, then its default Program Files\Epic Games\UE_4.27 layout on each fixed drive,
         /// since the first two are not always kept up to date).
@@ -557,7 +568,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
             if (reason != null)
                 return null;
 
-            var configured = Program.Settings.UE4LightmassPath;
+            var configured = StaticLightingConfig.Settings.UE4LightmassPath;
             if (!string.IsNullOrWhiteSpace(configured))
             {
                 if (File.Exists(configured))
@@ -610,13 +621,14 @@ namespace ProjectMilan.Pipelines.StaticLighting
         /// this build's Lightmass's bakes (<see cref="StaticLightingCache"/>), which is first copied to StaticLighting\Backup.
         /// Nothing is imported into the mod.
         /// </summary>
-        internal static void BakeFromPreBakeMaps(string mapName, LightmassBuildQuality quality, int defaultStaticMeshLightingRes)
+        /// <param name="level">The level's lighting settings and corrections; null bakes with the defaults.</param>
+        public static void BakeFromPreBakeMaps(string mapName, LitLevel level, LightmassBuildQuality quality, int defaultStaticMeshLightingRes)
         {
             // Standalone bakes bypass ExportLevelToUDK/UDKSetup, which normally select Milan's UDK.
             // Keep the working maps, config overrides, bridge, and launched editor in the same install.
-            LegendaryExplorerCore.LegendaryExplorerCoreLibSettings.Instance.UDKCustomDirectory = Program.Settings.MilanUDKPath;
+            LegendaryExplorerCore.LegendaryExplorerCoreLibSettings.Instance.UDKCustomDirectory = StaticLightingConfig.Settings.MilanUDKPath;
             // Accessing Instance can initialize settings and reload the globally configured paths.
-            UDKDirectory.DefaultGamePath = Program.Settings.MilanUDKPath;
+            UDKDirectory.DefaultGamePath = StaticLightingConfig.Settings.MilanUDKPath;
 
             var preBake = Path.Combine(MilanShared.PipelineRoot, "StaticLighting", "PreBake", mapName);
             var maps = Directory.Exists(preBake) ? Directory.GetFiles(preBake, "*.udk") : [];
@@ -626,7 +638,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
             var levels = StaticLightingCache.GetLevelFolder(mapName);
             if (Directory.Exists(levels) && Directory.EnumerateFiles(levels).Any())
             {
-                var backup = Directory.CreateDirectory(Path.Combine(MilanShared.PipelineRoot, "StaticLighting", "Backup", $"{mapName}_{Program.Lightmass}_{DateTime.Now:yyyyMMdd_HHmmss}")).FullName;
+                var backup = Directory.CreateDirectory(Path.Combine(MilanShared.PipelineRoot, "StaticLighting", "Backup", $"{mapName}_{StaticLightingConfig.Lightmass}_{DateTime.Now:yyyyMMdd_HHmmss}")).FullName;
                 foreach (var file in Directory.GetFiles(levels))
                     File.Copy(file, Path.Combine(backup, Path.GetFileName(file)));
                 MilanLog.Information($"Backed up the current {mapName} bake to {backup}", customPrefix: LOG_CATEGORY);
@@ -638,23 +650,22 @@ namespace ProjectMilan.Pipelines.StaticLighting
                 File.Copy(map, Path.Combine(mapOutput, Path.GetFileName(map)));
             // Older snapshots may predate the correction. Apply it to the working copies, leaving
             // the preserved snapshot and gameplay packages intact.
-            var pipeline = MPLevels.FindLevelPipeline(mapName);
-            if (pipeline != null)
-                StaticLightingExport.ApplyExportCorrections(pipeline, Directory.GetFiles(mapOutput, "*.udk"));
+            if (level != null)
+                StaticLightingExport.ApplyExportCorrections(level, Directory.GetFiles(mapOutput, "*.udk"));
 
             // 11/02/2026 - Add support for a custom lightmass setup
-            if (pipeline?.WorldLightmass != null)
+            if (level?.WorldLightmass != null)
             {
                 using var persistent = MEPackageHandler.OpenUDKPackage(Path.Combine(mapOutput, $"{mapName}.udk"));
-                pipeline.WorldLightmass.ApplyTo(persistent.Exports.First(exp => exp.ClassName == "WorldInfo"), LOG_CATEGORY);
+                level.WorldLightmass.ApplyTo(persistent.Exports.First(exp => exp.ClassName == "WorldInfo"), LOG_CATEGORY);
                 if (persistent.IsModified)
                 {
                     persistent.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
                 }
             }
-            MilanLog.Information($"Baking {mapName} at {quality} from {maps.Length} pre-bake maps into the {Program.Lightmass} bakes", customPrefix: LOG_CATEGORY);
+            MilanLog.Information($"Baking {mapName} at {quality} from {maps.Length} pre-bake maps into the {StaticLightingConfig.Lightmass} bakes", customPrefix: LOG_CATEGORY);
             ComputeLighting(mapName, allowLightmapCompression: false, defaultStaticMeshLightingRes: defaultStaticMeshLightingRes,
-                qualityLevel: quality, ue4Lightmass: pipeline?.UE4Lightmass, keepQuality: true);
+                qualityLevel: quality, ue4Lightmass: level?.UE4Lightmass, keepQuality: true);
         }
 
         private static void KeepPreBakeMaps(string mapName)

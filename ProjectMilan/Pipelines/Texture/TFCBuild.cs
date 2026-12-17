@@ -9,6 +9,7 @@ using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.Classes;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
 using ProjectMilanCore;
+using ProjectMilanCore.Textures;
 using ProjectMilan.Pipelines.Startups;
 using Image = LegendaryExplorerCore.Textures.Image;
 

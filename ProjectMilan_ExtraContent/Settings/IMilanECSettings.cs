@@ -1,4 +1,6 @@
-﻿namespace ProjectMilan_ExtraContent.Settings
+﻿using ProjectMilanCore.Lighting;
+
+namespace ProjectMilan_ExtraContent.Settings
 {
     // This is an interface and not a base class because it forces everyone to have all variables defined in their 
     // settings class. If it was a base class, you could easily not see some variables.
@@ -7,7 +9,7 @@
     /// <summary>
     /// Describes settings for running Project Milan - Extra Content
     /// </summary>
-    public interface IMilanECSettings
+    public interface IMilanECSettings : IStaticLightingSettings
     {
         /// <summary>
         /// The base output folder for Rejects. Should be a standalone mod.

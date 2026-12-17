@@ -126,6 +126,8 @@ namespace ProjectMilan_ExtraContent.Redemption
 
             // Run only after all level files exist, so local and cross-level imports have their complete search set.
             VegasAudioPipeline.ValidateBuiltLevelImports(audioLevelPaths, cache);
+
+            ECLighting.LightLevels(CrossGenVShared.CrossgenLevels.Where(x => x.Enabled).Select(x => x.MapName));
         }
     }
 

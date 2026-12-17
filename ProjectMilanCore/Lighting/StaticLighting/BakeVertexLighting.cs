@@ -2,10 +2,9 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
-using ProjectMilan.Pipelines.Levels;
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Bakes specific parts of levels with vertex lighting
@@ -18,13 +17,8 @@ namespace ProjectMilan.Pipelines.StaticLighting
         /// <summary>
         /// Prepares a UDK package to bake with vertex lighting
         /// </summary>
-        internal static void Apply(LevelSpecificPipeline level, IMEPackage udk)
+        internal static void Apply(LitLevel level, IMEPackage udk)
         {
-            if (level.SpecialFixes == null)
-            {
-                return;
-            }
-
             using var cache = new PackageCache();
             var copies = new Dictionary<int, ExportEntry>();
             int changed = 0;
@@ -44,7 +38,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
                     continue;
                 }
                 var mesh = udk.GetEntry(meshProp.Value);
-                if (!level.SpecialFixes.BakeWithVertexLighting(udk.FileNameNoExtension, tag.Value.Name, mesh.InstancedFullPath))
+                if (!level.BakeWithVertexLighting(udk.FileNameNoExtension, tag.Value.Name, mesh.InstancedFullPath))
                 {
                     // Doesn't apply here
                     continue;

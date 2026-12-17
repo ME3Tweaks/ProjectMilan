@@ -1,4 +1,6 @@
-﻿namespace ProjectMilan.Settings
+﻿using ProjectMilanCore.Lighting;
+
+namespace ProjectMilan.Settings
 {
     // This is an interface and not a base class because it forces everyone to have all variables defined in their 
     // settings class. If it was a base class, you could easily not see some variables.
@@ -23,7 +25,7 @@
     /// <summary>
     /// Describes settings for running Project Milan
     /// </summary>
-    public interface IMilanSettings
+    public interface IMilanSettings : IStaticLightingSettings
     {
         #region Pathing
         /// <summary>
@@ -36,18 +38,6 @@
         /// If this is null the Upscale pipeline will not run, even if <see cref="RunUpscalePipeline"/> is true.
         /// </summary>
         public string TextureSyncFolder { get; set; }
-        #endregion
-
-        #region Build mode
-        /// <summary>
-        /// Builds a release. Overrides the rest of the settings so that every kit, weapon and level builds
-        /// (ignoring per-entry Enabled flags, but not entries marked ExcludeFromProduction), static
-        /// lighting is always baked (as if <see cref="IsStaticLightingBuild"/> were on) at Production
-        /// quality, and no checkpoint is restored - a new one is
-        /// written at the last enabled checkpointable pipeline instead. The converted-WEM cache is also always
-        /// purged, so no audio from an older toolchain can ship. When off, nothing changes.
-        /// </summary>
-        bool ProductionBuild { get; set; }
         #endregion
 
         #region Content pipelines
@@ -110,25 +100,6 @@
         /// </summary>
         bool RunSlashPipeline { get; set; }
 
-
-        /// <summary>
-        /// If this build is for producing static lighting in UDK, not for normal gameplay - don't import lightmaps, etc.
-        /// </summary>
-        bool IsStaticLightingBuild { get; set; }
-
-        /// <summary>
-        /// Location of a custom installation of UDK that is used only for Project Milan, to avoid pollution with other things such as materials. Milan will manage the packages in this target, and content WILL be deleted automatically from it.
-        /// </summary>
-        string MilanUDKPath { get; set; }
-
-        /// <summary>
-        /// UE4.27's UnrealLightmass.exe (Engine\Binaries\Win64), used to solve static lighting through the
-        /// UdkInj Lightmass bridge. Null or empty looks up the Epic launcher's UE_4.27 install. If no
-        /// UnrealLightmass.exe is found, or the UdkInj Shell isn't built on this machine, lighting builds use
-        /// UDK's own UE3 Lightmass. Milan installs the bridge into <see cref="MilanUDKPath"/> for each UE4
-        /// build and restores UE3 Lightmass afterwards. Per-level tuning is <see cref="Pipelines.Levels.LevelSpecificPipeline.UE4Lightmass"/>.
-        /// </summary>
-        string UE4LightmassPath { get; set; }
 
         /// <summary>
         /// Location of ff-dec.exe (JPEXS Decompiler). Generally you don't need to set this as it should be detected automatically. <br/>

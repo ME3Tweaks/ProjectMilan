@@ -18,7 +18,7 @@ using ProjectMilan.Pipelines.Levels.BioP_MPTowr2;
 using ProjectMilan.Pipelines.Levels.MPLobby;
 using ProjectMilan.Pipelines.Shared;
 using ProjectMilan.Pipelines.Startups;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 using ProjectMilan.Utility;
 using ProjectMilanCore;
 using ProjectMilanCore.Config;
@@ -32,15 +32,6 @@ namespace ProjectMilan.Pipelines.Levels
     internal class MPLevels
     {
         private const string LOG_CATEGORY = "MILAN-Level";
-
-        /// <summary>
-        /// Lightmap resolution multiplier for production builds, applied on top of the per-component resolutions
-        /// restored from BioWare's bakes. 2x is roughly 4x the lightmap texels (and bake time) of a dev build.
-        /// </summary>
-        private const float ProductionLightmapResolutionMultiplier = 2f;
-
-        /// <summary>UDKLightmass.ini DefaultStaticMeshLightingRes for this build's bakes (BioWare's default is 32).</summary>
-        internal static int DefaultStaticMeshLightingRes => (int)(128 * (Program.Settings.ProductionBuild ? ProductionLightmapResolutionMultiplier : 1f));
 
         // Only "Random waves"/"Mixed" need fresh TLK strings - the rest reuse their existing vanilla StrRef IDs.
         private static readonly LocalizedString RandomWaveName = new()
@@ -317,14 +308,14 @@ namespace ProjectMilan.Pipelines.Levels
 
                 if (!StaticLightingCache.HasLevel(level.BioP))
                 {
-                    MilanLog.ErrorWithSummary($"No cached {Program.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); left as built", customPrefix: LOG_CATEGORY);
+                    MilanLog.ErrorWithSummary($"No cached {StaticLightingConfig.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); left as built", customPrefix: LOG_CATEGORY);
                     continue;
                 }
 
-                MilanLog.Information($"Importing cached {Program.Lightmass} lighting into {level.BioP}", customPrefix: LOG_CATEGORY);
+                MilanLog.Information($"Importing cached {StaticLightingConfig.Lightmass} lighting into {level.BioP}", customPrefix: LOG_CATEGORY);
                 using var bioP = MEPackageHandler.OpenMEPackage(bioPPath);
                 level.LE3BioP = bioP;
-                LevelShared.ImportStaticLighting(level, true);
+                StaticLightingBuild.ImportStaticLighting(level, bioP, includeSublevels: true);
                 // The importer saves the sublevels it changes, but not the package it was handed.
                 if (bioP.IsModified)
                 {
@@ -334,7 +325,7 @@ namespace ProjectMilan.Pipelines.Levels
                 imported++;
             }
 
-            MilanLog.Information($"Imported cached {Program.Lightmass} lighting into {imported} level(s) in {Program.Settings.OutputModPath}", customPrefix: LOG_CATEGORY);
+            MilanLog.Information($"Imported cached {StaticLightingConfig.Lightmass} lighting into {imported} level(s) in {Program.Settings.OutputModPath}", customPrefix: LOG_CATEGORY);
         }
 
         private static void InternalRunPipeline(MPLevelsVars levelVars)
@@ -362,9 +353,9 @@ namespace ProjectMilan.Pipelines.Levels
 
                 // Porting imports the cached bake per package and skips a missing one silently, which a build
                 // that was told to take its lighting from the cache should not do quietly.
-                if (Program.UseCachedLighting && level.BuildLighting && !StaticLightingCache.HasLevel(level.BioP))
+                if (StaticLightingConfig.UseCachedLighting && level.BuildLighting && !StaticLightingCache.HasLevel(level.BioP))
                 {
-                    MilanLog.ErrorWithSummary($"No cached {Program.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); it keeps the lighting ported from ME3", customPrefix: LOG_CATEGORY);
+                    MilanLog.ErrorWithSummary($"No cached {StaticLightingConfig.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); it keeps the lighting ported from ME3", customPrefix: LOG_CATEGORY);
                 }
 
                 if (level.SpecialFixes?.PortLevel(level, parent) != true)
@@ -373,33 +364,9 @@ namespace ProjectMilan.Pipelines.Levels
                 }
 
                 // Static lighting does not save the source package, so we are now free to modify it now that the final save has occurred
-                if (Program.BuildStaticLighting && level.BuildLighting)
+                if (StaticLightingConfig.BuildStaticLighting && level.BuildLighting && StaticLightingBuild.BakeLevel(level, level.LE3BioP, failedLightingBuilds))
                 {
-                    // This significantly delay build time - it runs UDK and imports lighting after bake!
-                    // Lightmap texel count - and so bake time and lightmap memory - scales with the square of this.
-                    var lightmapResolutionMultiplier = Program.Settings.ProductionBuild ? ProductionLightmapResolutionMultiplier : 1f;
-                    var defaultStaticMeshLightingRes = DefaultStaticMeshLightingRes;
-                    if (StaticLightingExport.ExportLevelToUDK(level, lightmapResolutionMultiplier, defaultStaticMeshLightingRes))
-                    {
-                        try
-                        {
-                            StaticLightingCompute.ComputeLighting(level.LE3BioP.FileNameNoExtension, allowLightmapCompression: false, defaultStaticMeshLightingRes: defaultStaticMeshLightingRes, keepPreBakeMaps: Program.KeepPreBakeMaps, ue4Lightmass: level.UE4Lightmass);
-                        }
-                        catch (Exception ex)
-                        {
-                            // A hung, crashed or killed UDK costs this level its new lighting, not the
-                            // whole build. ComputeLighting only copies a finished bake back, so the
-                            // import below still finds this level's previous lighting.
-                            MilanLog.Exception(ex, $"Static lighting build failed for {level.BioP}; importing its previous {Program.Lightmass} bake instead", customPrefix: LOG_CATEGORY);
-                            MilanLog.ErrorWithSummary($"Static lighting build failed for {level.BioP} (kept its previous lighting): {ex.Message}", customPrefix: LOG_CATEGORY);
-                            failedLightingBuilds.Add(level.BioP);
-                        }
-                        LevelShared.ImportStaticLighting(level, true);
-                    }
-                    else
-                    {
-                        MilanLog.Error($"Skipping static lighting build and import for {level.LE3BioP.FileNameNoExtension} due to unresolved UDK imports.", customPrefix: LOG_CATEGORY);
-                    }
+                    StaticLightingBuild.ImportStaticLighting(level, level.LE3BioP, includeSublevels: true);
                 }
 
                 // After the bake's export, so these changes only reach the game
@@ -413,9 +380,7 @@ namespace ProjectMilan.Pipelines.Levels
                 level.ClearReferences();
             }
 
-            if (failedLightingBuilds.Count > 0)
-                MilanLog.Error($"Static lighting builds failed for {failedLightingBuilds.Count} level(s), which kept their previous lighting: " +
-                    string.Join(", ", failedLightingBuilds), customPrefix: LOG_CATEGORY);
+            StaticLightingBuild.LogFailedLevels(failedLightingBuilds);
 
             foreach (var enemyType in levelVars.EnemyTypes)
             {

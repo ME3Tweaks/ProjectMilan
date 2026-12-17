@@ -4,10 +4,11 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Textures;
 using LegendaryExplorerCore.UDK;
 using LegendaryExplorerCore.Unreal.Classes;
-using ProjectMilan.Pipelines.Texture;
+using ProjectMilan;
+using ProjectMilanCore.Textures;
 using ProjectMilan.Utility;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Keeps the encoded (BC7) mip chains of imported lightmaps on disk, so importing the same bake again does not encode
@@ -23,7 +24,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
     /// with a file (missing, cut short, different key, bad checksum) is a miss and the mips are generated as usual. A new
     /// successful bake clears the folder after its maps were copied back (see <see cref="Clear"/>).
     /// </summary>
-    internal sealed class LightmapMipCache : IDisposable
+    public sealed class LightmapMipCache : IDisposable
     {
         private const string LOG_CATEGORY = "MILAN-LightmapMipCache";
 
@@ -192,7 +193,7 @@ namespace ProjectMilan.Pipelines.StaticLighting
                     return;
 
                 Directory.CreateDirectory(cacheFolder);
-                EncodedMipCacheFile.WriteAtomic(Path.Combine(cacheFolder, GetFileName(key)), key, format, mips, Program.Lightmass.ToString()); // note: the Lightmass it was made for
+                EncodedMipCacheFile.WriteAtomic(Path.Combine(cacheFolder, GetFileName(key)), key, format, mips, StaticLightingConfig.Lightmass.ToString()); // note: the Lightmass it was made for
                 Interlocked.Increment(ref stored);
             }
             catch (Exception ex)

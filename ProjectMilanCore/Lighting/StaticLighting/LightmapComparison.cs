@@ -3,10 +3,10 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Textures;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
-using ProjectMilanCore;
+using ProjectMilan;
 using Texture2D = LegendaryExplorerCore.Unreal.Classes.Texture2D;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Scores our baked lightmaps against ME3's, component by component, so a lighting change can be judged by

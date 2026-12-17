@@ -1,8 +1,8 @@
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// Per-level settings for solving static lighting with UE4.27 Lightmass through the UdkInj
-    /// Lightmass bridge (see <see cref="Settings.IMilanSettings.UE4LightmassPath"/>). UDK still runs the
+    /// Lightmass bridge (see <see cref="IStaticLightingSettings.UE4LightmassPath"/>). UDK still runs the
     /// build and imports the result; only the solver changes. The scales are passed to the bridge on
     /// each install, so they apply to that level's build only.
     /// </summary>

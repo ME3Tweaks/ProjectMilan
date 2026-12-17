@@ -1,9 +1,9 @@
 using System.Numerics;
 using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Unreal;
-using ProjectMilanCore;
+using ProjectMilan;
 
-namespace ProjectMilan.Pipelines.StaticLighting
+namespace ProjectMilanCore.Lighting
 {
     /// <summary>
     /// The Lightmass importance volume a map's UE4 bake uses: the static meshes of its gameplay sublevels, plus a margin.

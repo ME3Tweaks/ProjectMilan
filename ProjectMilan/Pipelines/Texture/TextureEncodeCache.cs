@@ -3,6 +3,7 @@ using System.Text;
 using LegendaryExplorerCore.Textures;
 using LegendaryExplorerCore.Unreal.Classes;
 using ProjectMilanCore;
+using ProjectMilanCore.Textures;
 
 namespace ProjectMilan.Pipelines.Texture
 {
