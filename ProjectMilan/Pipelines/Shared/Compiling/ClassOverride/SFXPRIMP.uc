@@ -143,6 +143,10 @@ var transient float LocalCreditsEarned;
 var transient float PendingLocalCredits;
 var transient bool bLocalCreditsSeeded;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+// Score popup label for support points
+var stringref srSupportScoreTag;
+// END MILAN CHANGE
 
 
 public simulated function Pawn GetAPawn()
@@ -526,6 +530,13 @@ public simulated function TriggerNewScoreTag(int Amount, coerce string Message)
         ScoretagMovie.QueueScoretag(Amount, Message);
     }
 }
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+// Replicated call so clients show Support
+public reliable client function ClientShowSupportScoreTag(int Amount)
+{
+    TriggerNewScoreTag(Amount, string(srSupportScoreTag));
+}
+// END MILAN CHANGE
 public simulated function bool IsPlayer()
 {
     return SFXPawn != None && SFXPawn.IsPlayerPawn();
@@ -1761,4 +1772,7 @@ defaultproperties
     NumConsumablesAllowedPerMatch = 3
     ReadyToTransitionToLobby = TRUE
     NetPriority = 2.5
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    srSupportScoreTag = $49876028
+    // END MILAN CHANGE
 }

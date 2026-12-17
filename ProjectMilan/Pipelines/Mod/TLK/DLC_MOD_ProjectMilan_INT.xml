@@ -289,6 +289,8 @@ Reinstallation of Legendary Edition Multiplayer is required to correct this. The
 	<!-- PC keybind categories -->
 	<String id="49876026">Bleedout Bindings</String>
 	<String id="49876027">Spectator Bindings</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Support</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Increase all headshot damage by {Evolve_HeadshotBonus%p}%.
