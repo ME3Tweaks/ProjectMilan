@@ -84,7 +84,19 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
             package.LECLTagData.IsPostLoadFile = false;
 
             using var cache = new PackageCache();
-            PortEnemyEffects(package, cache, logCategory); // Must be done before compile as it is referenced by defaults
+            // Must be done before compile as these are referenced by defaults
+            PortAssets(package, cache, EnemyEffectsDonor, EnemyEffects, "RvrClientEffect", logCategory);
+            PortAssets(package, cache, CitSimLoader, CrowdSounds, "WwiseEvent", logCategory);
+            // Stop event only exists in the sound level
+            PortAssets(package, cache, SoundLevelSource, [CrowdStop], "WwiseEvent", logCategory);
+            PortAssets(package, cache, SoundLevelSource, ArenaMusic, "WwiseEvent", logCategory);
+            PortAssets(package, cache, CitSimLoader, ScoreDroneTemplate, "ParticleSystem", logCategory);
+            PortAssets(package, cache, CitSimLoader, ScoreDroneMaterials, "MaterialInstanceConstant", logCategory);
+            foreach (var portedAudio in package.Exports.Where(x => x.ClassName is "WwiseBank" or "WwiseStream"))
+            {
+                MilanLog.Warning($"  {portedAudio.InstancedFullPath} was ported into {fileName} instead of imported!!", customPrefix: logCategory);
+            }
+
             var classText = File.ReadAllText(Path.Combine(SharedECPipelines.ECPipelineRoot, "Redemption", "Assets", "Classes", "Armax", "ArmaxController.uc"));
             SharedECPipelines.CompileClass(package, classText, "ArmaxController", cache);
             var controllerClass = package.FindExport("ArmaxController", "Class");
@@ -94,6 +106,12 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
                 return;
             }
 
+            if (soundLevelFileName != null)
+            {
+                // Added after the compile as the EC FileLib can't load it
+                package.LECLTagData.ImportHintFiles.Insert(0, soundLevelFileName);
+            }
+
             var persistentLevel = package.GetLevel();
             var controller = new ExportEntry(package, persistentLevel, package.GetNextIndexedName("ArmaxController")) { Class = controllerClass };
             package.AddExport(controller);
@@ -101,22 +119,46 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
 
             package.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
             copiedFiles[fileName] = levelPath;
+        /// <summary>
+        /// Moves the shared level to the end of the master's streaming list. Order matters cause
+        /// the shared level uses imports for that the level layouts contain
+        /// </summary>
+        internal static void MoveSharedLevelLast(IMEPackage mapPackage, string logCategory)
+        {
+            var bwi = mapPackage.GetBioWorldInfo();
+            var streamingLevels = bwi.GetProperty<ArrayProperty<ObjectProperty>>("StreamingLevels");
+            var sharedLevel = streamingLevels?.FirstOrDefault(x => x.ResolveToEntry(mapPackage) is ExportEntry streamingKismet && streamingKismet.GetProperty<NameProperty>("PackageName")?.Value.Instanced == SharedLevelName);
+            if (sharedLevel == null)
+            {
+                MilanLog.Error($"  {SharedLevelName} is not in the streaming levels of {mapPackage.FileNameNoExtension}", customPrefix: logCategory);
+                return;
+            }
+
+            streamingLevels.Remove(sharedLevel);
+            streamingLevels.Add(sharedLevel);
+            bwi.WriteProperty(streamingLevels);
+        }
         }
 
         /// <summary>
-        /// Ports the arena enemy spawn/death client effects that ArmaxController plays
+        /// Ports assets from a donor file
         /// </summary>
-        private static void PortEnemyEffects(IMEPackage package, PackageCache cache, string logCategory)
+        private static void PortAssets(IMEPackage package, PackageCache cache, string donorFile, string[] assetPaths, string className, string logCategory)
         {
-            var donorPath = MELoadedFiles.GetFilesLoadedInGame(MEGame.LE3)[EnemyEffectsDonor];
+            var donorPath = MELoadedFiles.GetFilesLoadedInGame(MEGame.LE3)[donorFile];
             using var donor = MEPackageHandler.OpenMEPackage(donorPath);
-            foreach (var effectPath in EnemyEffects)
+            foreach (var assetPath in assetPaths)
             {
-                var source = donor.FindExport(effectPath, "RvrClientEffect");
+                var source = donor.FindExport(assetPath, className);
+                if (source == null)
+            {
+                    MilanLog.Error($"  {assetPath} not found in {donorFile}", customPrefix: logCategory);
+                    continue;
+                }
                 var issues = EntryExporter.ExportExportToPackage(source, package, out _, cache);
                 foreach (var issue in issues)
                 {
-                    MilanLog.Warning($"  Porting {effectPath}: {issue.Message}", customPrefix: logCategory);
+                    MilanLog.Warning($"  Porting {assetPath}: {issue.Message}", customPrefix: logCategory);
                 }
             }
         }
