@@ -229,7 +229,7 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
                     Armax.PrepareSublevel(destPath, LOG_CATEGORY); // Before the sequence is cleared
                 }
 
-                ClearMainSequence(destPath);
+                StripSPLevel(destPath);
                 ManifestLevelEdits.Apply(manifest, Path.GetFileNameWithoutExtension(sourceFileName), sublevel, destPath, LOG_CATEGORY);
 
                 if (sublevelData is { EnemySpawnPoints.Count: > 0 })
@@ -481,17 +481,29 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack
         }
 
         /// <summary>
-        /// Multiplayer doesn't use Kismet on these levels for now - clears out the sequence objects on the
-        /// copied sublevel's Main_Sequence.
+        /// Strips Kismet and Streaming
         /// </summary>
-        internal static void ClearMainSequence(string packagePath)
+        internal static void StripSPLevel(string packagePath)
         {
             using var package = MEPackageHandler.OpenMEPackage(packagePath, diskIOSyncLock: MilanShared.DiskIOSyncLock);
             var mainSequence = package.FindExport("TheWorld.PersistentLevel.Main_Sequence");
             if (mainSequence == null)
             {
-                MilanLog.Warning($"  {Path.GetFileName(packagePath)} has no TheWorld.PersistentLevel.Main_Sequence", customPrefix: LOG_CATEGORY);
-                return;
+                MilanLog.Error($"  {Path.GetFileName(packagePath)} has no Main_Sequence!", customPrefix: LOG_CATEGORY);
+            }
+            else
+            {
+                mainSequence.WriteProperty(new ArrayProperty<ObjectProperty>("SequenceObjects"));
+            }
+
+            var triggerStreams = package.GetLevelActors().Where(x => x.ClassName == "BioTriggerStream").ToList();
+            foreach (var triggerStream in triggerStreams)
+            {
+                ManifestLevelEdits.DeleteObject(triggerStream, $"{Path.GetFileName(packagePath)} {triggerStream.ObjectName.Instanced}");
+            }
+            if (triggerStreams.Count > 0)
+            {
+                MilanLog.Information($"  Removed {triggerStreams.Count} BioTriggerStream(s) from {Path.GetFileName(packagePath)}", customPrefix: LOG_CATEGORY);
             }
 
             mainSequence.WriteProperty(new ArrayProperty<ObjectProperty>("SequenceObjects"));

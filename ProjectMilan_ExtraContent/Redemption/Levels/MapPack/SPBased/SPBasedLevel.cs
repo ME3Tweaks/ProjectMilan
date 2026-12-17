@@ -106,8 +106,8 @@ namespace ProjectMilan_ExtraContent.Redemption.Levels.MapPack.SPBased
                     package.Save(diskIOSyncLock: MilanShared.DiskIOSyncLock);
                 }
 
-                // Nuke Kismet
-                MPMapPackBuild.ClearMainSequence(destPath);
+                // Nuke Kismet and streaming
+                MPMapPackBuild.StripSPLevel(destPath);
                 ManifestLevelEdits.Apply(manifest, source, lmpName, destPath, LogCategory);
             }
 
