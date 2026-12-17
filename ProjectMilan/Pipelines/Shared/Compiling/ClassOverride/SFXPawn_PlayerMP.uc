@@ -22,6 +22,11 @@ struct DownedTeleportInfo
 const MAX_WEAPON_MODS = 2;
 const MAX_POWERS = 6;
 const MAX_MP_WEAPONS = 2;
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+const MilanSizeEffectCategory = 'Milan_PawnSize';
+const MilanSizeScaleMin = 0.25;
+const MilanSizeScaleMax = 4.0;
+// END MILAN CHANGE
 
 // Variables
 var transient bool bHeavyLoadoutReady;
@@ -56,6 +61,9 @@ var transient bool bIsProcessingFellOutOfWorld;
 // MILAN CHANGE - Mgamerz - 2026-10-16
 // Local light actors belong to this pawn, while its inventory manager handles weapon transfers.
 var transient MilanWeaponFlashlight MapFlashlight;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+var repnotify float SizeScale;
 // END MILAN CHANGE
 // MILAN CHANGE - 12/15/2026 - Mgamerz
 var transient repnotify DownedTeleportInfo DownedTeleport;
@@ -235,6 +243,11 @@ public event simulated function ReplicatedEvent(Name VarName)
                 PlayerKilledMessage();
             }
             break;
+        // MILAN CHANGE - 12/14/2026 - Mgamerz
+        case 'SizeScale':
+            RefreshSizeEffect();
+            break;
+        // END MILAN CHANGE
         // MILAN CHANGE - 12/15/2026 - Mgamerz
         case 'DownedTeleport':
             ApplyDownedTeleport(DownedTeleport.Location);
@@ -349,7 +362,49 @@ public function PossessedBy(Controller C, bool bVehicleTransition)
 {
     Super.PossessedBy(C, bVehicleTransition);
     SFXPRIMP(PlayerReplicationInfo).SetPawn(Self);
+    // MILAN CHANGE - 12/14/2026 - Mgamerz
+    if (SFXPlayerControllerMP(C) != None && SFXPlayerControllerMP(C).MilanSizeScale > 0.0 && SFXPlayerControllerMP(C).MilanSizeScale != 1.0)
+    {
+        SetSizeScale(SFXPlayerControllerMP(C).MilanSizeScale);
+    }
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+// ChangeSize cheat
+public static final function float ClampSizeScale(float F)
+{
+    return FClamp(F, MilanSizeScaleMin, MilanSizeScaleMax);
+}
+public final function SetSizeScale(float F)
+{
+    SizeScale = ClampSizeScale(F);
+    if (SFXPlayerControllerMP(Controller) != None)
+    {
+        SFXPlayerControllerMP(Controller).MilanSizeScale = SizeScale;
+    }
+    RefreshSizeEffect();
+}
+public final simulated function RefreshSizeEffect()
+{
+    local SFXModule_GameEffectManager Manager;
+
+    // Init calls this again
+    if (!bFullyInitializedMP)
+    {
+        return;
+    }
+    Manager = GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None)
+    {
+        return;
+    }
+    Manager.RemoveEffectsByTypeAndCategory(Class'SFXGameEffect_MilanPawnSize', MilanSizeEffectCategory);
+    if (SizeScale != 1.0)
+    {
+        Manager.CreateAndApplyEffect(Class'SFXGameEffect_MilanPawnSize', MilanSizeEffectCategory, 0.0, EDurationType.DurationType_Permanent, Sqrt(SizeScale) - 1.0, Controller);
+    }
+}
+// END MILAN CHANGE
 public function ApplyCustomizationToActor(Actor InTarget, optional SFXCustomizationInstance InSettings = None, optional int UIWorldConfigFlags = 0)
 {
     if (InSettings == None)
@@ -584,6 +639,9 @@ public simulated function DeferredPostBeginPlay()
         // MILAN CHANGE - Mgamerz - 2026-10-26
         // Apply saved accessibility settings after kit assets load.
         Class'MilanScreenOverlaySettings'.static.ApplyAll();
+        // END MILAN CHANGE
+        // MILAN CHANGE - 12/14/2026 - Mgamerz
+        RefreshSizeEffect();
         // END MILAN CHANGE
     }
     else
@@ -1616,7 +1674,7 @@ simulated state Downed
 replication
 {
     if (bNetDirty && Role == ENetRole.ROLE_Authority)
-        Executioner;
+        Executioner, SizeScale;
     // MILAN CHANGE - 12/15/2026 - Mgamerz
     if (bNetDirty && !bNetInitial && Role == ENetRole.ROLE_Authority)
         DownedTeleport;
@@ -1741,4 +1799,5 @@ defaultproperties
     NetPriority = 1.79999995
     CollisionComponent = CollisionCylinder
     bHidden = TRUE
+    SizeScale = 1.0
 }

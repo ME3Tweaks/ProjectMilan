@@ -161,3 +161,26 @@ public exec function Slomo(float T)
     }
     Super(BioCheatManager).Slomo(T);
 }
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+// Run only on host
+public exec function ChangeSize(float F)
+{
+    if (!CanUseCheat(GetFuncName()))
+    {
+        return;
+    }
+    if (Outer.WorldInfo.NetMode == ENetMode.NM_Client)
+    {
+        Outer.DispatchCommand("ChangeSize" @ F);
+        return;
+    }
+    if (SFXPawn_PlayerMP(Outer.Pawn) != None)
+    {
+        SFXPawn_PlayerMP(Outer.Pawn).SetSizeScale(F);
+    }
+    else if (SFXPlayerControllerMP(Outer) != None)
+    {
+        SFXPlayerControllerMP(Outer).MilanSizeScale = Class'SFXPawn_PlayerMP'.static.MilanClampSizeScale(F);
+    }
+}
+// END MILAN CHANGE

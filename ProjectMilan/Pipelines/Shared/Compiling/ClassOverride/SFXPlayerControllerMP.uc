@@ -41,6 +41,9 @@ var bool IsAFKPostponementActive;
 // MILAN CHANGE - 11/27/2026 - Mgamerz
 var transient float DropRequestTime;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+var transient float MilanSizeScale;
+// END MILAN CHANGE
 
 public event function bool CanSave(out string Reason)
 {
@@ -660,6 +663,9 @@ public reliable server function DispatchCommand(string CommandString)
         case "enablepowercooldown":
         case "giveitem":
         case "giveweapon":
+        // MILAN CHANGE - 12/14/2026 - Mgamerz
+        case "changesize":
+        // END MILAN CHANGE
             ConsoleCommand(CommandString);
             break;
         default:
