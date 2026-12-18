@@ -9,6 +9,11 @@ public sealed class HircConversionStats
     public Dictionary<byte, int> Skipped = new();
     public List<string> Errors = new();
 
+    /// <summary>
+    /// Number of objects intentionally dropped by <see cref="Hirc.ContainerChildRemovals"/>
+    /// </summary>
+    public int Removed;
+
     /// <summary>Number of PrefetchStreaming source replacements truncated to a header+margin fragment
     /// (see PrefetchBuilder) instead of embedded in full.</summary>
     public int PrefetchFragmentsBuilt;
@@ -150,13 +155,20 @@ public static class HircChunk
             AddAttenuationFor(sw.Id);
             return sw.WriteV134(remapBusId, IsFxSupported);
         }
+        var removedThisObject = false;
         byte[] ConvertRanSeq(RandomSequenceContainer c)
         {
             AddAttenuationFor(c.Id);
+            ContainerChildRemovals.Apply(c);
             return c.WriteV134(remapBusId, IsFxSupported);
         }
-        byte[] ConvertSound(Sound s)
+        byte[]? ConvertSound(Sound s)
         {
+            if (ContainerChildRemovals.IsRemovedSound(s))
+            {
+                removedThisObject = true;
+                return null;
+            }
             AddAttenuationFor(s.Id);
             return s.WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported);
         }
@@ -167,6 +179,7 @@ public static class HircChunk
             var sectionSize = r.U32();
             var bodyStart = r.Position;
             var bodyEnd = bodyStart + (int)sectionSize;
+            removedThisObject = false;
 
             try
             {
@@ -205,6 +218,10 @@ public static class HircChunk
                     obj.Bytes(body);
                     convertedObjects.Add(obj.ToArray());
                     stats.Converted[type] = stats.Converted.GetValueOrDefault(type) + 1;
+                }
+                else if (removedThisObject)
+                {
+                    stats.Removed++;
                 }
                 else
                 {
