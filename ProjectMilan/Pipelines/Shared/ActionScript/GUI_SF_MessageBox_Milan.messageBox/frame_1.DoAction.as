@@ -96,7 +96,7 @@ function onBButtonPress()
 }
 // MILAN CHANGE - Mgamerz - 11/17/2026
 // Text entry box for SFXGUI_MilanTextEntryBox
-function ShowTextEntryBox(sMessage, sKBMMessage, sAText, sBText, sDefault, nMaxChars)
+function ShowTextEntryBox(sMessage, sKBMMessage, sAText, sBText, sDefault, nMaxChars, bUppercase)
 {
    pcBoxString = sKBMMessage;
    gamepadBoxString = sMessage;
@@ -110,7 +110,7 @@ function ShowTextEntryBox(sMessage, sKBMMessage, sAText, sBText, sDefault, nMaxC
       MessageMain.swapDepths(MessageMain_D1);
    }
    g_oCurrentMessageBox.SetIcon(0,0);
-   g_oCurrentMessageBox.SetTextEntry(true,sDefault,nMaxChars);
+   g_oCurrentMessageBox.SetTextEntry(true,sDefault,nMaxChars,bUppercase);
    g_oCurrentMessageBox.SetButtons(sAText,onTextEntryAccept,sBText,onTextEntryCancel);
    AddShowHideMethods(g_oCurrentMessageBox);
    g_oCurrentMessageBox.Show(false,true);

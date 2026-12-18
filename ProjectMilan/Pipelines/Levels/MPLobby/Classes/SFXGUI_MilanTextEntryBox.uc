@@ -13,6 +13,7 @@ var transient string m_sDefault;
 var transient int m_nMaxChars;
 var transient stringref m_srKeyboardTitle;
 var transient SFXGUIHelper_ConsoleKeyboard.Keyboard_Options m_eKeyboardOptions;
+var transient bool m_bUppercase;
 var transient bool m_bPanelReady;
 var transient bool m_bPending;
 var transient bool m_bShown;
@@ -25,7 +26,7 @@ var transient bool m_bResultAccepted;
 var transient string m_sResultText;
 
 // Called by SFXGUI_MilanTextEntryBoxBase.ShowTextEntry once the movie is open
-public function bool BeginTextEntry(string sMessage, string sAcceptText, string sCancelText, delegate<OnTextEntryComplete> fnDone, string sDefault, int nMaxChars, stringref srKeyboardTitle, SFXGUIHelper_ConsoleKeyboard.Keyboard_Options eKeyboardOptions)
+public function bool BeginTextEntry(string sMessage, string sAcceptText, string sCancelText, delegate<OnTextEntryComplete> fnDone, string sDefault, int nMaxChars, stringref srKeyboardTitle, SFXGUIHelper_ConsoleKeyboard.Keyboard_Options eKeyboardOptions, bool bUppercase)
 {
     if ((m_bShown || m_bPending) && !m_bFinished)
     {
@@ -41,6 +42,7 @@ public function bool BeginTextEntry(string sMessage, string sAcceptText, string 
     m_nMaxChars = nMaxChars;
     m_srKeyboardTitle = srKeyboardTitle;
     m_eKeyboardOptions = eKeyboardOptions;
+    m_bUppercase = bUppercase;
     m_bShown = FALSE;
     m_bFinished = FALSE;
     m_bKeyboardOpen = FALSE;
@@ -171,6 +173,7 @@ private final function Present()
     AddStringParam(lstParams, m_sCancelText);
     AddStringParam(lstParams, m_sDefault);
     AddFloatParam(lstParams, float(Max(m_nMaxChars, 0)));
+    AddBoolParam(lstParams, m_bUppercase);
     oPanel.InvokeMethodArgs("ShowTextEntryBox", lstParams);
     if (oPanel.bUsingGamepad)
     {
@@ -285,6 +288,14 @@ public final function string AS_GetTextEntryText()
 public final function AS_RefreshButtonHelp(bool usingGamepad)
 {
     ActionScriptVoid("RefreshButtonHelp");
+}
+private static final function AddBoolParam(out array<ASParams> lstParams, bool bValue)
+{
+    local ASParams stParam;
+
+    stParam.Type = ASParamTypes.ASParam_Boolean;
+    stParam.bVar = bValue;
+    lstParams.AddItem(stParam);
 }
 private static final function AddFloatParam(out array<ASParams> lstParams, float fValue)
 {

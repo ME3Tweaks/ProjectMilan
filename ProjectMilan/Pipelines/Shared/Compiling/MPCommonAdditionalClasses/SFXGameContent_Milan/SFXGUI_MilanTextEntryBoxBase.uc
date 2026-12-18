@@ -12,7 +12,8 @@ public delegate function string OnFilterPastedText(string sText)
 }
 
 // Shows the dialog for text input
-public static function SFXGUI_MilanTextEntryBoxBase ShowTextEntry(PlayerController PC, string sMessage, string sAcceptText, string sCancelText, delegate<OnTextEntryComplete> fnDone, optional string sDefault, optional int nMaxChars = 64, optional stringref srKeyboardTitle, optional SFXGUIHelper_ConsoleKeyboard.Keyboard_Options eKeyboardOptions)
+// bUppercase forces typed and pasted text to uppercase
+public static function SFXGUI_MilanTextEntryBoxBase ShowTextEntry(PlayerController PC, string sMessage, string sAcceptText, string sCancelText, delegate<OnTextEntryComplete> fnDone, optional string sDefault, optional int nMaxChars = 64, optional stringref srKeyboardTitle, optional SFXGUIHelper_ConsoleKeyboard.Keyboard_Options eKeyboardOptions, optional bool bUppercase)
 {
     local SFXGUI_MilanTextEntryBoxBase Box;
 
@@ -26,7 +27,7 @@ public static function SFXGUI_MilanTextEntryBoxBase ShowTextEntry(PlayerControll
         LogInternal("SFXGUI_MilanTextEntryBoxBase: could not open movie library tag MilanTextEntry (is MPLobby loaded?)", );
         return None;
     }
-    if (!Box.BeginTextEntry(sMessage, sAcceptText, sCancelText, fnDone, sDefault, nMaxChars, srKeyboardTitle, eKeyboardOptions))
+    if (!Box.BeginTextEntry(sMessage, sAcceptText, sCancelText, fnDone, sDefault, nMaxChars, srKeyboardTitle, eKeyboardOptions, bUppercase))
     {
         return None;
     }
@@ -34,7 +35,7 @@ public static function SFXGUI_MilanTextEntryBoxBase ShowTextEntry(PlayerControll
 }
 
 // Implemented by SFXGUI_MilanTextEntryBox. Returns FALSE if a text entry box is already open.
-public function bool BeginTextEntry(string sMessage, string sAcceptText, string sCancelText, delegate<OnTextEntryComplete> fnDone, string sDefault, int nMaxChars, stringref srKeyboardTitle, SFXGUIHelper_ConsoleKeyboard.Keyboard_Options eKeyboardOptions)
+public function bool BeginTextEntry(string sMessage, string sAcceptText, string sCancelText, delegate<OnTextEntryComplete> fnDone, string sDefault, int nMaxChars, stringref srKeyboardTitle, SFXGUIHelper_ConsoleKeyboard.Keyboard_Options eKeyboardOptions, bool bUppercase)
 {
     return FALSE;
 }

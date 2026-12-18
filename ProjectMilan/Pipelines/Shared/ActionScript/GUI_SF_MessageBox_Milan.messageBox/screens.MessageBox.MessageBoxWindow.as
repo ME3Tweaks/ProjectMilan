@@ -10,6 +10,8 @@ class screens.MessageBox.MessageBoxWindow extends com.SFXMovieClip
    var m_nEntryHeight = 0;
    var m_nEntryGap = 12;
    var m_nEntryMinWidth = 460;
+   // MILAN CHANGE - 12/17/2026 - Mgamerz - uppercase-only entry
+   var m_bEntryUpper = false;
    var m_fnButtonA;
    var m_fnButtonB;
    // END MILAN CHANGE
@@ -539,13 +541,14 @@ class screens.MessageBox.MessageBoxWindow extends com.SFXMovieClip
       }
    }
    // MILAN CHANGE - Mgamerz - 11/17/2026 - text entry mode
-   function SetTextEntry(bEnabled, sDefault, nMaxChars)
+   function SetTextEntry(bEnabled, sDefault, nMaxChars, bUppercase)
    {
       this.m_bTextEntry = bEnabled == true;
+      this.m_bEntryUpper = bUppercase == true;
       if(this.m_bTextEntry)
       {
          this.CreateEntry();
-         this.m_txtEntry.text = sDefault == undefined ? "" : String(sDefault);
+         this.m_txtEntry.text = this.EntryCase(sDefault == undefined ? "" : String(sDefault));
          this.m_txtEntry.maxChars = nMaxChars > 0 ? nMaxChars : null;
          this.m_mcEntry._visible = true;
       }
@@ -568,7 +571,7 @@ class screens.MessageBox.MessageBoxWindow extends com.SFXMovieClip
    {
       if(this.m_txtEntry != undefined)
       {
-         this.m_txtEntry.text = sText == undefined ? "" : String(sText);
+         this.m_txtEntry.text = this.EntryCase(sText == undefined ? "" : String(sText));
          if(this.m_bEntryInput)
          {
             Selection.setSelection(this.m_txtEntry.text.length,this.m_txtEntry.text.length);
@@ -598,6 +601,35 @@ class screens.MessageBox.MessageBoxWindow extends com.SFXMovieClip
       this.m_txtEntry.text = "";
       this.m_oEntryKeys = new Object();
       this.m_oEntryKeys.onKeyDown = this.MakeDelegate(this.OnEntryKeyDown);
+      this.m_txtEntry.onChanged = this.MakeDelegate(this.OnEntryChanged);
+   }
+   function EntryCase(sText)
+   {
+      if(this.m_bEntryUpper)
+      {
+         return sText.toUpperCase();
+      }
+      return sText;
+   }
+   // Typed text bypasses SetEntryText
+   function OnEntryChanged()
+   {
+      if(!this.m_bEntryUpper || this.m_txtEntry == undefined)
+      {
+         return undefined;
+      }
+      var _loc2_ = this.m_txtEntry.text.toUpperCase();
+      if(_loc2_ == this.m_txtEntry.text)
+      {
+         return undefined;
+      }
+      var _loc3_ = Selection.getBeginIndex();
+      var _loc4_ = Selection.getEndIndex();
+      this.m_txtEntry.text = _loc2_;
+      if(this.m_bEntryInput && _loc3_ >= 0 && _loc4_ >= _loc3_)
+      {
+         Selection.setSelection(_loc3_,_loc4_);
+      }
    }
    function RepositionEntry()
    {
@@ -670,7 +702,7 @@ class screens.MessageBox.MessageBoxWindow extends com.SFXMovieClip
       {
          return undefined;
       }
-      var _loc2_ = String(_loc6_);
+      var _loc2_ = this.EntryCase(String(_loc6_));
       var _loc3_ = this.m_txtEntry.text;
       var _loc4_ = Selection.getBeginIndex();
       var _loc5_ = Selection.getEndIndex();

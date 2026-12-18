@@ -1696,7 +1696,7 @@ public final function JoinMatch()
         ShowJoinCodeError(srJoinCodeUnavailable);
         return;
     }
-    Box = Class'SFXGUI_MilanTextEntryBoxBase'.static.ShowTextEntry(GetPC(), GetUIString(srJoinCodePrompt), GetUIString(srJoinCodeAccept), GetUIString(srCancel), OnJoinCodeEntered, "", Class'MilanNetConfigBridge'.const.MAX_JOIN_CODE_LENGTH, srJoinCodeTitle);
+    Box = Class'SFXGUI_MilanTextEntryBoxBase'.static.ShowTextEntry(GetPC(), GetUIString(srJoinCodePrompt), GetUIString(srJoinCodeAccept), GetUIString(srCancel), OnJoinCodeEntered, "", Class'MilanNetConfigBridge'.const.MAX_JOIN_CODE_LENGTH, srJoinCodeTitle, , TRUE);
     if (Box != None)
     {
         // Pasting a join link puts just its code in the field
