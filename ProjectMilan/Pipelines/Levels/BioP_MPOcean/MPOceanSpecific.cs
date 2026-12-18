@@ -12,6 +12,8 @@ namespace ProjectMilan.Pipelines.Levels.BioP_MPOcean
 
         public override void PostCorrect(LevelSpecificPipeline pipeline)
         {
+            DisableOceanPlaneCollision(pipeline);
+
             foreach (var package in pipeline.LE3Packages.Values)
             {
                 if (package.FileNameNoExtension != "BioA_MPOcean_100")
@@ -54,6 +56,26 @@ namespace ProjectMilan.Pipelines.Levels.BioP_MPOcean
                     matList.Add(new ObjectProperty(materials[1].Value)); // Side
                     exp.WriteProperty(matList);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Turns off collision on the ocean floor, which interferes with floor tracing like biotic charge and havok strike.
+        /// </summary>
+        /// <param name="pipeline"></param>
+        private static void DisableOceanPlaneCollision(LevelSpecificPipeline pipeline)
+        {
+            foreach (var package in pipeline.LE3Packages.Values)
+            {
+                if (package.FileNameNoExtension != "BioA_MPOcean_Vista")
+                {
+                    continue;
+                }
+
+                var exp = package.FindExport("TheWorld.PersistentLevel.StaticMeshCollectionActor_50.StaticMeshActor_SMC_435");
+                exp.WriteProperty(new BoolProperty(false, "CollideActors"));
+                exp.WriteProperty(new BoolProperty(false, "BlockRigidBody"));
+                MilanLog.Information("Patched collision flags on BioA_MPOcean_Vista ocean floor", customPrefix: pipeline.LogCategory);
             }
         }
     }
