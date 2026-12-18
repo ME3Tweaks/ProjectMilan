@@ -177,7 +177,18 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                 return null;
 
             var data = restoringFromCheckpoint ? RestoreFromDelta(target) : BuildAndRecordDelta(target);
-            return data == null ? null : MEPackageHandler.OpenMEPackageFromStream(new MemoryStream(data), target.GameFile);
+            if (data == null)
+            {
+                return null;
+            }
+
+            var package = MEPackageHandler.OpenMEPackageFromStream(new MemoryStream(data), target.GameFile);
+            if (restoringFromCheckpoint)
+            {
+                // A restored target was compiled with its global function overrides when the checkpoint was made
+                GlobalFunctionOverrides.RecordAppliedClasses(package);
+            }
+            return package;
         }
 
         /// <summary>
@@ -213,15 +224,27 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// </summary>
         internal static void BuildBasePostMPCommonDeltaTargets()
         {
-            if (!Directory.Exists(BasePostMPCommonDeltaFolder))
+            var packageNames = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (Directory.Exists(BasePostMPCommonDeltaFolder))
             {
-                return;
+                foreach (var folder in Directory.GetDirectories(BasePostMPCommonDeltaFolder))
+                {
+                    packageNames.Add(Path.GetFileName(folder));
+                }
+            }
+
+            // Every shipped package holding a globally overridden class is patched, with or without a folder of its own
+            foreach (var (file, classPaths) in GetShippedPackageClasses())
+            {
+                if (FindTarget(file) == null && classPaths.Any(GlobalFunctionOverrides.HasClass) && packageNames.Add(Path.GetFileNameWithoutExtension(file)))
+                {
+                    MilanLog.Information($"{file} holds a class with global function overrides, adding to BasePostMPCommonDelta");
+                }
             }
 
             var postMPCommonTargets = new List<ScriptPackagePatchTarget>();
-            foreach (var folder in Directory.GetDirectories(BasePostMPCommonDeltaFolder).OrderBy(x => x, StringComparer.OrdinalIgnoreCase))
+            foreach (var packageName in packageNames)
             {
-                var packageName = Path.GetFileName(folder);
                 var gameFile = $"{packageName}.pcc";
                 if (FindTarget(gameFile) != null)
                 {
@@ -264,33 +287,37 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// </summary>
         private static void CheckBasePostMPCommonClassesAreUnique(List<ScriptPackagePatchTarget> postMPCommonTargets)
         {
-            var edited = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            // Build list of modified classes mapped to the file that modifies them
+            var edited = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+            // Build list of modified classes mapped to the files that modify them. A class may be patched in several files
+            // as long as every shipped file containing it is patched
             foreach (var target in postMPCommonTargets)
             {
                 foreach (var classPath in target.EditedClasses)
                 {
-                    edited[classPath] = target.GameFile;
+                    if (!edited.TryGetValue(classPath, out var owners))
+                    {
+                        owners = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                        edited[classPath] = owners;
+                    }
+                    owners.Add(target.GameFile);
                 }
             }
 
             var problems = new List<string>();
             // For every package we copy from LE3 -> LMP...
-            foreach (var file in LMPShippedPackages.Files)
+            foreach (var (file, classPaths) in GetShippedPackageClasses())
             {
-                if (!GetHighestMountedFiles().TryGetValue(file, out var path))
+                foreach (var classPath in classPaths)
                 {
-                    continue; // Localized fallbacks have no script
-                }
-
-                // Check for modified classes
-                using var package = MEPackageHandler.UnsafePartialLoad(path, x => x.IsClass);
-                foreach (var classExport in package.Exports.Where(x => x.IsClass))
-                {
-                    if (edited.TryGetValue(classExport.InstancedFullPath, out var owner) && !owner.CaseInsensitiveEquals(file))
+                    if (edited.TryGetValue(classPath, out var owners) && !owners.Contains(file))
                     {
+                        if (GlobalFunctionOverrides.HasClass(classPath) && FindTarget(file) is ScriptPackagePatchTarget)
+                        {
+                            continue; // BaseDelta targets compile global function overrides too
+                        }
+
                         // Edited in one file but not another - we need to change how this pipeline works later to account for this
-                        problems.Add($"{classExport.InstancedFullPath} is edited in {owner} but is also in {file}");
+                        problems.Add($"{classPath} is edited in {string.Join(", ", owners)} but is also in {file}");
                     }
                 }
             }
@@ -304,6 +331,31 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                 MilanLog.Fatal($"{problems.Count} classes BasePostMPCommonDelta edits are also in other LE3 packages Milan ships - this is a fatal error.");
                 Environment.Exit(1);
             }
+        }
+
+        private static List<(string File, List<string> ClassPaths)>? shippedPackageClasses;
+
+        /// <summary>
+        /// The class paths in each package Milan copies from LE3 to LMP, read from the highest mounted vanilla copy
+        /// </summary>
+        private static List<(string File, List<string> ClassPaths)> GetShippedPackageClasses()
+        {
+            if (shippedPackageClasses == null)
+            {
+                var result = new List<(string File, List<string> ClassPaths)>();
+                foreach (var file in LMPShippedPackages.Files)
+                {
+                    if (!GetHighestMountedFiles().TryGetValue(file, out var path))
+                    {
+                        continue; // Localized fallbacks have no script
+                    }
+
+                    using var package = MEPackageHandler.UnsafePartialLoad(path, x => x.IsClass);
+                    result.Add((file, package.Exports.Where(x => x.IsClass).Select(x => x.InstancedFullPath).ToList()));
+                }
+                shippedPackageClasses = result;
+            }
+            return shippedPackageClasses;
         }
 
         private static CaseInsensitiveDictionary<string>? highestMountedFiles;

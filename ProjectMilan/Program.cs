@@ -810,6 +810,7 @@ namespace ProjectMilan
 
         assetFixes:
             RunPipeline(ECheckpointStage.AssetFixes, Settings.RunAssetFixPipeline, AssetFixPipeline.RunPipeline, "AssetFix");
+            RunPipeline(true, GlobalFunctionOverridePipeline.RunPipeline, "GlobalFunctionOverrides");
 
             // Finalize the dynamic TLK range: every stage that could call AssignTLK (Kits through
             // Redemption, including Rejection/Redemption running in-process) has now either run, or

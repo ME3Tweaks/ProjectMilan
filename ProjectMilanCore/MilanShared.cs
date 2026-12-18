@@ -10,6 +10,7 @@ using LegendaryExplorerCore.UnrealScript;
 using ProjectMilan;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
+using System.Text.RegularExpressions;
 using System.Threading;
 using LegendaryExplorerCore.Gammtek.Extensions;
 using LegendaryExplorerCore.Helpers;
@@ -707,19 +708,28 @@ namespace ProjectMilanCore
         /// </summary>
         public static string GetFunctionOverrideText(ExportEntry sourceFunc, out string className, out string funcName)
         {
+            ExportEntry classExport;
             if (sourceFunc.Parent is ExportEntry stateExp && stateExp.ClassName == "State")
             {
-                className = (stateExp.Parent as ExportEntry)?.ObjectName;
+                classExport = stateExp.Parent as ExportEntry;
                 funcName = $"{stateExp.ObjectName}.{sourceFunc.ObjectName}";
             }
             else
             {
-                className = (sourceFunc.Parent as ExportEntry)?.ObjectName;
+                classExport = sourceFunc.Parent as ExportEntry;
                 funcName = sourceFunc.ObjectName;
             }
+            className = classExport?.ObjectName;
 
             if (className == null)
                 return null;
+
+            // GlobalFunctionOverrides rejects a function that is also in FunctionOverride
+            var globalOverrideFile = GlobalFunctionOverrides.GetOverrideFile(classExport.InstancedFullPath, funcName);
+            if (globalOverrideFile != null)
+            {
+                return File.ReadAllText(globalOverrideFile);
+            }
 
             var targetFuncName = funcName;
             var overrideFile = GetFunctionOverridesForClass(className).FirstOrDefault(f => Path.GetFileNameWithoutExtension(f) == targetFuncName);
@@ -1130,6 +1140,8 @@ namespace ProjectMilanCore
                     completions.Add(c.ObjectName, new CompilationCompletion(c, c.SuperClassName));
                 }
 
+                // Classes mid-compile, guards dependency recursion
+                var inProgress = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 foreach (CompilationCompletion completion in completions.Values)
                 {
                     try
@@ -1141,9 +1153,11 @@ namespace ProjectMilanCore
                         PerformRecompile(completion);
                         void PerformRecompile(CompilationCompletion cc)
                         {
+                            inProgress.Add(cc.classExp.ObjectName.Name);
                             if (cc.SuperClassName is not null
                                 && completions.TryGetValue(cc.SuperClassName, out CompilationCompletion superCompletion)
-                                && !superCompletion.Completed)
+                                && !superCompletion.Completed
+                                && !inProgress.Contains(cc.SuperClassName))
                             {
                                 // Compile parent first.
                                 PerformRecompile(superCompletion);
@@ -1192,6 +1206,12 @@ namespace ProjectMilanCore
                                         // Debug.WriteLine(text);
                                     }
                                 }
+
+                                // Overrides can use members added by other overrides in this package
+                                if (useOverride && CompileReferencedOverrideClasses(cc, text) && !lib.ReInitializeFile(usop))
+                                {
+                                    MilanShared.LogFailedFileLibInit(lib, $"Failed to reinitialize FileLib after compiling override dependencies of {className}", logCategory);
+                                }
                                 var (_, compileLog) = UnrealScriptCompiler.CompileClass(destPackage, text, lib, usop, cc.classExp);
                                 if (useOverride)
                                 {
@@ -1229,6 +1249,34 @@ namespace ProjectMilanCore
                             }
 
                             cc.Completed = true;
+                            inProgress.Remove(cc.classExp.ObjectName.Name);
+
+                            // Compiles not-yet-compiled overridden classes in this package that classText names
+                            // Returns true if any were compiled, so the symbol table must be refreshed
+                            bool CompileReferencedOverrideClasses(CompilationCompletion dependent, string classText)
+                            {
+                                bool compiledAny = false;
+                                foreach (var other in completions.Values)
+                                {
+                                    var otherName = other.classExp.ObjectName.Name;
+                                    if (other.Completed || ReferenceEquals(other, dependent) || inProgress.Contains(otherName))
+                                    {
+                                        continue;
+                                    }
+                                    if (!PostPortingClassOverrides.ContainsKey(otherName) && !GetPostPortingClassOverrideIndex().ContainsKey(otherName))
+                                    {
+                                        continue;
+                                    }
+                                    if (!Regex.IsMatch(classText, $@"\b{Regex.Escape(otherName)}\b", RegexOptions.IgnoreCase))
+                                    {
+                                        continue;
+                                    }
+                                    MilanLog.Information($"  Compiling {otherName} first, {dependent.classExp.ObjectName.Name} override depends on it", customPrefix: logCategory);
+                                    PerformRecompile(other);
+                                    compiledAny = true;
+                                }
+                                return compiledAny;
+                            }
 
                             // Overrides may name vanilla classes the ported package doesn't contain
                             // We must pull them in or compile will fail

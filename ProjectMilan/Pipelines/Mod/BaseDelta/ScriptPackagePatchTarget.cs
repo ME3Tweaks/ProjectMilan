@@ -37,6 +37,11 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// </summary>
         internal HashSet<string> EditedClasses { get; } = new(StringComparer.OrdinalIgnoreCase);
 
+        /// <summary>
+        /// Members this target compiled from its BaseDelta folder
+        /// </summary>
+        private readonly HashSet<string> compiledMembers = new(StringComparer.OrdinalIgnoreCase);
+
         /// <param name="preBuild">
         /// Optional step run before the package is patched - for generating BaseDelta inputs (e.g. Scaleform SWFs).
         /// Runs whenever this target is built from source, including a checkpoint restore that has no patch for it,
@@ -85,6 +90,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             var vanillaVTables = VTableCascade.ReadAllSlots(package);
 
             EditedClasses.Clear();
+            compiledMembers.Clear();
             var baseDeltaFolder = Path.Combine(baseDeltaRoot, packageName);
 
             UnrealScriptOptionsPackage usop = new UnrealScriptOptionsPackage
@@ -229,6 +235,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                         Environment.Exit(1);
                     }
 
+                    compiledMembers.Add(function.InstancedFullPath);
                     var owner = function.Parent;
                     while (owner is ExportEntry { IsClass: false })
                     {
@@ -267,6 +274,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             ApplyGUIMips(package, packageName, logCategory);
 
             ApplyClassElements(package, fileLib, usop, Path.Combine(baseDeltaFolder, "AddToClassOrReplace"));
+            ApplyGlobalFunctionOverrides(package, fileLib, usop);
 
             // After all script: subclasses of a class that gained functions need their vtables and the calls into them updated.
             BaseDeltaVTables.Apply(package, fileLib, usop, vanillaVTables, logCategory);
@@ -310,6 +318,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                     return false;
                 }
                 EditedClasses.Add(atcorExport.InstancedFullPath);
+                compiledMembers.Add(atcorName);
 
                 // AddOrReplaceInClass reads the whole class through FileLib's binary cache
                 // Refresh before each member so earlier function overrides and added members are visible
@@ -332,6 +341,34 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                 applied = true;
             }
             return applied;
+        }
+
+        /// <summary>
+        /// Compiles GlobalFunctionOverrides for any overridden class in this package
+        /// </summary>
+        private void ApplyGlobalFunctionOverrides(IMEPackage package, FileLib fileLib, UnrealScriptOptionsPackage usop)
+        {
+            List<(string ClassPath, string MemberPath)> applied;
+            try
+            {
+                applied = GlobalFunctionOverrides.ApplyToPackage(package, fileLib, usop, logCategory);
+            }
+            catch (MilanCompileException ex)
+            {
+                MilanLog.Fatal($"Failed to apply global function overrides to {packageName}: {ex.Message} - this is a fatal error", customPrefix: logCategory);
+                Environment.Exit(1);
+                return;
+            }
+
+            foreach (var (classPath, memberPath) in applied)
+            {
+                if (compiledMembers.Contains(memberPath))
+                {
+                    MilanLog.Fatal($"{memberPath} is edited by both {packageName}'s BaseDelta folder and GlobalFunctionOverrides - this is a fatal error", customPrefix: logCategory);
+                    Environment.Exit(1);
+                }
+                EditedClasses.Add(classPath);
+            }
         }
 
         /// <summary>
