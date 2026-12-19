@@ -119,6 +119,13 @@ public function bool MessageEvent(Name EventName, Object Sender)
     if (EventName == 'InteractionStarted')
     {
         InteractionStarted();
+        // MILAN CHANGE - 12/19/2026 - Mgamerz
+        // Tell the victim a sync attack is starting
+        if (SFXPawn(m_oPawn) != None)
+        {
+            SFXPawn(m_oPawn).NotifySyncAttackStarted(Instigator);
+        }
+        // END MILAN CHANGE
         return TRUE;
     }
     else if (EventName == 'RequestReachedDestinationEvent')
