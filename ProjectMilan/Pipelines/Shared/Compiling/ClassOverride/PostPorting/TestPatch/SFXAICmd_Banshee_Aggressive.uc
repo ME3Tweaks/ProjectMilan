@@ -150,7 +150,9 @@ Begin:
     {
         if (IsInBansheeMeleeRange())
         {
-            if (FRand() <= Outer.SyncKillChance && Outer.ShouldSyncMelee(Outer.FireTarget))
+            // MILAN CHANGE - 12/18/2026 - Mgamerz
+            // Scale by the target's sync kill chance modifier
+            if (FRand() <= Outer.SyncKillChance * Class'SFXPawn'.static.GetSyncKillChanceModifierFor(Outer.FireTarget) && Outer.ShouldSyncMelee(Outer.FireTarget))
             {
                 Outer.SetDesiredRotation(Rotator(Outer.FireTarget.location - Outer.Pawn.location));
                 Outer.FinishRotation();
@@ -167,6 +169,7 @@ Begin:
                 Outer.MyBP.StartCustomAction(133);
                 Outer.LastMeleeTime = Outer.WorldInfo.GameTimeSeconds;
             }
+            // END MILAN CHANGE
         }
     }
     Outer.Sleep(0.200000003);

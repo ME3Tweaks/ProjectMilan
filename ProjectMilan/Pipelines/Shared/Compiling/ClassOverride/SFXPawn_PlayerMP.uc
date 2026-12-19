@@ -19,6 +19,14 @@ struct DownedTeleportInfo
     var byte Count;
 };
 // END MILAN CHANGE
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Per-kit sync kill chance modifiers, indexed by difficulty
+struct KitSyncKillModifier 
+{
+    var Name Kit;
+    var float Modifiers[6];
+};
+// END MILAN CHANGE
 const MAX_WEAPON_MODS = 2;
 const MAX_POWERS = 6;
 const MAX_MP_WEAPONS = 2;
@@ -26,6 +34,9 @@ const MAX_MP_WEAPONS = 2;
 const MilanSizeEffectCategory = 'Milan_PawnSize';
 const MilanSizeScaleMin = 0.25;
 const MilanSizeScaleMax = 4.0;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+const MinSyncKillChanceModifier = 0.05;
 // END MILAN CHANGE
 
 // Variables
@@ -67,6 +78,12 @@ var repnotify float SizeScale;
 // END MILAN CHANGE
 // MILAN CHANGE - 12/15/2026 - Mgamerz
 var transient repnotify DownedTeleportInfo DownedTeleport;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Class sync kill chance modifiers by difficulty - 0 means unset
+var config float SyncKillChanceModifiers[6];
+// Kit overrides - checked before the class values
+var config array<KitSyncKillModifier> KitSyncKillChanceModifiers;
 // END MILAN CHANGE
 
 // Functions
@@ -708,6 +725,41 @@ public function Name GetUIAppearanceTag()
 {
     return Kit;
 }
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Returns the multiplier value for a sync kill chance
+// Kit is used to find specific kits as only archetype is changed for some classes
+public function float GetSyncKillChanceModifier()
+{
+    local SFXGRI GRI;
+    local int Difficulty;
+    local int KitIdx;
+    local float Modifier;
+    
+    GRI = SFXGRI(WorldInfo.GRI);
+    if (GRI == None || GRI.DifficultyHandler == None)
+    {
+        return 1.0;
+    }
+    Difficulty = Clamp(int(GRI.DifficultyHandler.CurrentDifficulty), 0, 5);
+    Modifier = 0.0;
+    KitIdx = KitSyncKillChanceModifiers.Find('Kit', Kit);
+    if (KitIdx != -1)
+    {
+        // Use kit specific override instead
+        Modifier = KitSyncKillChanceModifiers[KitIdx].Modifiers[Difficulty];
+    }
+    if (Modifier <= 0.0)
+    {
+        // Use class-based variable value
+        Modifier = SyncKillChanceModifiers[Difficulty];
+    }
+    if (Modifier <= 0.0)
+    {
+        return 1.0;
+    }
+    return FMax(Modifier, MinSyncKillChanceModifier);
+}
+// END MILAN CHANGE
 public simulated function IsDeadUpdated()
 {
     if (WorldInfo.GRI == None)
@@ -1800,4 +1852,10 @@ defaultproperties
     CollisionComponent = CollisionCylinder
     bHidden = TRUE
     SizeScale = 1.0
+    SyncKillChanceModifiers[0] = 1.0
+    SyncKillChanceModifiers[1] = 1.0
+    SyncKillChanceModifiers[2] = 1.0
+    SyncKillChanceModifiers[3] = 1.0
+    SyncKillChanceModifiers[4] = 1.0
+    SyncKillChanceModifiers[5] = 1.0
 }
