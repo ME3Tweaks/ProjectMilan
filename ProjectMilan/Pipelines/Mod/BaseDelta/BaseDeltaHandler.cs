@@ -266,7 +266,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                 }
 
                 var vanillaPath = GetHighestMountedFiles()[gameFile];
-                postMPCommonTargets.Add(new ScriptPackagePatchTarget(packageName, $"{packageName}.pcc BasePostMPCommonDelta script changes", baseDeltaRoot: BasePostMPCommonDeltaFolder, vanillaPath: () => vanillaPath));
+                postMPCommonTargets.Add(new ScriptPackagePatchTarget(packageName, $"{packageName}.pcc BasePostMPCommonDelta script changes", postCompile: package => AnimLoopFrameFixes.Apply(package), baseDeltaRoot: BasePostMPCommonDeltaFolder, vanillaPath: () => vanillaPath));
             }
 
             foreach (var target in postMPCommonTargets)
