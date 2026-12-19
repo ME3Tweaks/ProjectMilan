@@ -2,6 +2,7 @@
 // Decompiled 10/12/2026 9:47:53 AM
 // Changes:
 // Add support for keeping references so garbage collector doesn't nuke some dynamic loaded dependencies
+// 12/19/2026 - Filter hidden factions out of the enemy picker and search lists
 Class SFXGUIMovieMP extends SFXGUIMovie
     config(UI);
 
@@ -87,15 +88,42 @@ public final function array<SFXOnlineGameSettings.MPChallengeInfo> GetChallengeT
 }
 public final function array<SFXOnlineGameSettings.MPEnemyInfo> GetEnemyTypes()
 {
-    return Class'SFXOnlineGameSettings'.default.EnemyTypes;
+    local array<SFXOnlineGameSettings.MPEnemyInfo> EnemyTypes;
+    local SFXGRIMP_Lobby LobbyGRI;
+    local int KeepId;
+    local int idx;
+
+    EnemyTypes = Class'SFXOnlineGameSettings'.default.EnemyTypes;
+    KeepId = -1;
+    LobbyGRI = GetLobbyGRI();
+    if (LobbyGRI != None)
+    {
+        KeepId = LobbyGRI.EnemySetting;
+    }
+    for (idx = EnemyTypes.Length - 1; idx >= 0; idx--)
+    {
+        if (EnemyTypes[idx].IsHidden && EnemyTypes[idx].Id != KeepId)
+        {
+            EnemyTypes.Remove(idx, 1);
+        }
+    }
+    return EnemyTypes;
 }
 public final function array<SFXOnlineGameSettings.MPEnemyInfo> GetEnemyTypesForSearching()
 {
     local array<SFXOnlineGameSettings.MPEnemyInfo> EnemyTypes;
     local int UnknownEnemyIndex;
     local SFXOnlineGameSettings.MPEnemyInfo AnyEnemy;
-    
+    local int idx;
+
     EnemyTypes = Class'SFXOnlineGameSettings'.default.EnemyTypes;
+    for (idx = EnemyTypes.Length - 1; idx >= 0; idx--)
+    {
+        if (EnemyTypes[idx].IsHidden)
+        {
+            EnemyTypes.Remove(idx, 1);
+        }
+    }
     if (EnemyTypes.Length > 1)
     {
         AnyEnemy.Id = 127;

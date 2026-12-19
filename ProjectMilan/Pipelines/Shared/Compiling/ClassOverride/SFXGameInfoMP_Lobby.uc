@@ -753,7 +753,8 @@ public function MPEnemyInfo ChooseRandomEnemy()
     EnemiesToChooseFrom = Class'SFXOnlineGameSettings'.default.EnemyTypes;
     for (RemoveIdx = EnemiesToChooseFrom.Length - 1; RemoveIdx >= 0; RemoveIdx--)
     {
-        if (EnemiesToChooseFrom[RemoveIdx].IsRandomOption)
+        // MILAN CHANGE - 12/19/2026 - Mgamerz - Never pick hidden factions
+        if (EnemiesToChooseFrom[RemoveIdx].IsRandomOption || EnemiesToChooseFrom[RemoveIdx].IsHidden)
         {
             EnemiesToChooseFrom.Remove(RemoveIdx, 1);
         }

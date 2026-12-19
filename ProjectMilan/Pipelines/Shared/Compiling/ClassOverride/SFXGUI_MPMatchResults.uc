@@ -327,7 +327,9 @@ public function string GetMatchEnemy()
     local int EnemyIndex;
     
     MatchResults = GetOverallMatchResults();
-    EnemyTypes = GetEnemyTypes();
+    // MILAN CHANGE - 12/19/2026 - Mgamerz
+    EnemyTypes = Class'SFXOnlineGameSettings'.default.EnemyTypes;
+    // END MILAN CHANGE
     EnemyIndex = EnemyTypes.Find('Id', MatchResults.CurrentMatchData.EnemyID);
     if (EnemyIndex != -1)
     {

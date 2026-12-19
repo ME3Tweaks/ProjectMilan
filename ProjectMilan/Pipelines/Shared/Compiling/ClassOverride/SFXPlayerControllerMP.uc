@@ -7,6 +7,7 @@
 // 10/31/2026 Don't kick in photo mode, don't kick in public when you're the only player
 // 11/28/2026 IsCheatAllowed, DispatchCommand whitelist
 // 12/03/2026 photomode console command
+// 12/19/2026 lobbyfaction console command
 Class SFXPlayerControllerMP extends SFXPlayerController
     config(Game);
 
@@ -1674,6 +1675,26 @@ public exec function LobbySize(int NewSize)
         return;
     }
     LogInternal("lobbysize: the lobby now admits" @ GameInfo.SetLobbySize(NewSize) @ "players (largest allowed:" @ GameInfo.MaxPlayersAllowed $ ").");
+}
+
+// MILAN CHANGE - 12/19/2026 - Mgamerz
+// For testing factions
+public exec function LobbyFaction(int FactionId)
+{
+    local SFXGameInfoMP_Lobby GameInfo;
+    local SFXGRIMP_Lobby LobbyGRI;
+
+    GameInfo = SFXGameInfoMP_Lobby(WorldInfo.Game);
+    LobbyGRI = SFXGRIMP_Lobby(WorldInfo.GRI);
+    if (GameInfo == None || LobbyGRI == None)
+    {
+        return;
+    }
+    if (Class'SFXOnlineGameSettings'.default.EnemyTypes.Find('Id', FactionId) == -1)
+    {
+        return;
+    }
+    GameInfo.ChangeMatchSettings(LobbyGRI.PrivacySetting, LobbyGRI.MapSetting, LobbyGRI.bRandomMap, FactionId, FactionId == 0, LobbyGRI.DifficultySetting);
 }
 
 // MILAN CHANGE - 12/03/2026 - Mgamerz
