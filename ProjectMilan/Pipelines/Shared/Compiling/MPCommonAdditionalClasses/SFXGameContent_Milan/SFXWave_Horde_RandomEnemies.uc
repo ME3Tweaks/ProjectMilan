@@ -64,7 +64,7 @@ private function CollectReferences(out array<UnifiedReference> References)
     References.Length = 0;
     foreach Class'SFXOnlineGameSettings'.default.EnemyTypes(Faction, )
     {
-        if (Faction.IsRandomOption || Faction.WaveClass == "")
+        if (Faction.IsRandomOption || Faction.IsHidden || Faction.WaveClass == "")
         {
             continue;
         }
