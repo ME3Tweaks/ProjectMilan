@@ -25,7 +25,17 @@ namespace ProjectMilan.Pipelines.Verify
 
         private static void InternalRunPipeline()
         {
-            StoreImageVerification.Verify(Program.Settings.OutputModPath);
+            // Failures are collected and thrown at the end, so one run logs every error
+            var failures = new List<string>();
+            try
+            {
+                StoreImageVerification.Verify(Program.Settings.OutputModPath);
+            }
+            catch (InvalidDataException ex)
+            {
+                MilanLog.Error(ex.Message, customPrefix: LOG_CATEGORY);
+                failures.Add("store card images");
+            }
 
             var afcFilesReferenced = new HashSet<string>();
             var tfcFiles = new Dictionary<string, string>(MELoadedFiles.GetFilesLoadedInGame(MEGame.LE3, includeTFCs: true), StringComparer.OrdinalIgnoreCase);
@@ -37,7 +47,8 @@ namespace ProjectMilan.Pipelines.Verify
                 tfcFiles[Path.GetFileName(file)] = file;
             using var textureVerifier = new TextureReferenceVerifier(tfcFiles);
 
-            var modClassFiles = GetModClassFiles();
+            using var modClasses = new ModClassResolver(GetModClassFiles());
+            var badVTableClasses = new List<string>();
 
             // Map of Package -> Map of IFP -> NetIndex
             var netIndexes = new CaseInsensitiveDictionary<CaseInsensitiveDictionary<int>>();
@@ -48,7 +59,7 @@ namespace ProjectMilan.Pipelines.Verify
                 {
                     // Package file checks
                     using var package = MEPackageHandler.OpenMEPackage(f);
-                    VerifyVTables(package, modClassFiles);
+                    VerifyVTables(package, modClasses, badVTableClasses);
                     RunEntryChecks(package);
                     if (Program.Settings.RunConformancePipeline) // If we didn't run conformance this is pointless to check
                         NetIndexCheck(package, netIndexes);
@@ -59,6 +70,51 @@ namespace ProjectMilan.Pipelines.Verify
             }
 
             LogAFCsNotInModOrBasegame(afcFilesReferenced);
+
+            if (badVTableClasses.Count > 0)
+            {
+                MilanLog.Error($"VTable verification failed for {badVTableClasses.Count} class(es):\n  {string.Join("\n  ", badVTableClasses)}", customPrefix: LOG_CATEGORY);
+                failures.Add($"{badVTableClasses.Count} bad vtable(s)");
+            }
+
+            if (failures.Count > 0)
+            {
+                throw new InvalidDataException($"Mod verification failed: {string.Join(", ", failures)} - review log above.");
+            }
+        }
+
+        /// <summary>
+        /// The mod's own copy of each class, read from the output files on disk.
+        /// Not from the shared cache: its BIOP_MP_COMMON is loaded before the VTables pipeline rewrites the file.
+        /// </summary>
+        private sealed class ModClassResolver(Dictionary<string, string> classFiles) : IDisposable
+        {
+            private readonly Dictionary<string, IMEPackage> packages = new(StringComparer.OrdinalIgnoreCase);
+
+            public ExportEntry? Resolve(ImportEntry import)
+            {
+                if (!classFiles.TryGetValue(import.InstancedFullPath, out var file))
+                {
+                    return null;
+                }
+
+                if (!packages.TryGetValue(file, out var package))
+                {
+                    package = MEPackageHandler.UnsafePartialLoad(file, x => x.IsClass);
+                    packages[file] = package;
+                }
+
+                return package.Exports.FirstOrDefault(x => x.IsClass && x.MemoryFullPath.Equals(import.InstancedFullPath, StringComparison.OrdinalIgnoreCase));
+            }
+
+            public void Dispose()
+            {
+                foreach (var package in packages.Values)
+                {
+                    package.Dispose();
+                }
+                packages.Clear();
+            }
         }
 
         private static void NetIndexCheck(IMEPackage package, CaseInsensitiveDictionary<CaseInsensitiveDictionary<int>> netIndexes)
@@ -158,19 +214,12 @@ namespace ProjectMilan.Pipelines.Verify
             return classFiles;
         }
 
-        private static void VerifyVTables(IMEPackage package, Dictionary<string, string> modClassFiles)
+        private static void VerifyVTables(IMEPackage package, ModClassResolver modClasses, List<string> badVTableClasses)
         {
             // Chains onto the base Global -> MPCommon tier, not the warm cache - verification doesn't hit the warm
             // tier's hot files enough to be worth pulling them in; anything it does need beyond SFXGame/Engine/MPCommon
             // (e.g. direct parents of what's being checked) is opened into this chained cache as normal.
             using var tpc = MilanShared.GetMPCommonBaseTieredPackageCache().ChainNewCache(debugName: $"VerifyMod VerifyVTables cache ({package.FileNameNoExtension})");
-
-            // A parent the mod has a copy of is checked against that copy, rather than whichever one an import search finds
-            // (for a forced export, possibly LE3's own copy, which Mod Manager's slash brings in line).
-            ExportEntry? ResolveModClass(ImportEntry import) =>
-                modClassFiles.TryGetValue(import.InstancedFullPath, out var file)
-                    ? tpc.GetCachedPackage(file)?.Exports.FirstOrDefault(x => x.IsClass && x.MemoryFullPath.Equals(import.InstancedFullPath, StringComparison.OrdinalIgnoreCase))
-                    : null;
 
             // This should:
             // Check vtable matching
@@ -212,10 +261,16 @@ namespace ProjectMilan.Pipelines.Verify
                     if (functionText.Contains("Recompilation of this function is required"))
                     {
                         MilanLog.Error($"Bad VTable references for virtual calls in {f.InstancedFullPath}");
+                        badVTableClasses.Add($"{f.InstancedFullPath} ({package.FileNameNoExtension}): bad virtual call indexes");
                     }
                 }
 
-                CoreVTables.VerifyVTable(f, tpc, true, ResolveModClass);
+                // A parent the mod has a copy of is checked against that copy, rather than whichever one an import search finds
+                // (for a forced export, possibly LE3's own copy, which Mod Manager's slash brings in line).
+                if (!CoreVTables.VerifyVTable(f, tpc, true, modClasses.Resolve))
+                {
+                    badVTableClasses.Add($"{f.InstancedFullPath} ({package.FileNameNoExtension})");
+                }
             }
         }
     }
