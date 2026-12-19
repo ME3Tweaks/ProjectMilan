@@ -3,6 +3,8 @@
 // Add a new member to MPEnemyInfo native struct IsRandomOption
 // 11/25/2026 - Mgamerz
 // MPEnemyInfo is no longer native
+// 12/19/2026 - Mgamerz
+// Add MPEnemyInfo.IsHidden
 Class SFXOnlineGameSettings extends OnlineGameSettings
     native
     config(Game);
@@ -26,6 +28,9 @@ struct MPEnemyInfo
     // MILAN CHANGE
     // This struct appears unused in native and is config defined
     var bool IsRandomOption;
+    // END MILAN CHANGE
+    // MILAN CHANGE - 12/19/2026 - Mgamerz
+    var bool IsHidden;
     // END MILAN CHANGE
 };
 struct native MPPrivacyInfo 
