@@ -784,6 +784,7 @@ namespace ProjectMilan.Pipelines.Levels
             {
                 ExtractionShuttleVisibilityFix.Apply(package, levelPipeline.LogCategory);
                 ExtractionShuttleLightEnvironmentFix.Apply(package, levelPipeline.LogCategory);
+                InsertionDropshipFix.Apply(package, levelPipeline.LogCategory);
             }
             levelPipeline.SpecialFixes?.PostCorrect(levelPipeline);
 

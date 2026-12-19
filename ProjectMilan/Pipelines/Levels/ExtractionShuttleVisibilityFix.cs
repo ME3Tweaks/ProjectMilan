@@ -7,7 +7,7 @@ using LegendaryExplorerCore.Unreal.ObjectInfo;
 namespace ProjectMilan.Pipelines.Levels
 {
     /// <summary>
-    /// Hides the extraction shuttle until the Matinee that flies it in starts.
+    /// Hides the extraction shuttle until the Matinee that flies it in starts, and makes its Kismet run on every machine.
     /// This is relevant in a few maps, most notably MPHosp, where the shuttle is just straight up visible from the gameplay area
     /// </summary>
     internal static class ExtractionShuttleVisibilityFix
@@ -24,9 +24,12 @@ namespace ProjectMilan.Pipelines.Levels
                 return;
             }
 
+            var interps = GetReachableInterps(events);
+            RunOnEveryMachine(events, interps, logCategory);
+
             // Some maps have a few shuttles, we need to track them so we don't hide the same shuttle multiple times if multiple events lead to the same Matinee
             var handledShuttles = new HashSet<int>();
-            foreach (var interp in GetReachableInterps(events))
+            foreach (var interp in interps)
             {
                 foreach (var (group, shuttle) in GetShuttleGroups(interp))
                 {
@@ -36,6 +39,25 @@ namespace ProjectMilan.Pipelines.Levels
                     HideUntilMatineeStarts(interp, group, shuttle, logCategory);
                 }
             }
+        }
+
+        /// <summary>
+        /// Changes extraction event to reliably run on every machine instead of running on thoughts and prayers
+        /// </summary>
+        private static void RunOnEveryMachine(List<ExportEntry> events, List<ExportEntry> interps, string logCategory)
+        {
+            foreach (var evt in events)
+            {
+                evt.WriteProperty(new BoolProperty(true, "bClientSideOnly"));
+                // Activated with the objective as instigator, not a player
+                evt.WriteProperty(new EnumProperty("WT_Everyone", "EWhoTriggers", evt.Game, "WhoTriggers"));
+            }
+            foreach (var interp in interps)
+            {
+                // If this is not set clients don't even run it
+                interp.WriteProperty(new BoolProperty(true, "bClientSideOnly"));
+            }
+            MilanLog.Information($"  {events[0].FileRef.FileNameNoExtension}: extraction shuttle Kismet patched for client side", customPrefix: logCategory);
         }
 
         /// <summary>
