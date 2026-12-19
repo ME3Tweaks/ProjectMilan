@@ -180,7 +180,7 @@ public exec function ChangeSize(float F)
     }
     else if (SFXPlayerControllerMP(Outer) != None)
     {
-        SFXPlayerControllerMP(Outer).MilanSizeScale = Class'SFXPawn_PlayerMP'.static.MilanClampSizeScale(F);
+        SFXPlayerControllerMP(Outer).MilanSizeScale = Class'SFXPawn_PlayerMP'.static.ClampSizeScale(F);
     }
 }
 // END MILAN CHANGE
