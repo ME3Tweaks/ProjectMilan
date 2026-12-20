@@ -191,6 +191,11 @@ public event function OnStart()
         oVersionBox = Class'MilanHostVersion'.static.ShowError(GetPC());
         oVersionBox.SetInputDelegate(OnMilanHostVersionErrorClosed);
     }
+    // MILAN CHANGE - 12/19/2026 - Mgamerz - Show message box if joining is in progress
+    else if (Class'MilanNetConfigBridge'.static.IsJoiningByCode())
+    {
+        ShowJoinCodeMsgBox();
+    }
     // END MILAN CHANGE
 }
 // MILAN CHANGE - 12/04/2026 - Mgamerz
