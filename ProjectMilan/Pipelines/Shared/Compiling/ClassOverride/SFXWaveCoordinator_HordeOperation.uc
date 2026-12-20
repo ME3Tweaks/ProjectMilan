@@ -92,6 +92,24 @@ var stringref srEnemyWeaker;
 // Client side credit payout
 var transient int LocalJoinInProgressFriendlyWave;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/17/2026 - Mgamerz
+// Kill enemies that are stuck
+struct StuckEnemyInfo
+{
+    var BioPawn Enemy;
+    var Vector StuckLocation;
+    var Vector LastLocation;
+    var float StuckTime;
+    var float LastAnchorFailedTime;
+    var int FailedMoves;
+    var int CustomAction;
+    var float CustomActionTime;
+};
+var transient array<StuckEnemyInfo> StuckEnemies;
+var float StuckEnemyTimeout;
+var float StuckEnemyRadius;
+var int StuckEnemyMinFailedMoves;
+// END MILAN CHANGE
 
 public simulated function PostBeginPlay()
 {
@@ -274,6 +292,10 @@ protected simulated function OnAllWavesFinishedLoading()
                 PlayPlayerAcknowledgment(SimpleDialogPlayer.LastEventDuration + 0.5);
             }
         }
+        // MILAN CHANGE - 12/17/2026 - Mgamerz
+        StuckEnemies.Length = 0;
+        SetTimer(1.0, TRUE, 'CheckStuckEnemies', );
+        // END MILAN CHANGE
     }
     if (CurrentWaveNumber + 1 < NumWaves)
     {
@@ -951,7 +973,8 @@ private final function Class<SFXWave> PickRandomFactionWaveType()
 
     foreach Class'SFXOnlineGameSettings'.default.EnemyTypes(Info, )
     {
-        if (!Info.IsRandomOption && Info.WaveClass != "")
+        // MILAN CHANGE - 12/19/2026 - Mgamerz - Never pick hidden factions
+        if (!Info.IsRandomOption && !Info.IsHidden && Info.WaveClass != "")
         {
             idx = Class'SFXWaveManager_Horde'.default.WaveTypes.Find('WaveClassName', Info.WaveClass);
             if (idx != -1 && Class'SFXWaveManager_Horde'.default.WaveTypes[idx].SelectionWeight > 0)
@@ -1301,6 +1324,177 @@ public final simulated function ShowScalingMessage()
     PendingScalingMessage = 0;
 }
 // END MILAN CHANGE
+// MILAN CHANGE - 12/17/2026 - Mgamerz
+// Kill enemies that are stuck
+public function CheckStuckEnemies()
+{
+    local SFXWave_Horde Wave;
+    local SFXAI_Core AI;
+    local BioPawn Enemy;
+    local Vector PreviousLocation;
+    local BioCustomAction CustomAction;
+    local SFXCustomReachSpec CustomReachSpec;
+    local int i;
+    local int Index;
+    
+    if (WorldInfo.bPlayersOnly || WorldInfo.bPlayersOnlyPending || WorldInfo.Pauser != None)
+    {
+        return;
+    }
+    Wave = SFXWave_Horde(GetWaveOfType('SFXWave_Horde'));
+    if (Wave == None)
+    {
+        StuckEnemies.Length = 0;
+        return;
+    }
+    for (i = StuckEnemies.Length - 1; i >= 0; i--)
+    {
+        if (StuckEnemies[i].Enemy == None || StuckEnemies[i].Enemy.bDeleteMe || StuckEnemies[i].Enemy.IsDead())
+        {
+            StuckEnemies.Remove(i, 1);
+        }
+    }
+    for (i = 0; i < Wave.EnemiesSpawned.Length; i++)
+    {
+        Enemy = BioPawn(Wave.EnemiesSpawned[i].Enemy);
+        if (Enemy == None || Enemy.bDeleteMe || Enemy.IsDead())
+        {
+            continue;
+        }
+        Index = StuckEnemies.Find('Enemy', Enemy);
+        if (Index == -1)
+        {
+            Index = StuckEnemies.Length;
+            StuckEnemies.Add(1);
+            StuckEnemies[Index].Enemy = Enemy;
+            ResetStuckEnemy(Index);
+            continue;
+        }
+        AI = SFXAI_Core(Enemy.Controller);
+        if (!CanEnemyGetStuck(Enemy, AI) || VSizeSq(Enemy.location - StuckEnemies[Index].StuckLocation) > StuckEnemyRadius * StuckEnemyRadius)
+        {
+            // Enemy can't be stuck
+            ResetStuckEnemy(Index);
+            continue;
+        }
+        PreviousLocation = StuckEnemies[Index].LastLocation;
+        StuckEnemies[Index].LastLocation = Enemy.location;
+        if (Enemy.Physics == EPhysics.PHYS_RigidBody)
+        {
+            StuckEnemies[Index].CustomAction = 0;
+            StuckEnemies[Index].CustomActionTime = 0.0;
+            continue;
+        }
+        CustomAction = None;
+        if (Enemy.CurrentCustomAction != 0)
+        {
+            Enemy.GetCurrentCustomAction(CustomAction);
+        }
+        // Pawn is busy - don't track right now...
+        if (Enemy.CurrentCustomAction != 0 && SFXCustomAction_ReachSpecMove(CustomAction) == None)
+        {
+            // ... unless the same action never ends
+            if (Enemy.CurrentCustomAction == StuckEnemies[Index].CustomAction)
+            {
+                StuckEnemies[Index].CustomActionTime += 1.0;
+                if (StuckEnemies[Index].CustomActionTime >= StuckEnemyTimeout)
+                {
+                    KillStuckEnemy(Index, AI);
+                    return;
+                }
+            }
+            else
+            {
+                StuckEnemies[Index].CustomAction = Enemy.CurrentCustomAction;
+                StuckEnemies[Index].CustomActionTime = 0.0;
+            }
+            continue;
+        }
+        StuckEnemies[Index].CustomAction = 0;
+        StuckEnemies[Index].CustomActionTime = 0.0;
+        StuckEnemies[Index].StuckTime += 1.0;
+        CustomReachSpec = SFXCustomReachSpec(AI.CurrentPath);
+        if (CustomAction != None)
+        {
+            StuckEnemies[Index].FailedMoves++;
+        }
+        else if (CustomReachSpec != None && CustomReachSpec.BlockingPawn != None && CustomReachSpec.BlockingPawn != Enemy)
+        {
+            // Waiting on a move spec another pawn is currently occupying
+            StuckEnemies[Index].FailedMoves++;
+        }
+        else if (Enemy.FindAnchorFailedTime != StuckEnemies[Index].LastAnchorFailedTime)
+        {
+            // Not on the nav network
+            StuckEnemies[Index].LastAnchorFailedTime = Enemy.FindAnchorFailedTime;
+            StuckEnemies[Index].FailedMoves++;
+        }
+        else if (AI.MoveTarget != None && VSizeSq(Enemy.location - PreviousLocation) < 400.0)
+        {
+            // Has a path but isn't moving along it for some reason
+            StuckEnemies[Index].FailedMoves++;
+        }
+        if (StuckEnemies[Index].StuckTime >= StuckEnemyTimeout)
+        {
+            if (StuckEnemies[Index].FailedMoves >= StuckEnemyMinFailedMoves)
+            {
+                KillStuckEnemy(Index, AI);
+                return;
+            }
+            // Staying put on purpose, start over
+            ResetStuckEnemy(Index);
+        }
+    }
+}
+// Filters out the following:
+// EnableAllAI, ToggleAI, SetActive
+// Add more if needed
+private final function bool CanEnemyGetStuck(BioPawn Enemy, SFXAI_Core AI)
+{
+    if (AI == None || int(Enemy.GetTeamNum()) != 1)
+    {
+        return FALSE;
+    }
+    if (!AI.IsEnabled() || SFXAICmd_Disabled(AI.CommandList) != None)
+    {
+        return FALSE;
+    }
+    if (AI.bNoTick || AI.bTickIsDisabled || Enemy.bNoTick || Enemy.bTickIsDisabled)
+    {
+        return FALSE;
+    }
+    return TRUE;
+}
+// Resets stuck enemy info for the given index
+private final function ResetStuckEnemy(int Index)
+{
+    StuckEnemies[Index].StuckLocation = StuckEnemies[Index].Enemy.location;
+    StuckEnemies[Index].LastLocation = StuckEnemies[Index].Enemy.location;
+    StuckEnemies[Index].StuckTime = 0.0;
+    StuckEnemies[Index].LastAnchorFailedTime = StuckEnemies[Index].Enemy.FindAnchorFailedTime;
+    StuckEnemies[Index].FailedMoves = 0;
+    StuckEnemies[Index].CustomAction = 0;
+    StuckEnemies[Index].CustomActionTime = 0.0;
+}
+
+private final function KillStuckEnemy(int Index, SFXAI_Core AI)
+{
+    local BioPawn Enemy;
+    local SFXModule_Damage DamageMod;
+    
+    Enemy = StuckEnemies[Index].Enemy;
+    LogInternal("[STUCK] Killing" @ Enemy @ "map" @ WorldInfo.GetMapName() @ "location" @ Enemy.location @ "physics" @ Enemy.Physics @ "anchor" @ Enemy.Anchor @ "last anchor" @ Enemy.LastAnchor @ "move target" @ AI.MoveTarget @ "custom action" @ Enemy.CurrentCustomAction @ "failed moves" @ StuckEnemies[Index].FailedMoves, );
+    StuckEnemies.Remove(Index, 1);
+    DamageMod = Enemy.GetModule(Class'SFXModule_Damage');
+    if (DamageMod == None || !DamageMod.KillForStasis(FALSE, Enemy.LastHitBy, Class'SFXDamageType_Suicide'))
+    {
+        // Force kill
+        PawnDied(Enemy);
+        Enemy.Destroy();
+        AI.Destroy();
+    }
+}
+// END MILAN CHANGE
 
 replication
 {
@@ -1345,4 +1539,7 @@ defaultproperties
     srEnemyReinforcements = $49876003
     srEnemyStronger = $49876004
     srEnemyWeaker = $49876005
+    StuckEnemyTimeout = 30.0
+    StuckEnemyRadius = 100.0
+    StuckEnemyMinFailedMoves = 5
 }
