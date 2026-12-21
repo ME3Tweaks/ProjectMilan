@@ -1,10 +1,10 @@
 using LegendaryExplorerCore.Shaders;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 
 /// <summary>
-/// The only place that calls <see cref="LE3MaterialShaderCompiler"/>. Uses the resource translation path,
+/// The only place that calls <see cref="MaterialShaderCompiler"/>. Uses the resource translation path,
 /// the known-subset planner and the snapshot overloads, so translation, every job and cache assembly
 /// share one source snapshot. Never saves, installs or merges anything.
 /// </summary>
@@ -19,7 +19,7 @@ public sealed class LE3MaterialShaderCompilerBackend : IMaterialShaderCompilerBa
     private sealed class Session(MaterialShaderCompileSessionContext context) : IMaterialShaderCompileSession
     {
         // One compiler instance per request; the metadata callback is the only texture source.
-        private readonly LE3MaterialShaderCompiler compiler = new(context.Compilation.Input,
+        private readonly MaterialShaderCompiler compiler = new(context.Compilation.Input,
             getTextureMetadata: entry => context.TextureMetadata(entry)!);
         private TranslationResult? translation;
         private ShaderCompilePlan? plan;

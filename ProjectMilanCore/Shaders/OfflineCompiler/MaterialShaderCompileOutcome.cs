@@ -1,5 +1,5 @@
 using LegendaryExplorerCore.Unreal.BinaryConverters;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 

@@ -5,7 +5,7 @@ using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.Shaders;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 
@@ -47,8 +47,21 @@ public sealed class OfflineShaderInstallContext : IDisposable
     /// game's), since the texture pipeline may have converted or upscaled them; the decooked copy is the last resort.</remarks>
     public PackageTextureMetadataProvider CreateTextureMetadataProvider() => new(donors, IsDecooked);
 
-    private bool IsDecooked(ExportEntry export) => decookedRoot != null && export.FileRef.FilePath is { } path &&
-        Path.GetFullPath(path).StartsWith(decookedRoot, StringComparison.OrdinalIgnoreCase);
+    private bool IsDecooked(ExportEntry export) => export.FileRef.FilePath is { } path &&
+        (decookedRoot != null && Path.GetFullPath(path).StartsWith(decookedRoot, StringComparison.OrdinalIgnoreCase) ||
+         decookedLE1Root != null && Path.GetFullPath(path).StartsWith(decookedLE1Root, StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>
+    /// Folder of decooked LE1 packages, for materials of levels ported from LE1 that LE3 never had (Pinnacle Station):
+    /// their cooked copies are stripped and the decooked LE3 corpus has no graph for them. The graph is ported to LE3 in
+    /// memory (LE3's classes are a superset of LE1's), as the shader host did when it compiled these.
+    /// </summary>
+    public string? DecookedLE1Folder
+    {
+        get => decookedLE1Folder;
+        init => (decookedLE1Folder, decookedLE1Root) = (value, value == null ? null : Path.GetFullPath(value).TrimEnd('\\', '/') + Path.DirectorySeparatorChar);
+    }
+    private readonly string? decookedLE1Folder, decookedLE1Root;
 
     public string OutputPath(string fileName) => outputByName[fileName];
 
@@ -197,6 +210,7 @@ public sealed class OfflineShaderInstallContext : IDisposable
         {
             return material;
         }
+        ExportEntry? decookedLE3 = null;
         if (DecookedLE3Folder != null)
         {
             string graphPath = alias ?? material.InstancedFullPath;
@@ -209,12 +223,59 @@ public sealed class OfflineShaderInstallContext : IDisposable
                 if (package != null) MaterialGraphOverrides.AddTuningParameters(package);
             }
             var decooked = package == null ? null : PathLookup.FindExport(package, graphPath, PathLookup.IsMaterialObject);
-            if (decooked?.GetProperty<ArrayProperty<ObjectProperty>>("Expressions") is { Count: > 0 }) return decooked;
+            if (decooked?.GetProperty<ArrayProperty<ObjectProperty>>("Expressions") is { Count: > 0 }) decookedLE3 = decooked;
         }
-        if (alias != null) return null;
+        if (alias != null) return decookedLE3;
+        // Material names can repeat between games for different materials: the authored m_Guid tells them apart
+        if (decookedLE3 != null && !GuidsConflict(material, decookedLE3)) return decookedLE3;
+        if (DecookedLE1Graph(material, opened) is { } le1) return le1;
+        if (decookedLE3 != null) return decookedLE3;
         // No decooked copy: an output material LE3 never had may still hold its authored graph, like the LE2 materials a
         // standalone port (SFXHeavyWeapon_Blackstorm) rebuilt from T3D
         return IsOutputFile(material.FileRef.FilePath) && MaterialChain.HoldsCompleteGraph(material) ? material : null;
+    }
+
+    // The decooker does not always keep m_Guid (BIOA_PRC2_S's Turian_Bomber_01_Material has none), so only two present and
+    // different GUIDs rule a graph out
+    private static bool GuidsConflict(ExportEntry material, ExportEntry graph) =>
+        material.GetProperty<StructProperty>("m_Guid") is { } a && graph.GetProperty<StructProperty>("m_Guid") is { } b &&
+        CommonStructs.GetGuid(a) != CommonStructs.GetGuid(b);
+
+    /// <summary>
+    /// The decooked LE1 graph of a material, ported into an in-memory LE3 package named for the LE1 file (under the LE1
+    /// root, so its textures' metadata comes from the converted output copies, like a decooked LE3 graph's).
+    /// </summary>
+    private ExportEntry? DecookedLE1Graph(ExportEntry material, Dictionary<string, IMEPackage?> opened)
+    {
+        if (DecookedLE1Folder == null) return null;
+        string root = RootName(material);
+        // Keys a decooked LE3 file can't have, so LE3 and LE1 packages of one name don't collide
+        string sourceKey = "LE1|" + root, portedKey = "LE1>LE3|" + root;
+        if (!opened.TryGetValue(sourceKey, out var source))
+        {
+            string path = Path.Combine(DecookedLE1Folder, root + ".pcc");
+            using var opening = planningDiagnostics?.Measure("decooked-open", path);
+            opened[sourceKey] = source = File.Exists(path) ? MEPackageHandler.OpenMEPackage(path) : null;
+            opened[portedKey] = source == null ? null : MEPackageHandler.CreateMemoryEmptyPackage(path, MEGame.LE3);
+        }
+        var ported = opened[portedKey];
+        if (source == null || ported == null) return null;
+        if (PathLookup.FindExport(ported, material.InstancedFullPath, PathLookup.IsMaterialObject) is { ClassName: "Material" } done) return done;
+
+        var le1 = PathLookup.FindExport(source, material.InstancedFullPath, PathLookup.IsMaterialObject);
+        if (le1 is not { ClassName: "Material" } || le1.GetProperty<ArrayProperty<ObjectProperty>>("Expressions") is not { Count: > 0 } ||
+            GuidsConflict(material, le1))
+            return null;
+        using var timing = planningDiagnostics?.Measure("le1-graph-port", material.InstancedFullPath);
+        var links = new Stack<IEntry>();
+        for (var link = le1.Parent; link != null; link = link.Parent) links.Push(link);
+        IEntry? parent = null;
+        foreach (var link in links)
+            parent = ported.FindEntry(link.InstancedFullPath) ?? ported.CreatePackageExport(link.ObjectName, parent);
+        // The port's only notes are the expressions' editor positions, which LE3's cooked class info lacks
+        EntryImporter.ImportAndRelinkEntries(EntryImporter.PortingOption.CloneTreeAsChild, le1, ported, parent, true,
+            new RelinkerOptionsPackage(), out var graph);
+        return graph as ExportEntry is { ClassName: "Material" } export ? export : null;
     }
 
     private bool IsOutputFile(string? filePath) => filePath != null && outputByName.TryGetValue(Path.GetFileName(filePath), out var outputPath)
@@ -253,30 +314,51 @@ public sealed class OfflineShaderInstallContext : IDisposable
                 .Select(b => b.Name.Name).ToHashSet(StringComparer.Ordinal));
 
         if (material.FileRef.FilePath is { } own && IsGameFile(own)) return Describe(material);
+        return FromGameCopy(material, _ => false, (_, copy) => Describe(copy));
+    }
+
+    /// <summary>
+    /// Whether the game ships this instance as the mod has it, with each of the textures (instanced full paths) decoding
+    /// as given, in the same file: the game draws it that way itself.
+    /// </summary>
+    public bool ShippedByGame(ExportEntry instance, IReadOnlyList<(string Texture, TextureCompilationMetadata Metadata)> textures)
+    {
+        string fingerprint = ShaderInstallPlanner.CopyFingerprint(instance, ShaderInstallPlanner.InstanceKey(instance), true);
+        var names = textures.Select(t => t.Texture[(t.Texture.LastIndexOf('.') + 1)..]).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return FromGameCopy(instance, e => e.IsTexture() && names.Contains(e.ObjectName.Instanced), (package, copy) =>
+            ShaderInstallPlanner.CopyFingerprint(copy, ShaderInstallPlanner.InstanceKey(copy), true) == fingerprint &&
+            textures.All(t => package.FindExport(t.Texture) is { } texture && texture.IsTexture() &&
+                              SameMetadata(TextureCompilationMetadata.FromExport(texture), t.Metadata)) ? copy : null) != null;
+    }
+
+    // The first result of accept on a game file's copy of the export (same memory path and class). The file is loaded with
+    // only the copy and the exports alsoLoad selects.
+    private T? FromGameCopy<T>(ExportEntry export, Func<ExportEntry, bool> alsoLoad, Func<IMEPackage, ExportEntry, T?> accept) where T : class
+    {
         List<string>? files;
-        using (planningDiagnostics?.Measure("object-db-query", material.InstancedFullPath))
-            files = objectDatabase?.GetFilesContainingObject(material.InstancedFullPath);
+        using (planningDiagnostics?.Measure("object-db-query", export.InstancedFullPath))
+            files = objectDatabase?.GetFilesContainingObject(export.InstancedFullPath);
         if (files == null) return null;
 
-        string name = material.ObjectName.Instanced, className = material.ClassName;
-        string fileName = material.FileRef.FileNameNoExtension.StripUnrealLocalization();
+        string identity = export.MemoryFullPath, name = export.ObjectName.Instanced, className = export.ClassName;
+        string fileName = export.FileRef.FileNameNoExtension.StripUnrealLocalization();
         int tried = 0;
         // Database paths are relative to the game root; packages registered at runtime (the mod's) may be absolute.
         foreach (var file in files.Select(f => Path.GetFullPath(Path.Combine(GameRoot, f))).Distinct(StringComparer.OrdinalIgnoreCase))
         {
             if (!IsGameFile(file) || !File.Exists(file)) continue;
             // A copy that is not a forced export has its file's name in its memory path: only a same-named file shares it.
-            if (!material.IsForcedExport && !string.Equals(Path.GetFileNameWithoutExtension(file).StripUnrealLocalization(), fileName, StringComparison.OrdinalIgnoreCase))
+            if (!export.IsForcedExport && !string.Equals(Path.GetFileNameWithoutExtension(file).StripUnrealLocalization(), fileName, StringComparison.OrdinalIgnoreCase))
                 continue;
             if (++tried > MaxVanillaFilesTried) break;
             try
             {
                 planningDiagnostics?.CountDistinct("vanilla-donor-files", file);
                 using var reading = planningDiagnostics?.Measure("vanilla-donor-read", file);
-                using var package = MEPackageHandler.UnsafePartialLoad(file, e => e.ClassName == className && e.ObjectName.Instanced == name);
+                using var package = MEPackageHandler.UnsafePartialLoad(file, e => e.ClassName == className && e.ObjectName.Instanced == name || alsoLoad(e));
                 var copy = package.Exports.FirstOrDefault(e => e.ClassName == className && e.ObjectName.Instanced == name &&
                                                                string.Equals(e.MemoryFullPath, identity, StringComparison.OrdinalIgnoreCase));
-                if (copy != null) return Describe(copy);
+                if (copy != null && accept(package, copy) is { } result) return result;
             }
             catch
             {
@@ -323,7 +405,7 @@ public sealed class OfflineShaderInstallContext : IDisposable
         {
             try
             {
-                var compiler = new LE3MaterialShaderCompiler(new ResolvedMaterialCompilationInput(graph), getTextureMetadata: e => metadata(e)!);
+                var compiler = new MaterialShaderCompiler(new ResolvedMaterialCompilationInput(graph), getTextureMetadata: e => metadata(e)!);
                 var result = compiler.TranslateMaterialResourceHlsl(Sources);
                 return result.Success ? new Translation(compiler, result) : null;
             }
@@ -342,7 +424,7 @@ public sealed class OfflineShaderInstallContext : IDisposable
         return false;
     }
 
-    private sealed record Translation(LE3MaterialShaderCompiler Compiler, TranslationResult Result);
+    private sealed record Translation(MaterialShaderCompiler Compiler, TranslationResult Result);
 
     // HLSL can differ in spelling only: a BC7 normal goes through Common.usf's BiasNormalizeNormalMap_BC7, the same *2-1
     // bias a TC_NormalmapHQ default gets inline, and MultiPlayer_MASTER_MAT compiles byte-identical either way. So compile
@@ -380,6 +462,7 @@ public sealed class OfflineShaderInstallContext : IDisposable
         KeysInRefShaderCache = KeysInRefShaderCache,
         ConfirmVariant = ConfirmVariant,
         VanillaMaterial = VanillaMaterial,
+        ShippedByGame = ShippedByGame,
         ForceRecompile = MaterialGraphOverrides.NeedsRecompile,
         Diagnostics = planningDiagnostics
     };

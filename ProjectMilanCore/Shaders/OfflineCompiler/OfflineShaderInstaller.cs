@@ -10,7 +10,7 @@ using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.Classes;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 
@@ -58,6 +58,17 @@ public sealed class OfflineShaderInstaller(OfflineShaderInstallContext context, 
         context.ReleaseOutputFileHandles();
         foreach (var file in context.OutputPackages) ApplyToPackage(file);
         if (!failures.IsEmpty) Fail("install");
+    }
+
+    /// <summary>Compiles the plan's units (those whose export identity passes <paramref name="include"/>) without writing
+    /// any package, for diagnosing; returns the failures.</summary>
+    public IReadOnlyList<string> CompileOnly(ShaderInstallPlan installPlan, int threads, Func<string, bool>? include = null)
+    {
+        plan = installPlan;
+        var units = BuildUnits().Where(u => include?.Invoke(u.ExportIdentity) ?? true).ToList();
+        log($"Compile only: {units.Count} units ({units.Count(u => u.Compile)} to compile)");
+        CompileAll(units, threads);
+        return failures.Order(StringComparer.Ordinal).ToList();
     }
 
     private void Fail(string phase) => throw new ShaderInstallException(
@@ -220,9 +231,9 @@ public sealed class OfflineShaderInstaller(OfflineShaderInstallContext context, 
         }
 
         var translation = session.Artifacts!.Translation!;
-        var template = LE3MaterialResourceBuilder.Build(translation, unit.ResourceId);
-        var paths = LE3MaterialResourceBuilder.GetUniformExpressionTexturePaths(translation).ToList();
-        return new Compiled(template, paths, graph.FileRef.FilePath, LE3MaterialResourceBuilder.GetInstanceTextureParameterOrder(translation), shaders);
+        var template = MaterialResourceBuilder.Build(translation, unit.ResourceId);
+        var paths = MaterialResourceBuilder.GetUniformExpressionTexturePaths(translation).ToList();
+        return new Compiled(template, paths, graph.FileRef.FilePath, MaterialResourceBuilder.GetInstanceTextureParameterOrder(translation), shaders);
     }
 
     private static string LastSegment(string path) => path[(path.LastIndexOf('.') + 1)..];
@@ -367,7 +378,7 @@ public sealed class OfflineShaderInstaller(OfflineShaderInstallContext context, 
         r.UsingTransforms = t.UsingTransforms;
         r.MaxTextureDependencyLength = t.MaxTextureDependencyLength;
         r.TextureLookups = t.TextureLookups.Select(l => new MaterialResource.TextureLookup
-            { TexCoordIndex = l.TexCoordIndex, TextureIndex = l.TextureIndex, UScale = l.UScale, VScale = l.VScale, Unk = l.Unk }).ToArray();
+            { TexCoordIndex = l.TexCoordIndex, TextureIndex = l.TextureIndex, UScale = l.UScale, VScale = l.VScale, MaterialPropertyMask = l.MaterialPropertyMask }).ToArray();
         return r;
     }
 
