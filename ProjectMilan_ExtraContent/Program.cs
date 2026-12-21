@@ -48,7 +48,8 @@ namespace ProjectMilan_ExtraContent
 #if DEBUG
             StaticLightingConfig.UdkInjConfiguration = "Debug";
 #endif
-            MilanLog.CreateLogger();
+            var logPath = Path.Combine(MilanShared.ExtraContentPipelineRoot, "Logs");
+            MilanLog.CreateLogger(logPath, "ProjectMilanEC");
             MilanLog.Information("Welcome to Project Milan - Extra Content");
 
             if (obj.PinnacleStationAudioReport != null)
