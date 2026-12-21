@@ -1698,8 +1698,8 @@
 				<Value type="2">(ObjectName="SFXGameContent.SFXGameEffect_PartBasedArmor_WeaponDamageBonus",SeekFreePackageName="SFXGameEffects")</Value>
 				<Value type="2">(ObjectName="SFXGameContent.SFXGameEffect_PartBasedArmor_WeaponDamageBonus_Weak",SeekFreePackageName="SFXGameEffects")</Value>
 				<Value type="2">(ObjectName="SFXGameContent.SFXGameEffect_PassiveMaxAmmoBonus",SeekFreePackageName="SFXGameEffects")</Value>
-				<Value type="2">(ObjectName="GUI_SF_Fonts.gfxfonts",SeekFreePackageName="SFXGUI_Fonts");</Value>
-				<Value type="2">(ObjectName="GUI_SF_FontsJPN.gfxfonts",SeekFreePackageName="SFXGUI_FontsJPN");</Value>
+				<Value type="2">(ObjectName="GUI_SF_Fonts.gfxfonts",SeekFreePackageName="SFXGUI_Fonts")</Value>
+				<Value type="2">(ObjectName="GUI_SF_FontsJPN.gfxfonts",SeekFreePackageName="SFXGUI_FontsJPN")</Value>
 				<Value type="2">(ObjectName="GUI_SF_Credits.Logos.dts",SeekFreePackageName="SFXGUI_A_LegalLogos")</Value>
 				<Value type="2">(ObjectName="GUI_SF_Credits.Logos.dolby",SeekFreePackageName="SFXGUI_A_LegalLogos")</Value>
 				<Value type="2">(ObjectName="GUI_SF_Credits.Logos.nvidia",SeekFreePackageName="SFXGUI_A_LegalLogos")</Value>
