@@ -78,6 +78,15 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.RUS] = "ОБЪЕДИНЕНИЕ",
             [MELocalization.JPN] = "混成",
         };
+        // Console-only prototype of Unified
+        private static readonly LocalizedString BiasedMixedName = new()
+        {
+            [MELocalization.INT] = "Unified (Biased)",
+        };
+        private static readonly LocalizedString BiasedMixedAllCapsName = new()
+        {
+            [MELocalization.INT] = "UNIFIED (BIASED)",
+        };
 #if !SHIPPING_RELEASE
         private static readonly LocalizedString NoEnemiesName = new() {
             [MELocalization.INT] = "None",
@@ -150,6 +159,9 @@ namespace ProjectMilan.Pipelines.Levels
                 new EnemyTypeEntry { ID = 4, NameStrRefId = 683915, AllCapsNameStrRefId = 683909, Image = "GUI_MPImages_MP4.OptEmyGeth", WaveClass = "SFXGameContentDLC_CON_MP4_Horde.SFXWave_Horde_Geth2" },
                 new EnemyTypeEntry { ID = 5, NameStrRefId = 683916, AllCapsNameStrRefId = 683910, Image = "GUI_MPImages.MatchSettings.OptEmyReapers", WaveClass = "SFXGameContentDLC_CON_MP4_Horde.SFXWave_Horde_Reaper2" },
                 new EnemyTypeEntry { ID = 6, NameStrRefId = 746075, AllCapsNameStrRefId = 746076, Image = "GUI_MPImages_MP4.OptEmyCollector", WaveClass = "SFXGameContentDLC_CON_MP4_Horde.SFXWave_Horde_Collector" },
+
+                // Unified prototype
+                new EnemyTypeEntry { ID = 98, NameStrRefId = MilanPipelinesShared.AssignTLK(BiasedMixedName), AllCapsNameStrRefId = MilanPipelinesShared.AssignTLK(BiasedMixedAllCapsName), Image = ImagePackageBuilder.Require($"{WavelistImages}.Unified", "Unified (Biased) faction"), WaveClass = "SFXGameContent_Milan.SFXWave_Horde_RandomEnemiesBiased", IsRandomOption = true, IsHidden = true, CreditBonus = 0.10f },
 
 #if !SHIPPING_RELEASE
                 // Dev-only: loads the level but never starts a wave, for reviewing maps without enemies. ID must match
