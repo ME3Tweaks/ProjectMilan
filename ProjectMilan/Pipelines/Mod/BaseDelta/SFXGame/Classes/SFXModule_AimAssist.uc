@@ -557,7 +557,8 @@ public function Rotator ViewAdhesion(float DeltaTime, SFXWeapon Weapon)
     local float AdhesionPlayerMultiplier;
     local BioWorldInfo WorldRef;
     local AimAssistBox AimBox;
-    
+    local float AdhesionAlpha;
+
     MoveMag = Abs(Outer.RemappedJoyRight);
     LookMag = Sqrt(Outer.PlayerInput.RawJoyLookRight * Outer.PlayerInput.RawJoyLookRight + Outer.PlayerInput.RawJoyLookUp * Outer.PlayerInput.RawJoyLookUp);
     if (Outer.Pawn == None || Weapon == None || Weapon.bAdhesionEnabled == FALSE || LookMag == float(0) && MoveMag == float(0))
@@ -612,7 +613,12 @@ public function Rotator ViewAdhesion(float DeltaTime, SFXWeapon Weapon)
         }
         Correction = VLerp(StrafeAim, PerfectAim, Weapon.AimCorrectionAmount);
         DebugAdhesion_Combined = Rotator(Normal(Correction - FutureCamLoc));
-        Correction = VLerp(CamVec, Normal(Correction - FutureCamLoc), FClamp(AdhesionRot * GlobalAdhesionFactor * (LookMag + MoveMag), 0.0, 1.0));
+        // MILAN CHANGE - 12/18/2026 - Mgamerz
+        // Make correction take into account the frame timing
+        AdhesionAlpha = FClamp(AdhesionRot * GlobalAdhesionFactor * (LookMag + MoveMag), 0.0, 1.0);
+        AdhesionAlpha = 1.0 - (1.0 - AdhesionAlpha) ** (FMin(DeltaTime, 0.1) * 60.0);
+        Correction = VLerp(CamVec, Normal(Correction - FutureCamLoc), AdhesionAlpha);
+        // END MILAN CHANGE
         NewRotation = Rotator(Correction);
         // Disable pitch (vertical) adhesion TODO: make toggleable in settings
         NewRotation.Pitch = CamRot.Pitch;
