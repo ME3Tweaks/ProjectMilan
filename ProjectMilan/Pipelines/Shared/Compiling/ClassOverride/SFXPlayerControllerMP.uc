@@ -101,6 +101,34 @@ public reliable client function ClientSetMaterialActorParam(MaterialInstanceActo
     }
 }
 // END MILAN CHANGE
+// MILAN CHANGE - 12/20/2026 - Mgamerz
+// Runs OnCustomEvent on EffectOwner's match consumable effect of class EffectClassName on this client.
+// IMPORTANT: Payloads must be replicated actors! Otherwise they are sent as None
+public reliable client function ClientGameEffectEvent(Pawn EffectOwner, Name EffectClassName, Name EventName, optional Actor Payload1, optional Actor Payload2)
+{
+    local SFXModule_GameEffectManager GEManager;
+    local SFXGameEffect_MatchConsumableBase Effect;
+    local int idx;
+
+    if (EffectOwner == None)
+    {
+        return;
+    }
+    GEManager = SFXPawn(EffectOwner).GetModule(Class'SFXModule_GameEffectManager');
+    if (GEManager == None)
+    {
+        return;
+    }
+    for (idx = 0; idx < GEManager.GameEffects.Length; idx++)
+    {
+        Effect = SFXGameEffect_MatchConsumableBase(GEManager.GameEffects[idx]);
+        if (Effect != None && Effect.IsA(EffectClassName) && Effect.OnCustomEvent(EventName, Payload1, Payload2))
+        {
+            return;
+        }
+    }
+}
+// END MILAN CHANGE
 public event simulated function Destroyed()
 {
     if (IsLocalPlayerController())

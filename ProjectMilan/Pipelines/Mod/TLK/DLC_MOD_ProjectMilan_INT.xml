@@ -303,6 +303,10 @@ Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</St
 	<String id="661351">The battle-tested Cobra Missile Launcher fires a single high-powered rocket, clearing a small area of enemies. Earlier variants required a brief charge before firing, but battlefield improvements during the war eliminated the firing delay, saving countless lives in dire moments.</String>
 	<String id="661167">A fast missile launcher useful for taking out hardened targets.</String>
 
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Short-range transmitters disperse medi-gel to nearby allies, simultaneously reviving downed teammates and healing living ones. 
+Range: &lt;CUSTOM3&gt; meters</String>
+
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:
 

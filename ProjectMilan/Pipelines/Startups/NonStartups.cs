@@ -290,7 +290,15 @@ namespace ProjectMilan.Pipelines.Startups
                     le3File.LECLTagData.IsPostLoadFile = false;
 
                     //NonStartupPrecorrection(me3File, LOG_CATEGORY);
-                    MilanShared.PortObjectReferencer(me3File, le3File, cache, LOG_CATEGORY, null);
+                    // Transmitter beam asset must exist before the gear class recompiles
+                    if (packageBaseName.Equals(MedigelTransmitterFX.GearPackageName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        MilanShared.PortObjectReferencer(me3File, le3File, cache, LOG_CATEGORY, null, MedigelTransmitterFX.ApplyToGearPackage);
+                    }
+                    else
+                    {
+                        MilanShared.PortObjectReferencer(me3File, le3File, cache, LOG_CATEGORY, null);
+                    }
                     MilanShared.PortLocalizations(packageBaseName, outputFolder, cache, LOG_CATEGORY);
                 });
             MilanLog.LogDonorMessages = true; // Turn off spammy messaging.
