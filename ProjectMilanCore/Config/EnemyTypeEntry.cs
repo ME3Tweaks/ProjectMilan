@@ -40,6 +40,11 @@ namespace ProjectMilanCore.Config
         public bool IsRandomOption { get; set; }
 
         /// <summary>
+        /// If this faction sould be kept out of the lobby picker and every random pool
+        /// </summary>
+        public bool IsHidden { get; set; }
+
+        /// <summary>
         /// Additive XP bonus for selecting this faction. A value of 0.05 is +5%.
         /// </summary>
         public float XPBonus { get; set; }
