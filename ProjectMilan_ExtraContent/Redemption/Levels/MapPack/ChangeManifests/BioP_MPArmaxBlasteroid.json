@@ -3,7 +3,7 @@
   "SourceFile": "BioP_MPArmaxBlasteroid.pcc",
   "KillZ": -9000,
   "Sublevels": [
-    "BioD_CitSim_Blasteroid",
+    "BioD_CitSim_Layout004 -> BioD_MPArmaxBlasteroid",
     "BioSnd_CitSim -> BioSnd_MPArmax"
   ],
   "StartLocations": [
