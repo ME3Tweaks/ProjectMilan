@@ -4,7 +4,7 @@
 Class MilanHostVersion extends Object;
 
 // Oldest MilanHost this build works with
-const MILANHOST_MIN_VERSION = 24;
+const MILANHOST_MIN_VERSION = 25;
 
 // 0 when MilanHost is missing or predates this bridge
 public static function int GetVersion()
