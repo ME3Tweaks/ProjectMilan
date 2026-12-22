@@ -1,5 +1,7 @@
 // MILAN CHANGE - 12/14/2026 - Mgamerz
 // Clients only saw the host toggle the particle box; now driven by replicated bAmmoMeshVisible
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Don't consume when they don't give anything
 Class SFXAmmoContainer_Simulator extends SFXAmmoContainer
     placeable;
 
@@ -39,7 +41,7 @@ public function GiveAmmo(Pawn TargetPawn)
     local SFXPawn_Player pPawn;
     local int idx;
     local SFXInventoryManager InvManager;
-    
+
     pPawn = SFXPawn_Player(TargetPawn);
     if (pPawn == None || pPawn.InvManager == None || WorldInfo == None)
     {
@@ -58,7 +60,15 @@ public function GiveAmmo(Pawn TargetPawn)
             Weapon.AddAmmo(int(float(Weapon.GetMaxSpareAmmo()) * AmmoAwardPct));
         }
     }
-    if (pPawn.Squad != None)
+    if (GRI.bMultiplayer)
+    {
+        InvManager = SFXInventoryManager(pPawn.InvManager);
+        if (InvManager != None && InvManager.bCanPickUpGrenades)
+        {
+            InvManager.AdjustResource(3, GRI.DifficultyHandler.GrenadesPerDrop, TRUE, FALSE);
+        }
+    }
+    else if (pPawn.Squad != None)
     {
         for (idx = 0; idx < pPawn.Squad.Members.Length; idx++)
         {
@@ -72,6 +82,40 @@ public function GiveAmmo(Pawn TargetPawn)
             }
         }
     }
+}
+public final simulated function bool CanPickUpSimulatorGrenades(Pawn ChkPawn)
+{
+    local SFXGRI GRI;
+    local SFXInventoryManager InvManager;
+    local BioBaseSquad Squad;
+    local int idx;
+
+    if (ChkPawn == None || ChkPawn.InvManager == None)
+    {
+        return FALSE;
+    }
+    GRI = SFXGRI(WorldInfo.GRI);
+    if (GRI != None && GRI.bMultiplayer)
+    {
+        InvManager = SFXInventoryManager(ChkPawn.InvManager);
+        return InvManager != None && InvManager.bCanPickUpGrenades && InvManager.GetResource(3) < InvManager.GetMaxGrenades();
+    }
+    if (BioPawn(ChkPawn) != None && BioPawn(ChkPawn).Squad != None)
+    {
+        Squad = BioPawn(ChkPawn).Squad;
+        for (idx = 0; idx < Squad.Members.Length; idx++)
+        {
+            if (Squad.Members[idx] != None && Squad.Members[idx].InvManager != None)
+            {
+                InvManager = SFXInventoryManager(Squad.Members[idx].InvManager);
+                if (InvManager != None && InvManager.bCanPickUpGrenades && InvManager.GetResource(3) < InvManager.GetMaxGrenades())
+                {
+                    return TRUE;
+                }
+            }
+        }
+    }
+    return FALSE;
 }
 public simulated function ShowAmmoFullMessage(Pawn Other)
 {
@@ -118,7 +162,7 @@ auto state Pickup
         {
             return FALSE;
         }
-        return TRUE;
+        return CanPickUpAmmo(Other) || CanPickUpSimulatorGrenades(Other);
     }
     
     stop;
@@ -153,4 +197,6 @@ defaultproperties
     LightEnvironment = MyLightEnvironment
     Components = (None, CollisionCylinder, MyLightEnvironment, DroppedAmmoMesh0, AmmoBoxPSCO)
     CollisionComponent = DroppedAmmoMesh0
+    // RespawnTime is 7 cause it gives grenades and 2x ammo
+    RespawnTime = 7.0
 }
