@@ -3,7 +3,7 @@
   "SourceFile": "BioP_MPArmaxSpin.pcc",
   "KillZ": -9000,
   "Sublevels": [
-    "BioD_CitSim_SpinCycle",
+    "BioD_CitSim_Layout006 -> BioD_MPArmaxSpin",
     "BioSnd_CitSim -> BioSnd_MPArmax"
   ],
   "StartLocations": [
