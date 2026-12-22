@@ -2,8 +2,10 @@
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Packages;
+using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.UnrealScript;
 using ProjectMilanCore;
+using System.Numerics;
 
 namespace ProjectMilan.Pipelines.Levels.MPLobby
 {
@@ -35,6 +37,32 @@ namespace ProjectMilan.Pipelines.Levels.MPLobby
         {
             // Add classes to MPLobby - we don't put into MPCommon as they just waste memory outside of the lobby level
             CompileLobbyClasses(pipeline);
+
+            AddStartLocations(pipeline);
+        }
+
+        /// <summary>
+        /// Adds more player start spots, so expanded lobbies don't have to find free space around the four vanilla ones
+        /// </summary>
+        private static void AddStartLocations(LevelSpecificPipeline pipeline)
+        {
+            var package = pipeline.LE3BioP;
+            var template = package.FindExport("TheWorld.PersistentLevel.BioStartLocationMP_0");
+
+            Vector3[] locations =
+            [
+                new(169.33649f, -143.89418f, -65),
+                new(-94.72946f, -223.29648f, -65),
+                new(164.25883f, 134.94357f, -65),
+                new(-189.44232f, 218.1176f, -65)
+            ];
+
+            foreach (var location in locations)
+            {
+                var startLocation = EntryCloner.CloneTree(template);
+                startLocation.WriteProperty(CommonStructs.Vector3Prop(location, "location"));
+                package.AddToLevelActorsIfNotThere(startLocation);
+            }
         }
 
         /// <summary>
