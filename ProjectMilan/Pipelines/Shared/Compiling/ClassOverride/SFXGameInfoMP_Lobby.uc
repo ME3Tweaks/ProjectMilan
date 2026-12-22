@@ -60,6 +60,9 @@ var config stringref srQuickMatchServerUnavailable;
 var config stringref srQuickMatchAccessKeyRejected;
 var BioSFHandler_MessageBox SearchMsgBox;
 // END MILAN CHANGE
+// MILAN CHANGE - Mgamerz - 12/21/2026
+var config stringref srJoiningGame;
+// END MILAN CHANGE
 var config float MatchStartTimerDuration;
 var config float MatchStartLastManTimerDuration;
 // MILAN CHANGE - 10/09/2026 - Mgamerz
@@ -99,6 +102,22 @@ public function HideSearchMsgBox()
         SearchMsgBox.HideMessageBox(TRUE);
         SearchMsgBox = None;
     }
+}
+// END MILAN CHANGE
+// MILAN CHANGE - Mgamerz - 2026-12-21
+// Changes the text of the open 'searching' box to the given string ref
+public function SetSearchMsgBoxText(stringref srText)
+{
+    local string sText;
+
+    if (SearchMsgBox == None || SearchMsgBox.oPanel == None)
+    {
+        return;
+    }
+    sText = Class'SFXGame'.static.GetSimpleString(srText);
+    SearchMsgBox.oPanel.SetVariableString("_root.pcBoxString", sText);
+    SearchMsgBox.oPanel.SetVariableString("_root.gamepadBoxString", sText);
+    SearchMsgBox.HandleButtonRefresh(SearchMsgBox.oPanel.bUsingGamepad);
 }
 // END MILAN CHANGE
 public function bool CreateOnlineGame(SFXOnlineGameSettings GameSettings)
@@ -150,6 +169,7 @@ public function OnQuickMatchComplete(byte Result)
     {
         if (GameInterface != None && GameInterface.GetResolvedConnectString('Game', joinGameHostIp) && joinGameHostIp != "")
         {
+            SetSearchMsgBoxText(srJoiningGame);
             WorldInfo.ConsoleCommand("open " $ joinGameHostIp);
         }
         else
@@ -160,6 +180,7 @@ public function OnQuickMatchComplete(byte Result)
     }
     else if (int(Result) == 3)
     {
+        SetSearchMsgBoxText(srSearchingForGames); 
         QuickMatch(MatchMakingGameSettings);
     }
     else
@@ -957,6 +978,7 @@ defaultproperties
     srOK = $152938
     srCancel = $168246
     srSearchingForGames = $506693
+    srJoiningGame = $633386
     srCreatingGame = $626902
     srMatchMakingError = $591379
     srQuickMatchOff = $49875719
