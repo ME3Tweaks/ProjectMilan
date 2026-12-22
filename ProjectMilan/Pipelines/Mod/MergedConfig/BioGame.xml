@@ -4764,8 +4764,6 @@
 		</Section>
 		<Section name="sfxgamecontentdlc_con_mp4.sfxgameeffect_shieldboostrestore">
 			<Property name="restorefrequency" type="0">0.25f</Property>
-			<!-- MILAN CHANGE - 12/15/2026 - Mgamerz - points for restoring one ally from empty to full, scaled from gold (value here is bronze) -->
-			<Property name="supportscoreperally" type="0">41.67f</Property>
 		</Section>
 		<Section name="sfxgamecontentdlc_con_mp4.sfxpawn_abomination">
 			<Property name="damagescorebudget" type="0">200</Property>
@@ -6699,6 +6697,8 @@
 			<Property name="weightcapacitybonus" type="0">(BaseValue=0.15f,Formula=BonusIsHardValue)</Property>
 		</Section>
 		<Section name="sfxgamempcontent.sfxprimp">
+			<!-- MILAN CHANGE - 12/21/2026 - Mgamerz - support points for giving an ally one full bar of shields (value here is bronze, 3 allies on Gold = 200) -->
+			<Property name="supportscoreperally" type="0">41.67f</Property>
 			<Property name="emblemlist">
 				<!-- Online challenge banners (ChallengeBanners.*) are registered at build time by NonStartup (OnlineContentRegistration.cs) -->
 				<Value type="3">(ID=104, BackgroundResource="GUI_MPImages_SMP.Challenge.SqadMstr", srTitle=778533)</Value>

@@ -12,8 +12,6 @@ var WwiseEvent StopLoopPlayer;
 var WwiseEvent StartLoopNonPlayer;
 var WwiseEvent StopLoopNonPlayer;
 // MILAN CHANGE - 12/15/2026 - Mgamerz
-// Number of points per ally (relative to bronze difficulty)
-var config float SupportScorePerAlly;
 // Fraction of max shields restored
 var transient float SupportShieldFraction;
 // END MILAN CHANGE
@@ -98,38 +96,17 @@ public final function AddSupportShields(float OldShields, float NewShields, floa
 public final function AwardSupportScore()
 {
     local SFXPawn_Player Caster;
-    local SFXGRI GRI;
-    local SFXScoreManager ScoreManager;
-    local SFXPRIMP PRI;
-    local float Amount;
     
-    if (Pawn.Role != ENetRole.ROLE_Authority || Instigator == None || SupportShieldFraction <= float(0))
+    if (Instigator == None)
     {
-        // Only run on host
         return;
     }
     Caster = SFXPawn_Player(Instigator.Pawn);
-    if (Caster == None || Caster == Pawn || SFXPawn_Player(Pawn) == None)
+    if (Caster != None && SFXPRIMP(Caster.PlayerReplicationInfo) != None)
     {
-        return;
+        SFXPRIMP(Caster.PlayerReplicationInfo).AwardSupportShields(Caster, Pawn, 0.0, SupportShieldFraction, 1.0);
     }
-    GRI = SFXGRI(Pawn.WorldInfo.GRI);
-    if (GRI == None)
-    {
-        return;
-    }
-    ScoreManager = GRI.GetScoreManager();
-    if (ScoreManager == None)
-    {
-        return;
-    }
-    Amount = ScoreManager.AddScore(Caster, SupportScorePerAlly * FMin(SupportShieldFraction, 1.0), 3);
     SupportShieldFraction = 0.0;
-    PRI = SFXPRIMP(Caster.PlayerReplicationInfo);
-    if (PRI != None && Amount >= 1.0)
-    {
-        PRI.ClientShowSupportScoreTag(int(Amount));
-    }
 }
 // END MILAN CHANGE
 
@@ -141,7 +118,4 @@ defaultproperties
     StopLoopPlayer = WwiseEvent'Wwise_Power_DLC_ShieldBoost.Play_pwr_DLC_shieldboost_stop_P'
     StartLoopNonPlayer = WwiseEvent'Wwise_Power_DLC_ShieldBoost.Play_pwr_DLC_shieldboost_cast_NP'
     StopLoopNonPlayer = WwiseEvent'Wwise_Power_DLC_ShieldBoost.Play_pwr_DLC_shieldboost_stop_NP'
-    // MILAN CHANGE - 12/15/2026 - Mgamerz - On Gold this is 200 points.
-    SupportScorePerAlly = 41.6666679
-    // END MILAN CHANGE
 }

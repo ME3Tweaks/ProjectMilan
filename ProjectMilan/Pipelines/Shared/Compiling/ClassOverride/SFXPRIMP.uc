@@ -147,6 +147,10 @@ var transient bool bLocalCreditsSeeded;
 // Score popup label for support points
 var stringref srSupportScoreTag;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/21/2026 - Mgamerz
+// Points for giving an ally a full bar of shields (relative to bronze difficulty)
+var config float SupportScorePerAlly;
+// END MILAN CHANGE
 
 
 public simulated function Pawn GetAPawn()
@@ -535,6 +539,39 @@ public simulated function TriggerNewScoreTag(int Amount, coerce string Message)
 public reliable client function ClientShowSupportScoreTag(int Amount)
 {
     TriggerNewScoreTag(Amount, string(srSupportScoreTag));
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 12/21/2026 - Mgamerz
+// Unified way to award support score for restoring teammate health/shields
+public final function AwardSupportShields(SFXPawn_Player Caster, Pawn Target, float OldShields, float NewShields, float MaxShields)
+{
+    local SFXGRI GRI;
+    local SFXScoreManager ScoreManager;
+    local float Amount;
+    
+    if (Role != ENetRole.ROLE_Authority || MaxShields <= float(0) || NewShields <= OldShields)
+    {
+        return;
+    }
+    if (Caster == None || Caster == Target || SFXPawn_Player(Target) == None)
+    {
+        return;
+    }
+    GRI = SFXGRI(WorldInfo.GRI);
+    if (GRI == None)
+    {
+        return;
+    }
+    ScoreManager = GRI.GetScoreManager();
+    if (ScoreManager == None)
+    {
+        return;
+    }
+    Amount = ScoreManager.AddScore(Caster, SupportScorePerAlly * FMin((NewShields - OldShields) / MaxShields, 1.0), 3);
+    if (Amount >= 1.0)
+    {
+        ClientShowSupportScoreTag(int(Amount));
+    }
 }
 // END MILAN CHANGE
 public simulated function bool IsPlayer()
@@ -1774,5 +1811,8 @@ defaultproperties
     NetPriority = 2.5
     // MILAN CHANGE - 12/15/2026 - Mgamerz
     srSupportScoreTag = $49876028
+    // END MILAN CHANGE
+    // MILAN CHANGE - 12/21/2026 - Mgamerz
+    SupportScorePerAlly = 41.6666679
     // END MILAN CHANGE
 }
