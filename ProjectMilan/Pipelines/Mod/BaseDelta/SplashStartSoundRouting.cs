@@ -54,7 +54,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// </summary>
         private static int Patch(byte[] bnk, uint eventId)
         {
-            var objects = ReadHirc(bnk);
+            var objects = ReadHirc(bnk, BankPath);
             objects.TryGetValue(eventId, out var evt);
 
             var actionIds = ReadEventActions(bnk, evt.Start);
@@ -88,7 +88,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// <summary>
         /// The OverrideBusId of a v134 Sound whose id starts at start
         /// </summary>
-        private static int GetSoundBusOffset(byte[] bnk, int start)
+        internal static int GetSoundBusOffset(byte[] bnk, int start)
         {
             // Id (4), then AkBankSourceData: plugin id (4), stream type (1), source id (4), in-memory size (4), flags (1).
             var pluginId = BitConverter.ToUInt32(bnk, start + 4);
@@ -127,7 +127,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         /// <summary>
         /// Every HIRC object by id, mapped to its type and where its id starts
         /// </summary>
-        private static Dictionary<uint, (byte Type, int Start)> ReadHirc(byte[] bnk)
+        internal static Dictionary<uint, (byte Type, int Start)> ReadHirc(byte[] bnk, string bankPath)
         {
             int pos = 0;
             while (pos + 8 <= bnk.Length)
@@ -150,7 +150,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                 }
                 pos += 8 + size;
             }
-            throw new InvalidDataException($"{BankPath} has no HIRC chunk.");
+            throw new InvalidDataException($"{bankPath} has no HIRC chunk.");
         }
     }
 }
