@@ -60,12 +60,12 @@ public static class HircChunk
             {
                 switch (type)
                 {
-                    case 0x02: // Sound
+                    case HircType.Sound:
                         r.U32(); // Id
                         var src = Hirc.BankSourceData.ReadV56(r);
                         result[src.SourceId] = src.StreamType;
                         break;
-                    case 0x0B: // MusicTrack
+                    case HircType.MusicTrack:
                         var track = Hirc.MusicTrack.ReadV56(r);
                         foreach (var s in track.Sources) result[s.SourceId] = s.StreamType;
                         break;
@@ -144,7 +144,7 @@ public static class HircChunk
             {
                 var body = attenuation.WriteV134();
                 var obj = new BankWriter();
-                obj.U8(0x0E);
+                obj.U8(HircType.Attenuation);
                 obj.U32((uint)body.Length);
                 obj.Bytes(body);
                 addedObjects.Add(obj.ToArray());
@@ -193,18 +193,18 @@ public static class HircChunk
 
                 byte[]? body = type switch
                 {
-                    0x01 => AkState.ReadV56(r).WriteV134(),
-                    0x02 => ConvertSound(Sound.ReadV56(r)),
-                    0x03 => AkAction.ReadV56(r).WriteV134(remapBusId),
-                    0x04 => Event.ReadV56(r).WriteV134(),
-                    0x05 => ConvertRanSeq(RandomSequenceContainer.ReadV56(r)),
-                    0x06 => ConvertSwitch(SwitchContainer.ReadV56(r)),
-                    0x07 => ActorMixer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x08 => Bus.ReadV56(r).WriteV134(remapBusId),
-                    0x09 => LayerContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x0A => MusicSegment.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x0B => MusicTrack.ReadV56(r).WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported),
-                    0x0E => Attenuation.ReadV56(r).WriteV134(),
+                    HircType.State => AkState.ReadV56(r).WriteV134(),
+                    HircType.Sound => ConvertSound(Sound.ReadV56(r)),
+                    HircType.Action => AkAction.ReadV56(r).WriteV134(remapBusId),
+                    HircType.Event => Event.ReadV56(r).WriteV134(),
+                    HircType.RandomSequenceContainer => ConvertRanSeq(RandomSequenceContainer.ReadV56(r)),
+                    HircType.SwitchContainer => ConvertSwitch(SwitchContainer.ReadV56(r)),
+                    HircType.ActorMixer => ActorMixer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    HircType.Bus => Bus.ReadV56(r).WriteV134(remapBusId),
+                    HircType.LayerContainer => LayerContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    HircType.MusicSegment => MusicSegment.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    HircType.MusicTrack => MusicTrack.ReadV56(r).WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported),
+                    HircType.Attenuation => Attenuation.ReadV56(r).WriteV134(),
                     0x12 => ConvertFxOrNull(FxBase.ReadV56(r)),
                     0x13 => ConvertFxOrNull(FxBase.ReadV56(r)),
                     _ => null,
