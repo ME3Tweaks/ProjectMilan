@@ -157,14 +157,15 @@ namespace ProjectMilanCore
                         throw new MilanCompileException($"{package.FileNameNoExtension} has no function {memberPath} for global function override {file}");
                     }
 
-                    // AddOrReplaceInClass reads the class through FileLib's cache, so earlier overrides must be visible
+                    // Earlier overrides must be visible
                     if (!fileLib.ReInitializeFile(usop))
                     {
                         MilanShared.LogFailedFileLibInit(fileLib, $"Failed to re-initialize the FileLib for {package.FileNameNoExtension} before global function override {memberPath}", logCategory);
                         throw new MilanCompileException($"Could not re-initialize the FileLib for {package.FileNameNoExtension}");
                     }
 
-                    MilanShared.CompileFunctionOverride(package, classExport, file, fileLib, usop, logCategory);
+                    // Vtables aren't rebuilt yet, so recompiling the whole class fails on its other functions' stale calls
+                    MilanShared.CompileFunctionOverride(package, classExport, file, fileLib, usop, logCategory, existingOnly: true);
                     compiled.Add((classPath, memberPath));
                 }
                 RecordApplied(classPath, package.FileNameNoExtension);

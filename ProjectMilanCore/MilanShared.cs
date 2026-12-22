@@ -572,7 +572,8 @@ namespace ProjectMilanCore
         /// Compiles a single function override file into the given class export. Dotted filenames
         /// (e.g. State.Function.uc) target a sub-function inside a state.
         /// </summary>
-        public static void CompileFunctionOverride(IMEPackage pcc, ExportEntry classExport, string overrideFile, FileLib fl, UnrealScriptOptionsPackage usop, string logCategory)
+        /// <param name="existingOnly">Compile only the existing function instead of the whole class. The declaration must not change.</param>
+        public static void CompileFunctionOverride(IMEPackage pcc, ExportEntry classExport, string overrideFile, FileLib fl, UnrealScriptOptionsPackage usop, string logCategory, bool existingOnly = false)
         {
             var funcName = Path.GetFileNameWithoutExtension(overrideFile);
             MilanLog.Information($"Overriding function {funcName} in class {classExport.ObjectName} with override", customPrefix: logCategory);
@@ -580,9 +581,9 @@ namespace ProjectMilanCore
 
             //11/11/2026 - Check to make sure function overrides actually apply and aren't named wrong
             var overrideDescription = $"function override {funcName} in class {classExport.InstancedFullPath} ({overrideFile})";
-            if (funcName.Contains('.'))
+            if (existingOnly || funcName.Contains('.'))
             {
-                // It's a sub function like a in a state
+                // Existing function, or a sub function like in a state
                 var function = pcc.FindExport($"{classExport.InstancedFullPath}.{funcName}");
                 if (function == null)
                 {
@@ -2077,6 +2078,20 @@ namespace ProjectMilanCore
             {
                 if (mpCommonPackageCache != null)
                     return true; // Already populated - e.g. by ProjectMilan in this same process.
+
+                // Game
+                var game = LMPDirectory.GetDLCPath();
+                if (game != null && Directory.Exists(game))
+                {
+                    var mpCommonPathDLC = Path.Combine(game, DLC_NAME, "CookedPCConsole", MP_STARTUP_FILENAME);
+                    if (File.Exists(mpCommonPathDLC))
+                    {
+                        MilanLog.Information("Building against installed Project Milan");
+                        LoadAndChainMPCommon(mpCommonPathDLC);
+                        return true;
+                    }
+                }
+
 
                 var libraryPath = Utilities.GetModManagerLibraryPath();
                 if (libraryPath == null)
