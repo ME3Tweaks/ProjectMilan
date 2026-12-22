@@ -57,6 +57,10 @@ var SFXHostMigrationMP.HMMatch Match;
 // Local credits
 var transient float SavedLocalCredits;
 var transient bool bSavedLocalCreditsValid;
+// MILAN CHANGE - Mgamerz - 2026-12-21
+// The local player's consumables, for host migration restoration
+var transient array<SFXSaveManagerMP.ActiveMatchConsumable> SavedLocalConsumables;
+// END MILAN CHANGE
 
 public function bool CanRestoreWave()
 {
@@ -95,6 +99,7 @@ public function InvalidateAll()
     Match.bValidGame = FALSE;
     // MILAN CHANGE - 11/29/2026 - Mgamerz
     bSavedLocalCreditsValid = FALSE;
+    SavedLocalConsumables.Length = 0;
     // END MILAN CHANGE
 }
 public function ResetWaveToRestore()
@@ -104,6 +109,7 @@ public function ResetWaveToRestore()
     // MILAN CHANGE - 11/29/2026 - Mgamerz
     SavedLocalCredits = 0.0;
     bSavedLocalCreditsValid = FALSE;
+    SavedLocalConsumables.Length = 0;
     // END MILAN CHANGE
     Match.Wave.HordeWaveIndex = 0;
     Match.Wave.OperationWaveIndex = 0;
@@ -115,6 +121,9 @@ public function ResetWaveToRestore()
         Match.Players[i].Score.Score = 0.0;
         Match.Players[i].Score.Credits = 0.0;
         Match.Players[i].PlayerMedals.Length = 0;
+        // MILAN CHANGE - Mgamerz - 12/21/2026 - Clear consumables
+        Match.Players[i].ActiveMatchConsumables.Length = 0;
+        // END MILAN CHANGE
     }
 }
 public function RestorePRI(SFXPRI PRI)
@@ -247,6 +256,43 @@ public function SeedLocalCredits(SFXPRIMP PRI)
     }
     PRI.LocalCreditsEarned += SavedLocalCredits;
     LogInternal("Restored " $ SavedLocalCredits $ " credits after host migration", );
+}
+// MILAN CHANGE - Mgamerz - 12/21/2026
+// Restore client match consumables
+public function SaveLocalConsumables(SFXPRIMP PRI)
+{
+    PRI.GetActiveMatchConsumables(SavedLocalConsumables);
+}
+// Restores host-migrated saved data on entry to the level
+// DO NOT RENAME - used by MilanHost!
+public function RestoreLocalPlayer(SFXPRIMP PRI)
+{
+    local int i;
+
+    if (!bNeedRestoration || PRI == None)
+    {
+        return;
+    }
+    if (SFXGRIMP(PRI.WorldInfo.GRI) != None)
+    {
+        PRI.SeedLocalCreditsFromHostMigration();
+        for (i = 0; i < SavedLocalConsumables.Length; i++)
+        {
+            if (SavedLocalConsumables[i].ClassNameID != 0 && SavedLocalConsumables[i].bShouldDeactivateAfterMatch)
+            {
+                PRI.RestorePaidMatchConsumable(SavedLocalConsumables[i].ClassNameID, SavedLocalConsumables[i].Value);
+            }
+        }
+        if (PRI.Role < ENetRole.ROLE_Authority)
+        {
+            bNeedRestoration = FALSE;
+        }
+    }
+    else if (PRI.Role < ENetRole.ROLE_Authority)
+    {
+        EnableRestoration(FALSE);
+        SaveGRI(SFXGRI(PRI.WorldInfo.GRI));
+    }
 }
 // END MILAN CHANGE
 public function SetWaveToRestore(SFXWaveCoordinator.WaveEventInfo InWave)

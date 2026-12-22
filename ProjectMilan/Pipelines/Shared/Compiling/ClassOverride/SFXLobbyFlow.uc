@@ -713,6 +713,7 @@ public final function StartMPFlow()
 {
     local SFXEngine Engine;
     local SFXOnlineSubsystem OnlineSub;
+    local SFXHostMigrationMP HostMigration;
     
     Engine = SFXEngine(Class'SFXEngine'.static.GetEngine());
     OnlineSub = SFXOnlineSubsystem(Engine.GetOnlineSubsystem());
@@ -724,6 +725,13 @@ public final function StartMPFlow()
     if (OnlineSub != None && !bMPFlowStarted)
     {
         RestoreLocalPRIMatchConsumablesFromOfflineTransfer(GetPRI());
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        HostMigration = SFXHostMigrationMP(Class'SFXHostMigration'.static.GetHostMigration());
+        if (HostMigration != None)
+        {
+            HostMigration.RestoreLocalPlayer(GetPRI());
+        }
+        // END MILAN CHANGE
         if (WorldInfo.bIsLobbyLevel)
         {
         }

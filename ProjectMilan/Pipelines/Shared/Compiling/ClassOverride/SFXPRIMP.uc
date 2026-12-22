@@ -331,6 +331,9 @@ public function CopyProperties(PlayerReplicationInfo PRI)
     for (idx = 0; idx < 4; idx++)
     {
         NewPRI.ActiveMatchConsumables[idx] = ActiveMatchConsumables[idx];
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        NewPRI.ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch = FALSE;
+        // END MILAN CHANGE
     }
     NewPRI.ActiveXPBonusMultiplierPV = ActiveXPBonusMultiplierPV;
 }
@@ -542,7 +545,7 @@ public reliable client function ClientShowSupportScoreTag(int Amount)
 }
 // END MILAN CHANGE
 // MILAN CHANGE - 12/21/2026 - Mgamerz
-// Unified way to award support score for restoring teammate health/shields
+// Award support score via host for shields given to another player
 public final function AwardSupportShields(SFXPawn_Player Caster, Pawn Target, float OldShields, float NewShields, float MaxShields)
 {
     local SFXGRI GRI;
@@ -1114,6 +1117,7 @@ public final simulated function ApplyMatchConsumableGameEffects(SFXPawn_Player p
     local SFXGameEffect_MatchConsumableBase GEMatchConsumable;
     local SFXSaveManagerMP MPSaveManager;
     local SFXPlayerController PC;
+    local SFXHostMigrationMP HostMigration;
     
     if (pPawn == None)
     {
@@ -1137,7 +1141,10 @@ public final simulated function ApplyMatchConsumableGameEffects(SFXPawn_Player p
             continue;
         }
         GEMatchConsumable = SFXGameEffect_MatchConsumableBase(GEManager.CreateAndApplyEffect(EffectClass, MatchConsumableGECategory, 0.0, 2, ActiveMatchConsumables[idx].Value, pPawn.Controller));
-        if (GEMatchConsumable != None)
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        // Change to only charge the local player, rather than all on the host
+        if (GEMatchConsumable != None && IsLocalPlayerPRI() && !ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch)
+        // END MILAN CHANGE
         {
             GEMatchConsumable.Consume();
             ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch = GEMatchConsumable.ShouldDeactivateAfterMatch;
@@ -1148,8 +1155,38 @@ public final simulated function ApplyMatchConsumableGameEffects(SFXPawn_Player p
     {
         MPSaveManager = SFXEngine(Class'Engine'.static.GetEngine()).MPSaveManager;
         MPSaveManager.SaveLocalPRIMatchConsumablesForOfflineTransfer(Self);
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        HostMigration = SFXHostMigrationMP(Class'SFXHostMigration'.static.GetHostMigration());
+        if (HostMigration != None)
+        {
+            HostMigration.SaveLocalConsumables(Self);
+        }
+        // END MILAN CHANGE
     }
 }
+// MILAN CHANGE - Mgamerz - 12/21/2026
+// Equips a consumable that was equipped at match start
+public final simulated function RestorePaidMatchConsumable(int ClassNameID, float Value)
+{
+    local int idx;
+
+    if (!IsMatchConsumableActive(ClassNameID, Value))
+    {
+        AddActiveMatchConsumable(ClassNameID, Value);
+    }
+    for (idx = 0; idx < 4; idx++)
+    {
+        if (ActiveMatchConsumables[idx].ClassNameID == ClassNameID && ActiveMatchConsumables[idx].Value == Value)
+        {
+            ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch = TRUE;
+        }
+    }
+    if (Role < ENetRole.ROLE_Authority)
+    {
+        ServerAddActiveMatchConsumable(ClassNameID, Value);
+    }
+}
+// END MILAN CHANGE
 
 // MILAN CHANGE - 09/06/2026 - Mgamerz
 // Make this 255 instead of 30
