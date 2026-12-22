@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Controller</String>
     <String id="49875681">Adjust controller input options</String>
+    <String id="49875682">Mouse</String>
     <String id="49875683">Adjust mouse input options</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">Quick match is unavailable because the matchmaking server is unavailable.</String>
 	<String id="49875721">Legendary Edition Multiplayer {0} is available. Update to find more players.</String>
 	<String id="49875722">You were removed from this lobby. Try again later.</String>
+	<String id="49875723">Connected via matchmaker relay</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Network</String>

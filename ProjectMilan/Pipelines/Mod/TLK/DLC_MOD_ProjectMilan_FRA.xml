@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Manette</String>
     <String id="49875681">Ajuster les options d'entrée de la manette</String>
+    <String id="49875682">Souris</String>
     <String id="49875683">Ajuster les options d'entrée de la souris</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">Les parties rapides ne sont pas disponibles parce que le serveur de connexion entre joueurs n'est pas disponible.</String>
 	<String id="49875721">Multijoueurs Édition Légendaire {0} est disponible. Faites la mise-à-jour pour trouver plus de joueurs.</String>
 	<String id="49875722">Vous avez été éjecté de cette salle. Veuillez réessayer plus tard.</String>
+	<String id="49875723">Connecté par le relai intra-joueurs</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Réseau</String>
@@ -287,8 +289,10 @@ Sélectionnez votre préférence de recherche :</String>
 
 Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.</String>
 	<!-- PC keybind categories -->
-	<String id="49876026">Commandes en incapacité</String>
-	<String id="49876027">Commandes en mode spectateur</String>
+	<String id="49876026">Raccourcis incapacitation</String>
+	<String id="49876027">Raccourcis spectateur</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Soutien</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Augmente tous les dégâts de tir en pleine tête de {Evolve_HeadshotBonus%p} %.
@@ -300,6 +304,10 @@ Réduit l'efficacité du bouclier de la cible de {Evolve_ShieldGateReduction%p} 
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">Le vénérable lance-missile Cobra tire un seul missile à haute vélocité capable d'anéantir une zone ennemie restreinte. Les modèles précédents devaient charger briévement avant de tirer, mais des améliorations en temps de guerre ont permis d'éliminer le délai, et d'innombrables vies en péril furent sauvées en conséquence.</String>
 	<String id="661167">Ce lance-missile rapide vous permet d’abattre les cibles coriaces.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Des transmetteurs à courte portée fournissent des doses de médigel aux alliés à proximité, afin de ranimer ceux à terre et soigner ceux debout.
+Portée : &lt;CUSTOM3&gt; mètres</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:

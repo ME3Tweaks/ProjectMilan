@@ -71,7 +71,7 @@ namespace ProjectMilan.Pipelines.Levels
         {
             [MELocalization.INT] = "UNIFIED",
             [MELocalization.DEU] = "VEREINIGT",
-            [MELocalization.ESN] = "UNFICADO",
+            [MELocalization.ESN] = "UNIFICADO",
             [MELocalization.FRA] = "UNIFIÉ",
             [MELocalization.POL] = "ZJEDNOCZENI",
             [MELocalization.ITA] = "UNIFICATO",
@@ -82,10 +82,24 @@ namespace ProjectMilan.Pipelines.Levels
         private static readonly LocalizedString BiasedMixedName = new()
         {
             [MELocalization.INT] = "Unified (Biased)",
+            [MELocalization.RUS] = "Единый (Приоритет)",
+            [MELocalization.POL] = "Zjednoczeni (priorytet)",
+            [MELocalization.JPN] = "混成（偏向）",
+            [MELocalization.ITA] = "Unificato (di parte)",
+            [MELocalization.FRA] = "Unifié (biaisé)",
+            [MELocalization.DEU] = "Einheitlich (voreingenommen)",
+            [MELocalization.ESN] = "Unificado (con parcialidad)",
         };
         private static readonly LocalizedString BiasedMixedAllCapsName = new()
         {
             [MELocalization.INT] = "UNIFIED (BIASED)",
+            [MELocalization.RUS] = "ЕДИНЫЙ (Приоритет)",
+            [MELocalization.POL] = "ZJEDNOCZENI (PRIORYTET)",
+            [MELocalization.JPN] = "混成（偏向）",
+            [MELocalization.ITA] = "UNIFICATO (DI PARTE)",
+            [MELocalization.FRA] = "UNIFIÉ (BIAISÉ)",
+            [MELocalization.DEU] = "EINHEITLICH (VOREINGENOMMEN)",
+            [MELocalization.ESN] = "UNIFICADO (CON PARCIALIDAD)",
         };
 #if !SHIPPING_RELEASE
         private static readonly LocalizedString NoEnemiesName = new() {

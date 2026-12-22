@@ -153,7 +153,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Już odblokowane. Ponowny zakup daje klasie <CUSTOM0> PD.",
             [MELocalization.ESN] = "Ya desbloqueado. Si lo compras de nuevo, recibirás XP de <CUSTOM0>.",
             [MELocalization.DEU] = "Bereits freigeschaltet. Ein erneuter Kauf gewährt dieser Klasse <CUSTOM0> XP.",
-            [MELocalization.FRA] = "Déjà débloqué. Un nouvel achat donne <CUSTOM0> XP à cette classe.",
+            [MELocalization.FRA] = "Déjà déverrouillé. Le racheter fournira <CUSTOM0> points d'expérience à cette classe.",
         };
         /// <summary>
         /// Number of owned consumables
@@ -166,7 +166,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Posiadane: <CUSTOM0>",
             [MELocalization.ESN] = "Tienes: <CUSTOM0>",
             [MELocalization.DEU] = "Im Besitz: <CUSTOM0>",
-            [MELocalization.FRA] = "Possédés : <CUSTOM0>",
+            [MELocalization.FRA] = "En possession : <CUSTOM0>",
         };
         private static readonly LocalizedString RespecDescription = new() {
             [MELocalization.INT] = "Resets one character's powers, allowing their power points to be reassigned.",

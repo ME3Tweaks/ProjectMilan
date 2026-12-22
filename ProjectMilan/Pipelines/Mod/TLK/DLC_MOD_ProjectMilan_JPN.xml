@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">コントローラー</String>
     <String id="49875681">コントローラーの操作設定の変更</String>
+    <String id="49875682">マウス</String>
     <String id="49875683">マウスの操作設定の変更</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">マッチメイキングサーバーを利用できないため、クイックマッチを利用できません。</String>
 	<String id="49875721">Legendary Edition Multiplayer {0} が公開されています。アップデートすると、より多くのプレイヤーが見つかります。</String>
 	<String id="49875722">ロビーから退出されました。時間をおいてもう一度お試し下さい。</String>
+	<String id="49875723">マッチメーキングリレーで接続済み</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">ネットワーク</String>
@@ -289,6 +291,8 @@ Legendary Edition Multiplayer を再インストールしてください。ゲ�
 	<!-- PC keybind categories -->
 	<String id="49876026">戦闘不能モードのキーバインド</String>
 	<String id="49876027">観察モードのキーバインド</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">支援</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">すべてのヘッドショットダメージが{Evolve_HeadshotBonus%p}％上昇
@@ -300,6 +304,10 @@ Legendary Edition Multiplayer を再インストールしてください。ゲ�
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">実戦で鍛え上げられたコブラミサイルランチャーは、威力の高い単発ロケットを発射し、狭い範囲の敵を一掃します。初期型は発射前に短いチャージが必要でしたが、戦時中の現場での改良で発射の遅れがなくなり、危機的な場面で数え切れないほどの命を救ってきました。</String>
 	<String id="661167">硬い装甲を持つのターゲットに有効な高速ミサイルランチャー。</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">近距離の投与装置がメディジェルを仲間に分散し、戦闘不能になった仲間を蘇生するとともに戦闘中の仲間も回復させます。
+距離：&lt;CUSTOM3&gt; メートル</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:

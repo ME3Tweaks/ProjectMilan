@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Controller</String>
     <String id="49875681">Controller-Eingabeoptionen anpassen</String>
+    <String id="49875682">Maus</String>
     <String id="49875683">Maus-Eingabeoptionen anpassen</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">Schnelles Spiel ist nicht verfügbar, da der Matchmaking-Server nicht erreichbar ist.</String>
 	<String id="49875721">Legendary Edition Multiplayer {0} ist verfügbar. Aktualisiere, um mehr Spieler zu finden.</String>
 	<String id="49875722">Du wurdest aus dieser Lobby entfernt. Versuche es später erneut.</String>
+	<String id="49875723">Verbunden über Matchmaker-Relais</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Netzwerk</String>
@@ -289,6 +291,8 @@ Um dies zu beheben, ist eine Neuinstallation von Legendary Edition Multiplayer e
 	<!-- PC keybind categories -->
 	<String id="49876026">Verblutungsbelegung</String>
 	<String id="49876027">Zuschauerbelegung</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Support</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Erhöht allen Kopfschussschaden um {Evolve_HeadshotBonus%p}%.
@@ -300,6 +304,10 @@ Reduziert die Wirksamkeit des Schild-Gates des Ziels um {Evolve_ShieldGateReduct
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">Der kampferprobte Raketenwerfer Cobra feuert eine einzelne hochwirksame Rakete ab und räumt so einen kleinen Bereich von Gegnern. Frühere Varianten benötigten eine kurze Aufladezeit vor dem Abfeuern, doch Verbesserungen im Laufe des Krieges haben die Verzögerung beseitigt und so unzählige Leben in kritischen Momenten gerettet.</String>
 	<String id="661167">Ein schneller Raketenwerfer, der sich hervorragend zum Ausschalten gehärteter Ziele eignet.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Kurzstreckensender verteilen Medi-Gel an nahe Verbündete und beleben so gleichzeitig gefallene Teammitglieder wieder und heilen lebende.
+Reichweite: &lt;CUSTOM3&gt; Meter</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:

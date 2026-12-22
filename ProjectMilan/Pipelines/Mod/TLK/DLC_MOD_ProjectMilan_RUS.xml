@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Геймпад</String>
     <String id="49875681">Настройка опций ввода геймпада</String>
+    <String id="49875682">Мышь</String>
     <String id="49875683">Настройка опций ввода мыши</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">Быстрый матч недоступен, поскольку недоступен сервер подбора игры.</String>
 	<String id="49875721">Legendary Edition Multiplayer {0} доступен. Обновите мод, чтобы найти больше игроков.</String>
 	<String id="49875722">Вы были удалены из данного лобби. Повторите попытку позже.</String>
+	<String id="49875723">Подключение через ретранслятор сервера подбора</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Сеть</String>
@@ -257,7 +259,7 @@
 	<String id="49876000">Миссии: &lt;CUSTOM0&gt;</String>
 	<!-- GUI visibility: Nearest teammate option -->
 	<String id="49876001">Дистанция до ближайшего напарника</String>
-	<String id="49876002">Показывать дистанцию до ближайшего напарника, пока вы небоеспособны.</String>
+	<String id="49876002">Показывать дистанцию до ближайшего живого напарника, пока вы небоеспособны.</String>
 	<!-- Tiered difficulty scaling ticker messages -->
 	<String id="49876003">Враг вызвал подкрепление</String>
 	<String id="49876004">Враг становится сильнее</String>
@@ -289,6 +291,8 @@
 	<!-- PC keybind categories -->
 	<String id="49876026">Назначение клавиш в режиме выхода из строя</String>
 	<String id="49876027">Назначение клавиш в режиме зрителя</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Поддержка</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Увеличение ущерба от попадания в голову посредством {Evolve_HeadshotBonus%p}%.
@@ -300,6 +304,10 @@
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">Проверенная в бою пусковая установка М-560 Кобра запускает одиночную ракету высокой мощности, уничтожая пртивников в небольшом радиусе. Ранние варианты требовали короткой зарядки перед выстрелом, но полевые улучшения во время войны устранили задержку перед выстрелом, сохранив множество жизней в критические моменты.</String>
 	<String id="661167">Скоростная пусковая установка, подходящая для уничтожения защищённых целей.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Передатчики ближнего радиуса распыляют панацелин на ближайших союзников, одновременно оживляя небоеспособных напарников и вылечивая живых. 
+Радиус: &lt;CUSTOM3&gt; метров</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:

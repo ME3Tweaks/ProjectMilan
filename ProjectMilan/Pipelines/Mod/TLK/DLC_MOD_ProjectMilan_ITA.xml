@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Controller</String>
     <String id="49875681">Regola le opzioni di input del controller</String>
+    <String id="49875682">Mouse</String>
     <String id="49875683">Regola le opzioni di input del controller</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">Le partite rapide non sono disponibili perché il server di matchmaking non è raggiungibile.</String>
 	<String id="49875721">Multigiocatore della Legendary Edition {0} è disponibile. Aggiorna per trovare più giocatori.</String>
 	<String id="49875722">Sei stato rimosso da questa lobby. Riprova più tardi.</String>
+	<String id="49875723">Connesso tramite il relè tra giocatori</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Rete</String>
@@ -148,7 +150,7 @@
     <String id="49875813">Regola le opzioni di accessibilità.</String>
     <String id="49875814">Effetti a schermo</String>
     <String id="49875815">Regola l’intesità degli effetti delle abilità sullo schermo.</String>
-    <String id="49875816">Visone Geth</String>
+    <String id="49875816">Visione Geth</String>
     <String id="49875817">Regola la luminosità e il colore della Visione Geth, incluso l’effetto dell’equipaggiamento Scanner Geth.</String>
     <String id="49875818">Sete di Sangue</String>
     <String id="49875819">Regola l’intensità della sovrapposizione a schermo durante la Sete di Sangue</String>
@@ -289,6 +291,8 @@ Seleziona la tua preferenza di ricerca:</String>
 	<!-- PC keybind categories -->
 	<String id="49876026">Comandi dissanguamento</String>
 	<String id="49876027">Comandi spettatore</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Supporto</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta il danno di tutti i colpi in testa del {Evolve_HeadshotBonus%p}%. Riduce l’efficacia dello shield gate del bersaglio del {Evolve_ShieldGateReduction%p}%.</String>
@@ -299,6 +303,10 @@ Seleziona la tua preferenza di ricerca:</String>
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">Il collaudatissimo Lanciamissili Cobra spara un singolo e potente razzo in grado di ripulire una piccola area dai nemici. I modelli precedenti richiedevano un breve tempo di ricarica prima di sparare, ma i miglioramenti sul campo di battaglia dovuti alla guerra hanno eliminato questo ritardo, salvando innumerevoli vite nei momenti critici.</String>
 	<String id="661167">Un rapido lanciamissili, utile per abbattere i bersagli corazzati.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">I trasmettitori a corto raggio forniscono dosi di medigel agli alleati nelle vicinanze, per rianimare quelli a terra e curare quelli in piedi.
+Portata: &lt;CUSTOM3&gt; metri</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:

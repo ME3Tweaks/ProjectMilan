@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Kontroler</String>
     <String id="49875681">Dostosuj opcje sterowania kontrolerem</String>
+    <String id="49875682">Mysz</String>
     <String id="49875683">Dostosuj opcje sterowania myszą</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">Szybki mecz jest niedostępny, ponieważ serwer dobierania graczy jest niedostępny.</String>
 	<String id="49875721">Dostępna jest wersja {0} trybu wieloosobowego Edycji Legendarnej. Zaktualizuj grę, aby znaleźć więcej graczy.</String>
 	<String id="49875722">Zostałeś(aś) usunięty z lobby. Spróbuj ponownie później.</String>
+	<String id="49875723">Połączono przez przekaźnik serwera dobierania graczy</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Sieć</String>
@@ -287,6 +289,8 @@ Zainstaluj ponownie tryb wieloosobowy Edycji Legendarnej, aby rozwiązać ten pr
 	<!-- PC keybind categories -->
 	<String id="49876026">Przypisania klawiszy w stanie powalenia</String>
 	<String id="49876027">Przypisania klawiszy w trybie obserwatora</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Wsparcie</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Zwiększ wszystkie obrażenia od strzału w głowę o {Evolve_HeadshotBonus%p}%. Zmniejsza skuteczność bramy tarczy celu o {Evolve_ShieldGateReduction%p}%.</String>
@@ -297,6 +301,10 @@ Zainstaluj ponownie tryb wieloosobowy Edycji Legendarnej, aby rozwiązać ten pr
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">Sprawdzona w boju wyrzutnia rakietowa Cobra wystrzeliwuje pojedynczą rakietę o dużej mocy, oczyszczając niewielki obszar z wrogów. Wcześniejsze wersje wymagały krótkiego ładowania przed wystrzeleniem, ale udoskonalenia wprowadzone na polu bitwy w trakcie wojny wyeliminowały opóźnienie wystrzału, ratując niezliczoną liczbę istnień w krytycznych momentach.</String>
 	<String id="661167">Szybka wyrzutnia rakiet, przydatna do niszczenia wzmocnionych celów.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Przekaźniki krótkiego zasięgu rozpraszają medi-żel wśród pobliskich sojuszników, jednocześnie wskrzeszając powalonych towarzyszy i lecząc żywych.
+Zasięg: &lt;CUSTOM3&gt; metrów</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:

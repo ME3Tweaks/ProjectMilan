@@ -60,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Controlador</String>
     <String id="49875681">Ajustar entrada de controlador</String>
+    <String id="49875682">Ratón</String>
     <String id="49875683">Austar entrada de ratón</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -86,6 +87,7 @@
     <String id="49875720">La partida rápida no está disponible porque el servidor de matchmaking no está disponible.</String>
 	<String id="49875721">Legendary Edition Multiplayer {0} está disponible. Actualiza para encontrar a más jugadores.</String>
 	<String id="49875722">Has sido expulsado de este lobby. Inténtalo de nuevo más tarde.</String>
+	<String id="49875723">Conectado a través de un relé de matchmaker</String>
 	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Red</String>
@@ -289,6 +291,8 @@ Para corregir este problema, es necesario reinstalar Legendary Edition Multiplay
 	<!-- PC keybind categories -->
 	<String id="49876026">Asignaciones de incapacitado</String>
 	<String id="49876027">Asignaciones de espectador</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Soporte</String>
 
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta todo el daño de los tiros a la cabeza por {Evolve_HeadshotBonus%p}%.
@@ -300,6 +304,10 @@ Disminuye la eficacia de shield gate del objetivo por {Evolve_ShieldGateReductio
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">El lanzacohetes Cobra, ampliamente probado en combate, dispara un único misil de gran potencia que elimina a los enemigos en una área reducida. Las primeras versiones requerían una carga breve antes de disparar, pero las innovaciones introducidas en el campo de batalla durante la guerra eliminaron ese retraso en el disparo, que ha salvado multitud de vidas en momentos críticos.</String>
 	<String id="661167">Un lanzamisiles rápido, útil para eliminar objetivos blindados.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Los transmisores de alcance corto dispersan medigel entre los aliados cercanos, reanimando a uno mismo y compañeros caídos y curando a los que siguen en pie.
+Alcance: &lt;CUSTOM3&gt; metros</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:
@@ -325,6 +333,11 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
+
+	<!-- Language-only entries begin -->
+	<!-- 12/22/2026 - Replaces ME3's Spanish name for Medi-Gel Transmitter, per the ESN localizer -->
+	<String id="770267">Transmisor de Medigel &lt;CUSTOM0&gt;</String>
+	<!-- Language-only entries end -->
 
 	<!--Male entries section end-->
     <!--Female entries section begin-->
