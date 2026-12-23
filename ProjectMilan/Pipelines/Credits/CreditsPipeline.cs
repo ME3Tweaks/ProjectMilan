@@ -343,7 +343,7 @@ namespace ProjectMilan.Pipelines.Credits
             new(LocalizationSpanishTitle, "Stumpy"),
             new(LocalizationGermanTitle, "Herobrine24"),
             new(LocalizationPolishTitle, "Rey"),
-            new(LocalizationItalianTitle, "Krozt", "Supremax", "Pampelmo"),
+            new(LocalizationItalianTitle, "Krozt", "Supremax", "Pampelmo", "Falco"),
             new(LocalizationJapaneseTitle, "Akazonae36"),
             new(LocalizationFrenchTitle, "Loadingue"),
             new(UnofficialPatchTitle, "EyeSpy"),
