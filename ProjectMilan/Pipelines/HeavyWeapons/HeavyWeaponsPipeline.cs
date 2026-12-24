@@ -365,6 +365,7 @@ namespace ProjectMilan.Pipelines.HeavyWeapons
             GenerateHiddenVariants(package, consumableClasses);
             HeavyWeaponFlameCollision.Apply(package, consumableClasses);
             HeavyWeaponCloakMaterials.Apply(package);
+            HeavyWeaponMarketingAnims.Apply(package);
 
             // Change its licensee to LE3 so TFC compaction doesn't die on it
             var outFile = Path.Combine(OutputFolder, package.FileNameNoExtension + ".pcc");
