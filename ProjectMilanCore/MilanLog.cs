@@ -174,9 +174,10 @@ namespace ProjectMilan
             }
         }
 
-        public static void CreateLogger()
+        public static void CreateLogger(string logsPath = null, string logBaseName = "ProjectMilan")
         {
             var sessionId = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+            logsPath ??= Path.Combine(MilanShared.PipelineRoot, "..", "Logs");
             Log.Logger = new LoggerConfiguration()
                 // Write to the console
                 .WriteTo.Console()
@@ -184,7 +185,7 @@ namespace ProjectMilan
                 // Write to disk file (for reviewing)
                 // File based logging
                 .WriteTo
-                .File(Path.Combine(MilanShared.PipelineRoot, "..", "Logs", $@"ProjectMilan_{sessionId}.txt"), retainedFileCountLimit: 3, shared: true)
+                .File(Path.Combine(logsPath, $@"{logBaseName}_{sessionId}.txt"), retainedFileCountLimit: 3, shared: true)
 
 #if DEBUG
                 // Write to Visual Studio debug console

@@ -417,6 +417,69 @@ namespace ProjectMilanCore
 #endif
         }
 
+        /// <summary>
+        /// Copies every shader map this package's materials get from LE3's RefShaderCache into its own
+        /// SeekFreeShaderCache. Returns how many maps were copied
+        /// </summary>
+        /// <remarks>
+        public static int CopyRefShadersToLocalCache(IMEPackage package, string logCategory)
+        {
+            var keys = new Dictionary<StaticParameterSet, ExportEntry>();
+            foreach (var export in package.Exports)
+            {
+                if (export.IsDefaultObject)
+                {
+                    continue;
+                }
+                if (export.IsA("Material"))
+                {
+                    keys.TryAdd((StaticParameterSet)ObjectBinary.From<Material>(export).SM3MaterialResource.ID, export);
+                }
+                else if (IsPermutationInstance(export))
+                {
+                    keys.TryAdd(ObjectBinary.From<MaterialInstance>(export).SM3StaticParameterSet, export);
+                }
+                else if (export.IsA("Terrain"))
+                {
+                    foreach (var ctm in ObjectBinary.From<Terrain>(export).CachedTerrainMaterials)
+                    {
+                        keys.TryAdd((StaticParameterSet)ctm.ID, export);
+                        foreach (var matId in ctm.MaterialIds)
+                        {
+                            keys.TryAdd((StaticParameterSet)matId, export);
+                        }
+                    }
+                }
+            }
+
+            var missing = keys.Keys.ToHashSet();
+            if (package.FindExport("SeekFreeShaderCache") is ExportEntry localCacheExport)
+            {
+                foreach ((StaticParameterSet key, _) in ObjectBinary.From<ShaderCache>(localCacheExport).MaterialShaderMaps)
+                {
+                    missing.Remove(key);
+                }
+            }
+            if (missing.Count == 0)
+            {
+                return 0;
+            }
+
+            var refShaders = ShaderCacheManipulator.GetRefShaders(package.Game, missing);
+            foreach (var key in missing.Where(x => !refShaders.MaterialShaderMaps.ContainsKey(x)))
+            {
+                MilanLog.Error($"No shader map for {keys[key].InstancedFullPath} in {package.FileNameNoExtension}, locally or in the RefShaderCache", customPrefix: logCategory);
+            }
+            if (refShaders.MaterialShaderMaps.Count == 0)
+            {
+                return 0;
+            }
+
+            ShaderCacheManipulator.AddShadersToFile(package, refShaders);
+            MilanLog.Information($"Copied {refShaders.MaterialShaderMaps.Count} shader map(s) and {refShaders.Shaders.Count} shader(s) from the RefShaderCache into {package.FileNameNoExtension}", customPrefix: logCategory);
+            return refShaders.MaterialShaderMaps.Count;
+        }
+
         public static void InstallTerrainShadersToPackage(IMEPackage package, string terrainFolder, string logCategory)
         {
             var terrains = package.Exports.Where(x => x.ClassName == "Terrain").ToList();

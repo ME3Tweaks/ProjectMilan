@@ -6,6 +6,7 @@ using LegendaryExplorerCore.UnrealScript;
 using LegendaryExplorerCore.UnrealScript.Compiling.Errors;
 using Newtonsoft.Json;
 using ProjectMilan.Pipelines.Mod.BaseDelta;
+using ProjectMilan.Pipelines.PatchNotes;
 using ProjectMilan.Utility;
 using ProjectMilanCore;
 using System.Diagnostics;
@@ -213,12 +214,17 @@ namespace ProjectMilan.Pipelines.Startups
             {
                 MilanShared.LogFailedFileLibInit(fl, "Failed to initialize MPCommon FileLib for function overrides!", LOG_CATEGORY);
             }
+            var overriddenClasses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var file in MilanShared.GetAllFunctionOverrides())
             {
                 var className = Directory.GetParent(file).Name;
                 var classToUpdate = pcc.Exports.FirstOrDefault(x => x.ObjectName == className && x.IsClass);
                 if (classToUpdate != null)
                 {
+                    if (!overriddenClasses.Add(className))
+                    {
+                        fl.ReInitializeFile(usop);
+                    }
                     MilanShared.CompileFunctionOverride(pcc, classToUpdate, file, fl, usop, LOG_CATEGORY);
                 }
             }
@@ -227,6 +233,7 @@ namespace ProjectMilan.Pipelines.Startups
             // registered cheat profiles have to be appended here as well. Runs after all compilation so nothing
             // recompiles the defaults afterwards.
             CheatProfileRegistry.ApplyToMPCommon(pcc);
+            PatchNotesPipeline.ApplyToMPCommon(pcc); 
 
 
             // Inject additional assets via object referencer merge
@@ -807,8 +814,20 @@ namespace ProjectMilan.Pipelines.Startups
         {
             var packageOutputPath = Path.Combine(GetMPClassesFolder(), classExp.HasParent ? classExp.ParentName : classExp.FileRef.FileNameNoExtension);
             var ucPath = Path.Combine(packageOutputPath, $"{classExp.ObjectName}.uc");
-            var needsDecompiled = !File.Exists(ucPath);
-            return needsDecompiled;
+            if (!File.Exists(ucPath))
+            {
+                return true;
+            }
+
+            // Injected functions are only added when a class is decompiled, so regenerate it if they were added, edited or removed since
+            var injectionFolder = MilanShared.GetInjectedFunctionsPath(classExp.ObjectName);
+            if (!Directory.Exists(injectionFolder))
+            {
+                return false;
+            }
+            var cachedTime = File.GetLastWriteTimeUtc(ucPath);
+            var lastWriteNewerThanCache = Directory.GetLastWriteTimeUtc(injectionFolder) > cachedTime; // Directory check
+            return lastWriteNewerThanCache || Directory.EnumerateFiles(injectionFolder, "*.uc", SearchOption.TopDirectoryOnly).Any(x => File.GetLastWriteTimeUtc(x) > cachedTime); // File check
         }
 
         /// <summary>

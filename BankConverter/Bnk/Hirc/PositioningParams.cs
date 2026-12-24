@@ -46,6 +46,27 @@ public sealed class PositioningParams
     public List<PathVertex> Vertices = new();
     public List<PlaylistItem> PlaylistItems = new();
 
+    /// <summary>
+    /// Ak3DSpatializationMode - pans by position and turns the spread with the emitter
+    /// </summary>
+    private const byte PositionAndOrientation = 2;
+
+    /// <summary>
+    /// Ak3DPositionType - the path is placed around the listener
+    /// </summary>
+    private const byte ListenerWithAutomation = 2;
+
+    public static PositioningParams GameDefined3D(uint attenuationId) => new()
+    {
+        OverrideParent = true,
+        Has3D = true,
+        IsSpatialized = true,
+        SpatializationMode = PositionAndOrientation,
+        IsDynamic = true,
+        PanFr = 100f,
+        AttenuationId = attenuationId,
+    };
+
     public static PositioningParams ReadV56(BankReader r)
     {
         var p = new PositioningParams();
@@ -70,13 +91,18 @@ public sealed class PositioningParams
         var eType = r.U32();
         p.AttenuationId = r.U32();
         p.IsSpatialized = r.U8() != 0;
+        p.SpatializationMode = p.IsSpatialized ? PositionAndOrientation : (byte)0;
 
         var hasAutomation = eType == 2;
         var hasDynamic = eType == 3;
         p.HasAutomation = hasAutomation;
         p.IsDynamic = hasDynamic;
 
-        if (hasDynamic) p.IsDynamic = r.U8() != 0;
+        if (hasDynamic)
+        {
+            p.IsDynamic = r.U8() != 0;
+            p.HoldEmitterPosAndOrient = !p.IsDynamic;
+        }
 
         if (hasAutomation)
         {
@@ -84,6 +110,7 @@ public sealed class PositioningParams
             p.IsLooping = r.U8() != 0;
             p.TransitionTime = r.S32();
             p.FollowOrientation = r.U8() != 0;
+            p.HoldListenerOrient = !p.FollowOrientation;
 
             var numVertices = r.U32();
             for (var i = 0; i < numVertices; i++)
@@ -121,8 +148,9 @@ public sealed class PositioningParams
         if (OverrideParent && Has3D) flags |= 1 << 1;
         if (OverrideParent)
         {
-            // e3DPositionType packed at bit5 (mask 3) on v134: 0 = no automation, nonzero = has automation.
-            byte e3DPositionType = (byte)(Has3D && HasAutomation ? 1 : 0);
+            // e3DPositionType packed at bit5 (mask 3) on v134: 0 = emitter, 1 = emitter + path, 2 = listener + path.
+            // v56 user-defined paths are always around the listener
+            byte e3DPositionType = Has3D && HasAutomation ? ListenerWithAutomation : (byte)0;
             flags |= (byte)(e3DPositionType << 5);
         }
         w.U8(flags);
@@ -135,6 +163,7 @@ public sealed class PositioningParams
             if (EnableAttenuation) bits3d |= 1 << 3;
             if (HoldEmitterPosAndOrient) bits3d |= 1 << 4;
             if (HoldListenerOrient) bits3d |= 1 << 5;
+            if (HasAutomation && IsLooping) bits3d |= 1 << 6;
             bits3d |= (byte)(SpatializationMode & 0x3);
             w.U8(bits3d);
 

@@ -76,6 +76,12 @@ const MAX_POWER_EVOLVED_CHOICES = 6;
 const MAX_WEAPON_MODS = 2;
 const MAX_WEAPONS = 2;
 const MAX_POWERS = 6;
+// MILAN CHANGE - Mgamerz - 11/21/2026
+// Name limits, keep in step with MilanHost's Online/PlayerNamePolicy.hpp
+const MAX_PLAYER_NAME_LENGTH = 22;
+const MAX_CHARACTER_NAME_LENGTH = 15;
+const MAX_NAME_SCAN_LENGTH = 256;
+// END MILAN CHANGE
 
 var repnotify UniqueNetId KickVotePlayerId;
 var repnotify MPCharacterData CharacterData;
@@ -131,6 +137,20 @@ var byte LobbyScreen;
 // MILAN CHANGE - Mgamerz - 2026-10-27
 var transient int HeavySelectionSerial;
 // END MILAN CHANGE
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Client side credit payout
+var transient float LocalCreditsEarned;
+var transient float PendingLocalCredits;
+var transient bool bLocalCreditsSeeded;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+// Score popup label for support points
+var stringref srSupportScoreTag;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/21/2026 - Mgamerz
+// Points for giving an ally a full bar of shields (relative to bronze difficulty)
+var config float SupportScorePerAlly;
+// END MILAN CHANGE
 
 
 public simulated function Pawn GetAPawn()
@@ -162,7 +182,32 @@ public simulated function PostBeginPlay()
 public event simulated function ReplicatedEvent(Name VarName)
 {
     local int i;
-    
+
+    // MILAN CHANGE - Mgamerz - 11/21/2026
+    // Client-side name sanitization
+    if (VarName == 'PlayerName')
+    {
+        PlayerName = SanitizePlayerName(PlayerName);
+        if (PlayerName == "")
+        {
+            PlayerName = GetFallbackPlayerName();
+        }
+    }
+    else if (VarName == 'DisplayName')
+    {
+        DisplayName = SanitizePlayerName(DisplayName);
+        if (DisplayName == "")
+        {
+            DisplayName = GetFallbackPlayerName();
+        }
+    }
+    else if (VarName == 'CharacterData')
+    {
+        // CharacterName is replicated but not used currently by Project Milan
+        // In the event we ever show their name... this will matter
+        CharacterData.CharacterName = SanitizeCharacterName(CharacterData.CharacterName);
+    }
+    // END MILAN CHANGE
     Super.ReplicatedEvent(VarName);
     if (VarName == 'CharacterData')
     {
@@ -286,6 +331,9 @@ public function CopyProperties(PlayerReplicationInfo PRI)
     for (idx = 0; idx < 4; idx++)
     {
         NewPRI.ActiveMatchConsumables[idx] = ActiveMatchConsumables[idx];
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        NewPRI.ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch = FALSE;
+        // END MILAN CHANGE
     }
     NewPRI.ActiveXPBonusMultiplierPV = ActiveXPBonusMultiplierPV;
 }
@@ -368,10 +416,13 @@ public reliable client function GrantXP(float fXP)
     
     Engine = SFXEngine(Class'Engine'.static.GetEngine());
     CharacterRecord = Engine.MPSaveManager.GetCurrentSelectedCharacterRecord();
-    if (CharacterRecord.CharacterName != CharacterData.CharacterName)
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    // Unify host/client name sanitization
+    if (SanitizeCharacterName(CharacterRecord.CharacterName) != SanitizeCharacterName(CharacterData.CharacterName))
     {
         return;
     }
+    // END MILAN CHANGE
     Engine.MPSaveManager.MPMatchResultsData.SetTotalSquadXP(int(fXP));
     if (Class'SFXGAWAssetsHandler'.static.GetGAWHandler().GetOverallReadiness() == 100)
     {
@@ -486,6 +537,46 @@ public simulated function TriggerNewScoreTag(int Amount, coerce string Message)
         ScoretagMovie.QueueScoretag(Amount, Message);
     }
 }
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+// Replicated call so clients show Support
+public reliable client function ClientShowSupportScoreTag(int Amount)
+{
+    TriggerNewScoreTag(Amount, string(srSupportScoreTag));
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 12/21/2026 - Mgamerz
+// Award support score via host for shields given to another player
+public final function AwardSupportShields(SFXPawn_Player Caster, Pawn Target, float OldShields, float NewShields, float MaxShields)
+{
+    local SFXGRI GRI;
+    local SFXScoreManager ScoreManager;
+    local float Amount;
+    
+    if (Role != ENetRole.ROLE_Authority || MaxShields <= float(0) || NewShields <= OldShields)
+    {
+        return;
+    }
+    if (Caster == None || Caster == Target || SFXPawn_Player(Target) == None)
+    {
+        return;
+    }
+    GRI = SFXGRI(WorldInfo.GRI);
+    if (GRI == None)
+    {
+        return;
+    }
+    ScoreManager = GRI.GetScoreManager();
+    if (ScoreManager == None)
+    {
+        return;
+    }
+    Amount = ScoreManager.AddScore(Caster, SupportScorePerAlly * FMin((NewShields - OldShields) / MaxShields, 1.0), 3);
+    if (Amount >= 1.0)
+    {
+        ClientShowSupportScoreTag(int(Amount));
+    }
+}
+// END MILAN CHANGE
 public simulated function bool IsPlayer()
 {
     return SFXPawn != None && SFXPawn.IsPlayerPawn();
@@ -648,6 +739,13 @@ public final simulated function SendCharacterDataToServer(optional bool bCharact
 }
 public reliable server function ServerSetCharacterSelection(MPCharacterData Data)
 {
+    // MILAN CHANGE - Mgamerz - 11/21/2026
+    // Sanitize remote player character names before replicating them
+    if (!IsLocalPlayerPRI())
+    {
+        Data.CharacterName = SanitizeCharacterName(Data.CharacterName);
+    }
+    // END MILAN CHANGE
     CharacterData = Data;
     OnCharacterChanged();
 }
@@ -804,6 +902,14 @@ public simulated function SetCharacterName(string CharacterName)
 }
 public simulated function SetComputerName(string sComputerName)
 {
+    // MILAN CHANGE - Mgamerz - 11/21/2026
+    // Sanitize player name
+    sComputerName = SanitizePlayerName(sComputerName);
+    if (sComputerName == "")
+    {
+        sComputerName = GetFallbackPlayerName();
+    }
+    // END MILAN CHANGE
     ComputerName = sComputerName;
     if (ComputerName == "Local Profile" || ComputerName == "Player")
     {
@@ -819,6 +925,117 @@ public simulated function SetComputerName(string sComputerName)
         ServerSetComputerName(sComputerName);
     }
 }
+// MILAN CHANGE - Mgamerz - 11/21/2026
+// Sanitize player name
+public event function SetPlayerName(string S)
+{
+    S = SanitizePlayerName(S);
+    if (S == "")
+    {
+        S = GetFallbackPlayerName();
+    }
+    Super.SetPlayerName(S);
+}
+public simulated final function bool IsLocalPlayerPRI()
+{
+    return PlayerController(Owner) != None && PlayerController(Owner).IsLocalPlayerController();
+}
+
+public simulated final function string GetFallbackPlayerName()
+{
+    return Class'GameInfo'.default.DefaultPlayerName $ PlayerID;
+}
+
+public static final function string SanitizePlayerName(string S)
+{
+    return SanitizeName(S, MAX_PLAYER_NAME_LENGTH);
+}
+
+public static final function string SanitizeCharacterName(string S)
+{
+    return SanitizeName(S, MAX_CHARACTER_NAME_LENGTH);
+}
+
+// Name sanitization
+// Drops disallowed characters, turns each run of spaces into one, trims both ends,
+// and stops at MaxLength. Empty when nothing usable is left.
+public static final function string SanitizeName(string S, int MaxLength)
+{
+    local string Result;
+    local int ScanLength;
+    local int Count;
+    local int Code;
+    local int i;
+    local bool bPendingSpace;
+
+    ScanLength = Min(Len(S), MAX_NAME_SCAN_LENGTH);
+    for (i = 0; i < ScanLength && Count < MaxLength; ++i)
+    {
+        Code = Asc(Mid(S, i, 1));
+        if (IsNameSpace(Code))
+        {
+            bPendingSpace = Count > 0;
+            continue;
+        }
+        if (!IsAllowedNameCharacter(Code))
+        {
+            continue;
+        }
+        if (bPendingSpace)
+        {
+            if (Count + 1 >= MaxLength)
+            {
+                break;
+            }
+            Result $= " ";
+            ++Count;
+            bPendingSpace = FALSE;
+        }
+        Result $= Chr(Code);
+        ++Count;
+    }
+    return Result;
+}
+
+// Utility methods - character code checks
+public static final function bool IsNameSpace(int Code)
+{
+    // 0020, 00A0, 1680, 2000-200A, 202F, 205F, 3000
+    return Code == 32 || Code == 160 || Code == 5760 || (Code >= 8192 && Code <= 8202) || Code == 8239 || Code == 8287 || Code == 12288;
+}
+
+public static final function bool IsAllowedNameCharacter(int Code)
+{
+    // Control characters: 0000-001F, 007F-009F
+    if (Code < 32 || (Code >= 127 && Code <= 159))
+    {
+        return FALSE;
+    }
+    // Invisible and direction-changing characters: 00AD, 034F, 061C, 115F, 1160, 17B4, 17B5,
+    // 180B-180E, 200B-200F, 2028-202E, 2060-206F, 3164, FEFF, FFA0
+    if (Code == 173 || Code == 847 || Code == 1564 || Code == 4447 || Code == 4448 || Code == 6068 || Code == 6069 || (Code >= 6155 && Code <= 6158) || (Code >= 8203 && Code <= 8207) || (Code >= 8232 && Code <= 8238) || (Code >= 8288 && Code <= 8303) || Code == 12644 || Code == 65279 || Code == 65440)
+    {
+        return FALSE;
+    }
+    // Combining marks and variation selectors: 0300-036F, 1AB0-1AFF, 1DC0-1DFF, 20D0-20FF, FE00-FE0F, FE20-FE2F
+    if ((Code >= 768 && Code <= 879) || (Code >= 6832 && Code <= 6911) || (Code >= 7616 && Code <= 7679) || (Code >= 8400 && Code <= 8447) || (Code >= 65024 && Code <= 65039) || (Code >= 65056 && Code <= 65071))
+    {
+        return FALSE;
+    }
+    // Surrogates and private use: D800-F8FF; specials: FFF0-FFFF
+    if ((Code >= 55296 && Code <= 63743) || Code >= 65520)
+    {
+        return FALSE;
+    }
+    // Technical symbols 2300-23FF; enclosed alphanumerics, box drawing, blocks, shapes, miscellaneous
+    // symbols, dingbats 2460-27BF; Braille 2800-28FF; symbols and arrows 2B00-2BFF; CJK emoji 3030, 303D, 3297, 3299
+    if ((Code >= 8960 && Code <= 9215) || (Code >= 9312 && Code <= 10175) || (Code >= 10240 && Code <= 10495) || (Code >= 11008 && Code <= 11263) || Code == 12336 || Code == 12349 || Code == 12951 || Code == 12953)
+    {
+        return FALSE;
+    }
+    return TRUE;
+}
+// END MILAN CHANGE
 public simulated function SetKickVote(UniqueNetId KickVote)
 {
     ServerSetKickVote(KickVote);
@@ -900,6 +1117,7 @@ public final simulated function ApplyMatchConsumableGameEffects(SFXPawn_Player p
     local SFXGameEffect_MatchConsumableBase GEMatchConsumable;
     local SFXSaveManagerMP MPSaveManager;
     local SFXPlayerController PC;
+    local SFXHostMigrationMP HostMigration;
     
     if (pPawn == None)
     {
@@ -923,7 +1141,10 @@ public final simulated function ApplyMatchConsumableGameEffects(SFXPawn_Player p
             continue;
         }
         GEMatchConsumable = SFXGameEffect_MatchConsumableBase(GEManager.CreateAndApplyEffect(EffectClass, MatchConsumableGECategory, 0.0, 2, ActiveMatchConsumables[idx].Value, pPawn.Controller));
-        if (GEMatchConsumable != None)
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        // Change to only charge the local player, rather than all on the host
+        if (GEMatchConsumable != None && IsLocalPlayerPRI() && !ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch)
+        // END MILAN CHANGE
         {
             GEMatchConsumable.Consume();
             ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch = GEMatchConsumable.ShouldDeactivateAfterMatch;
@@ -934,8 +1155,38 @@ public final simulated function ApplyMatchConsumableGameEffects(SFXPawn_Player p
     {
         MPSaveManager = SFXEngine(Class'Engine'.static.GetEngine()).MPSaveManager;
         MPSaveManager.SaveLocalPRIMatchConsumablesForOfflineTransfer(Self);
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        HostMigration = SFXHostMigrationMP(Class'SFXHostMigration'.static.GetHostMigration());
+        if (HostMigration != None)
+        {
+            HostMigration.SaveLocalConsumables(Self);
+        }
+        // END MILAN CHANGE
     }
 }
+// MILAN CHANGE - Mgamerz - 12/21/2026
+// Equips a consumable that was equipped at match start
+public final simulated function RestorePaidMatchConsumable(int ClassNameID, float Value)
+{
+    local int idx;
+
+    if (!IsMatchConsumableActive(ClassNameID, Value))
+    {
+        AddActiveMatchConsumable(ClassNameID, Value);
+    }
+    for (idx = 0; idx < 4; idx++)
+    {
+        if (ActiveMatchConsumables[idx].ClassNameID == ClassNameID && ActiveMatchConsumables[idx].Value == Value)
+        {
+            ActiveMatchConsumables[idx].bShouldDeactivateAfterMatch = TRUE;
+        }
+    }
+    if (Role < ENetRole.ROLE_Authority)
+    {
+        ServerAddActiveMatchConsumable(ClassNameID, Value);
+    }
+}
+// END MILAN CHANGE
 
 // MILAN CHANGE - 09/06/2026 - Mgamerz
 // Make this 255 instead of 30
@@ -1028,6 +1279,84 @@ public final simulated function DisplayPlayerMedal(int nMedal)
         HintSystem.AddNotification_MPMedalGranted(MedalName, ScoreBonus, Icon);
     }
 }
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Client side credit payout helpers
+public final simulated function SeedLocalCreditsFromHostMigration()
+{
+    local SFXHostMigrationMP HostMigration;
+
+    if (bLocalCreditsSeeded)
+    {
+        return;
+    }
+    bLocalCreditsSeeded = TRUE;
+    HostMigration = SFXHostMigrationMP(Class'SFXHostMigration'.static.GetHostMigration());
+    if (HostMigration != None)
+    {
+        HostMigration.SeedLocalCredits(Self);
+    }
+}
+public final simulated function float GetLocalCreditsEarned()
+{
+    SeedLocalCreditsFromHostMigration();
+    return LocalCreditsEarned;
+}
+public final simulated function AddLocalCredits(float Amount)
+{
+    if (Amount <= 0.0)
+    {
+        return;
+    }
+    SeedLocalCreditsFromHostMigration();
+    if (Role == ENetRole.ROLE_Authority)
+    {
+        LocalCreditsEarned += Amount;
+        return;
+    }
+    PendingLocalCredits += Amount;
+    SetTimer(1.0, FALSE, 'CommitPendingLocalCredits', );
+}
+public final simulated function CommitPendingLocalCredits()
+{
+    local SFXGRIMP GRI;
+
+    ClearTimer('CommitPendingLocalCredits');
+    if (PendingLocalCredits <= 0.0)
+    {
+        return;
+    }
+    GRI = SFXGRIMP(WorldInfo.GRI);
+    if (GRI != None && GRI.IsGameOver() && GRI.GameStatus != EGameStatus.GS_MatchOver_Win)
+    {
+        LogInternal("Dropped " $ PendingLocalCredits $ " credits, match over", );
+        PendingLocalCredits = 0.0;
+        return;
+    }
+    SeedLocalCreditsFromHostMigration();
+    LocalCreditsEarned += PendingLocalCredits;
+    PendingLocalCredits = 0.0;
+}
+public final simulated function float GetLocalExtractionCredits()
+{
+    local SFXGRIMP GRI;
+    local SFXScoreManager ScoreManager;
+    local float ExtractionCredits;
+
+    GRI = SFXGRIMP(WorldInfo.GRI);
+    if (GRI == None || GRI.DifficultyHandler == None)
+    {
+        return 0.0;
+    }
+    ScoreManager = GRI.GetScoreManager();
+    if (ScoreManager == None)
+    {
+        return 0.0;
+    }
+    ExtractionCredits = GRI.DifficultyHandler.GetFloat('ExtractionCredits', 'MPGlobal');
+    ExtractionCredits *= ScoreManager.GetFinalCreditsMultiplier();
+    return FMax(ExtractionCredits, 0.0);
+}
+// END MILAN CHANGE
 public final simulated function EndOfMatchScreenFinished()
 {
     bEndOfMatchScreenShownForLongEnough = TRUE;
@@ -1061,7 +1390,10 @@ public reliable client function GatherMatchResults(bool bMatchWin, int Extracted
     local int ZoneID;
     local float ZoneIncrease;
     local float OverallIncrease;
-    
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    local bool bExtracted;
+    // END MILAN CHANGE
+
     GRI = SFXGRIMP(WorldInfo.GRI);
     if (!IsPlayer() || GRI == None || GRI.GameStatus == EGameStatus.GS_None || GRI.GameStatus == EGameStatus.GS_PendingMatch || GRI.GameStatus == EGameStatus.GS_ReturningToMainMenu)
     {
@@ -1112,12 +1444,26 @@ public reliable client function GatherMatchResults(bool bMatchWin, int Extracted
         if (ExtractedPlayers[idx] != -1)
         {
             MatchResultsData.ExtractedPlayerIDs.AddItem(ExtractedPlayers[idx]);
+            // MILAN CHANGE - 11/29/2026 - Mgamerz
+            if (ExtractedPlayers[idx] == PlayerID)
+            {
+                bExtracted = TRUE;
+            }
+            // END MILAN CHANGE
         }
     }
     MatchResultsData.SetPlayerRewardOriginalExperience(float(FCeil(ClassRecord.GetTotalXP())));
     GrantXP(TeamXP);
     MatchResultsData.SetPlayerRewardNewExperience(float(FCeil(ClassRecord.GetTotalXP())));
-    Credits = int(GetTotalCredits());
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    CommitPendingLocalCredits();
+    if (bExtracted)
+    {
+        LocalCreditsEarned += GetLocalExtractionCredits();
+    }
+    Credits = int(Class'MilanGameplayAccessibility'.static.ScaleCredits(GetLocalCreditsEarned()));
+    LogInternal("Milan: local credits " $ Credits $ " at " $ Class'MilanGameplayAccessibility'.static.GetCreditMultiplier() $ "x, host reported " $ int(GetTotalCredits()), );
+    // END MILAN CHANGE
     GrantCredits(Credits);
     MatchResultsData.SetTotalSquadCredits(Credits);
     // MILAN CHANGE - Mgamerz - 2026-10-12
@@ -1354,10 +1700,16 @@ public reliable client function GrantCredits(int nCredits)
     local SFXEngine Engine;
     
     Engine = SFXEngine(Class'Engine'.static.GetEngine());
-    if (Engine.MPSaveManager.GetCurrentSelectedCharacterRecord().CharacterName != CharacterData.CharacterName)
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    // Unify host/client name sanitization
+    if (SanitizeCharacterName(Engine.MPSaveManager.GetCurrentSelectedCharacterRecord().CharacterName) != SanitizeCharacterName(CharacterData.CharacterName))
     {
         return;
     }
+    // END MILAN CHANGE
+    // MILAN CHANGE - 11/30/2026 - Mgamerz
+    nCredits = Min(nCredits, 2147483647 - Engine.MPSaveManager.GetCredits());
+    // END MILAN CHANGE
     Engine.MPSaveManager.AddCredits(nCredits, "game");
 }
 public simulated function bool IsAI()
@@ -1387,7 +1739,7 @@ public simulated function SetHeavyWeaponSelection(int Id)
         return;
     }
     HeavyWeaponId = Class'SFXMilanHeavyWeaponCatalog'.static.NormalizeOwnedId(Id);
-    Character.HeavyWeaponId = HeavyWeaponId;
+    Class'SFXMilanCharacterRecord'.static.SetHeavyWeaponId(Character, HeavyWeaponId);
     ++HeavySelectionSerial;
     ServerSetHeavyWeaponSelection(HeavyWeaponId, Character.KitName, HeavySelectionSerial);
 }
@@ -1442,7 +1794,7 @@ private simulated function RestoreLocalHeavyWeaponSelection(optional SFXMPCharac
     if (Character != None)
     {
         ++HeavySelectionSerial;
-        HeavyWeaponId = Class'SFXMilanHeavyWeaponCatalog'.static.NormalizeOwnedId(Character.HeavyWeaponId);
+        HeavyWeaponId = Class'SFXMilanHeavyWeaponCatalog'.static.NormalizeOwnedId(Class'SFXMilanCharacterRecord'.static.GetHeavyWeaponId(Character));
     }
 }
 // END MILAN CHANGE
@@ -1494,4 +1846,10 @@ defaultproperties
     NumConsumablesAllowedPerMatch = 3
     ReadyToTransitionToLobby = TRUE
     NetPriority = 2.5
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    srSupportScoreTag = $49876028
+    // END MILAN CHANGE
+    // MILAN CHANGE - 12/21/2026 - Mgamerz
+    SupportScorePerAlly = 41.6666679
+    // END MILAN CHANGE
 }

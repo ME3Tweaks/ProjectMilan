@@ -27,12 +27,14 @@ namespace ProjectMilanCore.Config
         private static string BuildEntry(EnemyTypeEntry entry)
         {
             var randomOption = entry.IsRandomOption ? "True" : "False";
+            var hidden = entry.IsHidden ? "True" : "False";
             return $"(ID={entry.ID}, " +
                    $"Name={entry.NameStrRefId}, " +
                    $"AllCapsName={entry.AllCapsNameStrRefId}, " +
                    $"Image=\"{entry.Image}\", " +
                    $"WaveClass=\"{entry.WaveClass}\", " +
-                   $"IsRandomOption=\"{randomOption}\")";
+                   $"IsRandomOption=\"{randomOption}\", " +
+                   $"IsHidden=\"{hidden}\")";
             
         }
     }

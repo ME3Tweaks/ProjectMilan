@@ -43,6 +43,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
         private static readonly CheatProfile[] AdditionalProfiles =
         [
             new("Modules", "DrawModules", "Module Profile of", "Displays the target pawn's live module list", Utility: "DrawTargetLineUtility"),
+            new("ClientEffects", "DrawClientEffectPool", "Client Effect Pool", "Displays client effect pool usage", NoTarget: true),
         ];
 
         /// <summary>

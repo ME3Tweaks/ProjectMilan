@@ -224,8 +224,15 @@ public final function PromoteConfirmCallback(bool bAPressed, int nContext)
     if (bAPressed)
     {
         PlayGuiSound('MPSelectKitPromoteConfirm');
-        MPSaveManager.PromoteClass(ClassNameToPromote);
-        MPSaveManager.SaveRecords();
+        if (!MPSaveManager.PromoteClass(ClassNameToPromote))
+        {
+            AS_SetInputDisabled(FALSE);
+            return;
+        }
+        if (!OnClassPromoted())
+        {
+            MPSaveManager.SaveRecords();
+        }
         AS_RefreshScreen();
         AS_StartPromotionEvent();
     }
@@ -238,6 +245,13 @@ public final function PromoteConfirmCallback(bool bAPressed, int nContext)
 	}
 	// END MILAN
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Promotion rewards base hook, TRUE if it saved
+public function bool OnClassPromoted()
+{
+    return FALSE;
+}
+// END MILAN CHANGE
 public final function SelectKitAndProceed(string KitName)
 {
     MPSaveManager.SetCurrentSelectedCharacterRecord(Name(KitName));

@@ -123,6 +123,10 @@ struct MPObserverScreenEffect
 };
 var transient array<MPObserverScreenEffect> MPObserverScreenEffects;
 // END MILAN CHANGE
+// MILAN CHANGE - 12/03/2026 - Mgamerz
+// Flag that indicates we started photo mode from console command
+var transient bool bMPLivePhoto;
+// END MILAN CHANGE
 public function Activated()
 {
     local float LocalDefaultFOV;
@@ -877,12 +881,14 @@ public function DeactivateMPPhoto()
     // MILAN CHANGE - Mgamerz - 2026-10-17
     // Revive can already have reset movement and entered PlayerWalking. Do not put the
     // old spectator/death input locks or camera style back over the resumed game state.
-    bReturnToSpectator = !bMPPhotoStateExiting && Outer.IsInState('MilanPhotoMode')
-        && Outer.GameModeManager2.IsActive(20);
+    bReturnToSpectator = !bMPPhotoStateExiting && Outer.IsInState('MilanPhotoMode') && (Outer.GameModeManager2.IsActive(20) || bMPLivePhoto);
     // END MILAN CHANGE
     // Disable first: UI removal and mode changes can both request cleanup.
     bIsActive = FALSE;
     bMPSpectatorPhoto = FALSE;
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    bMPLivePhoto = FALSE;
+    // END MILAN CHANGE
     // MILAN CHANGE - Mgamerz - 2026-10-25
     MPPhotoCycleCallback = None;
     bMPPhotoPrevButtonHeld = FALSE;
@@ -986,7 +992,14 @@ public function ValidateMPPhoto()
         bMPPhotoLoggedDispatch = TRUE;
         LogInternal("MilanPhoto: dispatch mode" @ Outer.GameModeManager2.CurrentMode @ "state" @ Outer.GetStateName() @ "camera" @ SFXPlayerCamera(Outer.PlayerCamera).CurrentCameraMode @ "photo camera outer" @ PhotoCamFree.Outer @ "expected" @ Self @ "gamepad" @ Outer.PlayerInput.bUsingGamepad);
     }
-    if (!Outer.GameModeManager2.IsActive(20) || !Outer.IsInState('MilanPhotoMode') || Outer.bDeleteMe || Outer.WorldInfo.GRI == None || Outer.WorldInfo.GRI.bMatchIsOver || Outer.WorldInfo.TimeSeconds - MPPhotoEntryTime > 10.0 && Class'SFXGUIInteraction'.static.GetInstance().GetPhotoModeHandler(Outer) == None)
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    if (bMPLivePhoto && (Outer.Pawn == None || Outer.Pawn.bDeleteMe || Outer.GameModeManager2.IsActive(20)))
+    {
+        Class'SFXGUIInteraction'.static.GetInstance().HidePhotoMode(Outer);
+        return;
+    }
+    // END MILAN CHANGE
+    if (!(Outer.GameModeManager2.IsActive(20) || bMPLivePhoto) || !Outer.IsInState('MilanPhotoMode') || Outer.bDeleteMe || Outer.WorldInfo.GRI == None || Outer.WorldInfo.GRI.bMatchIsOver || Outer.WorldInfo.TimeSeconds - MPPhotoEntryTime > 10.0 && Class'SFXGUIInteraction'.static.GetInstance().GetPhotoModeHandler(Outer) == None)
     {
         Class'SFXGUIInteraction'.static.GetInstance().HidePhotoMode(Outer);
     }

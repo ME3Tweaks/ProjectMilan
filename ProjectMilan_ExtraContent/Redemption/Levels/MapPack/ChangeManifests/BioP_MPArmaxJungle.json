@@ -3,8 +3,8 @@
   "SourceFile": "BioP_MPArmaxJungle.pcc",
   "KillZ": -9280,
   "Sublevels": [
-    "BioD_CitSim_Layout007",
-    "BioSnd_CitSim"
+    "BioD_CitSim_Layout007 -> BioD_MPArmaxJungle",
+    "BioSnd_CitSim -> BioSnd_MPArmax"
   ],
   "StartLocations": [
     {
@@ -64,6 +64,7 @@
     {
       "PackageName": "BioD_CitSim_Layout007",
       "SourceFile": "BioD_CitSim_Layout007.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [
         {
           "Tag": "FLOOR: Disarm; Retrieve; SupplyDrop",
@@ -728,14 +729,17 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     },
     {
       "PackageName": "BioSnd_CitSim",
       "SourceFile": "BioSnd_CitSim.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": {

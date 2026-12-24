@@ -2,7 +2,7 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 

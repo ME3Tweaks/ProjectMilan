@@ -60,6 +60,9 @@ var config stringref srQuickMatchServerUnavailable;
 var config stringref srQuickMatchAccessKeyRejected;
 var BioSFHandler_MessageBox SearchMsgBox;
 // END MILAN CHANGE
+// MILAN CHANGE - Mgamerz - 12/21/2026
+var config stringref srJoiningGame;
+// END MILAN CHANGE
 var config float MatchStartTimerDuration;
 var config float MatchStartLastManTimerDuration;
 // MILAN CHANGE - 10/09/2026 - Mgamerz
@@ -99,6 +102,22 @@ public function HideSearchMsgBox()
         SearchMsgBox.HideMessageBox(TRUE);
         SearchMsgBox = None;
     }
+}
+// END MILAN CHANGE
+// MILAN CHANGE - Mgamerz - 2026-12-21
+// Changes the text of the open 'searching' box to the given string ref
+public function SetSearchMsgBoxText(stringref srText)
+{
+    local string sText;
+
+    if (SearchMsgBox == None || SearchMsgBox.oPanel == None)
+    {
+        return;
+    }
+    sText = Class'SFXGame'.static.GetSimpleString(srText);
+    SearchMsgBox.oPanel.SetVariableString("_root.pcBoxString", sText);
+    SearchMsgBox.oPanel.SetVariableString("_root.gamepadBoxString", sText);
+    SearchMsgBox.HandleButtonRefresh(SearchMsgBox.oPanel.bUsingGamepad);
 }
 // END MILAN CHANGE
 public function bool CreateOnlineGame(SFXOnlineGameSettings GameSettings)
@@ -150,6 +169,7 @@ public function OnQuickMatchComplete(byte Result)
     {
         if (GameInterface != None && GameInterface.GetResolvedConnectString('Game', joinGameHostIp) && joinGameHostIp != "")
         {
+            SetSearchMsgBoxText(srJoiningGame);
             WorldInfo.ConsoleCommand("open " $ joinGameHostIp);
         }
         else
@@ -160,6 +180,7 @@ public function OnQuickMatchComplete(byte Result)
     }
     else if (int(Result) == 3)
     {
+        SetSearchMsgBoxText(srSearchingForGames); 
         QuickMatch(MatchMakingGameSettings);
     }
     else
@@ -202,6 +223,10 @@ public function bool QuickMatch(optional SFXOnlineGameSettings GameSettings)
         {
             GameInterface.AddDestroyOnlineGameCompleteDelegate(OnMultiplayerGameDestroyed);
             GameInterface.AddQuickMatchCompleteDelegate(OnQuickMatchComplete);
+            // MILAN CHANGE - 11/23/2026 - Mgamerz
+            // Ensure MilanHost knows what our preference is before issuing QuickMatch request
+            Class'MilanNetConfigBridge'.static.SetQuickMatchExpandedLobbies(Class'MilanMatchmakingPrefs'.static.GetExpandedLobbies() ? 1 : 0);
+            // END MILAN CHANGE
             bMatchRequestSent = GameInterface.QuickMatch(GameSettings);
             if (!bMatchRequestSent)
             {
@@ -749,7 +774,8 @@ public function MPEnemyInfo ChooseRandomEnemy()
     EnemiesToChooseFrom = Class'SFXOnlineGameSettings'.default.EnemyTypes;
     for (RemoveIdx = EnemiesToChooseFrom.Length - 1; RemoveIdx >= 0; RemoveIdx--)
     {
-        if (EnemiesToChooseFrom[RemoveIdx].IsRandomOption)
+        // MILAN CHANGE - 12/19/2026 - Mgamerz - Never pick hidden factions
+        if (EnemiesToChooseFrom[RemoveIdx].IsRandomOption || EnemiesToChooseFrom[RemoveIdx].IsHidden)
         {
             EnemiesToChooseFrom.Remove(RemoveIdx, 1);
         }
@@ -863,26 +889,23 @@ public static function int GetDefaultLobbySize()
 {
     return Clamp(Class'GameInfo'.default.MaxPlayers, 1, Class'SFXGameInfoMP_Lobby'.static.GetMaxLobbySize());
 }
-public function int GetLobbySize()
+// MILAN CHANGE - 12/05/2026 - Mgamerz
+// The lobby can change its size at any time (while in the lobby)
+public function bool CanChangeLobbySize()
 {
-    return MaxPlayers;
+    return TRUE;
 }
-// Host only. Clamped to 1..MaxPlayersAllowed and never below the players already here, so a smaller
-// size removes nobody. A size of 1 is a private match with no invites. Returns the size in effect.
+// END MILAN CHANGE
 public function int SetLobbySize(int NewSize)
 {
-    local SFXOnlineGameSettings Settings;
     local SFXGRIMP_Lobby GRI;
 
     GRI = SFXGRIMP_Lobby(GameReplicationInfo);
-    Settings = GetOnlineGameSettings();
-    if (GRI == None || Settings == None)
+    if (GRI == None)
     {
         return MaxPlayers;
     }
-    NewSize = Clamp(NewSize, Max(1, GetNumPlayers()), MaxPlayersAllowed);
-    Settings.SetLobbySize(NewSize);
-    MaxPlayers = NewSize;
+    NewSize = Super.SetLobbySize(NewSize);
     GRI.SetNumPlayerSlots(NewSize);
     // 1 is PRIVACY_PRIVATE; Public (0) and Friends (2) both take invites.
     if (NewSize == 1 && GRI.PrivacySetting != 1)
@@ -955,6 +978,7 @@ defaultproperties
     srOK = $152938
     srCancel = $168246
     srSearchingForGames = $506693
+    srJoiningGame = $633386
     srCreatingGame = $626902
     srMatchMakingError = $591379
     srQuickMatchOff = $49875719

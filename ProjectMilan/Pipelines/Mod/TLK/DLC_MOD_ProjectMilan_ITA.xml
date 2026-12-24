@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <tlkFile TLKToolVersion="4.0.0.0">
     <!--Male entries section begin-->
-    <String id="326824">Arvuna</String>
+
+	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
+	<String id="326824">Arvuna</String>
+
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">Promuovere la classe &lt;CUSTOM0&gt; al fronte della guerra riporterà il progresso della classe &lt;CUSTOM0&gt; al livello 1. Come ricompensa del tuo duro lavoro, riceverai un Pacchetto Promozione.</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">Il tuo acquisto non è andato a buon fine. Riprova più tardi.</String>
+
 	<!-- Project Milan Strings -->
-    <String id="49875622">Project Milan DLC</String>
-    <String id="49875623">DLC_MOD_ProjectMilan</String>
+	<String id="49875622">Project Milan DLC</String>
+	<String id="49875623">DLC_MOD_ProjectMilan</String>
     <String id="49875624">it-it</String>
     <String id="49875625">Male</String>
     <!--AAT entries begin -->
@@ -51,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Controller</String>
     <String id="49875681">Regola le opzioni di input del controller</String>
+    <String id="49875682">Mouse</String>
     <String id="49875683">Regola le opzioni di input del controller</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -58,7 +68,7 @@
     <String id="49875701">Codice d’invito: {0} (link d’invito copiato)</String>
     <String id="49875702">Codice d’invito non disponibile (non connesso al server di matchmaking)</String>
     <String id="49875703">L’invito non è più valido. L’host può essersene andato o la sala d’attesa può essere stata chiusa.</String>
-    <String id="49875704">La sal a d’attesa è piena.</String>
+    <String id="49875704">La sala d’attesa è piena.</String>
     <String id="49875705">Questa sala d’attesa non accetta giocatori al momento. Potrebbe star cambiando host o finendo una partita. Riprova a breve.</String>
     <String id="49875706">L’host sta usando una versione diversa del gioco. Dovete avere la stessa versione per giocare assieme.</String>
     <String id="49875707">Ci sono troppi tentativi di unirsi alla tua rete in corso.Aspetta un minuto e riprova.</String>
@@ -75,7 +85,10 @@
     <String id="49875718">La password del server di matchmaking non è impostata o è sbagliata. Controllala in Opzioni &gt; Rete</String>
     <String id="49875719">Le partite rapide non sono disponibili quando il matchmaking è disabilitato.</String>
     <String id="49875720">Le partite rapide non sono disponibili perché il server di matchmaking non è raggiungibile.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Multigiocatore della Legendary Edition {0} è disponibile. Aggiorna per trovare più giocatori.</String>
+	<String id="49875722">Sei stato rimosso da questa lobby. Riprova più tardi.</String>
+	<String id="49875723">Connesso tramite il relè tra giocatori</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Rete</String>
     <String id="49875741">Scegli il nome che vedranno gli altri giocatori e come il gioco cerca le partite.</String>
@@ -137,7 +150,7 @@
     <String id="49875813">Regola le opzioni di accessibilità.</String>
     <String id="49875814">Effetti a schermo</String>
     <String id="49875815">Regola l’intesità degli effetti delle abilità sullo schermo.</String>
-    <String id="49875816">Visone Geth</String>
+    <String id="49875816">Visione Geth</String>
     <String id="49875817">Regola la luminosità e il colore della Visione Geth, incluso l’effetto dell’equipaggiamento Scanner Geth.</String>
     <String id="49875818">Sete di Sangue</String>
     <String id="49875819">Regola l’intensità della sovrapposizione a schermo durante la Sete di Sangue</String>
@@ -148,6 +161,7 @@
     <String id="49875824">Usa l’intensità originale di questo effetto a schermo.</String>
     <String id="49875825">Usa una intensità ridotta di questo effetto a schermo.</String>
     <String id="49875826">Nascondi l’effetto a schermo. Questa abilità e i suoi vantaggi di gioco resteranno attivi.</String>
+    <String id="49875831">Regola l'intensità della sovrapposizione su schermo mentre questa abilità è attiva.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Utilizza le munizioni al polonio per una missione. I colpi ripetuti accumulano il danno e ripristinano la durata.
 Danni per colpo: &lt;CUSTOM0&gt;% del danno dell’arma
@@ -155,6 +169,7 @@ Durata : &lt;CUSTOM3&gt; secondi</String>
 	<String id="49875828">Sbloccato con l’ottenimento del trofeo “Edizione Leggendaria”.</String>
 	<!-- Team Betrayal system -->
 	<String id="49875829">{0} ha cercato di tradire la squadra</String>
+	<String id="49875830">Unisciti a una partita</String>
 
 	<!-- FOV START -->
     <String id="49875900">-100°</String>
@@ -203,70 +218,82 @@ Durata : &lt;CUSTOM3&gt; secondi</String>
     <String id="49875943">Offset del campo visivo</String> <!-- Reserved for description -->
     <String id="49875944">Offset del campo visivo zoomato</String> <!-- Reserved for description -->
     <!-- FOV END -->
-	<!-- Credits begin: flashing credits at the start of BaseConfig/BioCredits.xml. Title, then names (one per line). -->
-	<String id="49875945">Multigiocatore della Legendary Edition</String>
-	<String id="49875946">Presentato da ME3Tweaks</String>
-	<String id="49875947">Capo del progetto</String>
-	<String id="49875948">Mgamerz</String>
-	<String id="49875949">Texture</String>
-	<String id="49875950">Audemus
-starkgate
-Stumpy</String>
-	<String id="49875951">Modelli</String>
-	<String id="49875952">Stumpy
-naNuke
-clericofshadows</String>
-	<String id="49875953">Audio</String>
-	<String id="49875954">HenBagle</String>
-	<String id="49875955">Interfaccia utente</String>
-	<String id="49875956">DropTheSquid
-Stumpy
-Mgamerz</String>
-	<String id="49875957">Comparto tecnico</String>
-	<String id="49875958">SirCxyrtyx
-DropTheSquid
-Stumpy
-naNuke
-HenBagle
-Benefactor
-Kinkojiro
-Mgamerz
-Scottina
-d00t</String>
-	<String id="49875959">Infrastruttura</String>
-	<String id="49875960">d00t
-Mgamerz
-Stumpy</String>
-	<String id="49875961">Reverse engineering</String>
-	<String id="49875962">d00t
-Mgamerz
-SirCxyrtyx</String>
-	<String id="49875963">Playtesting</String>
-	<String id="49875964">Ody
-Synthian
-beccatoria
-RedLightningN7S
-Herobrine24</String>
-	<String id="49875965">Localizzazione - Russo</String>
-	<String id="49875966">ArcViolon</String>
-	<String id="49875967">Localizzazione - Spagnolo</String>
-	<String id="49875968">Stumpy</String>
-	<String id="49875969">Localizzazione - Tedesco</String>
-	<String id="49875970">Herobrine24</String>
-	<String id="49875971">Localizzazione - Polacco</String>
-	<String id="49875972">Rey</String>
-	<String id="49875973">Localizzazione - Italiano</String>
-	<String id="49875974">Krozt</String>
-	<String id="49875975">Localizzazione - Giapponese</String>
-	<String id="49875976">N/A</String>
-	<String id="49875977">Localizzazione - Francese</String>
-	<String id="49875978">Loadingue</String>
-	<String id="49875979">MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)</String>
-	<String id="49875980">EyeSpy</String>
-	<!-- Credits end -->
     
 	<!-- TLK changes -->
 	<String id="49875981">Chat testuale</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Compagno più vicino</String>
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">N/D</String>
+	<!-- MP Store - 'Direct Buy' button (in packs view) -->
+	<String id="49875985">Acquisto diretto</String>
+	<!-- Join Match strings -->
+	<String id="49875986">Inserisci il codice di invito fornito dall'host:</String>
+	<String id="49875987">Codice invito</String>
+	<String id="49875988">Partecipa</String>
+	<String id="49875989">Codice di invito non valido.</String>
+	<String id="49875990">Non è possibile partecipare tramite codice. Verifica che la modalità multigiocatore di Legendary Edition sia installata correttamente.</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Comandante dell'Alleanza</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Scatto / Schivata</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Impostazioni di ricerca</String>
+	<String id="49875994">Le lobby estese consentono la partecipazione di più di quattro giocatori a una partita e variano per prestazioni, stabilità e difficoltà. Le lobby estese sono una funzionalità sperimentale e incompleta.
+
+L'impostazione attuale include solo le lobby classiche.
+
+Seleziona la tua preferenza di ricerca:</String>
+	<String id="49875995">Le lobby estese consentono la partecipazione di più di quattro giocatori a una partita e variano per prestazioni, stabilità e difficoltà. Le lobby estese sono una funzionalità sperimentale e incompleta.
+
+L'impostazione attuale include solo le lobby classiche.
+
+Seleziona la tua preferenza di ricerca:</String>
+	<String id="49875996">Lobby estese</String>
+	<String id="49875997">Lobby classiche</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Combattenti attivi: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missioni: &lt;CUSTOM0&gt;</String>
+	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Distanza dall'alleato più vicino</String>
+	<String id="49876002">Mostra la distanza dal compagno di squadra ancora in vita più vicino mentre sei a terra.</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">Il nemico ha schierato rinforzi</String>
+	<String id="49876004">Il nemico si rafforza</String>
+	<String id="49876005">Il nemico si indebolisce</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">Moltiplicatore di crediti</String>
+	<String id="49876007">Moltiplica i crediti guadagnati nelle partite. Influisce solo sulle tue ricompense. ATTENZIONE: questa opzione può alterare significativamente l'esperienza di progressione del gioco.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">Novità</String>
+	<String id="49876019">Leggi le note complete</String>
+	<String id="49876020">Visualizza MOTD</String>
+	<String id="49876021">Visualizza note della patch</String>
+	<String id="49876022">Messaggio del giorno</String>
+	<String id="49876023">Chiudi</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">È installata la versione {1} di Milan Host ASI, ma questa versione di Legendary Edition Multiplayer richiede la versione {0} o successiva.
+
+È necessario reinstallare Legendary Edition Multiplayer per risolvere il problema. Il gioco verrà ora chiuso.</String>
+	<!-- PC keybind categories -->
+	<String id="49876026">Comandi dissanguamento</String>
+	<String id="49876027">Comandi spettatore</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Supporto</String>
+
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Aumenta il danno di tutti i colpi in testa del {Evolve_HeadshotBonus%p}%. Riduce l’efficacia dello shield gate del bersaglio del {Evolve_ShieldGateReduction%p}%.</String>
 	<!-- Reaper Blackstar descriptions - Remove single use text -->
@@ -276,6 +303,10 @@ Herobrine24</String>
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">Il collaudatissimo Lanciamissili Cobra spara un singolo e potente razzo in grado di ripulire una piccola area dai nemici. I modelli precedenti richiedevano un breve tempo di ricarica prima di sparare, ma i miglioramenti sul campo di battaglia dovuti alla guerra hanno eliminato questo ritardo, salvando innumerevoli vite nei momenti critici.</String>
 	<String id="661167">Un rapido lanciamissili, utile per abbattere i bersagli corazzati.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">I trasmettitori a corto raggio forniscono dosi di medigel agli alleati nelle vicinanze, per rianimare quelli a terra e curare quelli in piedi.
+Portata: &lt;CUSTOM3&gt; metri</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:
@@ -301,8 +332,7 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
-	
+
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>

@@ -76,6 +76,40 @@ var transient ReplicatedWaveComposition ReplicatedComposition;
 // arrives whole (no partial compositions) and always changes between waves.
 var transient repnotify string ReplicatedCompositionString;
 // END MILAN CHANGE ---
+// MILAN CHANGE - 11/24/2026 - Mgamerz
+// Player count difficulty tiering
+var transient int DebugScalingPlayers;
+var transient int ScalingPlayers;
+var transient int HostEnemyScoreBudget;
+var transient int LastScalingTier;
+var transient bool bSeenScalingTier;
+var transient int PendingScalingMessage;
+var stringref srEnemyReinforcements;
+var stringref srEnemyStronger;
+var stringref srEnemyWeaker;
+// END MILAN CHANGE
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+// Client side credit payout
+var transient int LocalJoinInProgressFriendlyWave;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/17/2026 - Mgamerz
+// Kill enemies that are stuck
+struct StuckEnemyInfo
+{
+    var BioPawn Enemy;
+    var Vector StuckLocation;
+    var Vector LastLocation;
+    var float StuckTime;
+    var float LastAnchorFailedTime;
+    var int FailedMoves;
+    var int CustomAction;
+    var float CustomActionTime;
+};
+var transient array<StuckEnemyInfo> StuckEnemies;
+var float StuckEnemyTimeout;
+var float StuckEnemyRadius;
+var int StuckEnemyMinFailedMoves;
+// END MILAN CHANGE
 
 public simulated function PostBeginPlay()
 {
@@ -128,6 +162,13 @@ public simulated function float GetEnemyScoreBudget()
     local SFXWave_Horde pHordeWave;
     local SFXWave_Operation pOperationWave;
     
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    // Clients use the host's budget for this wave
+    if (Role != ENetRole.ROLE_Authority && ReplicatedComposition.WaveNumber == CurrentWaveNumber && HostEnemyScoreBudget > 0)
+    {
+        return float(HostEnemyScoreBudget);
+    }
+    // END MILAN CHANGE
     pHordeWave = SFXWave_Horde(GetWaveOfType('SFXWave_Horde'));
     pOperationWave = SFXWave_Operation(GetWaveOfType('SFXWave_Operation'));
     if (pOperationWave != None)
@@ -251,6 +292,10 @@ protected simulated function OnAllWavesFinishedLoading()
                 PlayPlayerAcknowledgment(SimpleDialogPlayer.LastEventDuration + 0.5);
             }
         }
+        // MILAN CHANGE - 12/17/2026 - Mgamerz
+        StuckEnemies.Length = 0;
+        SetTimer(1.0, TRUE, 'CheckStuckEnemies', );
+        // END MILAN CHANGE
     }
     if (CurrentWaveNumber + 1 < NumWaves)
     {
@@ -385,10 +430,13 @@ protected simulated function StartNewWave()
     NewHordeWave = HordeManager.GetNewWave(HordeWaveIndex, HordeWaveType);
     NewHordeWave.SetWaveCoordinator(Self);
     ActiveWaves.AddItem(NewHordeWave);
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    // Scale before publishing so Biased Random Enemies rolls against the scaled budget and cap
     if (Role == ENetRole.ROLE_Authority)
     {
-        PublishEnemyComposition(SFXWave_Horde(NewHordeWave));
+        ApplyPlayerScaling(SFXWave_Horde(NewHordeWave));
     }
+    // END MILAN CHANGE
     if (IsCurrentWaveAnOperation() && OperationWaveIndex != -1)
     {
         NewOperationWave = OperationManager.GetNewWave(OperationWaveIndex, OperationWaveType);
@@ -398,6 +446,13 @@ protected simulated function StartNewWave()
             ActiveWaves.AddItem(NewOperationWave);
         }
     }
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    // Published after the operation wave is added so the encoded score budget includes it
+    if (Role == ENetRole.ROLE_Authority)
+    {
+        PublishEnemyComposition(SFXWave_Horde(NewHordeWave));
+    }
+    // END MILAN CHANGE
     BeginWaveLoading();
     GRI = SFXGRI(WorldInfo.GRI);
     if (GRI != None)
@@ -808,7 +863,16 @@ protected function AdvanceToNextWave()
 public simulated function ClientHandleJoinInProgress()
 {
     RecoverFromWaveEventInfo(TRUE, ReplicatedWaveEventInfo);
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    LocalJoinInProgressFriendlyWave = GetFriendlyCurrentWaveNumber();
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 11/29/2026 - Mgamerz
+public final simulated function bool DidLocalPlayerJoinDuringCurrentWave()
+{
+    return LocalJoinInProgressFriendlyWave != 0 && LocalJoinInProgressFriendlyWave == GetFriendlyCurrentWaveNumber();
+}
+// END MILAN CHANGE
 public final simulated function DisplayDebugCountdown()
 {
     local SFXPlayerController PC;
@@ -909,7 +973,8 @@ private final function Class<SFXWave> PickRandomFactionWaveType()
 
     foreach Class'SFXOnlineGameSettings'.default.EnemyTypes(Info, )
     {
-        if (!Info.IsRandomOption && Info.WaveClass != "")
+        // MILAN CHANGE - 12/19/2026 - Mgamerz - Never pick hidden factions
+        if (!Info.IsRandomOption && !Info.IsHidden && Info.WaveClass != "")
         {
             idx = Class'SFXWaveManager_Horde'.default.WaveTypes.Find('WaveClassName', Info.WaveClass);
             if (idx != -1 && Class'SFXWaveManager_Horde'.default.WaveTypes[idx].SelectionWeight > 0)
@@ -979,6 +1044,12 @@ public function PublishEnemyComposition(SFXWave_Horde Wave)
         // TEMP WAVEDBG
         LogInternal("[WAVEDBG] PublishEnemyComposition: wave=" $ CurrentWaveNumber $ " waveObj=" $ Wave.Name $ " type=" $ Entry.EnemyType $ " archetype='" $ Entry.EnemyArchetypeName $ "'");
     }
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    PickBonusEnemies(Wave, GetScalingTier(ScalingPlayers));
+    HostEnemyScoreBudget = Round(GetEnemyScoreBudget());
+    LogInternal("[SCALING] Wave" @ CurrentWaveNumber @ "enemy score budget" @ HostEnemyScoreBudget, );
+    QueueScalingMessage(CurrentWaveNumber, ScalingPlayers);
+    // END MILAN CHANGE
     ReplicatedCompositionString = EncodeComposition();
     // TEMP WAVEDBG
     //LogInternal("[WAVEDBG] PublishEnemyComposition: wave=" $ CurrentWaveNumber $ " encoded " $ Len(ReplicatedCompositionString) $ " chars: " $ ReplicatedCompositionString);
@@ -993,7 +1064,9 @@ private final function string EncodeComposition()
     local string Encoded;
     local string EntryText;
 
-    Encoded = string(ReplicatedComposition.WaveNumber) $ "|";
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    Encoded = ReplicatedComposition.WaveNumber $ "|" $ ScalingPlayers $ "|" $ HostEnemyScoreBudget $ "|";
+    // END MILAN CHANGE
     foreach ReplicatedComposition.Archetypes(Entry, )
     {
         EntryText = string(Entry.EnemyType) $ "," $ Entry.EnemyArchetypeName $ "," $ Entry.MinCount $ "," $ Entry.MaxCount $ "," $ Entry.MaxPerWave;
@@ -1024,13 +1097,18 @@ private final simulated function DecodeComposition(string Encoded)
     ReplicatedComposition.Archetypes.Length = 0;
 
     ParseStringIntoArray(Encoded, Halves, "|", FALSE);
-    if (Halves.Length != 2)
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    // WaveNumber|ScalingPlayers|EnemyScoreBudget|Entries
+    if (Halves.Length != 4)
     {
         LogInternal("[WAVEDBG] DecodeComposition: malformed composition '" $ Encoded $ "'");
         return;
     }
+    ScalingPlayers = int(Halves[1]);
+    HostEnemyScoreBudget = int(Halves[2]);
+    // END MILAN CHANGE
 
-    ParseStringIntoArray(Halves[1], Entries, ";", TRUE);
+    ParseStringIntoArray(Halves[3], Entries, ";", TRUE);
     foreach Entries(EntryText, )
     {
         ParseStringIntoArray(EntryText, Fields, ",", FALSE);
@@ -1054,6 +1132,367 @@ private final simulated function DecodeComposition(string Encoded)
     ReplicatedComposition.WaveNumber = int(Halves[0]);
     // TEMP WAVEDBG
     LogInternal("[WAVEDBG] DecodeComposition: wave=" $ ReplicatedComposition.WaveNumber $ " entries=" $ ReplicatedComposition.Archetypes.Length);
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    // Re-read server wave budget
+    if (ReplicatedComposition.WaveNumber == CurrentWaveNumber && GetWaveOfType('SFXWave_Horde') != None && SFXGRI(WorldInfo.GRI) != None && SFXGRI(WorldInfo.GRI).GetScoreManager() != None)
+    {
+        SFXGRI(WorldInfo.GRI).GetScoreManager().NewWaveStarted();
+    }
+    QueueScalingMessage(ReplicatedComposition.WaveNumber, ScalingPlayers);
+    // END MILAN CHANGE
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 11/24/2026 - Mgamerz
+// Player count difficulty tiering, applied at wave start
+public final simulated function bool IsNonPublicMatch()
+{
+    return SFXGRIMP(WorldInfo.GRI) != None && SFXGRIMP(WorldInfo.GRI).PrivacySetting != 0;
+}
+public final function int CountScalingPlayers()
+{
+    local PlayerReplicationInfo PRI;
+    local int Count;
+    
+    if (DebugScalingPlayers > 0 && IsNonPublicMatch())
+    {
+        return DebugScalingPlayers;
+    }
+    foreach WorldInfo.GRI.PRIArray(PRI, )
+    {
+        if (SFXPRIMP(PRI) != None && !PRI.bBot && !PRI.bOnlySpectator && !PRI.bIsInactive)
+        {
+            Count++;
+        }
+    }
+    return Count;
+}
+public final simulated function int GetScalingTier(int Players)
+{
+    return (Max(0, Players - 4) + 1) / 2;
+}
+public final simulated function float GetScalingBudgetMultiplier(int Players)
+{
+    if (Players > 4)
+    {
+        return float(Players) / 4.0 + 0.100000001;
+    }
+    return 1.0;
+}
+public final function ApplyPlayerScaling(SFXWave_Horde Wave)
+{
+    local int OldWavePoints;
+    local int OldMaxEnemies;
+    
+    if (Wave == None)
+    {
+        return;
+    }
+    ScalingPlayers = CountScalingPlayers();
+    OldWavePoints = Wave.WavePoints;
+    OldMaxEnemies = Wave.MaxEnemies;
+    Wave.WavePoints = Round(float(Wave.WavePoints) * GetScalingBudgetMultiplier(ScalingPlayers));
+    Wave.MaxEnemies += GetScalingTier(ScalingPlayers);
+    LogInternal("[SCALING] Wave" @ CurrentWaveNumber @ "players" @ ScalingPlayers @ "tier" @ GetScalingTier(ScalingPlayers) @ "multiplier" @ GetScalingBudgetMultiplier(ScalingPlayers) @ "points" @ OldWavePoints @ "->" @ Wave.WavePoints @ "cap" @ OldMaxEnemies @ "->" @ Wave.MaxEnemies, );
+}
+private final function PickBonusEnemies(SFXWave_Horde Wave, int Count)
+{
+    local int i;
+    local int EnemyIndex;
+    local int Cost;
+    local int BestEntry;
+    local int BestCost;
+    local int SecondEntry;
+    local int SecondCost;
+    local int PickEntry;
+    
+    Wave.PendingBonusEnemyIndices.Length = 0;
+    if (Count <= 0)
+    {
+        return;
+    }
+    BestEntry = -1;
+    BestCost = -1;
+    SecondEntry = -1;
+    SecondCost = -1;
+    for (i = 0; i < ReplicatedComposition.Archetypes.Length; i++)
+    {
+        EnemyIndex = Wave.EnemyList.Find('EnemyType', ReplicatedComposition.Archetypes[i].EnemyType);
+        if (EnemyIndex == -1)
+        {
+            continue;
+        }
+        // Find most expensive and second most expensive enemies
+        Cost = Wave.EnemyList[EnemyIndex].WaveCost;
+        if (Cost > BestCost)
+        {
+            SecondEntry = BestEntry;
+            SecondCost = BestCost;
+            BestEntry = i;
+            BestCost = Cost;
+            continue;
+        }
+        if (Cost > SecondCost)
+        {
+            SecondEntry = i;
+            SecondCost = Cost;
+        }
+    }
+    if (BestEntry == -1)
+    {
+        LogInternal("[SCALING] No roster entry for bonus enemies", );
+        return;
+    }
+    for (i = 0; i < Count; i++)
+    {
+        PickEntry = BestEntry;
+        // Sometimes pick second entry for variance
+        if (SecondEntry != -1 && Rand(3) == 1)
+        {
+            PickEntry = SecondEntry;
+        }
+        Wave.PendingBonusEnemyIndices.AddItem(Wave.EnemyList.Find('EnemyType', ReplicatedComposition.Archetypes[PickEntry].EnemyType));
+        if (ReplicatedComposition.Archetypes[PickEntry].MaxPerWave > 0)
+        {
+            ReplicatedComposition.Archetypes[PickEntry].MaxPerWave++;
+        }
+        LogInternal("[SCALING] Bonus enemy" @ ReplicatedComposition.Archetypes[PickEntry].EnemyType @ "max per wave" @ ReplicatedComposition.Archetypes[PickEntry].MaxPerWave, );
+    }
+}
+// Ticker message halfway between waves when the tier changes
+public final simulated function QueueScalingMessage(int WaveNumber, int Players)
+{
+    local int Tier;
+    
+    Tier = GetScalingTier(Players);
+    PendingScalingMessage = 0;
+    if (WaveNumber == 0)
+    {
+        if (Tier > 0)
+        {
+            PendingScalingMessage = 1;
+        }
+    }
+    else if (bSeenScalingTier)
+    {
+        if (Tier > LastScalingTier)
+        {
+            PendingScalingMessage = 2;
+        }
+        else if (Tier < LastScalingTier)
+        {
+            PendingScalingMessage = 3;
+        }
+    }
+    LastScalingTier = Tier;
+    bSeenScalingTier = TRUE;
+    if (PendingScalingMessage != 0 && WorldInfo.GRI != None)
+    {
+        // We post message most of the way through wave delay to make sure ticker system has calmed down from wave end madness
+        WorldInfo.GRI.SetTimer(BetweenWaveDelay * 0.75, FALSE, 'ShowScalingMessage', Self);
+    }
+}
+public final simulated function ShowScalingMessage()
+{
+    local SFXMPEventTicker EventTicker;
+    
+    if (SFXGRI(WorldInfo.GRI) == None)
+    {
+        return;
+    }
+    EventTicker = SFXGRI(WorldInfo.GRI).GetEventTicker();
+    if (EventTicker == None)
+    {
+        return;
+    }
+    switch (PendingScalingMessage)
+    {
+        case 1:
+            // Match start - enemy has reinforcements
+            EventTicker.AddTickerEntry(Class'SFXGame'.static.GetSimpleString(srEnemyReinforcements, TRUE));
+            break;
+        case 2:
+            // Between waves - enemy count has scaled up
+            EventTicker.AddTickerEntry(Class'SFXGame'.static.GetSimpleString(srEnemyStronger, TRUE));
+            break;
+        case 3:
+            // Between waves - enemy count has scaled down
+            EventTicker.AddTickerEntry(Class'SFXGame'.static.GetSimpleString(srEnemyWeaker, TRUE));
+            break;
+        default:
+            break;
+    }
+    PendingScalingMessage = 0;
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 12/17/2026 - Mgamerz
+// Kill enemies that are stuck
+public function CheckStuckEnemies()
+{
+    local SFXWave_Horde Wave;
+    local SFXAI_Core AI;
+    local BioPawn Enemy;
+    local Vector PreviousLocation;
+    local BioCustomAction CustomAction;
+    local SFXCustomReachSpec CustomReachSpec;
+    local int i;
+    local int Index;
+    
+    if (WorldInfo.bPlayersOnly || WorldInfo.bPlayersOnlyPending || WorldInfo.Pauser != None)
+    {
+        return;
+    }
+    Wave = SFXWave_Horde(GetWaveOfType('SFXWave_Horde'));
+    if (Wave == None)
+    {
+        StuckEnemies.Length = 0;
+        return;
+    }
+    for (i = StuckEnemies.Length - 1; i >= 0; i--)
+    {
+        if (StuckEnemies[i].Enemy == None || StuckEnemies[i].Enemy.bDeleteMe || StuckEnemies[i].Enemy.IsDead())
+        {
+            StuckEnemies.Remove(i, 1);
+        }
+    }
+    for (i = 0; i < Wave.EnemiesSpawned.Length; i++)
+    {
+        Enemy = BioPawn(Wave.EnemiesSpawned[i].Enemy);
+        if (Enemy == None || Enemy.bDeleteMe || Enemy.IsDead())
+        {
+            continue;
+        }
+        Index = StuckEnemies.Find('Enemy', Enemy);
+        if (Index == -1)
+        {
+            Index = StuckEnemies.Length;
+            StuckEnemies.Add(1);
+            StuckEnemies[Index].Enemy = Enemy;
+            ResetStuckEnemy(Index);
+            continue;
+        }
+        AI = SFXAI_Core(Enemy.Controller);
+        if (!CanEnemyGetStuck(Enemy, AI) || VSizeSq(Enemy.location - StuckEnemies[Index].StuckLocation) > StuckEnemyRadius * StuckEnemyRadius)
+        {
+            // Enemy can't be stuck
+            ResetStuckEnemy(Index);
+            continue;
+        }
+        PreviousLocation = StuckEnemies[Index].LastLocation;
+        StuckEnemies[Index].LastLocation = Enemy.location;
+        if (Enemy.Physics == EPhysics.PHYS_RigidBody)
+        {
+            StuckEnemies[Index].CustomAction = 0;
+            StuckEnemies[Index].CustomActionTime = 0.0;
+            continue;
+        }
+        CustomAction = None;
+        if (Enemy.CurrentCustomAction != 0)
+        {
+            Enemy.GetCurrentCustomAction(CustomAction);
+        }
+        // Pawn is busy - don't track right now...
+        if (Enemy.CurrentCustomAction != 0 && SFXCustomAction_ReachSpecMove(CustomAction) == None)
+        {
+            // ... unless the same action never ends
+            if (Enemy.CurrentCustomAction == StuckEnemies[Index].CustomAction)
+            {
+                StuckEnemies[Index].CustomActionTime += 1.0;
+                if (StuckEnemies[Index].CustomActionTime >= StuckEnemyTimeout)
+                {
+                    KillStuckEnemy(Index, AI);
+                    return;
+                }
+            }
+            else
+            {
+                StuckEnemies[Index].CustomAction = Enemy.CurrentCustomAction;
+                StuckEnemies[Index].CustomActionTime = 0.0;
+            }
+            continue;
+        }
+        StuckEnemies[Index].CustomAction = 0;
+        StuckEnemies[Index].CustomActionTime = 0.0;
+        StuckEnemies[Index].StuckTime += 1.0;
+        CustomReachSpec = SFXCustomReachSpec(AI.CurrentPath);
+        if (CustomAction != None)
+        {
+            StuckEnemies[Index].FailedMoves++;
+        }
+        else if (CustomReachSpec != None && CustomReachSpec.BlockingPawn != None && CustomReachSpec.BlockingPawn != Enemy)
+        {
+            // Waiting on a move spec another pawn is currently occupying
+            StuckEnemies[Index].FailedMoves++;
+        }
+        else if (Enemy.FindAnchorFailedTime != StuckEnemies[Index].LastAnchorFailedTime)
+        {
+            // Not on the nav network
+            StuckEnemies[Index].LastAnchorFailedTime = Enemy.FindAnchorFailedTime;
+            StuckEnemies[Index].FailedMoves++;
+        }
+        else if (AI.MoveTarget != None && VSizeSq(Enemy.location - PreviousLocation) < 400.0)
+        {
+            // Has a path but isn't moving along it for some reason
+            StuckEnemies[Index].FailedMoves++;
+        }
+        if (StuckEnemies[Index].StuckTime >= StuckEnemyTimeout)
+        {
+            if (StuckEnemies[Index].FailedMoves >= StuckEnemyMinFailedMoves)
+            {
+                KillStuckEnemy(Index, AI);
+                return;
+            }
+            // Staying put on purpose, start over
+            ResetStuckEnemy(Index);
+        }
+    }
+}
+// Filters out the following:
+// EnableAllAI, ToggleAI, SetActive
+// Add more if needed
+private final function bool CanEnemyGetStuck(BioPawn Enemy, SFXAI_Core AI)
+{
+    if (AI == None || int(Enemy.GetTeamNum()) != 1)
+    {
+        return FALSE;
+    }
+    if (!AI.IsEnabled() || SFXAICmd_Disabled(AI.CommandList) != None)
+    {
+        return FALSE;
+    }
+    if (AI.bNoTick || AI.bTickIsDisabled || Enemy.bNoTick || Enemy.bTickIsDisabled)
+    {
+        return FALSE;
+    }
+    return TRUE;
+}
+// Resets stuck enemy info for the given index
+private final function ResetStuckEnemy(int Index)
+{
+    StuckEnemies[Index].StuckLocation = StuckEnemies[Index].Enemy.location;
+    StuckEnemies[Index].LastLocation = StuckEnemies[Index].Enemy.location;
+    StuckEnemies[Index].StuckTime = 0.0;
+    StuckEnemies[Index].LastAnchorFailedTime = StuckEnemies[Index].Enemy.FindAnchorFailedTime;
+    StuckEnemies[Index].FailedMoves = 0;
+    StuckEnemies[Index].CustomAction = 0;
+    StuckEnemies[Index].CustomActionTime = 0.0;
+}
+
+private final function KillStuckEnemy(int Index, SFXAI_Core AI)
+{
+    local BioPawn Enemy;
+    local SFXModule_Damage DamageMod;
+    
+    Enemy = StuckEnemies[Index].Enemy;
+    LogInternal("[STUCK] Killing" @ Enemy @ "map" @ WorldInfo.GetMapName() @ "location" @ Enemy.location @ "physics" @ Enemy.Physics @ "anchor" @ Enemy.Anchor @ "last anchor" @ Enemy.LastAnchor @ "move target" @ AI.MoveTarget @ "custom action" @ Enemy.CurrentCustomAction @ "failed moves" @ StuckEnemies[Index].FailedMoves, );
+    StuckEnemies.Remove(Index, 1);
+    DamageMod = Enemy.GetModule(Class'SFXModule_Damage');
+    if (DamageMod == None || !DamageMod.KillForStasis(FALSE, Enemy.LastHitBy, Class'SFXDamageType_Suicide'))
+    {
+        // Force kill
+        PawnDied(Enemy);
+        Enemy.Destroy();
+        AI.Destroy();
+    }
 }
 // END MILAN CHANGE
 
@@ -1097,4 +1536,10 @@ defaultproperties
     ManDownVOCooldown = 4.0
     OperationEnemyBudgetMultiplier = 3.0
     bExtractionWaveEnabled = TRUE
+    srEnemyReinforcements = $49876003
+    srEnemyStronger = $49876004
+    srEnemyWeaker = $49876005
+    StuckEnemyTimeout = 30.0
+    StuckEnemyRadius = 100.0
+    StuckEnemyMinFailedMoves = 5
 }

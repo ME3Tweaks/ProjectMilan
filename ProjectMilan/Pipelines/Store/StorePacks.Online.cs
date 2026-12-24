@@ -74,22 +74,7 @@ namespace ProjectMilan.Pipelines.Store
             // Packs you might still have if you did a weekend challenge and never
             // opened ME3 again. Wouldn't that be something
             OperationPack(6, "weekly6", 612, 1500108),
-            new()
-            {
-                ID = 7, PackName = "victory16", TitleStrRefId = 731380, DescriptionStrRefId = 813920, ExpirationTime = 1354643968, CreditCost = 0,
-                PromoStrRefId = 703324, PerPlayerMax = 1, PlayerVariableId = 613,
-                Image = $"{StoreImages}.StoreAlliance",
-                RevealIntroTextureRef = "GUI_MPImages.Creates.Alliance", RevealIntroHoloTextureRef = "GUI_MPImages.Creates.AllianceHolo", RevealIntroSound = "MPRevealCrate1",
-                Contents =
-                [
-                    Slot(StorePools.EquipAmmo, StorePools.BronzeCommon),
-                    Slot(StorePools.EquipRevive, StorePools.BronzeCommon),
-                    Slot(StorePools.EquipRocket, StorePools.BronzeCommon),
-                    Slot(StorePools.EquipShield, StorePools.BronzeCommon),
-                    Slot(2, StorePools.SilverCommon, (StorePools.BronzeCommon, 0.2f), (StorePools.SilverCommon, 0.35f), (StorePools.GoldCommon, 0.35f), (StorePools.EquipRandom, 0.1f)),
-                    Slot(StorePools.GoldCommon, StorePools.GoldBackup),
-                ],
-            },
+            // 11/28/2026 - Removed Operation PRIVATEER pack
             OperationPack(8, "weekly7", 614, 1500109), // Operation Detonator
             OperationPack(9, "weekly8", 615, 1500110), // Operation Onslaught
             OperationPack(10, "weekly9", 616, 1500111), // Operation Alamo

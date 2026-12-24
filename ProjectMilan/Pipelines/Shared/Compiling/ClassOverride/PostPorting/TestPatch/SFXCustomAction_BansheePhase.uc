@@ -90,6 +90,10 @@ public function ClientDoCustomActionImpact(Actor oActor, int ImpactCount, option
 public function StopCustomAction()
 {
     Super.StopCustomAction();
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Cancel teleport timer so she can't teleport and then fail to unhide next frame
+    m_oPawn.ClearTimer('ServerTeleport', Self);
+    // END MILAN CHANGE
     if (bTeleported)
     {
         m_oPawn.ClearTimer('FinishTeleport', Self);
@@ -104,10 +108,13 @@ public function FinishTeleport()
 }
 public function ServerTeleport()
 {
-    if (m_oPawn != None && m_oPawn.Role == ENetRole.ROLE_Authority)
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Only allow teleportation to prevent hidden banshee
+    if (m_oPawn != None && m_oPawn.Role == ENetRole.ROLE_Authority && bStartedCustomAction && m_oPawn.CurrentCustomAction == 172)
     {
         Teleport();
     }
+    // END MILAN CHANGE
 }
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.

@@ -11,6 +11,7 @@ using LegendaryExplorerCore.Unreal.Collections;
 using Newtonsoft.Json;
 using ProjectMilan.Pipelines.Mod.BaseDelta;
 using ProjectMilanCore;
+using ProjectMilanCore.NetIndexing;
 
 namespace ProjectMilan.Pipelines.Finalize
 {
@@ -188,20 +189,11 @@ namespace ProjectMilan.Pipelines.Finalize
 
                 if (!masterGuidMap.TryGetValue(linker, out guid) || guid == Guid.Empty)
                 {
-                    var vanillaGuids = cache.TryGetLinker(linker, out var info)
-                        ? info.Declarations.Where(d => d.Guid != Guid.Empty).Select(d => d.Guid).ToList()
-                        : [];
-                    if (vanillaGuids.Count > 0)
+                    if (!LinkerGuids.TryGetVanillaConsensus(cache, linker, out guid))
                     {
-                        guid = vanillaGuids.GroupBy(g => g).OrderByDescending(g => g.Count()).ThenBy(g => g.Key).First().Key;
-                    }
-                    else if (patchedDeclarations.TryGetValue(linker, out var patched) && patched.Any(d => d.Guid != Guid.Empty))
-                    {
-                        guid = patched.First(d => d.Guid != Guid.Empty).Guid;
-                    }
-                    else
-                    {
-                        guid = new Guid(MD5.HashData(Encoding.UTF8.GetBytes($"ProjectMilan.Linker.{linker.ToUpperInvariant()}")));
+                        guid = patchedDeclarations.TryGetValue(linker, out var patched) && patched.Any(d => d.Guid != Guid.Empty)
+                            ? patched.First(d => d.Guid != Guid.Empty).Guid
+                            : LinkerGuids.Derive(linker);
                     }
                 }
 

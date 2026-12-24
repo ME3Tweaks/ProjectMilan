@@ -100,9 +100,13 @@ namespace ProjectMilan.Pipelines.Store
         public static readonly StorePool GoldXPChar = new("goldxpchar");
         public static readonly StorePool N7Weapon = new("n7weapon");
         /// <summary>
-        /// Not used by any pack biower pls
+        /// Class promotion reward point
         /// </summary>
-        public static readonly StorePool NewUltraRare = new("newultrarare");
+        public static readonly StorePool PromotionPoint = new("promotionpoint") { ExcludeFromDirectBuy = true };
+        /// <summary>
+        /// Class promotion reward credits
+        /// </summary>
+        public static readonly StorePool PromotionCredits = new("promotioncredits");
         public static readonly StorePool Respec = new("respec");
         /// <summary>
         /// Fallback when a silver pack runs dry

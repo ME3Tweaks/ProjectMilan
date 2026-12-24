@@ -231,6 +231,20 @@ public final function OnCloseRevealScreen()
 {
     ShowStoreScreen(FALSE, FALSE);
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Entrypoint for the promotions screen to the card reveal system
+public final function ShowPromotionRevealScreen()
+{
+    bManuallyRevealingReinforcements = FALSE;
+    HideSelectKitScreen();
+    GetPC().ShowReinforcementsRevealScreeen(OnClosePromotionRevealScreen);
+}
+// Return delegate for back to character select
+public final function OnClosePromotionRevealScreen()
+{
+    ShowMPSelectKitScreen();
+}
+// END MILAN CHANGE
 public function OnMatchSettingsChanged()
 {
     RefreshLobbyStatusBars();
@@ -625,7 +639,12 @@ public function SpawnDummyPawn(string KitArchetype)
     DummyPawn.Squad = OriginalPawn.Squad;
     DummyPawn.SetPhysics(0);
     DummyPawn.AutoLevelUpInfo = DummyPawn.PlayerClass.default.AutoLevelUpInfo;
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    // Fresh profiles have no selected character yet
+    if (CharacterRecord != None)
+    {
     DummyPawn.SetMPAppearanceVariables(CharacterRecord.Tint1ID, CharacterRecord.Tint2ID, CharacterRecord.PatternID, CharacterRecord.PatternColorID, CharacterRecord.PhongID, CharacterRecord.EmissiveID, CharacterRecord.SkinToneID);
+    }
     if (oPC.Pawn != None)
     {
         oPC.Pawn.PlayerReplicationInfo = None;
@@ -694,6 +713,7 @@ public final function StartMPFlow()
 {
     local SFXEngine Engine;
     local SFXOnlineSubsystem OnlineSub;
+    local SFXHostMigrationMP HostMigration;
     
     Engine = SFXEngine(Class'SFXEngine'.static.GetEngine());
     OnlineSub = SFXOnlineSubsystem(Engine.GetOnlineSubsystem());
@@ -705,6 +725,13 @@ public final function StartMPFlow()
     if (OnlineSub != None && !bMPFlowStarted)
     {
         RestoreLocalPRIMatchConsumablesFromOfflineTransfer(GetPRI());
+        // MILAN CHANGE - Mgamerz - 12/21/2026
+        HostMigration = SFXHostMigrationMP(Class'SFXHostMigration'.static.GetHostMigration());
+        if (HostMigration != None)
+        {
+            HostMigration.RestoreLocalPlayer(GetPRI());
+        }
+        // END MILAN CHANGE
         if (WorldInfo.bIsLobbyLevel)
         {
         }
@@ -912,7 +939,8 @@ public function EnterLobby()
             URLString = WorldInfo.GetLocalURL();
             OptionsString = Mid(URLString, InStr(URLString, "?", , , ), );
             OriginScreen = Class'GameInfo'.static.ParseOption(OptionsString, "origin");
-            if (MPSaveManager.GetPromotionalMessageData().TrackingID > MPSaveManager.GetPlayerVariable('LastPromoIDShown'))
+            // MILAN CHANGE - 11/30/2026 - Mgamerz - Show patch notes
+            if (!Class'SFXGUI_MilanPatchNotes'.static.ShowIfUnseen(GetPC()) && MPSaveManager.GetPromotionalMessageData().TrackingID > MPSaveManager.GetPlayerVariable('LastPromoIDShown'))
             {
                 ShowPromotionScreen();
             }

@@ -1,4 +1,5 @@
 ﻿using LegendaryExplorerCore.Packages;
+using LegendaryExplorerCore.Unreal;
 using ProjectMilanCore;
 using ProjectMilanCore.Config;
 
@@ -20,6 +21,14 @@ namespace ProjectMilan.Pipelines.Levels
         /// </summary>
         /// <param name="component">Component in the LE3 level package being relit</param>
         public virtual bool KeepPortedLighting(ExportEntry component) => false;
+
+        /// <summary>
+        /// Return true to bake a component with vertex lighting instead of a lightmap texture
+        /// </summary>
+        /// <param name="packageName">The level package the component is in</param>
+        /// <param name="componentPath">Instanced full path of the component in the level package</param>
+        /// <param name="meshPath">Instanced full path of the component's static mesh</param>
+        public virtual bool BakeWithVertexLighting(string packageName, string componentPath, string meshPath) => false;
 
         /// <summary>
         /// Ports the level in place of the generic level port. Return false to use the generic port, which is the one that runs
@@ -72,6 +81,24 @@ namespace ProjectMilan.Pipelines.Levels
         {
             MapListConfigWriter.RegisterFlashlightMap(pipeline.BioP);
             MilanLog.Information($"Weapon flashlights enabled on {pipeline.BioP}", customPrefix: pipeline.LogCategory);
+        }
+
+
+        /// <summary>
+        /// Sets every playerstart to the given network ID. Fixes Resurgence maps.
+        /// </summary>
+        /// <param name="pipeline"></param>
+        /// <param name="networkID"></param>
+        protected static void FixPlayerStartNetworkIDs(LevelSpecificPipeline pipeline, int networkID)
+        {
+            foreach (var package in pipeline.LE3Packages.Values)
+            {
+                foreach (var playerStart in package.Exports.Where(x => x.ClassName == "PlayerStart" && !x.IsDefaultObject))
+                {
+                    playerStart.WriteProperty(new IntProperty(networkID, "NetworkID"));
+                    MilanLog.Information($"Set {package.FileNameNoExtension} {playerStart.ObjectName.Instanced} NetworkID to {networkID}", customPrefix: pipeline.LogCategory);
+                }
+            }
         }
     }
 }

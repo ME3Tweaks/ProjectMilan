@@ -27,6 +27,11 @@ namespace ProjectMilan.Pipelines.Startups
         public static string SourceRoot => Path.Combine(MilanShared.PipelineRoot, "Startups", "NonStartup", "ImagePackages");
 
         /// <summary>
+        /// Artist credits for the images in a folder
+        /// </summary>
+        public const string CreditsFileName = "Credits.txt";
+
+        /// <summary>
         /// Object path of every image our packages contain, whether built this run or loaded back from a
         /// restored checkpoint by <see cref="RehydrateFromCheckpoint"/>. Empty until one of those has run, so
         /// anything checking against it must come after the NonStartup stage.
@@ -109,6 +114,11 @@ namespace ProjectMilan.Pipelines.Startups
             foreach (var file in Directory.EnumerateFiles(sourceDir, "*", SearchOption.AllDirectories).Order(StringComparer.OrdinalIgnoreCase))
             {
                 var relativePath = Path.GetRelativePath(sourceDir, file);
+                if (Path.GetFileName(file).Equals(CreditsFileName, StringComparison.OrdinalIgnoreCase))
+                {
+                    // Not an image
+                    continue;
+                }
                 if (!GUITextureImporter.IsSupportedImage(file))
                 {
                     MilanLog.Warning($"  Skipping {relativePath}: not a supported image type ({string.Join(", ", GUITextureImporter.SupportedExtensions)})", customPrefix: LOG_CATEGORY);

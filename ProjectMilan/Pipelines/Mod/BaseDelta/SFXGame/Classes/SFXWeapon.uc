@@ -2,6 +2,7 @@
 // By Mgamerz
 // Add flashlight support
 // Fix disappearing weapons when holster action is interrupted
+// Send non-armor pawn hit parts with client instant hits so server knows what was hit
 Class SFXWeapon extends SFXWeapon_NativeBase
     placeable
     abstract
@@ -373,6 +374,13 @@ var(SFXWeapon) config bool bFrictionDistanceScalingEnabled;
 var(SFXWeapon) config bool bAdhesionEnabled;
 var(SFXWeapon) config bool bAdhesionDuringCam;
 var(SFXWeapon) config bool bZoomSnapEnabled;
+// MILAN CHANGE - Stumpy - 2026/12/06
+// Allow configuring the delay for storm resuming after it gets interrupted from a weapon firing
+var config float fStormResumeAfterFireDelay;
+// MILAN END
+// MILAN CHANGE - Mgamerz - 12/07/2026
+var transient int PassiveBonusRetryCount;
+// END MILAN CHANGE
 var bool bScaleAnimDurationByFireRate;
 var protectedwrite transient bool bWeaponAndEffectsHidden;
 var transient bool bNoAmmoPowerTracers;
@@ -652,6 +660,13 @@ public simulated function ProcessInstantHit(byte FiringMode, ImpactInfo Impact, 
                         }
                     }
                 }
+                // MILAN CHANGE - 11/23/2026 - Mgamerz
+                // Submit custom index for pawn's hit component so host knows what actually was hit
+                if (ArmourHitIdx == -1 && BioPawn(Impact.HitActor) != None)
+                {
+                    ArmourHitIdx = BioPawn(Impact.HitActor).GetNetHitPartCode(Impact.HitInfo.HitComponent);
+                }
+                // END MILAN CHANGE
             }
             ServerProcessInstantHit(FiringMode, Impact, ArmourHitIdx, bSuppressAudio, NumHits);
         }
@@ -2549,7 +2564,40 @@ public simulated function InitializeWeapon()
         }
     }
     bIsInitialized = TRUE;
+    // MILAN CHANGE - Mgamerz - 12/17/2026
+    PassiveBonusRetryCount = 0;
+    ApplyOwnerPassiveBonuses();
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - Mgamerz - 12/17/2026
+// Apply owner passives with retry if power manager isn't ready yet
+public final simulated function ApplyOwnerPassiveBonuses()
+{
+    local SFXPawn_Player Pawn;
+    local SFXInventoryManager Manager;
+
+    if (bDummyFireWeapon || bDeleteMe || SFXHeavyWeapon(Self) != None)
+    {
+        return;
+}
+    Pawn = SFXPawn_Player(Instigator);
+    if (Pawn == None || Pawn.bDeleteMe)
+    {
+        return;
+    }
+    Manager = SFXInventoryManager(Pawn.InvManager);
+    if (Pawn.PowerManager == None || Manager == None || Manager.GetInventoryIndex(Self) == -1)
+    {
+        PassiveBonusRetryCount++;
+        if (PassiveBonusRetryCount <= 120)
+        {
+            SetTimer(0.25, FALSE, 'ApplyOwnerPassiveBonuses');
+        }
+        return;
+    }
+    Pawn.PowerManager.OnPawnEquippedNewWeapon();
+}
+// END MILAN CHANGE
 public simulated function Internal_AssignToSlot()
 {
     local BioPawn Pawn;
@@ -3196,7 +3244,10 @@ public reliable server function ServerProcessInstantHit(byte FiringMode, ImpactI
     {
         Impact.HitActor = Impact.HitInfo.HitComponent.Owner;
     }
-    if (HitArmourIdx != -1 && Impact.HitActor != None && Impact.HitInfo.HitComponent == None)
+    // MILAN CHANGE - 11/23/2026 - Mgamerz
+    // Negative codes are non-armor pawn parts
+    if (HitArmourIdx >= 0 && Impact.HitActor != None && Impact.HitInfo.HitComponent == None)
+    // END MILAN CHANGE
     {
         ArmMod = Impact.HitActor.GetModule(Class'SFXModule_Armour');
         if (ArmMod != None && ArmMod.ActiveArmour[HitArmourIdx].AttachInstance != None)
@@ -3204,6 +3255,12 @@ public reliable server function ServerProcessInstantHit(byte FiringMode, ImpactI
             Impact.HitInfo.HitComponent = ArmMod.ActiveArmour[HitArmourIdx].AttachInstance;
         }
     }
+    // MILAN CHANGE - 11/23/2026 - Mgamerz
+    else if (HitArmourIdx < -1 && BioPawn(Impact.HitActor) != None && Impact.HitInfo.HitComponent == None)
+    {
+        Impact.HitInfo.HitComponent = BioPawn(Impact.HitActor).GetNetHitPart(HitArmourIdx);
+    }
+    // END MILAN CHANGE
     if (Instigator != None)
     {
         PC = PlayerController(Instigator.Controller);
@@ -3478,7 +3535,9 @@ public simulated function SetWeaponRecoil(float PitchRecoil)
 }
 public simulated function bool ShouldAutoReload()
 {
-    return CanReload() && GetMagazineSize() > 0 && AmmoUsedCount >= GetMagazineSize();
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Reload when fewer rounds remain than one shot uses
+    return CanReload() && GetMagazineSize() > 0 && float(AmmoUsedCount) + FMax(AmmoPerShot, 1.0) > float(GetMagazineSize());
 }
 public simulated function bool ShouldSpawnTracerFX()
 {
@@ -4291,6 +4350,7 @@ simulated state WeaponFiring
     {
         local bool bInCover;
         local bool bInLeanout;
+        local SFXGameModeDefault oGamemode;
         
         if (bIsCharged == TRUE && bFired == FALSE && ChargeAmount > MinChargeTime / MaxChargeTime)
         {
@@ -4298,9 +4358,15 @@ simulated state WeaponFiring
             bInLeanout = SFXPawn_Player(Instigator).IsLeaning();
             // MILAN CHANGE
             // 2026/11/22 - Stumpy - Force exit storm when firing a charge weapon (prevents the user from firing *while* storming)
-            if (SFXPawn_Player(Instigator).bStorming)
+            // 2026/12/06 - Stumpy - Resume storm if button is still held down
+            if (Instigator.IsLocallyControlled() && SFXPlayerController(Instigator.Controller) != None)
             {
-                SFXPlayerController(BioWorldInfo(WorldInfo).GetLocalPlayerController()).GetGameModeDefault().TurnStormOff();
+                oGamemode = SFXPlayerController(Instigator.Controller).GetGameModeDefault();
+            }
+            if (oGamemode != None && (SFXPawn_Player(Instigator).bStorming && Instigator.Physics != EPhysics.PHYS_Falling) || oGamemode.IsTimerActive('ResumeStormIfSprintHeld'))
+            {
+                oGamemode.TurnStormOff();
+                oGamemode.SetTimer(fStormResumeAfterFireDelay, FALSE, 'ResumeStormIfSprintHeld');
             }
             // MILAN END
             return !bInCover || bInLeanout;
@@ -5180,4 +5246,8 @@ defaultproperties
     NetPriority = 2.20000005
     bOnlyRelevantToOwner = FALSE
     bOnlyDirtyReplication = TRUE
+    // MILAN CHANGE - Stumpy - 2026/12/06
+    // 0.2s delay seems to work pretty well, the transition looks smooth-enough while feeling snappy
+    fStormResumeAfterFireDelay = 0.3
+    // MILAN END
 }

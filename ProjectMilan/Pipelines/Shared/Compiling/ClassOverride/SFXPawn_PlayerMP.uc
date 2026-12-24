@@ -12,9 +12,32 @@ struct SyncMovementFailsafe
     var transient bool ZDeltaPositive;
     var transient bool IsActive;
 };
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+struct DownedTeleportInfo
+{
+    var Object.Vector Location;
+    var byte Count;
+};
+// END MILAN CHANGE
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Per-kit sync kill chance modifiers, indexed by difficulty
+struct KitSyncKillModifier 
+{
+    var Name Kit;
+    var float Modifiers[6];
+};
+// END MILAN CHANGE
 const MAX_WEAPON_MODS = 2;
 const MAX_POWERS = 6;
 const MAX_MP_WEAPONS = 2;
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+const MilanSizeEffectCategory = 'Milan_PawnSize';
+const MilanSizeScaleMin = 0.25;
+const MilanSizeScaleMax = 4.0;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+const MinSyncKillChanceModifier = 0.05;
+// END MILAN CHANGE
 
 // Variables
 var transient bool bHeavyLoadoutReady;
@@ -49,6 +72,18 @@ var transient bool bIsProcessingFellOutOfWorld;
 // MILAN CHANGE - Mgamerz - 2026-10-16
 // Local light actors belong to this pawn, while its inventory manager handles weapon transfers.
 var transient MilanWeaponFlashlight MapFlashlight;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+var repnotify float SizeScale;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+var transient repnotify DownedTeleportInfo DownedTeleport;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Class sync kill chance modifiers by difficulty - 0 means unset
+var config float SyncKillChanceModifiers[6];
+// Kit overrides - checked before the class values
+var config array<KitSyncKillModifier> KitSyncKillChanceModifiers;
 // END MILAN CHANGE
 
 // Functions
@@ -92,19 +127,35 @@ public simulated function Destroyed()
     // Detach while the pawn's mesh and inventory are still available.
     ShutdownMapFlashlight();
     // END MILAN CHANGE
+    // MILAN CHANGE - Mgamerz - 11/16/2026
+    // When pawn is destroyed also stop the teammate counter
+    StopNearestTeammateCounter();
+    // END MILAN CHANGE
     if (Role == ENetRole.ROLE_Authority)
     {
-        Power_Drone = SFXPowerCustomAction_CombatDrone(PowerCustomActions[31]);
+        // MILAN CHANGE - 12/04/2026 - Mgamerz
+        // Log spam cleanup
+        if (PowerCustomActions.Length > 31)
+        {
+            Power_Drone = SFXPowerCustomAction_CombatDrone(PowerCustomActions[31]);
+        }
         if (Power_Drone != None)
         {
             Power_Drone.DespawnDrone(Power_Drone.Drone);
         }
-        Power_Turret = SFXPowerCustomAction_SentryTurret(PowerCustomActions[32]);
+        if (PowerCustomActions.Length > 32)
+        {
+            Power_Turret = SFXPowerCustomAction_SentryTurret(PowerCustomActions[32]);
+        }
         if (Power_Turret != None)
         {
             Power_Turret.DespawnTurret(Power_Turret.Turret);
         }
-        Power_Decoy = SFXPowerCustomAction_Decoy(PowerCustomActions[52]);
+        if (PowerCustomActions.Length > 52)
+        {
+            Power_Decoy = SFXPowerCustomAction_Decoy(PowerCustomActions[52]);
+        }
+        // END MILAN CHANGE
         if (Power_Decoy != None)
         {
             Power_Decoy.DespawnDecoy(Power_Decoy.DecoyPawn);
@@ -209,6 +260,16 @@ public event simulated function ReplicatedEvent(Name VarName)
                 PlayerKilledMessage();
             }
             break;
+        // MILAN CHANGE - 12/14/2026 - Mgamerz
+        case 'SizeScale':
+            RefreshSizeEffect();
+            break;
+        // END MILAN CHANGE
+        // MILAN CHANGE - 12/15/2026 - Mgamerz
+        case 'DownedTeleport':
+            ApplyDownedTeleport(DownedTeleport.Location);
+            break;
+        // END MILAN CHANGE
         default:
     }
     Super.ReplicatedEvent(VarName);
@@ -318,7 +379,49 @@ public function PossessedBy(Controller C, bool bVehicleTransition)
 {
     Super.PossessedBy(C, bVehicleTransition);
     SFXPRIMP(PlayerReplicationInfo).SetPawn(Self);
+    // MILAN CHANGE - 12/14/2026 - Mgamerz
+    if (SFXPlayerControllerMP(C) != None && SFXPlayerControllerMP(C).MilanSizeScale > 0.0 && SFXPlayerControllerMP(C).MilanSizeScale != 1.0)
+    {
+        SetSizeScale(SFXPlayerControllerMP(C).MilanSizeScale);
+    }
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+// ChangeSize cheat
+public static final function float ClampSizeScale(float F)
+{
+    return FClamp(F, MilanSizeScaleMin, MilanSizeScaleMax);
+}
+public final function SetSizeScale(float F)
+{
+    SizeScale = ClampSizeScale(F);
+    if (SFXPlayerControllerMP(Controller) != None)
+    {
+        SFXPlayerControllerMP(Controller).MilanSizeScale = SizeScale;
+    }
+    RefreshSizeEffect();
+}
+public final simulated function RefreshSizeEffect()
+{
+    local SFXModule_GameEffectManager Manager;
+
+    // Init calls this again
+    if (!bFullyInitializedMP)
+    {
+        return;
+    }
+    Manager = GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None)
+    {
+        return;
+    }
+    Manager.RemoveEffectsByTypeAndCategory(Class'SFXGameEffect_MilanPawnSize', MilanSizeEffectCategory);
+    if (SizeScale != 1.0)
+    {
+        Manager.CreateAndApplyEffect(Class'SFXGameEffect_MilanPawnSize', MilanSizeEffectCategory, 0.0, EDurationType.DurationType_Permanent, Sqrt(SizeScale) - 1.0, Controller);
+    }
+}
+// END MILAN CHANGE
 public function ApplyCustomizationToActor(Actor InTarget, optional SFXCustomizationInstance InSettings = None, optional int UIWorldConfigFlags = 0)
 {
     if (InSettings == None)
@@ -554,6 +657,9 @@ public simulated function DeferredPostBeginPlay()
         // Apply saved accessibility settings after kit assets load.
         Class'MilanScreenOverlaySettings'.static.ApplyAll();
         // END MILAN CHANGE
+        // MILAN CHANGE - 12/14/2026 - Mgamerz
+        RefreshSizeEffect();
+        // END MILAN CHANGE
     }
     else
     {
@@ -619,6 +725,41 @@ public function Name GetUIAppearanceTag()
 {
     return Kit;
 }
+// MILAN CHANGE - 12/18/2026 - Mgamerz
+// Returns the multiplier value for a sync kill chance
+// Kit is used to find specific kits as only archetype is changed for some classes
+public function float GetSyncKillChanceModifier()
+{
+    local SFXGRI GRI;
+    local int Difficulty;
+    local int KitIdx;
+    local float Modifier;
+    
+    GRI = SFXGRI(WorldInfo.GRI);
+    if (GRI == None || GRI.DifficultyHandler == None)
+    {
+        return 1.0;
+    }
+    Difficulty = Clamp(int(GRI.DifficultyHandler.CurrentDifficulty), 0, 5);
+    Modifier = 0.0;
+    KitIdx = KitSyncKillChanceModifiers.Find('Kit', Kit);
+    if (KitIdx != -1)
+    {
+        // Use kit specific override instead
+        Modifier = KitSyncKillChanceModifiers[KitIdx].Modifiers[Difficulty];
+    }
+    if (Modifier <= 0.0)
+    {
+        // Use class-based variable value
+        Modifier = SyncKillChanceModifiers[Difficulty];
+    }
+    if (Modifier <= 0.0)
+    {
+        return 1.0;
+    }
+    return FMax(Modifier, MinSyncKillChanceModifier);
+}
+// END MILAN CHANGE
 public simulated function IsDeadUpdated()
 {
     if (WorldInfo.GRI == None)
@@ -718,6 +859,9 @@ public function PermaDeath()
     {
         movie.AbortAnimation(0);
     }
+    // MILAN CHANGE - Mgamerz - 11/16/2026
+    StopNearestTeammateCounter();
+    // END MILAN CHANGE
 
     // MILAN CHANGE - Mgamerz - 2026-09-23
     // Only clear execution intent for a real bleedout; sync kills use the short death-flourish timer instead
@@ -730,6 +874,104 @@ public function PermaDeath()
 
     ServerPermaDeath();
 }
+// MILAN CHANGE - Mgamerz - 11/16/2026
+// Nearest teammate down counter
+public simulated function StartNearestTeammateCounter()
+{
+    SetTimer(0.25, TRUE, 'UpdateNearestTeammateCounter');
+    UpdateNearestTeammateCounter();
+}
+public simulated function StopNearestTeammateCounter()
+{
+    local PlayerController PC;
+
+    if (!IsTimerActive('UpdateNearestTeammateCounter'))
+    {
+        return;
+    }
+    ClearTimer('UpdateNearestTeammateCounter');
+    PC = PlayerController(Controller);
+    if (PC == None)
+    {
+        PC = WorldInfo.GetALocalPlayerController();
+    }
+    Class'SFXGUI_MilanDownedDistance'.static.HideForPlayer(PC);
+}
+public simulated function UpdateNearestTeammateCounter()
+{
+    local PlayerController PC;
+    local SFXGRIMP GRI;
+    local SFXPRIMP PRI;
+    local SFXPawn_PlayerMP Teammate;
+    local SFXGUI_MilanDownedDistance Counter;
+    local int nIdx;
+    local bool bHasTeammates;
+    local bool bFoundLiving;
+    local float fDistance;
+    local float fNearest;
+
+    PC = PlayerController(Controller);
+    GRI = SFXGRIMP(WorldInfo.GRI);
+    if (bIsDead)
+    {
+        StopNearestTeammateCounter();
+        return;
+    }
+    if (PC == None || GRI == None)
+    {
+        return;
+    }
+    if (!Class'MilanGUIVisibility'.static.IsVisible(EMilanGUIElement.GUIElement_NearestTeammate))
+    {
+        Class'SFXGUI_MilanDownedDistance'.static.HideForPlayer(PC);
+        return;
+    }
+    for (nIdx = 0; nIdx < GRI.PRIArray.Length; nIdx++)
+    {
+        PRI = SFXPRIMP(GRI.PRIArray[nIdx]);
+        // Filter out non-players
+        if (PRI == None || PRI.bDeleteMe || PRI.bIsInactive || PRI.bOnlySpectator || PRI.bBot)
+        {
+            continue;
+        }
+        Teammate = SFXPawn_PlayerMP(PRI.SFXPawn);
+        if (PRI == PlayerReplicationInfo || PRI == PC.PlayerReplicationInfo || Teammate == Self)
+        {
+            continue;
+        }
+        bHasTeammates = TRUE;
+        if (Teammate == None || Teammate.IsDead() || Teammate.IsInState('Dying') || Teammate.IsInState('Downed'))
+        {
+            continue;
+        }
+        fDistance = VSize(Teammate.Location - Location);
+        if (!bFoundLiving || fDistance < fNearest)
+        {
+            fNearest = fDistance;
+            bFoundLiving = TRUE;
+        }
+    }
+    if (!bHasTeammates)
+    {
+        // In solo mode don't show the UI
+        Class'SFXGUI_MilanDownedDistance'.static.HideForPlayer(PC);
+        return;
+    }
+    Counter = Class'SFXGUI_MilanDownedDistance'.static.ShowForPlayer(PC);
+    if (Counter == None)
+    {
+        return;
+    }
+    if (bFoundLiving)
+    {
+        Counter.ShowDistance(int(fNearest / 100.0 + 0.5));
+    }
+    else
+    {
+        Counter.ShowNotAvailable();
+    }
+}
+// END MILAN CHANGE
 public simulated function PlayerRevivedMessage()
 {
     local string TickerMessage;
@@ -906,7 +1148,7 @@ public simulated function LoadWeaponModData()
 public simulated function PermaDeadChanged()
 {
     local string TickerMessage;
-    
+
     if (SFXGRIMP(WorldInfo.GRI).GameStatus != EGameStatus.GS_MatchInProgress)
     {
         return;
@@ -921,6 +1163,10 @@ public simulated function PermaDeadChanged()
         // MILAN CHANGE - Mgamerz - 2026-10-16
         // Permanent-death presentation runs on clients too
         ShutdownMapFlashlight();
+        // END MILAN CHANGE
+        // MILAN CHANGE - 11/27/2026 - Mgamerz
+        // Executions skip PermaDeath which skips the usual route NTC turns off
+        StopNearestTeammateCounter();
         // END MILAN CHANGE
         if (IsLocallyControlled())
         {
@@ -1031,6 +1277,20 @@ public final function ProcessSyncMovementFailsafe()
 }
 public simulated function RagdollFailsafe()
 {
+    // MILAN CHANGE - 11/30/2026 - Mgamerz
+    local BioCustomAction Action;
+    local SFXCustomAction_DamageReaction DamageReaction;
+    
+    if (IsInState('Downed', ) && GetCurrentCustomAction(Action))
+    {
+        DamageReaction = SFXCustomAction_DamageReaction(Action);
+        if (SFXCustomAction_SyncPawnPartner_Base(Action) != None || DamageReaction != None && DamageReaction.bDeathReaction)
+        {
+            InvalidRagdollStateCounter = 0;
+            return;
+        }
+    }
+    // END MILAN CHANGE
     if ((Physics == EPhysics.PHYS_RigidBody && !IsInState('InRagdoll', )) && !IsInState('Downed', ) || Physics != EPhysics.PHYS_RigidBody && (IsInState('InRagdoll', ) || IsInState('Downed', )))
     {
         ++InvalidRagdollStateCounter;
@@ -1051,6 +1311,12 @@ public simulated function RagdollFailsafe()
             GotoState('Auto', , , );
         }
     }
+    else
+    {
+        // MILAN CHANGE - 11/30/2026 - Mgamerz
+        InvalidRagdollStateCounter = 0;
+        // END MILAN CHANGE
+    }
 }
 public final function ResetSyncMovementFailsafeInfo()
 {
@@ -1060,7 +1326,10 @@ public final function ResetSyncMovementFailsafeInfo()
 }
 public reliable server function ServerFellOutOfWorldImpl()
 {
-    if (Role == ENetRole.ROLE_Authority)
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    // Host's ragdoll decides for downed bodies
+    if (Role == ENetRole.ROLE_Authority && !IsInState('Downed', ))
+    // END MILAN CHANGE
     {
         FellOutOfWorldImpl();
     }
@@ -1123,6 +1392,19 @@ public event simulated function FellOutOfWorldImpl()
     
     if (Role == ENetRole.ROLE_Authority)
     {
+        // MILAN CHANGE - 12/15/2026 - Mgamerz
+        // A downed pawn falling out of world teleports rather than resets
+        // the teleportation method must run on the next tick or the game crashes
+        if (IsInState('Downed', ))
+        {
+            if (bIsProcessingFellOutOfWorld == FALSE)
+            {
+                bIsProcessingFellOutOfWorld = TRUE;
+                SetTimer(0.00100000005, FALSE, 'TeleportDownedBody', );
+            }
+            return;
+        }
+        // END MILAN CHANGE
         PC = PlayerController(Controller);
         if ((PC != None && WorldInfo.Game != None) && bIsProcessingFellOutOfWorld == FALSE)
         {
@@ -1133,6 +1415,12 @@ public event simulated function FellOutOfWorldImpl()
     }
     else if (Role == ENetRole.ROLE_AutonomousProxy)
     {
+        // MILAN CHANGE - 12/15/2026 - Mgamerz
+        if (IsInState('Downed', ))
+        {
+            return;
+        }
+        // END MILAN CHANGE
         ServerFellOutOfWorldImpl();
     }
 }
@@ -1151,6 +1439,61 @@ public simulated function FinalizeProcessFellOutOfWorld()
     bIsProcessingFellOutOfWorld = FALSE;
     bForceNetUpdate = TRUE;
 }
+// MILAN CHANGE - 12/15/2026 - Mgamerz
+// Downed bodies teleport rather than a simple reset so they don't get a free revive
+public function TeleportDownedBody()
+{
+    local SFXPlayerControllerMP PC;
+    local NavigationPoint Spot;
+    local Object.Vector Dest;
+
+    PC = SFXPlayerControllerMP(Controller);
+    if ((PC == None || WorldInfo.Game == None) || !IsInState('Downed', ))
+    {
+        bIsProcessingFellOutOfWorld = FALSE;
+        return;
+    }
+    if (PC.BioStartSpot != None)
+    {
+        Dest = PC.BioStartSpot.location;
+    }
+    else
+    {
+        Spot = WorldInfo.Game.FindPlayerStart(PC);
+        if (Spot == None)
+        {
+            bIsProcessingFellOutOfWorld = FALSE;
+            return;
+        }
+        Dest = Spot.location;
+        if (DynamicAnchor(Spot) != None)
+        {
+            Spot.Destroy();
+        }
+    }
+    ApplyDownedTeleport(Dest);
+    DownedTeleport.Location = Dest;
+    DownedTeleport.Count++;
+    bForceNetUpdate = TRUE;
+    bIsProcessingFellOutOfWorld = FALSE;
+}
+public simulated function ApplyDownedTeleport(Object.Vector Dest)
+{
+    if (Physics == EPhysics.PHYS_RigidBody)
+    {
+        Mesh.SetRBPosition(Dest);
+        Mesh.SetRBLinearVelocity(vect(0.0, 0.0, 0.0));
+        Mesh.SetRBAngularVelocity(vect(0.0, 0.0, 0.0));
+        Mesh.WakeRigidBody();
+    }
+    else
+    {
+        SetLocation(Dest);
+        Velocity = vect(0.0, 0.0, 0.0);
+        MoveActorToFloor();
+    }
+}
+// END MILAN CHANGE
 public simulated function GetMPAppearanceVariables(out int Tint1, out int Tint2, out int Pattern, out int PatternColor, out int Phong, out int Emissive, out int SkinTone)
 {
     Tint1 = CustomizationMP.Tint1ID;
@@ -1174,6 +1517,33 @@ public final function HealthFailsafe()
         }
     }
 }
+// MILAN CHANGE - 12/06/2026 - Mgamerz
+// Ignore player camera rotation in unpaused photo mode
+// Super is inlined because singular can't call it properly
+public event singular simulated function Object.Rotator GetBaseAimRotation()
+{
+    local BioPlayerController PC;
+    local Object.Vector POVLoc;
+    local Object.Rotator POVRot;
+
+    PC = BioPlayerController(Controller);
+    if (PC != None && PC.IsInState('MilanPhotoMode', ) && PC.GameModeManager2 != None && PC.GameModeManager2.GetPhotoMode() != None && PC.GameModeManager2.GetPhotoMode().bMPLivePhoto)
+    {
+        return PC.Rotation;
+    }
+    if (Controller != None && !InFreeCam())
+    {
+        Controller.GetPlayerViewPoint(POVLoc, POVRot);
+        return POVRot;
+    }
+    POVRot = Rotation;
+    if (POVRot.Pitch == 0)
+    {
+        POVRot.Pitch = int(RemoteViewPitch) << 8;
+    }
+    return POVRot;
+}
+// END MILAN CHANGE
 
 // States
 simulated state Downed 
@@ -1195,6 +1565,9 @@ simulated state Downed
         
         ClearTimer('PermaDeath');
         ClearTimer('StartSpectatorCam');
+        // MILAN CHANGE - Mgamerz - 11/16/2026
+        StopNearestTeammateCounter();
+        // END MILAN CHANGE
         MPC = SFXPlayerControllerMP(Controller);
         if (MPC != None && MPC.myHUD != None)
         {
@@ -1327,6 +1700,13 @@ simulated state Downed
             }
             // END MILAN CHANGE
             GetModule(Class'SFXModule_MarkerPlayer').UpdatePlayerDownState(TRUE);
+            // MILAN CHANGE - Mgamerz -  11/16/2026
+            // Show the distance to the nearest living teammate while downed
+            if (IsLocallyControlled())
+            {
+                StartNearestTeammateCounter();
+            }
+            // END MILAN CHANGE
             DH = SFXGRI(WorldInfo.GRI).DifficultyHandler;
             if (DH != None)
             {
@@ -1338,7 +1718,7 @@ simulated state Downed
              // MILAN Patched: Remove calls to SFXTelemetry
         }
     }
-    
+
     // State code
     stop;
 };
@@ -1346,7 +1726,11 @@ simulated state Downed
 replication
 {
     if (bNetDirty && Role == ENetRole.ROLE_Authority)
-        Executioner;
+        Executioner, SizeScale;
+    // MILAN CHANGE - 12/15/2026 - Mgamerz
+    if (bNetDirty && !bNetInitial && Role == ENetRole.ROLE_Authority)
+        DownedTeleport;
+    // END MILAN CHANGE
     
 }
 
@@ -1467,4 +1851,11 @@ defaultproperties
     NetPriority = 1.79999995
     CollisionComponent = CollisionCylinder
     bHidden = TRUE
+    SizeScale = 1.0
+    SyncKillChanceModifiers[0] = 1.0
+    SyncKillChanceModifiers[1] = 1.0
+    SyncKillChanceModifiers[2] = 1.0
+    SyncKillChanceModifiers[3] = 1.0
+    SyncKillChanceModifiers[4] = 1.0
+    SyncKillChanceModifiers[5] = 1.0
 }

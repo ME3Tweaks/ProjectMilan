@@ -2142,6 +2142,81 @@
 			<Property name="zoomaccfirepenalty" type="0">(X=2.15f,Y=2.15f)</Property>
 			<Property name="zoomrecoil" type="0">(X=1,Y=1)</Property>
 		</Section>
+		<Section name="sfxgamecontent.sfxprojectile_grenade">
+			<!-- Walls and floors closer than this to the shooter still bounce -->
+			<Property name="impactarmdistance" type="0">300.0</Property>
+			<Property name="proximityradius" type="0">100.0</Property>
+			<Property name="explosionradius" type="0">500.0</Property>
+			<Property name="vulnerabilityperhit" type="0">0.7</Property>
+			<Property name="vulnerabilitymax" type="0">3.0</Property>
+			<Property name="vulnerabilityduration" type="0">5.0</Property>
+			<Property name="ragdollforce" type="0">800.0</Property>
+			<Property name="maxragdolltargets" type="0">3</Property>
+			<!-- Ammo power procs roll as a weapon firing this many shots per second -->
+			<Property name="ammobulletspersecond" type="0">1.0</Property>
+			<!-- Trigger detonations -->
+			<Property name="detonatedcombos" type="3">SFXGameEffect_PowerCombo_Electric</Property>
+			<Property name="detonatedcombos" type="3">SFXGameEffect_PowerCombo_Fire</Property>
+			<Property name="detonatedcombos" type="3">SFXGameEffect_PowerCombo_Cryo</Property>
+			<!-- Detonator rank for combo strength (out of 6) -->
+			<Property name="combodetonationrank" type="0">4.0</Property>
+		</Section>
+		<Section name="sfxgamecontent.sfxdamagetype_grenade">
+			<!-- Knockback through shields, large enemies get their stagger -->
+			<Property name="hitreactions">
+				<Value type="3">(BodyPart="",Reaction=Reaction_Heavy,ReactionChance=1.0,bIgnoreShields=true)</Value>
+				<Value type="3">(BodyPart="",Reaction=Reaction_DeathHeavy,ReactionChance=1.0)</Value>
+			</Property>
+			<!-- Exponential scaling because grenade launcher needs to be strong but not trivialize bronze and suck on gold -->
+			<Property name="normalizeddamageexponent" type="0">0.6</Property>
+		</Section>
+		<!-- 11/25/2026 - Mgamerz - Firestorm -->
+		<Section name="sfxgamecontent_milan.sfxweapon_heavy_consumablefirestorm">
+			<!-- DoT while in flame and how long after leaving flame -->
+			<Property name="burndamagepersecond" type="0">100.0</Property>
+			<Property name="burnduration" type="0">3.0</Property>
+			<Property name="primeduration" type="0">5.0</Property>
+			<Property name="primerank" type="0">6.0</Property>
+			<!-- Stagger times for normal and larger enemies -->
+			<Property name="staggerheat" type="0">1.5</Property>
+			<Property name="largestaggerheat" type="0">2.0</Property>
+			<!-- Window gap time. Must cover coneinterval or cone-only targets never heat up -->
+			<Property name="heathitwindow" type="0">0.6</Property>
+			<!-- Heat lost per second out of the flame -->
+			<Property name="heatdecaypersecond" type="0">1.0</Property>
+			<!-- Firing cone for secondary damage -->
+			<Property name="conehalfangle" type="0">15.0</Property>
+			<Property name="maxconetargets" type="0">5</Property>
+			<!-- Damage scale for cone -->
+			<Property name="conedamagescale" type="0">1.0</Property>
+			<!-- Seconds between cone hits -->
+			<Property name="coneinterval" type="0">0.45</Property>
+			<!-- Rounds spent per shot. We spend 2 per shot so we can evenly divide by 100 without super high RPM -->
+			<Property name="roundspershot" type="0">2</Property>
+			<!-- Burning ground patches -->
+			<Property name="groundfireradius" type="0">200.0</Property>
+			<Property name="groundfireduration" type="0">8.0</Property>
+			<Property name="groundfirespawninterval" type="0">0.35</Property>
+			<!-- Spraying within this distance refreshes a patch instead of adding one -->
+			<Property name="groundfirespacing" type="0">150.0</Property>
+			<Property name="groundfiredropheight" type="0">400.0</Property>
+			<Property name="groundfiretickinterval" type="0">0.25</Property>
+			<!-- Patch cap across every Firestorm in the match -->
+			<Property name="groundfireglobalmax" type="0">16</Property>
+			<!-- AOE tick, hits shields-->
+			<Property name="groundfiredamagepersecond" type="0">125.0</Property>
+			<!-- DoT on unshielded enemies -->
+			<Property name="groundburndamagepersecond" type="0">75.0</Property>
+			<Property name="groundburnduration" type="0">1.5</Property>
+			<!-- Mook flinch while standing in fire -->
+			<Property name="groundflinchcooldown" type="0">4.0</Property>
+		</Section>
+		<!-- Clear hit reactions so it doesn't inherit from firestorm -->
+		<Section name="sfxgamecontent_milan.sfxdamagetype_firestormground">
+			<Property name="hitreactions">
+				<Value type="1">null</Value>
+			</Property>
+		</Section>
 		<Section name="sfxgamecontent.sfxweapon_heavy_grenadelauncher">
 			<Property name="accfireinterpspeed" type="0">(X=3.0f,Y=3.0f)</Property>
 			<Property name="accfirepenalty" type="0">(X=3.3f,Y=3.3f)</Property>
@@ -2153,7 +2228,8 @@
 			<Property name="bfrictionenabled" type="0">true</Property>
 			<Property name="binfiniteammo" type="0">false</Property>
 			<Property name="bzoomsnapenabled" type="0">false</Property>
-			<Property name="damage" type="0">(X=500,Y=500)</Property>
+			<!-- Buff damage due to new expontial damage scaling -->
+			<Property name="damage" type="0">(X=1400,Y=1400)</Property>
 			<Property name="damagehench" type="0">0.20f</Property>
 			<Property name="encumbranceweight" type="0">(X=0,Y=0)</Property>
 			<Property name="generaldescription" type="0">338224</Property>
@@ -2183,6 +2259,8 @@
 			<Property name="notificationimage" type="0">GUI_Icons.Weapons.hvy_grenade_256x128</Property>
 			<Property name="prettyname" type="0">212281</Property>
 			<Property name="rateoffire" type="0">(X=100,Y=100)</Property>
+			<!-- Held-trigger refire rate. Must be kept below rate of fire -->
+			<Property name="lazyrateoffire" type="0">90.0</Property>
 			<Property name="rateoffireai" type="0">1.0f</Property>
 			<Property name="recoil" type="0">(X=2,Y=2)</Property>
 			<Property name="recoilfadespeed" type="0">3f</Property>
@@ -2358,8 +2436,13 @@
 			<Property name="primerefreshdelay" type="0">0.5</Property>
 		</Section>
 		<Section name="sfxgamecontent_milan.sfxweapon_heavy_consumablecain">
-			<!-- 11/18/2026 - Mgamerz - Raise from 10000 to 30000 damage -->
-			<Property name="damage" type="2">(X=30000,Y=30000)</Property>
+			<!-- 11/18/2026 - Mgamerz - Raise from 10000 to 22000 damage -->
+			<Property name="damage" type="2">(X=22000,Y=22000)</Property>
+		</Section>
+		<!-- 11/26/2026 - Buff from 72 to 100 -->
+		<!-- 11/28/2026 - Debuff to 83 per shot at 2 rounds per shot (42 per round), augmented by ground fire -->
+		<Section name="sfxgamecontent_milan.sfxweapon_heavy_consumablefirestorm">
+			<Property name="damage" type="2">(X=84,Y=84)</Property>
 		</Section>
 	</Sections>
 </CoalesceAsset>

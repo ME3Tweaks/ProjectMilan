@@ -9,7 +9,7 @@ using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
 using ProjectMilanCore;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 using ProjectMilan.Pipelines.Shared;
 using LegendaryExplorerCore.Kismet;
 
@@ -136,23 +136,6 @@ namespace ProjectMilan.Pipelines.Levels
         }
 
         /// <summary>
-        /// Whether to keep the ported (ME3) lighting on a StaticMeshComponent authored with bAcceptsLights=False instead of installing
-        /// the UDK bake. ME3 shipped these with no static lighting (volumetric beams, sky domes, mattes), but the UDK export
-        /// strips bAcceptsLights so Lightmass lights them anyway. In LE3 a lit LOD makes FStaticMeshSceneProxy require
-        /// MATUSAGE_StaticLighting and, for LMET_Vector, MATUSAGE_VectorLightMaps; their materials lack the latter, so the
-        /// engine silently swaps in DefaultMaterial. They are still exported, so any that cast shadows still occlude.
-        /// </summary>
-        private static bool IsOriginallyUnlit(ExportEntry component) =>
-            component.IsA("StaticMeshComponent") && component.GetProperty<BoolProperty>("bAcceptsLights") is { Value: false };
-
-        /// <summary>
-        /// Components that keep their ported (ME3) lighting when importing <paramref name="level"/>'s bake: authored-unlit
-        /// ones (<see cref="IsOriginallyUnlit"/>) and any the level picks (<see cref="LevelSpecificFixesBase.KeepPortedLighting"/>).
-        /// </summary>
-        private static Func<ExportEntry, bool> KeepPortedLighting(LevelSpecificPipeline level) =>
-            component => IsOriginallyUnlit(component) || (level.SpecialFixes?.KeepPortedLighting(component) ?? false);
-
-        /// <summary>
         /// Warns about StaticMeshComponents still carrying their ported ME3 lighting on a mesh whose geometry is no longer
         /// ME3's. That happens when porting picks the LE3 (remastered) version of a mesh from the donor DB but the component
         /// was not relit - its package has no UDK bake, is in IgnoredLightingLevels, or had no UDK match. ME3 vertex
@@ -210,37 +193,6 @@ namespace ProjectMilan.Pipelines.Levels
                 MilanLog.Warning($"  {destPackage.FileNameNoExtension}: {count} component(s) of {meshPath} kept ME3 lighting, but the mesh is now LE3's ({me3Vertices} -> {le3Vertices} vertices). The lightmap will render scrambled; relight this package or keep the ME3 mesh.",
                     customPrefix: levelPipeline.LogCategory);
             }
-        }
-
-        /// <summary>
-        /// Imports static lighting for a BioP and its sublevels
-        /// </summary>
-        public static void ImportStaticLighting(LevelSpecificPipeline level, bool includeSublevels = false) =>
-            ImportStaticLighting(level, level.LE3BioP, includeSublevels);
-
-        /// <summary>
-        /// Imports <paramref name="level"/>'s bake from <paramref name="lightmass"/> (default: this build's) into <paramref name="bioP"/>,
-        /// which can be a copy outside the pipeline (e.g. the installed game's). Sublevels are saved; <paramref name="bioP"/> is not.
-        /// Returns false if there is no such bake. Passing in ignoredSublevels overrides the level's predefined values
-        /// </summary>
-        internal static bool ImportStaticLighting(LevelSpecificPipeline level, IMEPackage bioP, bool includeSublevels, LightmassSolver? lightmass = null, string[] ignoredSublevels = null)
-        {
-            if (!StaticLightingCache.HasLevel(level.BioP, lightmass))
-                return false;
-
-            // Import static lighting
-            LightingImportSetup setup = new LightingImportSetup()
-            {
-                IncludeSubLevels = includeSublevels,
-                UDKMapsBasePath = StaticLightingCache.GetLevelFolder(level.BioP, lightmass),
-                IgnoredSublevelNames = ignoredSublevels ?? level.IgnoredLightingLevels,
-                ShouldKeepLightMap = KeepPortedLighting(level)
-            };
-
-            // Encoded lightmap mips are cached beside the baked maps, so importing this bake again skips the encoding
-            using var lightmapMipCache = LightmapMipCache.Attach(setup, level.BioP);
-            StaticLightingImporter.ImportStaticLighting(bioP, setup);
-            return true;
         }
 
         public static IMEPackage PortLevel(LevelSpecificPipeline levelPipeline, IMEPackage sourcePackage)
@@ -517,7 +469,7 @@ namespace ProjectMilan.Pipelines.Levels
             }
 
             // If not static lighting build, see if we have static lighting to import
-            if (!Program.BuildStaticLighting)
+            if (!StaticLightingConfig.BuildStaticLighting)
             {
                 var relitComponents = new HashSet<ExportEntry>();
                 var staticLightingPath = StaticLightingCache.GetMapPath(levelPipeline.BioP, destPackage.FileNameNoExtension);
@@ -529,7 +481,7 @@ namespace ProjectMilan.Pipelines.Levels
                         IncludeSubLevels = false,
                         UDKMapsBasePath = Directory.GetParent(staticLightingPath).FullName,
                         IgnoredSublevelNames = levelPipeline.IgnoredLightingLevels,
-                        ShouldKeepLightMap = KeepPortedLighting(levelPipeline)
+                        ShouldKeepLightMap = StaticLightingBuild.ShouldKeepPortedLighting(levelPipeline)
                     };
 
                     using var lightmapMipCache = LightmapMipCache.Attach(setup, levelPipeline.BioP);

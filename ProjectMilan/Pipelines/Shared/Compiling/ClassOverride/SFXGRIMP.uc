@@ -1,4 +1,4 @@
-﻿// Source: ME3, Patch_SFXGRIMP
+// Source: ME3, Patch_SFXGRIMP
 // Decompiled 10/12/2026 9:47:53 AM
 // Lobby size increase, 
 Class SFXGRIMP extends SFXGRI
@@ -14,6 +14,11 @@ enum EGameStatus
     GS_ReturningToMainMenu,
 };
 const MAX_SQUAD_MEDALS = 10;
+// MILAN CHANGE - 12/05/2026 - Mgamerz
+// Client effect cap scales with lobby size
+const MILAN_CLIENT_EFFECT_CAP_BASE_PLAYERS = 4;
+const MILAN_CLIENT_EFFECT_CAP_PER_PLAYER = 13;
+// END MILAN CHANGE
 
 var transient repnotify int SquadMedals[10];
 var transient int SquadMedalsCache[10];
@@ -34,6 +39,15 @@ var bool bRandomEnemy;
 var bool bIsJoinInProgress;
 var transient bool bIsMissionComplete;
 var repnotify SFXGRIMP.EGameStatus GameStatus;
+// MILAN CHANGE - Mgamerz - 10/18/2026
+// Audio settings for slomo
+var transient float AppliedAudioTimeScale; // 0 = never set
+var transient float PendingAudioTimeScale;
+var transient float PendingAudioTimeScaleStart;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/05/2026 - Mgamerz
+var transient int ClientEffectBaseCap;
+// END MILAN CHANGE
 
 public simulated function PostBeginPlay()
 {
@@ -66,6 +80,10 @@ public simulated function PostBeginPlay()
         SquadMedals[i] = -1;
         SquadMedalsCache[i] = -1;
     }
+    // MILAN CHANGE - 12/05/2026 - Mgamerz
+    // Client effect cap scales with lobby size
+    SetTimer(2.0, TRUE, 'UpdateClientEffectCap', );
+    // END MILAN CHANGE
 }
 public event simulated function ReplicatedEvent(Name VarName)
 {
@@ -450,13 +468,6 @@ public simulated function int GetChallengeTypeIndex()
 {
     return DifficultySetting;
 }
-
-replication
-{
-    if (bNetDirty && Role == ENetRole.ROLE_Authority)
-        SquadMedals, PrivacySetting, MapSetting, EnemySetting, DifficultySetting, SkynetGameID, TeamScoreOffset, MatchStartTime, bRandomMap, bRandomEnemy, GameStatus;
-}
-
 // MILAN change DropTheSquid 12/10/2023
 // adding this override so that it correctly identifies itself as being in a multiplayer game
 // this fixes the pause screen using the wrong version
@@ -467,18 +478,13 @@ public simulated function bool IsMultiplayerGame()
 {
     return true;
 }
-
 // MILAN CHANGE - Mgamerz - 2026-10-18
 // Audio settings for slomo
-var transient float AppliedAudioTimeScale; // 0 = never set
-var transient float PendingAudioTimeScale;
-var transient float PendingAudioTimeScaleStart;
-
 // Mirrors SFXMutator_DifficultySpeed, which multiplies every SetGameSpeed call on the server
 public simulated function float GetDifficultyGameSpeed()
 {
     local float Speed;
-
+    
     if (WorldInfo.bIsMenuLevel || WorldInfo.bIsUIWorld || WorldInfo.bIsLobbyLevel || DifficultyHandler == None)
     {
         return 1.0;
@@ -486,13 +492,12 @@ public simulated function float GetDifficultyGameSpeed()
     Speed = DifficultyHandler.GetFloat('GlobalGameSpeed', 'MPGlobal');
     return Speed > 0.0 ? Speed : 1.0;
 }
-
 public event simulated function Tick(float DeltaTime)
 {
     local float Scale;
     local float CurrentScale;
-
-    Super.Tick(DeltaTime);
+    
+    Super(Actor).Tick(DeltaTime);
     Scale = WorldInfo.TimeDilation / GetDifficultyGameSpeed();
     CurrentScale = AppliedAudioTimeScale > 0.0 ? AppliedAudioTimeScale : 1.0;
     if (Abs(Scale - CurrentScale) < 0.001)
@@ -516,6 +521,52 @@ public event simulated function Tick(float DeltaTime)
     }
 }
 // END MILAN CHANGE
+// MILAN CHANGE - 12/05/2026 - Mgamerz
+// Client effect cap scales with lobby size
+public simulated function UpdateClientEffectCap()
+{
+    local RvrClientEffectPool Pool;
+    local PlayerReplicationInfo PRI;
+    local int Players;
+    local int NewCap;
+    
+    Pool = m_pClientEffectPool;
+    // The pool reads its config cap on first use; anything set before then is overwritten
+    if (Pool == None || !Pool.m_bInitialized)
+    {
+        return;
+    }
+    if (ClientEffectBaseCap == 0)
+    {
+        ClientEffectBaseCap = Pool.m_nMaxTotalEffects;
+    }
+    // 0 = unlimited, so do not scale it
+    if (ClientEffectBaseCap <= 0)
+    {
+        return;
+    }
+    // Count players
+    foreach PRIArray(PRI, )
+    {
+        if (PRI != None && !PRI.bBot && !PRI.bIsInactive && !PRI.bOnlySpectator)
+        {
+            Players++;
+        }
+    }
+    // Scale up if over 4 players
+    NewCap = ClientEffectBaseCap + MILAN_CLIENT_EFFECT_CAP_PER_PLAYER * Max(0, Players - MILAN_CLIENT_EFFECT_CAP_BASE_PLAYERS);
+    if (Pool.m_nMaxTotalEffects != NewCap)
+    {
+        Pool.m_nMaxTotalEffects = NewCap;
+    }
+}
+// END MILAN CHANGE
+
+replication
+{
+    if (bNetDirty && Role == ENetRole.ROLE_Authority)
+        SquadMedals, PrivacySetting, MapSetting, EnemySetting, DifficultySetting, SkynetGameID, TeamScoreOffset, MatchStartTime, bRandomMap, bRandomEnemy, GameStatus;
+}
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.
 defaultproperties

@@ -53,9 +53,11 @@
     {
       "PackageName": "BioA_CitApt_BSP",
       "SourceFile": "BioA_CitApt_BSP.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": null

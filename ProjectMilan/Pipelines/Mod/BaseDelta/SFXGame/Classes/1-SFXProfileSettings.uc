@@ -21,8 +21,8 @@ enum EProfileSetting
     Setting_VoiceThruSpeakers,
     Setting_VoiceVolume,
     Setting_GamerPictureKey,
-    Setting_GamerMotto,
-    Setting_GamerTitlesPlayed,
+    Setting_GUIVisibility, // CHANGE TO MILAN GUI VISIBILITY
+    Setting_GUIVisibility2, // CHANGE TO MILAN GUI VISIBILITY
     Setting_GamerAchievementsEarned,
     Setting_GameDifficulty,
     Setting_ControllerSensitivity,
@@ -31,8 +31,8 @@ enum EProfileSetting
     Setting_AutoAim,
     Setting_AutoCenter,
     Setting_MovementControl,
-    Setting_RaceTransmission,
-    Setting_RaceCameraLocation,
+    Setting_MilanMatchmaking, // CHANGE TO MILAN MATCHMAKING
+    Setting_GameplayAccessibility, // CHANGE TO MILAN GAMEPLAY ACCESSIBILITY
     Setting_RaceBrakeControl,
     Setting_RaceAcceleratorControl,
     Setting_GameCredEarned,

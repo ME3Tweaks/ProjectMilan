@@ -5,6 +5,12 @@
 	<!-- 11/09/2026 - Add Firebase Hydra's location. It was stripped from LE3 Basegame TLK -->
 	<String id="326824">Arvuna</String>
 
+    <!-- 11/20/2026 - Change promotion string -->
+	<String id="722182">Promoting the &lt;CUSTOM0&gt; class to the front lines of the war will reset the &lt;CUSTOM0&gt; class to level 1. Your hard work will be paid for with a Promotion Pack.</String>
+
+	<!-- 11/22/2026 - Store purchase error no longer says to contact customer support -->
+	<String id="715826">Your purchase could not be completed. Please try again.</String>
+
 	<!-- Project Milan Strings -->
 	<String id="49875622">Project Milan DLC</String>
 	<String id="49875623">DLC_MOD_ProjectMilan</String>
@@ -54,6 +60,7 @@
     <!-- New Settings TLKs begin -->
     <String id="49875680">Controller</String>
     <String id="49875681">Adjust controller input options</String>
+    <String id="49875682">Mouse</String>
     <String id="49875683">Adjust mouse input options</String>
     <!-- New Settings TLKs end -->
     <!-- MilanHost matchmaking TLKs begin: read by ID from MilanHost -->
@@ -78,8 +85,10 @@
     <String id="49875718">The matchmaking server's password is missing or wrong. Check it in Options &gt; Network.</String>
     <String id="49875719">Quick match is unavailable when matchmaking is off.</String>
     <String id="49875720">Quick match is unavailable because the matchmaking server is unavailable.</String>
-    <String id="49875721">Legendary Edition Multiplayer {0} is available. Update to find more players.</String>
-    <!-- MilanHost matchmaking TLKs end -->
+	<String id="49875721">Legendary Edition Multiplayer {0} is available. Update to find more players.</String>
+	<String id="49875722">You were removed from this lobby. Try again later.</String>
+	<String id="49875723">Connected via matchmaker relay</String>
+	<!-- MilanHost matchmaking TLKs end -->
     <!-- Multiplayer Settings (SFXGUI_MilanNetConfig) TLKs begin. On/Off, Accept/Cancel and OK reuse the stock LE3 strings. -->
     <String id="49875740">Network</String>
     <String id="49875741">Choose the name other players see and how this game finds matches.</String>
@@ -141,8 +150,8 @@
     <String id="49875813">Adjust accessibility options.</String>
     <String id="49875814">Screen effects</String>
     <String id="49875815">Adjust the intensity of ability screen effects.</String>
-    <String id="49875816">Geth Vision</String>
-    <String id="49875817">Adjust the brightness and color fringing of Geth Vision, including the Geth Scanner gear effect.</String>
+    <String id="49875816">Hunter Mode/Geth Scanner</String>
+    <String id="49875817">Adjust the brightness and color fringing of Hunter Mode, including the Geth Scanner gear effect.</String>
     <String id="49875818">Blood Lust</String>
     <String id="49875819">Adjust the intensity of the screen overlay during Blood Lust.</String>
     <String id="49875820">Adjust the intensity of the screen overlay during Repair Matrix.</String>
@@ -152,6 +161,7 @@
     <String id="49875824">Use the original strength of this screen effect.</String>
     <String id="49875825">Use a less intense version of this screen effect.</String>
     <String id="49875826">Hide the screen effect. The ability and its gameplay bonuses remain active.</String>
+    <String id="49875831">Adjust the intensity of the screen overlay while this ability is active.</String>
 	<!-- Polonium Rounds: total added damage per hit, rather than damage per second. -->
     <String id="49875827">Apply polonium rounds for one mission. Repeated hits stack damage and refresh the duration.
 Damage per Hit: &lt;CUSTOM0&gt;% of weapon damage
@@ -208,78 +218,82 @@ Duration: &lt;CUSTOM3&gt; seconds</String>
     <String id="49875943">Field of View offset</String> <!-- Reserved for description -->
     <String id="49875944">Zoomed Field of View offset</String> <!-- Reserved for description -->
     <!-- FOV END -->
-	<!-- Credits begin: flashing credits at the start of BaseConfig/BioCredits.xml. Title, then names (one per line). -->
-	<String id="49875945">Legendary Edition Multiplayer</String>
-	<String id="49875946">Brought to you by ME3Tweaks</String>
-	<String id="49875947">Project Lead</String>
-	<String id="49875948">Mgamerz</String>
-	<String id="49875949">Textures</String>
-	<String id="49875950">Audemus
-starkgate
-Stumpy</String>
-	<String id="49875951">Modeling</String>
-	<String id="49875952">Stumpy
-naNuke
-clericofshadows</String>
-	<String id="49875953">Audio</String>
-	<String id="49875954">HenBagle</String>
-	<String id="49875955">User Interface</String>
-	<String id="49875956">DropTheSquid
-Stumpy
-Mgamerz</String>
-	<String id="49875957">Technical</String>
-	<String id="49875958">SirCxyrtyx
-DropTheSquid
-Stumpy
-naNuke
-HenBagle
-Benefactor
-Kinkojiro
-Mgamerz
-Scottina
-d00t</String>
-	<String id="49875959">Infrastructure</String>
-	<String id="49875960">d00t
-Mgamerz
-Stumpy</String>
-	<String id="49875961">Reverse Engineering</String>
-	<String id="49875962">d00t
-Mgamerz
-SirCxyrtyx</String>
-	<String id="49875963">Playtesting</String>
-	<String id="49875964">Ody
-Synthian
-beccatoria
-RedLightningN7S
-Herobrine24</String>
-	<String id="49875965">Localization - Russian</String>
-	<String id="49875966">ArcViolon</String>
-	<String id="49875967">Localization - Spanish</String>
-	<String id="49875968">Stumpy</String>
-	<String id="49875969">Localization - German</String>
-	<String id="49875970">Herobrine24</String>
-	<String id="49875971">Localization - Polish</String>
-	<String id="49875972">Rey</String>
-	<String id="49875973">Localization - Italian</String>
-	<String id="49875974">Krozt</String>
-	<String id="49875975">Localization - Japanese</String>
-	<String id="49875976">N/A</String>
-	<String id="49875977">Localization - French</String>
-	<String id="49875978">Loadingue</String>
-	<String id="49875979">MP Unofficial Bugfix and Consistency Patch (Mass Effect 3)</String>
-	<String id="49875980">EyeSpy</String>
-	<!-- Credits end -->
     
 	<!-- TLK changes -->
 	<String id="49875981">Text Chat</String>
+	<!-- Nearest Teammate Downed UI -->
+	<String id="49875982">Nearest teammate</String>
+	<!-- Meters suffix -->
+	<String id="49875983">m</String>
+	<!-- No nearby teammates (MUST BE SHORT)-->
+	<String id="49875984">N/A</String>
 	<!-- MP Store - 'Direct Buy' button (in packs view) -->
 	<String id="49875985">Direct Buy</String>
 	<!-- Join Match strings -->
 	<String id="49875986">Enter the invite code from the host:</String>
 	<String id="49875987">Join Code</String>
 	<String id="49875988">Join</String>
-	<String id="49875989">Invalid valid join code.</String>
+	<String id="49875989">Invalid join code.</String>
 	<String id="49875990">Joining with a code isn't available. Check that Legendary Edition Multiplayer is installed correctly.</String>
+	<!-- Alliance Mastery banner title (emblem 221). N7HQ used this name; ME3 never defined the banner -->
+	<String id="49875991">Alliance Commander</String>
+	<!-- Keybinding title for for PC_Sprint (sprint + dodge) -->
+	<String id="49875992">Storm / Evade</String>
+	<!-- Quick Match matchmaking settings -->
+	<String id="49875993">Search settings</String>
+	<String id="49875994">Expanded lobbies allow more than four players in a match and vary in performance, stability, and difficulty. Expanded lobbies are an experimental, incomplete feature.
+
+Your current setting includes classic lobbies only.
+
+Select your search preference:</String>
+	<String id="49875995">Expanded lobbies allow more than four players in a match and vary in performance, stability, and difficulty. Expanded lobbies are an experimental, incomplete feature.
+
+Your current setting includes classic lobbies as well as expanded lobbies.
+
+Select your search preference:</String>
+	<String id="49875996">Expanded</String>
+	<String id="49875997">Classic</String>
+	<!-- Lobby version under the Multiplayer title, Galaxy at War counts -->
+	<String id="49875998">v&lt;CUSTOM0&gt;</String>
+	<String id="49875999">Active Combatants: &lt;CUSTOM0&gt;</String>
+	<String id="49876000">Missions: &lt;CUSTOM0&gt;</String>
+	<!-- GUI visibility: Nearest teammate option -->
+	<String id="49876001">Nearest teammate distance</String>
+	<String id="49876002">Show the distance to the nearest living teammate while you are downed.</String>
+	<!-- Tiered difficulty scaling ticker messages -->
+	<String id="49876003">The enemy has deployed reinforcements</String>
+	<String id="49876004">The enemy grows stronger</String>
+	<String id="49876005">The enemy grows weaker</String>
+	<!-- Credit multiplier feature -->
+	<String id="49876006">Credit multiplier</String>
+	<String id="49876007">Multiplies the credits you earn in matches. This only affects your own rewards. WARNING: This can significantly alter the progression experience of the game.</String>
+	<String id="49876008">1x</String>
+	<String id="49876009">2x</String>
+	<String id="49876010">3x</String>
+	<String id="49876011">4x</String>
+	<String id="49876012">5x</String>
+	<String id="49876013">6x</String>
+	<String id="49876014">7x</String>
+	<String id="49876015">8x</String>
+	<String id="49876016">9x</String>
+	<String id="49876017">10x</String>
+	<!-- Patch notes screen -->
+	<String id="49876018">What's New</String>
+	<String id="49876019">Read Full Notes</String>
+	<String id="49876020">View MOTD</String>
+	<String id="49876021">View Patch Notes</String>
+	<String id="49876022">Message of the Day</String>
+	<String id="49876023">Close</String>
+	<!-- MilanHost version check {0} = required version, 1 = installed version -->
+	<String id="49876025">Milan Host ASI version {1} is installed, but this version of Legendary Edition Multiplayer requires version {0} or newer.
+
+Reinstallation of Legendary Edition Multiplayer is required to correct this. The game will now close.</String>
+	<!-- PC keybind categories -->
+	<String id="49876026">Bleedout Bindings</String>
+	<String id="49876027">Spectator Bindings</String>
+	<!-- Score popup for Volus Shield Boost support points -->
+	<String id="49876028">Support</String>
+
 	<!-- Tactical Scan rank 5A description - add shield gate -->
     <String id="733112">Increase all headshot damage by {Evolve_HeadshotBonus%p}%.
 Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</String>
@@ -290,6 +304,10 @@ Reduces target shield gate effectiveness by {Evolve_ShieldGateReduction%p}%.</St
 	<!-- Cobra - New description and short card description -->
 	<String id="661351">The battle-tested Cobra Missile Launcher fires a single high-powered rocket, clearing a small area of enemies. Earlier variants required a brief charge before firing, but battlefield improvements during the war eliminated the firing delay, saving countless lives in dire moments.</String>
 	<String id="661167">A fast missile launcher useful for taking out hardened targets.</String>
+
+	<!-- Medi-Gel Transmitter card description - updated wording and indicates healing -->
+	<String id="770268">Short-range transmitters disperse medi-gel to nearby allies, simultaneously reviving downed teammates and healing living ones. 
+Range: &lt;CUSTOM3&gt; meters</String>
 
 	<!-- Shared heavy ammo text -->
     <!--<String id="724481">Every character carries these standard supplies into a mission:
@@ -315,8 +333,7 @@ Press ([PC_HotKey5]) to equip your heavy weapon.
 Press ([PC_HotKey6]) to use ops survival packs.
 Press ([PC_HotKey7]) to use medi-gel
 Press ([PC_HotKey8]) to use thermal clip packs.</String>-->
-    
-	
+
 	<!--Male entries section end-->
     <!--Female entries section begin-->
     <String id="49875625">Female</String>

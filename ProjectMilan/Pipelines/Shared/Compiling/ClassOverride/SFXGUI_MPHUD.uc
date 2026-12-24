@@ -761,6 +761,13 @@ public final function SetCurrentObjectiveCircleCompletion(float fPercentComplete
     {
         return;
     }
+    // MILAN CHANGE - 12/22/2026 - Mgamerz
+    // Final disarm completion should not reset the UI as there is no next one to do
+    if (ObjectiveCircles[CurrentObjectiveCircle].Complete)
+    {
+        return;
+    }
+    // END MILAN CHANGE
     fPercentComplete = FClamp(fPercentComplete, 0.0, 1.0);
     if (ObjectiveCircles[CurrentObjectiveCircle].PercentComplete != fPercentComplete)
     {

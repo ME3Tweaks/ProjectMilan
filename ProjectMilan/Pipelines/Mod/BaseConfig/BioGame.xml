@@ -854,7 +854,7 @@
 				<Value type="2">(nmType="HeavyAmmoFull",\t\t\t\tPriority=27, bCanBeMerged=false, srTitle=341982,srSubTitle=341983,srBody=339906,DisplayTime=1.5,sImageResource="", nmSound="PUFullError", nmIcon="heavyAmmo")</Value>
 				<Value type="2">(nmType="AccomplishmentUnlocked",\t\t\tPriority=120, bCanBeMerged=false, srTitle=337484, srSubTitle=0,srBody=0,srAltBody=0,DisplayTime=4.0,sImageResource="", nmIcon="medal")</Value>
 				<Value type="2">(nmType="StoreItemPurchased", \t\t\tPriority=23, bCanBeMerged=false, srTitle=568536, DisplayTime=4.0, nmSound=none, nFlourishID=1, sImageResource="GUI_Icons.Notifications.NT_Store_256x1286")</Value>
-				<Value type="2">(nmType="MPMedalUnlocked",\t\t\tPriority=110, bCanBeMerged=false, srTitle=0, srSubTitle=0,srBody=0,srAltBody=0,DisplayTime=2.5, nmIcon="medal",)</Value>
+				<Value type="2">(nmType="MPMedalUnlocked",\t\t\tPriority=110, bCanBeMerged=false, srTitle=0, srSubTitle=0,srBody=0,srAltBody=0,DisplayTime=2.5, nmIcon="medal")</Value>
 				<Value type="2">(nmType="AllianceCredits", \t\t\tPriority=23, bCanBeMerged=false, srTitle=694486, srSubTitle=694488, srBody=694489, DisplayTime=4.0, nmSound="MPBonusCreditsEarned", nFlourishID=1, sImageResource="GUI_Icons.Notifications.NT_Credits_256x128")</Value>
 				<Value type="2">(nmType="ArmorTreasure", \t\t\tPriority=23, bCanBeMerged=false, srTitle=700062, srBody=700063, DisplayTime=4.0, nmSound="PUGeneric", nFlourishID=1, sImageResource="GUI_Icons.Notifications.NT_Armor_256x128")</Value>
 				<Value type="2">(nmType="WeaponModRecovered",\t\t\tPriority=23, bCanBeMerged=false, DisplayTime=4.0,nmSound="PUGeneric",nFlourishID=1, nmIcon="weapon")</Value>
@@ -5785,9 +5785,8 @@
 			<Property name="numwaves" type="2">11</Property>
 			<Property name="operationenemybudgetmultiplier" type="2">3.0f</Property>
 			<Property name="operationwaves">
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - BioWare's wave score distribution -->
 				<Value type="2">(WaveNumber=2, CreditScale=0.15)</Value>
-				<Value type="2">(WaveNumber=5, CreditScale=0.25)</Value>
-				<Value type="2">(WaveNumber=9, CreditScale=0.6)</Value>
 				<Value type="2">(WaveNumber=10)</Value>
 			</Property>
 			<Property name="srwavecompletepopup" type="2">708507</Property>

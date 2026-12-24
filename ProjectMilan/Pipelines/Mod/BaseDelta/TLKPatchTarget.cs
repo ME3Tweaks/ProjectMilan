@@ -1,7 +1,9 @@
 using System.Text.RegularExpressions;
 using LegendaryExplorerCore.Packages;
+using LegendaryExplorerCore.TLK;
 using LegendaryExplorerCore.TLK.ME2ME3;
 using ProjectMilanCore;
+using ProjectMilanCore.Utility;
 using MilanDelta;
 
 namespace ProjectMilan.Pipelines.Mod.BaseDelta
@@ -45,6 +47,51 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             return map;
         }
 
+        /// <summary>
+        /// String remapping to point to correct omni-key split input alias
+        /// </summary>
+        private static readonly Dictionary<int, string> PcActionRetarget = new()
+        {
+            // Use
+            [339230] = "PC_Use", [339251] = "PC_Use", [705044] = "PC_Use", [705045] = "PC_Use",
+            // Downed mash prompt in GameMode_Dying
+            [705047] = "dying:PC_ProlongLife",
+            // Storm, evade roll
+            [339280] = "PC_Sprint", [344119] = "PC_Sprint", [349583] = "PC_Sprint", [351464] = "PC_Sprint",
+            [554190] = "PC_Sprint", [562474] = "PC_Sprint", [675661] = "PC_Sprint", [722322] = "PC_Sprint",
+            [722407] = "PC_Sprint", [562479] = "PC_Sprint", [722326] = "PC_Sprint",
+            // Cover, vault, climb, cover-to-cover roll, gap jump
+            [339231] = "PC_Cover", [339243] = "PC_Cover", [339246] = "PC_Cover", [344126] = "PC_Cover",
+            [344136] = "PC_Cover", [554205] = "PC_Cover", [554215] = "PC_Cover", [554219] = "PC_Cover",
+            [554220] = "PC_Cover", [555204] = "PC_Cover", [562483] = "PC_Cover",
+            [675662] = "PC_Cover", [675841] = "PC_Cover", [718564] = "PC_Cover",
+            [722401] = "PC_Cover", [722405] = "PC_Cover",
+        };
+
+        // MilanHostVersion's missing ASI error
+        // WE put this specifically in basegame cause if MilanHost is missing its DLC will not be mounted and you'll get !! NO MESSAGE TEXT !! fallback
+        private static readonly LocalizedString MilanHostMissing = new()
+        {
+            [MELocalization.INT] = "Milan Host ASI is missing or out of date. This version of Legendary Edition Multiplayer requires Milan Host version {0} or newer. Reinstall Legendary Edition Multiplayer. The game will now close.",
+            [MELocalization.JPN] = "Milan Host ASI が見つからないか、古くなっています。このバージョンの Legendary Edition Multiplayer には、Milan Host のバージョン {0} 以降が必要です。Legendary Edition Multiplayer を再インストールしてください。ゲームを終了します。",
+            [MELocalization.FRA] = "L'ASI Milan Host est manquant ou dépassé. Cette version de Legendary Edition Multiplayer nécessite Milan Host version {0} ou plus récent. Réinstallez Legendary Edition Multiplayer. Le jeu va à présent se fermer.",
+            [MELocalization.RUS] = "Milan Host ASI отсутствует или устарел. Эта версия Legendary Edition Multiplayer требует Milan Host версии {0} или выше. Переустановите Legendary Edition Multiplayer. Игра сейчас закроется.",
+            [MELocalization.POL] = "Brakuje wtyczki Milan Host ASI lub jest ona nieaktualna. Ta wersja trybu wieloosobowego Edycji Legendarnej wymaga Milan Host w wersji {0} lub nowszej. Zainstaluj ponownie tryb wieloosobowy Edycji Legendarnej. Gra zostanie teraz zamknięta.",
+            [MELocalization.DEU] = "Milan Host ASI fehlt oder ist veraltet. Diese Version von Legendary Edition Multiplayer erfordert Milan Host Version {0} oder neuer. Installiere Legendary Edition Multiplayer bitte neu. Das Spiel wird nun beendet.",
+            [MELocalization.ESN] = "Milan Host ASI hace falta o está desactualizado. Esta versión de Legendary Edition Multiplayer requiere la versión {0} de Milan Host o superior. Vuelve a instalar Legendary Edition Multiplayer. El juego ahora se cerrará.",
+            [MELocalization.ITA] = "Milan Host ASI è mancante o obsoleto. Questa versione di Legendary Edition Multiplayer richiede Milan Host versione {0} o successiva. Reinstalla Legendary Edition Multiplayer. Il gioco verrà ora chiuso.",
+        };
+
+        /// <summary>
+        /// New basegame strings, for text shown before the DLC mounts
+        /// </summary>
+        private static readonly (int Id, LocalizedString Text)[] AddedStrings =
+        [
+            (49876024, MilanHostMissing),
+        ];
+
+        private static readonly Regex PcActionRegex =new(@"\bPC_Action\b", RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
         // Whole tokens only, in case one token shadows another longer one.
         private static readonly Regex TokenRegex = new(
             @"\b(?:" + string.Join("|", TokenMap.Keys.OrderByDescending(k => k.Length).Select(Regex.Escape)) + @")\b",
@@ -70,7 +117,7 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
 
         public string GameFile => $"BIOGame_{localization}.tlk";
 
-        public string Comment => $"Basegame TLK ({localization}): PC_/Console_ control tokens reverted to Shared_";
+        public string Comment => $"Basegame TLK ({localization}): PC_/Console_ control tokens reverted to Shared_, omnikey prompts split";
 
         public string DeltaFormat => TlkDeltaXml.Format;
 
@@ -90,7 +137,12 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
                 if (string.IsNullOrEmpty(str.Data))
                     continue;
 
-                var replaced = TokenRegex.Replace(str.Data, m => TokenMap[m.Value]);
+                var replaced = str.Data;
+                if (PcActionRetarget.TryGetValue(str.CalculatedID, out var pcAlias))
+                {
+                    replaced = PcActionRegex.Replace(replaced, pcAlias);
+                }
+                replaced = TokenRegex.Replace(replaced, m => TokenMap[m.Value]);
                 if (replaced != str.Data)
                 {
                     str.Data = replaced;
@@ -99,6 +151,18 @@ namespace ProjectMilan.Pipelines.Mod.BaseDelta
             }
 
             MilanLog.Information($"{GameFile}: replaced control tokens in {changed} string(s)", customPrefix: "Milan-TLK");
+
+            foreach (var (id, text) in AddedStrings)
+            {
+                if (tlk.StringRefs.Any(s => s.StringID == id))
+                {
+                    throw new InvalidOperationException($"{GameFile} already has string {id}");
+                }
+                var data = text.GetText(localization);
+                tlk.StringRefs.Add(new TLKStringRef(id, data));
+                tlk.StringRefs.Add(new TLKStringRef(id, data));
+                changed++;
+            }
             if (changed == 0)
             {
                 // Identical XML gives an empty-content delta without diffing a new Huffman tree.

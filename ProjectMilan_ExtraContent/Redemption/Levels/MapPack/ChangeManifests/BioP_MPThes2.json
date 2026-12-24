@@ -67,6 +67,7 @@
     {
       "PackageName": "BioD_MPThes2_Pathing",
       "SourceFile": "BioD_Cat004_810KLPath.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
       "EnemySpawnPoints": [
@@ -136,7 +137,8 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": null

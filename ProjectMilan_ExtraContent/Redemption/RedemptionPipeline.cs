@@ -24,12 +24,18 @@ namespace ProjectMilan_ExtraContent.Redemption
         {
             ExtraContentStorage.PrepareContent(EExtraContent.Redemption);
             RunPipeline();
+
+            // EC only: pull in shader maps to local file as slash won't have them
+            MPMapPackBuild.MoveShadersToLocalCache();
+
             // In EC we should move textures to TFC as well as compact them
             MilanShared.MoveTexturesToTFC("Textures", MilanShared.REDEMPTION_DLC_NAME, false, @"MILANEC-TFC");
             MilanShared.MoveTexturesToTFC("Lighting", MilanShared.REDEMPTION_DLC_NAME, true, @"MILANEC-TFC");
             ExtraContentStorage.CompactTFC(EExtraContent.Redemption, false); // Pull textures
             ExtraContentStorage.CompactTFC(EExtraContent.Redemption, true); // Pull lighting
             ExtraContentStorage.CompactAFC(EExtraContent.Redemption);
+
+            ECConformance.RunPipeline(MilanPipelinesShared.OutputModPath);
 
             // Convert the licensee version on packages.
             MilanLicensee.RunPipeline(MilanPipelinesShared.OutputModPath);
@@ -120,6 +126,8 @@ namespace ProjectMilan_ExtraContent.Redemption
 
             // Run only after all level files exist, so local and cross-level imports have their complete search set.
             VegasAudioPipeline.ValidateBuiltLevelImports(audioLevelPaths, cache);
+
+            ECLighting.LightLevels(CrossGenVShared.CrossgenLevels.Where(x => x.Enabled).Select(x => x.MapName));
         }
     }
 

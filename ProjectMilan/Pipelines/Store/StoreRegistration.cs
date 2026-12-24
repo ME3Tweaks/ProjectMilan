@@ -1,8 +1,11 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
+using LegendaryExplorerCore.Coalesced;
 using LegendaryExplorerCore.Packages;
 using ProjectMilanCore.Utility;
 using ProjectMilanCore;
 using ProjectMilanCore.Config.Store;
+using ProjectMilan.Pipelines.Gear;
 using ProjectMilan.Pipelines.HeavyWeapons;
 
 namespace ProjectMilan.Pipelines.Store
@@ -25,6 +28,7 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.POL] = "Baner",
             [MELocalization.RUS] = "Баннер",
             [MELocalization.ITA] = "Banner",
+            [MELocalization.JPN] = "バナー",
         };
         private static readonly LocalizedString BannerCardDescription = new() {
             [MELocalization.INT] = "Unlocks this banner for use in the multiplayer lobby.",
@@ -32,8 +36,30 @@ namespace ProjectMilan.Pipelines.Store
             [MELocalization.ESN] = "Desbloquea este banner para utilizarlo en el lobby multijugador.",
             [MELocalization.FRA] = "Débloque cette bannière pour la salle d'attente multijoueurs.",
             [MELocalization.POL] = "Odblokowuje ten baner do użycia w lobby trybu wieloosobowego.",
-            [MELocalization.RUS] = "Открывает данный баннер для использования в многопользовательстком лобби.",
-            [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore",
+            [MELocalization.RUS] = "Открывает этот баннер для использования в многопользовательском лобби.",
+            [MELocalization.ITA] = "Sblocca questo banner per usarlo nelle lobby multigiocatore.",
+            [MELocalization.JPN] = "このバナーをアンロックし、マルチプレイヤーのロビーで使用できるようにします。",
+        };
+
+        private static readonly LocalizedString PromotionSaveFailed = new() {
+            [MELocalization.INT] = "Your promotion rewards could not be saved. Try again?",
+            [MELocalization.JPN] = "昇進の報酬を保存できませんでした。もう一度試しますか？",
+            [MELocalization.POL] = "Nie udało się zapisać nagród za awans. Spróbować ponownie?",
+            [MELocalization.FRA] = "Vos récompenses de promotion n'ont pas pu être sauvegardées. Réessayer ?",
+            [MELocalization.RUS] = "Невозможно сохранить награды за продвижение. Повторить попытку?",
+            [MELocalization.DEU] = "Deine Beförderungsbelohnungen konnten nicht gespeichert werden. Erneut versuchen?",
+            [MELocalization.ESN] = "No se han podido guardar tus recompensas de la promoción. ¿Quieres volver a intentarlo?",
+            [MELocalization.ITA] = "La ricompensa per la promozione non è stata salvata correttamente. Riprovare?",
+        };
+        private static readonly LocalizedString PromotionSaveRetry = new() {
+            [MELocalization.INT] = "Retry",
+            [MELocalization.JPN] = "再試行",
+            [MELocalization.POL] = "Spróbuj ponownie",
+            [MELocalization.FRA] = "Réessayer",
+            [MELocalization.RUS] = "Повторить",
+            [MELocalization.DEU] = "Wiederholen",
+            [MELocalization.ESN] = "Reintentar",
+            [MELocalization.ITA] = "Riprova",
         };
 
         /// <param name="builtImages">Images ImagePackageBuilder built, to check the packs that use them.</param>
@@ -43,6 +69,7 @@ namespace ProjectMilan.Pipelines.Store
             var catalog = new StoreCatalog();
             catalog.Cards.AddRange(StoreCards.All);
             HeavyWeaponStoreRegistration.Configure(catalog);
+            GearStoreRegistration.Configure(catalog);
             catalog.Packs.AddRange(StorePacks.GetAll());
             var unassignedIds = MilanIds.FindUnassignedIds(catalog).ToList();
             if (unassignedIds.Count > 0)
@@ -76,13 +103,25 @@ namespace ProjectMilan.Pipelines.Store
                 bannerType = MilanPipelinesShared.AssignTLK(BannerCardType);
                 bannerDescription = MilanPipelinesShared.AssignTLK(BannerCardDescription);
             }
-            catalog.CommitBannerConfig(game, MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine"),
-                MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerType, bannerDescription, bannerImages);
+            catalog.CommitBannerConfig(game, MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine"), MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerType, bannerDescription, bannerImages);
+            MilanPipelinesShared.ConfigBundle.GetAsset("BioEngine").GetOrAddSection("sfxgame.sfxengine").AddEntry(new CoalesceProperty("sfxuniqueids", new CoalesceValue(StoreCards.PromotionPointCard, CoalesceParseAction.AddUnique)));
+            // Class promotion reward pack
+            var selectKit = MilanPipelinesShared.ConfigBundle.GetAsset("BioUI").GetOrAddSection("sfxgamempcontentdlc_shared_mp.sfxgui_mpselectkit_dlc");
+            SetSelectKitValue(selectKit, "promotionrewardpack", StorePacks.ClassPromotionPack);
+            SetSelectKitValue(selectKit, "srpromotionsavefailed", MilanPipelinesShared.AssignTLK(PromotionSaveFailed).ToString(CultureInfo.InvariantCulture));
+            SetSelectKitValue(selectKit, "srpromotionretry", MilanPipelinesShared.AssignTLK(PromotionSaveRetry).ToString(CultureInfo.InvariantCulture));
+            StoreDirectBuy.Commit(catalog, MilanPipelinesShared.ConfigBundle.GetAsset("BioUI"), bannerDescription, builtImages, dynamicObjects);
             foreach (var warning in warnings)
             {
                 MilanLog.Warning(warning, customPrefix: LOG_CATEGORY);
             }
             MilanLog.Information($"Registered {catalog.Cards.Count} store cards and {catalog.Packs.Count} store packs", customPrefix: LOG_CATEGORY);
+        }
+
+        private static void SetSelectKitValue(CoalesceSection section, string propertyName, string value)
+        {
+            section.Remove(propertyName);
+            section.AddEntry(new CoalesceProperty(propertyName, new CoalesceValue(value, CoalesceParseAction.New)));
         }
 
         [GeneratedRegex("ObjectName\\s*=\\s*\"([^\"]+)\"", RegexOptions.IgnoreCase)]

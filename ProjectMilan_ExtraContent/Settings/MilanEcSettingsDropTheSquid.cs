@@ -16,5 +16,11 @@ namespace ProjectMilan_ExtraContent.Settings
         public int MaxThreads { get; set; } = 4;
         public bool DontDeleteModFolder { get; set; } = !fullBuild;
         public bool RunResynthesis { get; set; } = fullBuild;
+
+        // Static lighting
+        public bool IsStaticLightingBuild { get; set; } = false;
+        public bool ProductionBuild { get; set; } = false;
+        public string MilanUDKPath { get; set; } // NEEDS TO BE SET to bake lighting!
+        public string UE4LightmassPath { get; set; } // Null: look up the Epic launcher's UE_4.27 install
     }
 }

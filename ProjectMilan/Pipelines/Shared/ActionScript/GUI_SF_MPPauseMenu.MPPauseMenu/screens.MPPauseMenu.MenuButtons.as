@@ -10,6 +10,8 @@ class screens.MPPauseMenu.MenuButtons extends com.SFXMovieClip
    var SelectedButtonPlate;
    var ScrollUpArrow;
    var ScrollDownArrow;
+   var ScrollUpArt;
+   var ScrollDownArt;
    var keyListener;
    var mouseListener;
    var ScoreData = new Array();
@@ -32,6 +34,11 @@ class screens.MPPauseMenu.MenuButtons extends com.SFXMovieClip
    var nNumScoreLines = 4;
    var nFocusedButtonIndex = -1;
    static var UpdateScoreboardInterval = 1000;
+   static var ScrollArrowFlashHold = 120;
+   static var ScrollArrowFlashDuration = 600;
+   // TEST ONLY
+   static var ScrollArrowsAlwaysVisible = false;
+   var LastScrollOffset;
    function MenuButtons()
    {
       super();
@@ -303,39 +310,95 @@ class screens.MPPauseMenu.MenuButtons extends com.SFXMovieClip
       this.ScrollOffset = Math.max(0,Math.min(nextOffset,this.MaxScrollOffset()));
       this.UpdateScoreboard();
    }
-   function SetupScrollArrow(arrow, up)
+   function SetupScrollArrow(source, up)
    {
-      arrow._xscale = 35;
-      arrow._yscale = 25;
-      arrow._rotation = up ? -90 : 90;
-      arrow.gotoAndStop("normal");
+      source._visible = false;
+      var arrow = this.attachMovie("MilanPlayerScrollArrow",!up ? "ScrollDownArrowArt" : "ScrollUpArrowArt",this.getNextHighestDepth());
+      arrow._x = source._x;
+      arrow._y = source._y;
+      arrow._rotation = !up ? 90 : -90;
+      arrow.contents._x = 0;
+      arrow.contents._y = 0;
+      arrow.contents._xscale = 35;
+      arrow.contents._yscale = 25;
+      arrow.contents.Darken._visible = false;
       arrow._visible = false;
+      // Frame names are swapped on purpose, same as the lobby's LargeArrowButton
       arrow.onRollOver = function()
       {
          if(!_root.screen.bUsingGamepad)
          {
-            this.gotoAndStop("rollover");
+            this.contents.button.gotoAndPlay("press");
          }
       };
       arrow.onRollOut = function()
       {
-         this.gotoAndStop("normal");
+         this.contents.button.gotoAndPlay("normal");
       };
       arrow.onPress = function()
       {
-         this.gotoAndStop("press");
+         this.contents.button.gotoAndPlay("rollover");
       };
       arrow.onReleaseOutside = arrow.onRollOut;
       arrow.onRelease = this.MakeDelegate(up ? this.ScrollPlayersUp : this.ScrollPlayersDown);
+      arrow.FlashColor = new Color(arrow);
+      arrow.NormalColor = arrow.FlashColor.getTransform();
+      var owner = this;
+      arrow.onEnterFrame = function()
+      {
+         owner.AnimateScrollFlash(this);
+      };
+      if(up)
+      {
+         this.ScrollUpArt = arrow;
+      }
+      else
+      {
+         this.ScrollDownArt = arrow;
+      }
+   }
+   function AnimateScrollFlash(arrow)
+   {
+      if(arrow.FlashStart == undefined)
+      {
+         return;
+      }
+      var elapsed = getTimer() - arrow.FlashStart;
+      var normal = arrow.NormalColor;
+      var duration = screens.MPPauseMenu.MenuButtons.ScrollArrowFlashDuration;
+      var hold = screens.MPPauseMenu.MenuButtons.ScrollArrowFlashHold;
+      if(elapsed >= duration)
+      {
+         arrow.FlashColor.setTransform(normal);
+         delete arrow.FlashStart;
+         arrow.contents.play();
+         this.RefreshScrollArrows();
+         return;
+      }
+      // Orange tint like the lobby, held briefly then faded back out
+      var amount = 1 - Math.max(0,elapsed - hold) / (duration - hold);
+      arrow.FlashColor.setTransform({ra:normal.ra * (1 - amount),ga:normal.ga * (1 - amount),ba:normal.ba * (1 - amount),rb:normal.rb * (1 - amount) + 255 * amount,gb:normal.gb * (1 - amount) + 180 * amount,bb:normal.bb * (1 - amount) + 64 * amount,aa:normal.aa,ab:normal.ab});
+   }
+   function FlashScrollArrow(arrow)
+   {
+      arrow.FlashStart = getTimer();
+      arrow.contents.gotoAndStop(39);
+      arrow._visible = true;
+   }
+   function RefreshScrollArrows()
+   {
+      var always = screens.MPPauseMenu.MenuButtons.ScrollArrowsAlwaysVisible;
+      this.ScrollUpArt._visible = always || this.ScrollOffset > 0 || this.ScrollUpArt.FlashStart != undefined;
+      this.ScrollDownArt._visible = always || this.ScrollOffset < this.MaxScrollOffset() || this.ScrollDownArt.FlashStart != undefined;
    }
    function ScrollPlayersUp()
    {
-      this.ScrollUpArrow.gotoAndStop("normal");
+      this.ScrollUpArt.contents.button.gotoAndPlay("normal");
       this.OnMouseWheel(1);
    }
    function ScrollPlayersDown()
    {
-      this.ScrollDownArrow.gotoAndStop("normal");
+      this.ScrollDownArt.contents.button.gotoAndPlay("normal");
       this.OnMouseWheel(-1);
    }
    function MaxScrollOffset()
@@ -559,8 +622,12 @@ class screens.MPPauseMenu.MenuButtons extends com.SFXMovieClip
       {
          this.FocusedButtonIndex = _loc3_.length > 0 ? Math.min(this.nNumScoreLines - 1,_loc3_.length - this.ScrollOffset - 1) : this.nNumScoreLines;
       }
-      this.ScrollUpArrow._visible = this.ScrollOffset > 0;
-      this.ScrollDownArrow._visible = this.ScrollOffset < this.MaxScrollOffset();
+      if(this.LastScrollOffset != undefined && this.ScrollOffset != this.LastScrollOffset)
+      {
+         this.FlashScrollArrow(this.ScrollOffset >= this.LastScrollOffset ? this.ScrollDownArt : this.ScrollUpArt);
+      }
+      this.LastScrollOffset = this.ScrollOffset;
+      this.RefreshScrollArrows();
       this.UpdateRowHighlights();
    }
    function CleanupScoreboardTimer()
@@ -571,5 +638,7 @@ class screens.MPPauseMenu.MenuButtons extends com.SFXMovieClip
       this.CancelInitialScroll();
       Key.removeListener(this.keyListener);
       Mouse.removeListener(this.mouseListener);
+      delete this.ScrollUpArt.onEnterFrame;
+      delete this.ScrollDownArt.onEnterFrame;
    }
 }

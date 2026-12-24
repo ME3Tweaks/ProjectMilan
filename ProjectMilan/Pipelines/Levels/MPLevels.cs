@@ -18,7 +18,7 @@ using ProjectMilan.Pipelines.Levels.BioP_MPTowr2;
 using ProjectMilan.Pipelines.Levels.MPLobby;
 using ProjectMilan.Pipelines.Shared;
 using ProjectMilan.Pipelines.Startups;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 using ProjectMilan.Utility;
 using ProjectMilanCore;
 using ProjectMilanCore.Config;
@@ -33,15 +33,6 @@ namespace ProjectMilan.Pipelines.Levels
     {
         private const string LOG_CATEGORY = "MILAN-Level";
 
-        /// <summary>
-        /// Lightmap resolution multiplier for production builds, applied on top of the per-component resolutions
-        /// restored from BioWare's bakes. 2x is roughly 4x the lightmap texels (and bake time) of a dev build.
-        /// </summary>
-        private const float ProductionLightmapResolutionMultiplier = 2f;
-
-        /// <summary>UDKLightmass.ini DefaultStaticMeshLightingRes for this build's bakes (BioWare's default is 32).</summary>
-        internal static int DefaultStaticMeshLightingRes => (int)(128 * (Program.Settings.ProductionBuild ? ProductionLightmapResolutionMultiplier : 1f));
-
         // Only "Random waves"/"Mixed" need fresh TLK strings - the rest reuse their existing vanilla StrRef IDs.
         private static readonly LocalizedString RandomWaveName = new()
         {
@@ -52,6 +43,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Koalicja",
             [MELocalization.RUS] = "Коалиция",
             [MELocalization.ITA] = "Coalizione",
+            [MELocalization.JPN] = "同盟",
         }; // Random Wave
         private static readonly LocalizedString RandomWaveAllCapsName = new()
         {
@@ -62,6 +54,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "KOALICJA",
             [MELocalization.RUS] = "КОАЛИЦИЯ",
             [MELocalization.ITA] = "COALIZIONE",
+            [MELocalization.JPN] = "同盟",
         };
         private static readonly LocalizedString MixedName = new()
         {
@@ -72,16 +65,41 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Zjednoczeni",
             [MELocalization.ITA] = "Unificato",
             [MELocalization.RUS] = "Объединение",
+            [MELocalization.JPN] = "混成",
         }; // Mixed
         private static readonly LocalizedString MixedAllCapsName = new()
         {
             [MELocalization.INT] = "UNIFIED",
             [MELocalization.DEU] = "VEREINIGT",
-            [MELocalization.ESN] = "UNFICADO",
+            [MELocalization.ESN] = "UNIFICADO",
             [MELocalization.FRA] = "UNIFIÉ",
             [MELocalization.POL] = "ZJEDNOCZENI",
             [MELocalization.ITA] = "UNIFICATO",
             [MELocalization.RUS] = "ОБЪЕДИНЕНИЕ",
+            [MELocalization.JPN] = "混成",
+        };
+        // Console-only prototype of Unified
+        private static readonly LocalizedString BiasedMixedName = new()
+        {
+            [MELocalization.INT] = "Unified (Biased)",
+            [MELocalization.RUS] = "Единый (Приоритет)",
+            [MELocalization.POL] = "Zjednoczeni (priorytet)",
+            [MELocalization.JPN] = "混成（偏向）",
+            [MELocalization.ITA] = "Unificato (di parte)",
+            [MELocalization.FRA] = "Unifié (biaisé)",
+            [MELocalization.DEU] = "Einheitlich (voreingenommen)",
+            [MELocalization.ESN] = "Unificado (con parcialidad)",
+        };
+        private static readonly LocalizedString BiasedMixedAllCapsName = new()
+        {
+            [MELocalization.INT] = "UNIFIED (BIASED)",
+            [MELocalization.RUS] = "ЕДИНЫЙ (Приоритет)",
+            [MELocalization.POL] = "ZJEDNOCZENI (PRIORYTET)",
+            [MELocalization.JPN] = "混成（偏向）",
+            [MELocalization.ITA] = "UNIFICATO (DI PARTE)",
+            [MELocalization.FRA] = "UNIFIÉ (BIAISÉ)",
+            [MELocalization.DEU] = "EINHEITLICH (VOREINGENOMMEN)",
+            [MELocalization.ESN] = "UNIFICADO (CON PARCIALIDAD)",
         };
 #if !SHIPPING_RELEASE
         private static readonly LocalizedString NoEnemiesName = new() {
@@ -92,6 +110,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.ITA] = "Nessuno",
             [MELocalization.POL] = "Brak",
             [MELocalization.RUS] = "Нет",
+            [MELocalization.JPN] = "なし",
         };
         private static readonly LocalizedString NoEnemiesAllCapsName = new() {
             [MELocalization.INT] = "NONE",
@@ -101,6 +120,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "BRAK",
             [MELocalization.ITA] = "NESSUNO",
             [MELocalization.RUS] = "НЕТ",
+            [MELocalization.JPN] = "なし",
         };
 #endif
 
@@ -118,6 +138,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "Diament",
             [MELocalization.RUS] = "Бриллиантовый",
             [MELocalization.ITA] = "Diamante",
+            [MELocalization.JPN] = "ダイヤモンド",
         };
         private static readonly LocalizedString DiamondDifficultyAllCapsName = new() {
             [MELocalization.INT] = "DIAMOND",
@@ -127,6 +148,7 @@ namespace ProjectMilan.Pipelines.Levels
             [MELocalization.POL] = "DIAMENT",
             [MELocalization.RUS] = "БРИЛИАНТОВЫЙ",
             [MELocalization.ITA] = "DIAMANTE",
+            [MELocalization.JPN] = "ダイヤモンド",
         };
 #endif
 
@@ -151,6 +173,9 @@ namespace ProjectMilan.Pipelines.Levels
                 new EnemyTypeEntry { ID = 4, NameStrRefId = 683915, AllCapsNameStrRefId = 683909, Image = "GUI_MPImages_MP4.OptEmyGeth", WaveClass = "SFXGameContentDLC_CON_MP4_Horde.SFXWave_Horde_Geth2" },
                 new EnemyTypeEntry { ID = 5, NameStrRefId = 683916, AllCapsNameStrRefId = 683910, Image = "GUI_MPImages.MatchSettings.OptEmyReapers", WaveClass = "SFXGameContentDLC_CON_MP4_Horde.SFXWave_Horde_Reaper2" },
                 new EnemyTypeEntry { ID = 6, NameStrRefId = 746075, AllCapsNameStrRefId = 746076, Image = "GUI_MPImages_MP4.OptEmyCollector", WaveClass = "SFXGameContentDLC_CON_MP4_Horde.SFXWave_Horde_Collector" },
+
+                // Unified prototype
+                new EnemyTypeEntry { ID = 98, NameStrRefId = MilanPipelinesShared.AssignTLK(BiasedMixedName), AllCapsNameStrRefId = MilanPipelinesShared.AssignTLK(BiasedMixedAllCapsName), Image = ImagePackageBuilder.Require($"{WavelistImages}.Unified", "Unified (Biased) faction"), WaveClass = "SFXGameContent_Milan.SFXWave_Horde_RandomEnemiesBiased", IsRandomOption = true, IsHidden = true, CreditBonus = 0.10f },
 
 #if !SHIPPING_RELEASE
                 // Dev-only: loads the level but never starts a wave, for reviewing maps without enemies. ID must match
@@ -309,14 +334,14 @@ namespace ProjectMilan.Pipelines.Levels
 
                 if (!StaticLightingCache.HasLevel(level.BioP))
                 {
-                    MilanLog.ErrorWithSummary($"No cached {Program.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); left as built", customPrefix: LOG_CATEGORY);
+                    MilanLog.ErrorWithSummary($"No cached {StaticLightingConfig.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); left as built", customPrefix: LOG_CATEGORY);
                     continue;
                 }
 
-                MilanLog.Information($"Importing cached {Program.Lightmass} lighting into {level.BioP}", customPrefix: LOG_CATEGORY);
+                MilanLog.Information($"Importing cached {StaticLightingConfig.Lightmass} lighting into {level.BioP}", customPrefix: LOG_CATEGORY);
                 using var bioP = MEPackageHandler.OpenMEPackage(bioPPath);
                 level.LE3BioP = bioP;
-                LevelShared.ImportStaticLighting(level, true);
+                StaticLightingBuild.ImportStaticLighting(level, bioP, includeSublevels: true);
                 // The importer saves the sublevels it changes, but not the package it was handed.
                 if (bioP.IsModified)
                 {
@@ -326,7 +351,7 @@ namespace ProjectMilan.Pipelines.Levels
                 imported++;
             }
 
-            MilanLog.Information($"Imported cached {Program.Lightmass} lighting into {imported} level(s) in {Program.Settings.OutputModPath}", customPrefix: LOG_CATEGORY);
+            MilanLog.Information($"Imported cached {StaticLightingConfig.Lightmass} lighting into {imported} level(s) in {Program.Settings.OutputModPath}", customPrefix: LOG_CATEGORY);
         }
 
         private static void InternalRunPipeline(MPLevelsVars levelVars)
@@ -354,9 +379,9 @@ namespace ProjectMilan.Pipelines.Levels
 
                 // Porting imports the cached bake per package and skips a missing one silently, which a build
                 // that was told to take its lighting from the cache should not do quietly.
-                if (Program.UseCachedLighting && level.BuildLighting && !StaticLightingCache.HasLevel(level.BioP))
+                if (StaticLightingConfig.UseCachedLighting && level.BuildLighting && !StaticLightingCache.HasLevel(level.BioP))
                 {
-                    MilanLog.ErrorWithSummary($"No cached {Program.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); it keeps the lighting ported from ME3", customPrefix: LOG_CATEGORY);
+                    MilanLog.ErrorWithSummary($"No cached {StaticLightingConfig.Lightmass} lighting for {level.BioP} ({StaticLightingCache.GetLevelFolder(level.BioP)}); it keeps the lighting ported from ME3", customPrefix: LOG_CATEGORY);
                 }
 
                 if (level.SpecialFixes?.PortLevel(level, parent) != true)
@@ -364,40 +389,10 @@ namespace ProjectMilan.Pipelines.Levels
                     BeginPortingGeneric(level, parent);
                 }
 
-                // Fix Grenade/Ammo container respawns times
-                // Grenade - 8s (Is this right?)
-                // Ammo - 3s
-                CorrectAmmoGrenadeContainers(level);
-
-
                 // Static lighting does not save the source package, so we are now free to modify it now that the final save has occurred
-                if (Program.BuildStaticLighting && level.BuildLighting)
+                if (StaticLightingConfig.BuildStaticLighting && level.BuildLighting && StaticLightingBuild.BakeLevel(level, level.LE3BioP, failedLightingBuilds))
                 {
-                    // This significantly delay build time - it runs UDK and imports lighting after bake!
-                    // Lightmap texel count - and so bake time and lightmap memory - scales with the square of this.
-                    var lightmapResolutionMultiplier = Program.Settings.ProductionBuild ? ProductionLightmapResolutionMultiplier : 1f;
-                    var defaultStaticMeshLightingRes = DefaultStaticMeshLightingRes;
-                    if (StaticLightingExport.ExportLevelToUDK(level, lightmapResolutionMultiplier, defaultStaticMeshLightingRes))
-                    {
-                        try
-                        {
-                            StaticLightingCompute.ComputeLighting(level.LE3BioP.FileNameNoExtension, allowLightmapCompression: false, defaultStaticMeshLightingRes: defaultStaticMeshLightingRes, keepPreBakeMaps: Program.KeepPreBakeMaps, ue4Lightmass: level.UE4Lightmass);
-                        }
-                        catch (Exception ex)
-                        {
-                            // A hung, crashed or killed UDK costs this level its new lighting, not the
-                            // whole build. ComputeLighting only copies a finished bake back, so the
-                            // import below still finds this level's previous lighting.
-                            MilanLog.Exception(ex, $"Static lighting build failed for {level.BioP}; importing its previous {Program.Lightmass} bake instead", customPrefix: LOG_CATEGORY);
-                            MilanLog.ErrorWithSummary($"Static lighting build failed for {level.BioP} (kept its previous lighting): {ex.Message}", customPrefix: LOG_CATEGORY);
-                            failedLightingBuilds.Add(level.BioP);
-                        }
-                        LevelShared.ImportStaticLighting(level, true);
-                    }
-                    else
-                    {
-                        MilanLog.Error($"Skipping static lighting build and import for {level.LE3BioP.FileNameNoExtension} due to unresolved UDK imports.", customPrefix: LOG_CATEGORY);
-                    }
+                    StaticLightingBuild.ImportStaticLighting(level, level.LE3BioP, includeSublevels: true);
                 }
 
                 // After the bake's export, so these changes only reach the game
@@ -411,9 +406,7 @@ namespace ProjectMilan.Pipelines.Levels
                 level.ClearReferences();
             }
 
-            if (failedLightingBuilds.Count > 0)
-                MilanLog.Error($"Static lighting builds failed for {failedLightingBuilds.Count} level(s), which kept their previous lighting: " +
-                    string.Join(", ", failedLightingBuilds), customPrefix: LOG_CATEGORY);
+            StaticLightingBuild.LogFailedLevels(failedLightingBuilds);
 
             foreach (var enemyType in levelVars.EnemyTypes)
             {
@@ -439,21 +432,33 @@ namespace ProjectMilan.Pipelines.Levels
         {
             foreach (var sl in level.LE3Packages.Values)
             {
-                foreach (var export in sl.Exports.Where(x => !x.IsDefaultObject))
-                {
-                    if (export.ClassName == "SFXAmmoContainer")
-                    {
-                        MilanLog.Information($"Setting {export.ObjectName.Instanced} respawn time to 3.0s", customPrefix: level.LogCategory);
-                        export.WriteProperty(new FloatProperty(3.0f, "RespawnTime"));
-                    }
-                    // All containers have defaults set so this might not actually be what it should be
-                    //else if (export.ClassName == "SFXGrenadeContainer")
-                    //{
-                    //    MilanLog.Information($"Setting {export.ObjectName.Instanced} respawn time to 8.0s", customPrefix: level.LogCategory);
-                    //    export.WriteProperty(new FloatProperty(8.0f, "RespawnTime"));
-                    //}
-                }
+                CorrectAmmoGrenadeContainers(sl, level.LogCategory);
             }
+        }
+
+        /// <summary>
+        /// Corrects the grenade/ammo container respawn times in one package
+        /// </summary>
+        /// <returns>True if anything was changed</returns>
+        internal static bool CorrectAmmoGrenadeContainers(IMEPackage package, string logCategory)
+        {
+            bool changed = false;
+            foreach (var export in package.Exports.Where(x => !x.IsDefaultObject))
+            {
+                if (export.ClassName == "SFXAmmoContainer")
+                {
+                    MilanLog.Information($"Setting {export.ObjectName.Instanced} respawn time to 3.0s", customPrefix: logCategory);
+                    export.WriteProperty(new FloatProperty(3.0f, "RespawnTime"));
+                    changed = true;
+                }
+                // All containers have defaults set so this might not actually be what it should be
+                //else if (export.ClassName == "SFXGrenadeContainer")
+                //{
+                //    MilanLog.Information($"Setting {export.ObjectName.Instanced} respawn time to 8.0s", customPrefix: logCategory);
+                //    export.WriteProperty(new FloatProperty(8.0f, "RespawnTime"));
+                //}
+            }
+            return changed;
         }
 
 
@@ -502,13 +507,16 @@ namespace ProjectMilan.Pipelines.Levels
             MilanLevelTools.SetupHordeModes(levelPipeline.LE3BioP, false);
 
 
-            // These maps skip the ME3 port, but still need the extra draw distance fixes
+            // These maps skip the ME3 port, but still need the extra draw distance and ammo container fixes
             LevelShared.MultiplyLevelCullingDistances(levelPipeline.LE3BioP, 2f);
+            CorrectAmmoGrenadeContainers(levelPipeline.LE3BioP, levelPipeline.LogCategory);
             foreach (var sublevel in LevelShared.GetSublevelPackages(levelPipeline.LE3BioP).Distinct(StringComparer.OrdinalIgnoreCase))
             {
                 MELoadedFiles.TryGetHighestMountedFile(MEGame.LE3, $"{sublevel}.pcc", out var sourcePath);
                 using var package = MEPackageHandler.OpenMEPackage(sourcePath, forceLoadFromDisk: true, diskIOSyncLock: MilanShared.DiskIOSyncLock);
-                if (LevelShared.MultiplyLevelCullingDistances(package, 2f) > 0)
+                bool culled = LevelShared.MultiplyLevelCullingDistances(package, 2f) > 0;
+                bool ammoFixed = CorrectAmmoGrenadeContainers(package, levelPipeline.LogCategory);
+                if (culled || ammoFixed)
                 {
                     // These LE3 sublevels can still branch on SP game classes that do not exist in LMP.
                     var sequence = package.FindExport("TheWorld.PersistentLevel.Main_Sequence");
@@ -802,8 +810,11 @@ namespace ProjectMilan.Pipelines.Levels
             {
                 ExtractionShuttleVisibilityFix.Apply(package, levelPipeline.LogCategory);
                 ExtractionShuttleLightEnvironmentFix.Apply(package, levelPipeline.LogCategory);
+                InsertionDropshipFix.Apply(package, levelPipeline.LogCategory);
             }
             levelPipeline.SpecialFixes?.PostCorrect(levelPipeline);
+
+            CorrectAmmoGrenadeContainers(levelPipeline);
 
             foreach (var package in levelPipeline.LE3Packages.Values)
             {

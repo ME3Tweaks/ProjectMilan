@@ -34,7 +34,10 @@ public function SetTarget()
         }
         MoveStickAdjusted = PInput.MoveStick;
         MoveStickAdjusted.X = Abs(MoveStickAdjusted.X);
-        CameraTargetDir = CameraTargetDir + Rotator(MoveStickAdjusted) * StickFactor;
+        // MILAN CHANGE - Mgamerz - 12/15/2026
+        // Camera turning needs to use frame time and not just a tick
+        CameraTargetDir = CameraTargetDir + Rotator(MoveStickAdjusted) * (StickFactor * FMin(PC.WorldInfo.DeltaSeconds, 0.1) * 60.0);
+        // END MILAN CHANGE
         RecenterStrength = default.RecenterStrength;
     }
     else

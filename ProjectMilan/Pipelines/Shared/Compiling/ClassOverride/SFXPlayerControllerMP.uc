@@ -5,6 +5,9 @@
 // Fix controller vibration not working due to ME3 PC-specific build assuming no controller support
 // 10/23/2026 ClientSetMaterialActorParam, for SFXGameContent_Milan.SFXSeqAct_SetMaterialParam
 // 10/31/2026 Don't kick in photo mode, don't kick in public when you're the only player
+// 11/28/2026 IsCheatAllowed, DispatchCommand whitelist
+// 12/03/2026 photomode console command
+// 12/19/2026 lobbyfaction console command
 Class SFXPlayerControllerMP extends SFXPlayerController
     config(Game);
 
@@ -36,6 +39,12 @@ var bool bRestarting;
 var config bool AFKIgnoreMovementCheck;
 var config bool AFKIgnoreWeaponAndPowerCheck;
 var bool IsAFKPostponementActive;
+// MILAN CHANGE - 11/27/2026 - Mgamerz
+var transient float DropRequestTime;
+// END MILAN CHANGE
+// MILAN CHANGE - 12/14/2026 - Mgamerz
+var transient float MilanSizeScale;
+// END MILAN CHANGE
 
 public event function bool CanSave(out string Reason)
 {
@@ -89,6 +98,34 @@ public reliable client function ClientSetMaterialActorParam(MaterialInstanceActo
     else
     {
         MIA.MatInst.SetVectorParameterValue(ParamName, VectorValue);
+    }
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 12/20/2026 - Mgamerz
+// Runs OnCustomEvent on EffectOwner's match consumable effect of class EffectClassName on this client.
+// IMPORTANT: Payloads must be replicated actors! Otherwise they are sent as None
+public reliable client function ClientGameEffectEvent(Pawn EffectOwner, Name EffectClassName, Name EventName, optional Actor Payload1, optional Actor Payload2)
+{
+    local SFXModule_GameEffectManager GEManager;
+    local SFXGameEffect_MatchConsumableBase Effect;
+    local int idx;
+
+    if (EffectOwner == None)
+    {
+        return;
+    }
+    GEManager = SFXPawn(EffectOwner).GetModule(Class'SFXModule_GameEffectManager');
+    if (GEManager == None)
+    {
+        return;
+    }
+    for (idx = 0; idx < GEManager.GameEffects.Length; idx++)
+    {
+        Effect = SFXGameEffect_MatchConsumableBase(GEManager.GameEffects[idx]);
+        if (Effect != None && Effect.IsA(EffectClassName) && Effect.OnCustomEvent(EventName, Payload1, Payload2))
+        {
+            return;
+        }
     }
 }
 // END MILAN CHANGE
@@ -158,6 +195,24 @@ public exec function Pause()
 {
     Super(PlayerController).Pause();
 }
+// MILAN CHANGE - 11/27/2026 - Mgamerz
+// Drops carried object
+public exec function DropCarriedObject()
+{
+    local BioPawn BP;
+
+    BP = BioPawn(Pawn);
+    if (BP == None || BP.IsDead() || BP.IsInCover())
+    {
+        return;
+    }
+    ServerDropCarriedObject();
+}
+public reliable server function ServerDropCarriedObject()
+{
+    DropRequestTime = WorldInfo.GameTimeSeconds;
+}
+// END MILAN CHANGE
 public event function PlayerTick(float DeltaTime)
 {
     local bool bReadyOnClient;
@@ -483,7 +538,14 @@ public exec function CastPower(int nIndex)
 public reliable client function ClientShowExtractionCredits(float Credits)
 {
     local int RoundedCredits;
-    
+
+    // MILAN CHANGE - 11/29/2026 - Mgamerz
+    if (SFXPRIMP(PlayerReplicationInfo) != None)
+    {
+        Credits = SFXPRIMP(PlayerReplicationInfo).GetLocalExtractionCredits();
+    }
+    Credits = Class'MilanGameplayAccessibility'.static.ScaleCredits(Credits);
+    // END MILAN CHANGE
     Class'SFXGUIInteraction'.static.GetInstance().PlayGuiSound('MPBonusCreditsEarned');
     RoundedCredits = Round(Credits);
     ClearCustomTokens();
@@ -595,6 +657,52 @@ public simulated function MPBotsClearUsed()
         BioCheatManagerNonNative(CheatManager).MPBotsClearUsedLast();
     }
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Gameplay cheats only in private and friends games
+public final simulated function bool IsCheatAllowed()
+{
+    if (SFXGRIMP(WorldInfo.GRI) != None)
+    {
+        return SFXGRIMP(WorldInfo.GRI).PrivacySetting != 0;
+    }
+    if (SFXGRIMP_Lobby(WorldInfo.GRI) != None)
+    {
+        return SFXGRIMP_Lobby(WorldInfo.GRI).PrivacySetting != 0;
+    }
+    return FALSE;
+}
+
+public reliable server function DispatchCommand(string CommandString)
+{
+    local int SpaceIdx;
+    local string CommandName;
+    
+    if (InStr(CommandString, "|", , , ) != -1 || InStr(CommandString, Chr(10), , , ) != -1 || InStr(CommandString, Chr(13), , , ) != -1)
+    {
+        return;
+    }
+    SpaceIdx = InStr(CommandString, " ", , , );
+    CommandName = SpaceIdx == -1 ? CommandString : Left(CommandString, SpaceIdx);
+    switch (Locs(CommandName))
+    {
+        case "god":
+        case "min1health":
+        case "setlocation":
+        case "respawn":
+        case "enablepowercooldown":
+        case "giveitem":
+        case "giveweapon":
+        // MILAN CHANGE - 12/14/2026 - Mgamerz
+        case "changesize":
+        // END MILAN CHANGE
+            ConsoleCommand(CommandString);
+            break;
+        default:
+            LogInternal("DispatchCommand rejected:" @ CommandString, );
+            break;
+    }
+}
+// END MILAN CHANGE
 public function OnGameConnectionLost()
 {
     Super.OnGameConnectionLost();
@@ -1046,15 +1154,15 @@ public exec function AFK()
     {
         if (!IsTimerActive('DoAFKTick'))
         {
-            ClientMessage("AFK timer - INACTIVE");
+            LogInternal("AFK timer - INACTIVE");
         }
         else if (IsAFKPostponementActive)
         {
-            ClientMessage("AFK timer - PAUSED: if no reset occurs, will be kicked in" @ AFKTimeLimitSeconds - (AFKPostponementStartTime - AFKLastActionTime) @ "seconds.");
+            LogInternal("AFK timer - PAUSED: if no reset occurs, will be kicked in" @ AFKTimeLimitSeconds - (AFKPostponementStartTime - AFKLastActionTime) @ "seconds.");
         }
         else
         {
-            ClientMessage("AFK timer - ACTIVE: will be kicked in" @ AFKTimeLimitSeconds - (WorldInfo.TimeSeconds - AFKLastActionTime) @ "seconds.");
+            LogInternal("AFK timer - ACTIVE: will be kicked in" @ AFKTimeLimitSeconds - (WorldInfo.TimeSeconds - AFKLastActionTime) @ "seconds.");
         }
     }
 }
@@ -1144,12 +1252,14 @@ public function DoAFKTick()
     local BioPlayerInput BPI;
     local SFXOnlineSubsystem oOnlineSubsystem;
     local ISFXOnlineComponentGame oOnlineGame;
-    // MILAN CHANGE - Add GRIMP
+    // MILAN CHANGE - Add GRIMP, player count vars
     local SFXGRIMP GRIMP;
+    local PlayerReplicationInfo PRI;
+    local int nCount;
     // END MILAN CHANGE
 
     BPI = BioPlayerInput(PlayerInput);
-    if (BPI != None)
+    if (BPI != None && WorldInfo != None)
     {
         if (BPI.MoveStick.X != AFKLastMoveStick.X || BPI.MoveStick.Y != AFKLastMoveStick.Y)
         {
@@ -1162,11 +1272,28 @@ public function DoAFKTick()
             return;
         }
 
-        // MILAN CHANGE - Mgamerz - 2026-10-31
+        // MILAN CHANGE - Mgamerz - 10/31/2026
         // If there's only 1 player (you), don't AFK kick.
         // Why should we do that? You can idle in your own game all you want.
+        // 11/23/2026 - PRIArray count is not accurate, seems to fill with other stuff too
         GRIMP = SFXGRIMP(WorldInfo.GRI);
-        if (GRIMP != None && GRIMP.PRIArray.Length <= 1)
+        if (GRIMP == None)
+        {
+            nCount = 0;
+        }
+        else
+        {
+            foreach WorldInfo.GRI.PRIArray(PRI, )
+            {
+                // Count players, skip not-actual players
+                if (PRI == None || PRI.bDeleteMe || PRI.bIsInactive || PRI.bOnlySpectator || PRI.bBot)
+                {
+                    continue;
+                }
+                nCount++;
+            }
+        }
+        if (nCount <= 0)
         {
             if (!IsAFKPostponementActive)
             {
@@ -1175,7 +1302,7 @@ public function DoAFKTick()
             }
         }
         // END MILAN CHANGE
-        // MILAN CHANGE - Mgamerz - 2026-10-31
+        // MILAN CHANGE - Mgamerz - 10/31/2026
         // MilanPhotoMode extends BaseSpectating, not Spectating, so it needs its own entry
         // or players get kicked for being AFK even though they're technically spectating
         else if (IsInState('Dead', ) || IsInState('Dying', ) || IsInState('SpectateCam', ) || IsInState('Spectating', ) || IsInState('MilanPhotoMode', ))
@@ -1559,20 +1686,84 @@ public function UpdateMapsCompletedHelper(Name MapName, Name PlayedMaps, Name Pl
     }
 }
 
-// NEW to Milan - 10/09/2026 - Mgamerz
-// Console: "lobbysize <players>" sets the lobby size. Host only, in the lobby.
+// MILAN CHANGE - 12/05/2026 - Mgamerz - Works in non-public matches
 public exec function LobbySize(int NewSize)
 {
-    local SFXGameInfoMP_Lobby GameInfo;
+    local SFXGameInfoMP GameInfo;
 
-    GameInfo = SFXGameInfoMP_Lobby(WorldInfo.Game);
+    GameInfo = SFXGameInfoMP(WorldInfo.Game);
     if (GameInfo == None)
     {
         LogInternal("lobbysize: only the host can change the lobby size");
         return;
     }
+    if (!GameInfo.CanChangeLobbySize())
+    {
+        LogInternal("lobbysize: a public match in progress cannot change the lobby size");
+        return;
+    }
     LogInternal("lobbysize: the lobby now admits" @ GameInfo.SetLobbySize(NewSize) @ "players (largest allowed:" @ GameInfo.MaxPlayersAllowed $ ").");
 }
+
+// MILAN CHANGE - 12/19/2026 - Mgamerz
+// For testing factions
+public exec function LobbyFaction(int FactionId)
+{
+    local SFXGameInfoMP_Lobby GameInfo;
+    local SFXGRIMP_Lobby LobbyGRI;
+
+    GameInfo = SFXGameInfoMP_Lobby(WorldInfo.Game);
+    LobbyGRI = SFXGRIMP_Lobby(WorldInfo.GRI);
+    if (GameInfo == None || LobbyGRI == None)
+    {
+        return;
+    }
+    if (Class'SFXOnlineGameSettings'.default.EnemyTypes.Find('Id', FactionId) == -1)
+    {
+        return;
+    }
+    GameInfo.ChangeMatchSettings(LobbyGRI.PrivacySetting, LobbyGRI.MapSetting, LobbyGRI.bRandomMap, FactionId, FactionId == 0, LobbyGRI.DifficultySetting);
+}
+
+// MILAN CHANGE - 12/03/2026 - Mgamerz
+// Console command 'photomode'
+public exec function PhotoMode()
+{
+    local SFXGRIMP GRIMP;
+    local SFXGUIInteraction UI;
+    local SFXGameModePhoto Photo;
+    local bool bLive;
+
+    GRIMP = SFXGRIMP(WorldInfo.GRI);
+    if (GRIMP == None || !IsCheatAllowed())
+    {
+        LogInternal("photomode command can only be used in private and friends matches");
+        return;
+    }
+    if (!IsLocalPlayerController() || PlayerCamera == None || GameModeManager2 == None || GameModeManager2.IsActive(14) || GRIMP.bMatchIsOver)
+    {
+        return;
+    }
+    bLive = !GameModeManager2.IsActive(20);
+    if (bLive && (BioPawn(Pawn) == None || Pawn.bDeleteMe || BioPawn(Pawn).IsDead() || Pawn.IsInState('Downed', ) || !IsInState('PlayerWalking', )))
+    {
+        return;
+    }
+    UI = Class'SFXGUIInteraction'.static.GetInstance();
+    Photo = GameModeManager2.GetPhotoMode();
+    if (UI == None || Photo == None)
+    {
+        return;
+    }
+    if (bLive)
+    {
+        Pawn.Acceleration = vect(0,0,0);
+    }
+    Photo.bMPSpectatorPhoto = TRUE;
+    Photo.bMPLivePhoto = bLive;
+    UI.ShowPhotoMode(Self);
+}
+// END MILAN CHANGE
 
 
 //class default properties can be edited in the Properties tab for the class's Default__ object.

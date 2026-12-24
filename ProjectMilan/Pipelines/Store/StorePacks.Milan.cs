@@ -32,14 +32,43 @@ public static partial class StorePacks
         Contents = [Slot(banner.Pool)],
     };
 
+    /// <summary>
+    /// Free, one-per-player promo pack containing exactly its banner. 
+    /// Hidden until an external tool sets its unlock variable.
+    /// </summary>
+    private static StorePackEntry PromoPack(PromoBannerDefinition banner) => new()
+    {
+        ID = (int)banner.PackId,
+        PackName = banner.PackName,
+        TitleStrRefId = MilanPipelinesShared.AssignTLK(banner.Title),
+        DescriptionStrRefId = MilanPipelinesShared.AssignTLK(banner.PackDescription),
+        CreditCost = 0,
+        PromoStrRefId = 703324,
+        PerPlayerMax = 1,
+        PlayerVariableId = (int)banner.CounterId,
+        UnlockInfo = new AchievementUnlockInfo
+        {
+            AchievementId = LEAchievementIds.None,
+            UnlockVariableName = $"{banner.PackName}_unlock",
+            UnlockVariableId = (int)banner.UnlockId,
+        },
+        BannerRewardID = (int)banner.EmblemId,
+        Image = banner.PackImage,
+        RevealIntroTextureRef = "GUI_MPImages.Creates.box",
+        RevealIntroHoloTextureRef = "GUI_MPImages.Creates.boxHolo",
+        RevealIntroSound = "MPRevealCrate1",
+        Contents = [Slot(banner.Pool)],
+    };
+
     private static readonly LocalizedString LegendaryBannerPackTitle = new() {
         [MELocalization.INT] = "Legendary Pack",
         [MELocalization.DEU] = "Legendäres Pack",
         [MELocalization.ESN] = "Pack Legendario",
         [MELocalization.FRA] = "Ensemble légendaire",
         [MELocalization.POL] = "Pakiet legendarny",
-        [MELocalization.ITA] = "Pack Leggendario",
-        [MELocalization.RUS] = "Легендарный Пак",
+        [MELocalization.ITA] = "Pacchetto Leggendario",
+        [MELocalization.RUS] = "Легендарный набор",
+        [MELocalization.JPN] = "伝説のパック",
     };
 
     private static readonly LocalizedString LegendaryBannerPackDescription = new() {
@@ -50,6 +79,7 @@ public static partial class StorePacks
         [MELocalization.POL] = "Legendarny sztandar dla legendarnych obrońców galaktyki.",
         [MELocalization.RUS] = "Легендарный баннер для легендарных защитников галактики.",
         [MELocalization.ITA] = "Un banner leggendario per i leggendari difensori della galassia",
+        [MELocalization.JPN] = "銀河の伝説的な守護者にふさわしい、伝説のバナー。",
     };
 
     /// <summary>
@@ -80,8 +110,9 @@ public static partial class StorePacks
         [MELocalization.ESN] = "Salva Mass Effect Pack",
         [MELocalization.FRA] = "Ensemble Save Mass Effect",
         [MELocalization.POL] = "Pakiet Ratujmy Mass Effect",
-        [MELocalization.ITA] = "Pack Save Mass Effect",
-        [MELocalization.RUS] = "Пак \"Спасение Mass Effect\"",
+        [MELocalization.ITA] = "Pacchetto Save Mass Effect",
+        [MELocalization.RUS] = "Набор \"Спасение Mass Effect\"",
+        [MELocalization.JPN] = "Save Mass Effect パック",
     };
 
     private static readonly LocalizedString SaveMassEffectPackDescription = new()
@@ -91,8 +122,9 @@ public static partial class StorePacks
         [MELocalization.ESN] = "Contiene el Salva Mass Effect banner.",
         [MELocalization.FRA] = "Contient la bannière Save Mass Effect.",
         [MELocalization.POL] = "Zawiera baner Ratujmy Mass Effect.",
-        [MELocalization.ITA] = "Contiene il banner Save Mass Effect",
+        [MELocalization.ITA] = "Contiene il banner Save Mass Effect.",
         [MELocalization.RUS] = "Содержит баннер \"Спасение Mass Effect\"",
+        [MELocalization.JPN] = "「Save Mass Effect」バナーが含まれています。",
     };
 
     /// <summary>
@@ -133,6 +165,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Przemyt z czarnego rynku",
             [MELocalization.RUS] = "Груз \"Черный Рынок\"",
             [MELocalization.ITA] = "Consegna del mercato nero",
+            [MELocalization.JPN] = "ブラックマーケットの積荷",
         }),
         DescriptionStrRefId = MilanPipelinesShared.AssignTLK(new()
         {
@@ -141,8 +174,9 @@ public static partial class StorePacks
             [MELocalization.ESN] = "Un envío sospechosamente colosal de equipo de alot nivel, agentes de élite y armamentos de gran potencia. Probablemente por completo revolucionará tu equipo. Incluye 100 artículos.",
             [MELocalization.FRA] = "Une cargaison curieusement massive, d'équipement de haute volée, d'agents d'élite, et d'atouts destructeurs, fort susceptible de révolutionner complètement vos personnages. Contient 100 objets.",
             [MELocalization.POL] = "Tajemnicza, ogromna dostawa najwyższej klasy wyposażenia, elitarnych agentów i ciężkiej broni, która prawdopodobnie całkowicie przeobrazi twój ekwipunek. Zawiera 100 przedmiotów.",
-            [MELocalization.RUS] = "Загадочный, невероятно масштабный груз: первоклассное снаряжение, элитные оперативники и мощное вооружение — всё это способно полностью преобразить ваш арсенал. Включает 100 предметов.",
+            [MELocalization.RUS] = "Невероятно загадочный и масштабный груз с первоклассным снаряжением, элитными оперативниками и мощным вооружением — всё это способно полностью преобразить ваш арсенал. Включает 100 предметов.",
             [MELocalization.ITA] = "Una misteriosa consegna colossale di equipaggiamento di alto livello, agenti elite e armamenti di grande potenza. Probabilmente rivoluzionerà il tuo equipaggiamento. Include 100 articoli.",
+            [MELocalization.JPN] = "上位の装備や精鋭の兵士、強力な兵器を詰め込んだ謎めいた巨大な積荷。装備構成をがらりと変えてくれるだろう。100 個のアイテムが含まれています。",
         }),
         CreditCost = 1_400_000,
         Image = "Packs.grindbreakerBG",
@@ -180,6 +214,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Przesyłka Widm",
             [MELocalization.RUS] = "Груз \"Спектр\"",
             [MELocalization.ITA] = "Consegna degli Spettri",
+            [MELocalization.JPN] = "スペクターの積荷",
         }),
         DescriptionStrRefId = MilanPipelinesShared.AssignTLK(new()
         {
@@ -190,6 +225,7 @@ public static partial class StorePacks
             [MELocalization.POL] = "Wyposażenie dla całego plutonu dostarczane bezpośrednio pod Twoje drzwi. Zawiera 200 losowych przedmiotów - od środków zaopatrzenia po rzadkie przedmioty.",
             [MELocalization.RUS] = "Снаряжение целого взвода — прямо к вашему порогу. В комплекте 200 случайных предметов: от припасов до редких находок.",
             [MELocalization.ITA] = "Una consegna di equipaggiamento degna di un plotone direttamente alla tua porta. Include 200 oggetti casuali che vanno dalle munizioni agli oggetti rari.",
+            [MELocalization.JPN] = "小隊分の装備をお手元に直送。物資から希少レベルまで、ランダムな 200 個のアイテムが含まれています。",
         }),
         CreditCost = 400_000,
         Image = "Packs.grindbreakerequipmentBG",
@@ -203,13 +239,79 @@ public static partial class StorePacks
         ],
     };
 
+    /// <summary>
+    /// Pack awarded on class promotion. Read by SFXGUI_MPSelectKit_DLC from config.
+    /// </summary>
+    internal const string ClassPromotionPack = "classpromotion";
+
+    private static readonly LocalizedString ClassPromotionPackTitle = new()
+    {
+        [MELocalization.INT] = "Promotion Pack",
+        [MELocalization.JPN] = "昇進パック",
+        [MELocalization.POL] = "Pakiet awansu",
+        [MELocalization.FRA] = "Ensemble promotionnel",
+        [MELocalization.RUS] = "Набор продвижения",
+        [MELocalization.DEU] = "Beförderungspaket",
+        [MELocalization.ESN] = "Pack promocional",
+        [MELocalization.ITA] = "Pacchetto Promozione",
+    };
+
+    /// <summary>
+    /// This is not used, but we populate it anyways
+    /// </summary>
+    private static readonly LocalizedString ClassPromotionPackDescription = new()
+    {
+        [MELocalization.INT] = "Awarded for promoting a team to the front lines.",
+        [MELocalization.JPN] = "部隊を昇進させて前線へ送ると受け取れます。",
+        [MELocalization.POL] = "Przyznawane za skierowanie oddziału na linię frontu.",
+        [MELocalization.FRA] = "Offert pour avoir promu une équipe au front.",
+        [MELocalization.RUS] = "Дается за продвижение команды к линиям фронта.",
+        [MELocalization.DEU] = "Verliehen für die Beförderung eines Teams an die Front.",
+        [MELocalization.ESN] = "Concedida por haber ascendido a un equipo a primera línea.",
+        [MELocalization.ITA] = "Ottenuto per aver promosso una squadra in prima linea.",
+    };
+
+    /// <summary>
+    /// Unlisted pack awarded on class promotion
+    /// </summary>
+    private static StorePackEntry ClassPromotionRewardPack() => new()
+    {
+        ID = (int)MilanStorePackId.ClassPromotion,
+        PackName = ClassPromotionPack,
+        TitleStrRefId = MilanPipelinesShared.AssignTLK(ClassPromotionPackTitle),
+        DescriptionStrRefId = MilanPipelinesShared.AssignTLK(ClassPromotionPackDescription),
+        Unlisted = true,
+        Image = AchievementBannerDefinition.PlaceholderPackImage, // TODO pack artwork
+        RevealIntroTextureRef = "GUI_MPImages.Creates.box4",
+        RevealIntroHoloTextureRef = "GUI_MPImages.Creates.box4Holo",
+        RevealIntroSound = "MPRevealCrate4",
+        Contents = [
+            // Guaranteed ultra rare
+            Slot(1, StorePools.GoldBackup, (StorePools.GoldUltraRare, 0.6f), (StorePools.UltraRareChar, 0.4f)),
+            Slot(StorePools.PromotionCredits),
+            Slot(StorePools.PromotionPoint),
+            // 85% rare, 15% ultra rare, 2 rolls
+            Slot(2, StorePools.GoldBackup,
+                (StorePools.GoldWeapon, 0.35f), 
+                (StorePools.GoldChar, 0.25f), 
+                (StorePools.GoldGear, 0.15f), 
+                (StorePools.GoldMod, 0.05f), 
+                (StorePools.RareBanner, 0.05f),
+                (StorePools.GoldUltraRare, 0.05f), 
+                (StorePools.UltraRareChar, 0.04f), 
+                (StorePools.UltraRareBanner, 0.01f)),
+        ],
+    };
+
     private static IReadOnlyList<StorePackEntry> GetMilanPacks() =>
     [
         // Evaluated during registration because titles/descriptions assign TLK entries.
         ..StoreCards.AchievementBanners.Select(AchievementPack),
+        ..StoreCards.PromoBanners.Select(PromoPack),
         LegendaryBannerPack(),
         SaveMassEffectPack(),
         BigBadSbectreBack(),
         BigBadEquibmentBack(),
+        ClassPromotionRewardPack(),
     ];
 }

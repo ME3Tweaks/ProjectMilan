@@ -7,7 +7,7 @@ using ProjectMilan.Pipelines.Startups;
 
 namespace ProjectMilan.Pipelines;
 
-/// <summary>Applies property/mesh fixes and GUI texture mip/residency policy across the generated mod.</summary>
+/// <summary>Applies weapon muzzle light, property and mesh fixes and GUI texture mip/residency policy across the generated mod.</summary>
 internal static class AssetFixPipeline
 {
     private const string LogCategory = "MILAN-AssetFix";
@@ -15,6 +15,8 @@ internal static class AssetFixPipeline
 
     public static void RunPipeline()
     {
+        WeaponMuzzleLightFix.Run(Program.Settings.OutputModPath);
+
         if (!Directory.Exists(FixFolder))
         {
             MilanLog.Information($"No asset fix folder at {FixFolder}", customPrefix: LogCategory);
@@ -38,7 +40,7 @@ internal static class AssetFixPipeline
         }
         var meshFixes = AssetMeshFixes.DiscoverFixes(FixFolder);
         var animationFixes = AssetAnimFixes.DiscoverFixes(FixFolder);
-        if (fixes.Count == 0 && meshFixes.Count == 0 && guiPolicyTextures.Count == 0 && animationFixes.Count == 0)
+        if (fixes.Count == 0 && meshFixes.Count == 0 && guiPolicyTextures.Count == 0 && animationFixes.Count == 0 && !AnimLoopFrameFixes.HasFixes)
         {
             // Do nothing.
             return;
@@ -59,7 +61,7 @@ internal static class AssetFixPipeline
             // Most packages have no matching exports; inspect their tables before loading export data.
             using (var header = MEPackageHandler.UnsafePartialLoad(file, _ => false))
             {
-                if (!header.Exports.Any(e => fixes.ContainsKey(e.InstancedFullPath) || meshFixes.ContainsKey(e.InstancedFullPath) || animationFixes.ContainsKey(e.InstancedFullPath) ||
+                if (!header.Exports.Any(e => fixes.ContainsKey(e.InstancedFullPath) || meshFixes.ContainsKey(e.InstancedFullPath) || animationFixes.ContainsKey(e.InstancedFullPath) || AnimLoopFrameFixes.IsTarget(e) ||
                     (e.ClassName == "Texture2D" && guiPolicyTextures.Contains(e.InstancedFullPath))))
                 {
                     // Nothing in this file, skip
@@ -91,6 +93,8 @@ internal static class AssetFixPipeline
                     MilanLog.Information($"{package.FileNameNoExtension}: replaced animation set {path}", customPrefix: LogCategory);
                 }
             }
+            // Basegame copies are trimmed in BasePostMPCommonDelta
+            changed += AnimLoopFrameFixes.Apply(package);
             if (package.Exports.Any(e => fixes.ContainsKey(e.InstancedFullPath)))
             {
                 var options = new UnrealScriptOptionsPackage

@@ -2,20 +2,16 @@
 using LegendaryExplorerCore.Pathing;
 using ProjectMilanCore;
 using ProjectMilanCore.Config;
+using ProjectMilanCore.Lighting;
 
 namespace ProjectMilan.Pipelines.Levels
 {
-    public class LevelSpecificPipeline
+    public class LevelSpecificPipeline : LitLevel
     {
         /// <summary>
         /// If the result of this pipeline is an SP map
         /// </summary>
         public bool IsSP { get; set; }
-
-        /// <summary>
-        /// Name of the persistent level package, without extension
-        /// </summary>
-        public string BioP { get; set; }
 
         /// <summary>
         /// If level is marked for porting
@@ -71,20 +67,10 @@ namespace ProjectMilan.Pipelines.Levels
         public Point3D SPStartLocation { get; set; }
 
         /// <summary>
-        /// Logging category
-        /// </summary>
-        public string LogCategory { get; set; }
-
-        /// <summary>
         /// Level output directory
         /// </summary>
 
         public string LevelOutputDir => Path.Combine(Program.Settings.OutputModPath, @"CookedPCConsole", @"Levels", BioP);
-
-        /// <summary>
-        /// Pipeline package cache
-        /// </summary>
-        public TieredPackageCache Cache { get; set; }
 
         /// <summary>
         /// List of ME3 Export Entries that do not work in LE3
@@ -97,26 +83,19 @@ namespace ProjectMilan.Pipelines.Levels
         public bool StripShadowMaps { get; set; }
 
         /// <summary>
-        /// If this map supports lighting build. Vanilla SP maps don't use this
-        /// </summary>
-        public bool BuildLighting { get; set; } = true;
-
-        /// <summary>
-        /// How this level's static lighting is solved when UE4 Lightmass is available: forcing UE3, and
-        /// look calibration. See <see cref="StaticLighting.UE4LightmassSettings"/>.
-        /// </summary>
-        public StaticLighting.UE4LightmassSettings UE4Lightmass { get; set; } = new();
-
-        /// <summary>
-        /// Overrides for the bake's world-level Lightmass settings (environment color, bounces). See
-        /// <see cref="StaticLighting.WorldLightmassSettings"/>.
-        /// </summary>
-        public StaticLighting.WorldLightmassSettings WorldLightmass { get; set; } = new();
-
-        /// <summary>
         /// List of level names to not include in a lighting bake. See <see cref="LevelSpecificFixesBase.IgnoredLightingLevels"/>.
         /// </summary>
-        public string[] IgnoredLightingLevels => SpecialFixes?.IgnoredLightingLevels;
+        public override string[] IgnoredLightingLevels => SpecialFixes?.IgnoredLightingLevels;
+
+        /// <inheritdoc/>
+        public override bool KeepPortedLighting(ExportEntry component) => SpecialFixes?.KeepPortedLighting(component) ?? false;
+
+        /// <inheritdoc/>
+        public override bool BakeWithVertexLighting(string packageName, string componentPath, string meshPath) =>
+            SpecialFixes?.BakeWithVertexLighting(packageName, componentPath, meshPath) ?? false;
+
+        /// <inheritdoc/>
+        public override void CorrectUDKExport(IMEPackage udk) => SpecialFixes?.CorrectUDKExport(this, udk);
 
         /// <summary>
         /// Gets the path that holds donors specific for this level

@@ -78,9 +78,11 @@ namespace ProjectMilan.Pipelines.Levels
             ExtractionShuttleVisibilityFix.Apply(package, levelPipeline.LogCategory);
             // Try to also fix the lighting as its a bit wonk.
             ExtractionShuttleLightEnvironmentFix.Apply(package, levelPipeline.LogCategory);
+            InsertionDropshipFix.Apply(package, levelPipeline.LogCategory);
 
             // Shuttle restoration starts from stock too, so keep the longer draw distances.
             LevelShared.MultiplyLevelCullingDistances(package, 2f);
+            MPLevels.CorrectAmmoGrenadeContainers(package, levelPipeline.LogCategory);
             package.Save(Path.Combine(levelPipeline.LevelOutputDir, $"{bioDName}.pcc"), diskIOSyncLock: MilanShared.DiskIOSyncLock);
             MilanShared.RefreshMilanFiles = true;
         }

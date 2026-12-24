@@ -7,16 +7,19 @@ using LegendaryExplorerCore.Helpers;
 using LegendaryExplorerCore.Misc.ME3Tweaks;
 using LegendaryExplorerCore.Packages;
 using Newtonsoft.Json;
-using ProjectMilan.MilanUDK;
+using ProjectMilanCore.MilanUDK;
 using ProjectMilan.Pipelines;
 using ProjectMilan.Pipelines.Audio;
 using ProjectMilan.Pipelines.EntryMenu;
 using ProjectMilan.Pipelines.EntryMenu.MenuScenes;
 using ProjectMilan.Pipelines.Finalize;
+using ProjectMilan.Pipelines.Gear;
 using ProjectMilan.Pipelines.HeavyWeapons;
 using ProjectMilan.Pipelines.Init;
 using ProjectMilan.Pipelines.Kits;
 using ProjectMilan.Pipelines.Levels;
+using ProjectMilan.Pipelines.Credits;
+using ProjectMilan.Pipelines.LoadScreenHints;
 using ProjectMilan.Pipelines.Mod;
 using ProjectMilan.Pipelines.Mod.BaseDelta;
 using ProjectMilan.Pipelines.Startups;
@@ -28,6 +31,7 @@ using ProjectMilan.Pipelines.Weapons;
 using ProjectMilan.Settings;
 using ProjectMilan.Utility;
 using ProjectMilan_ExtraContent.Redemption;
+using ProjectMilan_ExtraContent.Redemption.Levels;
 using ProjectMilan_ExtraContent.Rejects;
 using ProjectMilanCore;
 using static ProjectMilanCore.ConsoleHelpers;
@@ -35,7 +39,7 @@ using Serilog;
 using Timer = System.Timers.Timer;
 using ProjectMilan.Pipelines.Shaders;
 using ProjectMilan.Pipelines.Slash;
-using ProjectMilan.Pipelines.StaticLighting;
+using ProjectMilanCore.Lighting;
 
 // MAKE SURE YOU SET YOUR SETTINGS PATH IN YOUR RUN CONFIGURATION
 // DO NOT EDIT OTHERS! MAKE YOUR OWN AND SET YOUR SETTINGS PATH.
@@ -51,27 +55,6 @@ namespace ProjectMilan
         /// The loaded settings configuration
         /// </summary>
         public static IMilanSettings Settings;
-
-        /// <summary>
-        /// If static lighting should be baked in UDK this run. A production build always bakes, regardless of
-        /// <see cref="IMilanSettings.IsStaticLightingBuild"/>, unless it was told to import the cached bakes
-        /// (<see cref="UseCachedLighting"/>). Check this rather than the setting directly.
-        /// </summary>
-        public static bool BuildStaticLighting => (Settings.IsStaticLightingBuild || Settings.ProductionBuild) && !UseCachedLighting;
-
-        /// <summary>
-        /// Which Lightmass this build bakes with, and so which cached bakes it writes and imports (--lightmass). See <see cref="StaticLightingCache"/>.
-        /// </summary>
-        public static LightmassSolver Lightmass { get; private set; } = LightmassSolver.UE4;
-
-        /// <summary>Import each level's cached bake from <see cref="Lightmass"/> rather than baking (--cached-lighting).</summary>
-        public static bool UseCachedLighting { get; private set; }
-
-        /// <summary>Keep exported UDK maps before Lightmass changes them during a static lighting build.</summary>
-        public static bool KeepPreBakeMaps { get; private set; }
-
-        /// <summary>UE4 Lightmass look tuning from the command line (--ue4-*), applied on top of every level's own.</summary>
-        public static UE4LightmassOverrides UE4LightmassOverrides { get; private set; } = new();
 
         static void Main(string[] args)
         {
@@ -115,9 +98,12 @@ namespace ProjectMilan
             (ECheckpointStage.MPCommon, "MPCommon", () => Settings.RunMPCommonPipeline),
             (ECheckpointStage.NonStartup, "NonStartup", () => Settings.RunNonStartupPipeline),
             (ECheckpointStage.EntryMenu, "EntryMenu", () => true),
+            (ECheckpointStage.LoadScreenHints, "LoadScreenHints", () => true), // Always runs
+            (ECheckpointStage.Credits, "Credits", () => true), // Always runs
             (ECheckpointStage.Kits, "Kits", () => ShouldRunKitsPipeline),
             (ECheckpointStage.Weapons, "Weapons", () => ShouldRunWeaponsPipeline),
             (ECheckpointStage.HeavyWeapons, "HeavyWeapons", () => true), // Always runs
+            (ECheckpointStage.Gear, "Gear", () => true), // Always runs
             (ECheckpointStage.MP4Enemies, "MP4Enemies", () => ShouldRunWeaponsPipeline && Settings.RunMP4EnemiesPipeline),
             (ECheckpointStage.Levels, "Levels", () => ShouldRunLevelsPipeline),
             (ECheckpointStage.MenuScenes, "MenuScenes", () => ShouldRunLevelsPipeline),
@@ -190,7 +176,7 @@ namespace ProjectMilan
         /// checkpoints are never shipped, and a full rebuild is exactly the cost they exist to avoid. A change to one
         /// of those pipelines just makes a checkpoint taken at or after it stale - retake it.
         /// </summary>
-        public const int MIN_CHECKPOINT_VERSION = 32; // 32: Correct store mod-image seek-free mappings in the base Coalesced delta
+        public const int MIN_CHECKPOINT_VERSION = 39;
         /// <summary>
         /// Prefix used for the console window title, so the current status is visible at a glance.
         /// </summary>
@@ -202,20 +188,11 @@ namespace ProjectMilan
         /// <param name="obj"></param>
         private static void Init(CLIOptions obj)
         {
-            KeepPreBakeMaps = obj.KeepPreBakeMaps;
-            if (obj.UE4IndirectBounces < 0 || new[] { obj.UE4DiffuseBoostScale, obj.UE4LocalIndirectScale, obj.UE4DirectionalIndirectScale,
-                    obj.UE4EnvironmentColorScale, obj.UE4LocalBrightnessScale, obj.UE4LocalRadiusScale }.Any(x => x < 0))
-                throw new ArgumentException("--ue4-* lighting tuning values can't be negative");
-            var importanceBox = obj.UE4ImportanceBox?.ToArray() is { Length: > 0 } box ? box : null;
-            if (importanceBox != null && (importanceBox.Length != 6 || importanceBox[0] >= importanceBox[3] || importanceBox[1] >= importanceBox[4] || importanceBox[2] >= importanceBox[5]))
-                throw new ArgumentException("--ue4-importance-box takes minX,minY,minZ,maxX,maxY,maxZ with each min below its max");
-            UE4LightmassOverrides = new UE4LightmassOverrides(obj.UE4EnvironmentColorScale, obj.UE4DirectionalIndirectScale,
-                obj.UE4LocalIndirectScale, obj.UE4DiffuseBoostScale, obj.UE4IndirectBounces, obj.UE4LocalBrightnessScale, obj.UE4LocalRadiusScale,
-                importanceBox);
-            UseCachedLighting = obj.CachedLighting || obj.ImportCachedLighting;
-            if (!Enum.TryParse<LightmassSolver>(obj.Lightmass, ignoreCase: true, out var lightmass) || !Enum.IsDefined(lightmass))
-                throw new ArgumentException($"Unknown --lightmass {obj.Lightmass}; use UE3 or UE4");
-            Lightmass = lightmass;
+            StaticLightingConfig.ApplyOptions(obj);
+            StaticLightingConfig.UseCachedLighting |= obj.ImportCachedLighting;
+#if DEBUG
+            StaticLightingConfig.UdkInjConfiguration = "Debug";
+#endif
 #if DEBUG
             // Change to true to run the research() method, for quick research tasks. Like LEX experiments.
             bool researchMode = obj.ResearchMode;
@@ -240,6 +217,7 @@ namespace ProjectMilan
 
             MilanLog.Information("Welcome to Project Milan");
             Settings = LoadSettingsConfig(obj);
+            StaticLightingConfig.Settings = Settings;
 
             // One-off jobs on LE3 itself. They run before anything touches the output mod or sets up UDK.
             if (obj.BuildVanillaNetIndexCache || obj.CheckVanillaNetIndexCache)
@@ -271,7 +249,7 @@ namespace ProjectMilan
             }
 
             // Fail before UDK setup, output cleanup, or any pipeline work if lighting cannot start.
-            if ((!researchMode && BuildStaticLighting) || !string.IsNullOrWhiteSpace(obj.BakeLighting))
+            if ((!researchMode && StaticLightingConfig.BuildStaticLighting) || !string.IsNullOrWhiteSpace(obj.BakeLighting))
                 StaticLightingCompute.VerifyBuildDependencies();
 
             VerifySettings();
@@ -283,7 +261,7 @@ namespace ProjectMilan
                     throw new ArgumentException($"Unknown --bake-lighting-quality {obj.BakeLightingQuality}");
                 LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.Error($"Error saving package: {x}"), Log.Logger);
                 MEPackageHandler.GlobalSharedCacheEnabled = false;
-                StaticLightingCompute.BakeFromPreBakeMaps(obj.BakeLighting, quality, MPLevels.DefaultStaticMeshLightingRes);
+                StaticLightingCompute.BakeFromPreBakeMaps(obj.BakeLighting, (LitLevel)MPLevels.FindLevelPipeline(obj.BakeLighting) ?? ECLighting.FindLevel(obj.BakeLighting), quality, StaticLightingConfig.DefaultStaticMeshLightingRes);
                 MilanLog.LogSessionSummary();
                 MilanLog.CloseAndFlush();
                 return;
@@ -312,14 +290,14 @@ namespace ProjectMilan
                 return;
             }
 
-            if (KeepPreBakeMaps && !BuildStaticLighting)
+            if (StaticLightingConfig.KeepPreBakeMaps && !StaticLightingConfig.BuildStaticLighting)
                 MilanLog.Warning("--keep-prebake-maps has no effect because IsStaticLightingBuild is disabled in this configuration.");
             if (Settings.ProductionBuild)
-                MilanLog.Information("PRODUCTION BUILD: all kits, weapons and levels will be built, " + (UseCachedLighting
-                    ? $"lighting imported from the cached {Lightmass} bakes"
-                    : $"{Lightmass} lighting baked at Production quality"));
-            else if (UseCachedLighting || Lightmass != LightmassSolver.UE4)
-                MilanLog.Information($"Lightmass: {Lightmass}" + (UseCachedLighting ? " (cached bakes only, nothing is baked)" : ""));
+                MilanLog.Information("PRODUCTION BUILD: all kits, weapons and levels will be built, " + (StaticLightingConfig.UseCachedLighting
+                    ? $"lighting imported from the cached {StaticLightingConfig.Lightmass} bakes"
+                    : $"{StaticLightingConfig.Lightmass} lighting baked at Production quality"));
+            else if (StaticLightingConfig.UseCachedLighting || StaticLightingConfig.Lightmass != LightmassSolver.UE4)
+                MilanLog.Information($"Lightmass: {StaticLightingConfig.Lightmass}" + (StaticLightingConfig.UseCachedLighting ? " (cached bakes only, nothing is baked)" : ""));
 
             if (!researchMode)
             {
@@ -509,9 +487,8 @@ namespace ProjectMilan
 
         lec:
             // Initialize LEC
-            LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.Error($"Error saving package: {x}"), Log.Logger, objectDBsToLoad: [MEGame.ME3, MEGame.LE3]);
+            LegendaryExplorerCoreLib.InitLib(TaskScheduler.Current, x => MilanLog.ErrorWithSummary($"Error saving package: {x}"), Log.Logger, objectDBsToLoad: [MEGame.ME3, MEGame.LE3]);
             MEPackageHandler.GlobalSharedCacheEnabled = false; // Do not use package cache
-            FileAccessTracker.Enabled = true; // So a sharing violation can name the thread in this process it collided with
 
 #if DEBUG
             LECLog.LogDebug = true;
@@ -548,7 +525,7 @@ namespace ProjectMilan
 
         /// <summary>
         /// Production builds never restore a checkpoint - they always build from scratch - but they do
-        /// write a fresh one at the last checkpointable pipeline that runs this build, so later dev
+        /// write a fresh one after Levels, so later dev
         /// builds can pick up from the release's output. See <see cref="ProductionCheckpointBeforeLevels"/>
         /// for the temporary exception.
         /// </summary>
@@ -592,7 +569,7 @@ namespace ProjectMilan
                 return;
             }
 
-            var lastEnabledStage = OfferedCheckpointStages.LastOrDefault(x => x.Enabled() && (!ProductionCheckpointBeforeLevels || x.Stage < ECheckpointStage.Levels));
+            var lastEnabledStage = OfferedCheckpointStages.LastOrDefault(x => x.Enabled() && x.Stage <= ECheckpointStage.Levels && (!ProductionCheckpointBeforeLevels || x.Stage < ECheckpointStage.Levels));
             if (lastEnabledStage.Name == null)
             {
                 MilanLog.Warning("Production build: no checkpointable pipelines are enabled, no checkpoint will be created.");
@@ -712,7 +689,7 @@ namespace ProjectMilan
             }
 
             // Set up UDK dependencies here
-            if (BuildStaticLighting)
+            if (StaticLightingConfig.BuildStaticLighting)
             {
                 UDKSetup.EnsureUDK();
             }
@@ -782,6 +759,8 @@ namespace ProjectMilan
             RunPipeline(ECheckpointStage.MPCommon, Settings.RunMPCommonPipeline, MPCommon.RunPipeline, "MPCommon"); // Builds the BIOP_MP_COMMON package that is used by all BioP_MP files
             RunPipeline(ECheckpointStage.NonStartup, Settings.RunNonStartupPipeline, NonStartupPipeline.RunPipeline, "NonStartup"); // Ports packages that are not kits, levels, BIOP_MP_COMMON, etc. Things like images, objectives
             RunPipeline(ECheckpointStage.EntryMenu, true, EntryMenuPipeline.RunPipeline, "EntryMenu");
+            RunPipeline(ECheckpointStage.LoadScreenHints, true, LoadScreenHintsPipeline.RunPipeline, "LoadScreenHints"); // Replaces the random load screen tips in the DLC config
+            RunPipeline(ECheckpointStage.Credits, true, CreditsPipeline.RunPipeline, "Credits"); // Our credits, shown ahead of the original game's by SFXGUI_Credits_Milan
             // goto end;
 
             // Content build pipelines
@@ -790,6 +769,7 @@ namespace ProjectMilan
                 return;
             MilanShared.InstallMPCommonClassInfo(mpCommonPath);
             MilanShared.PromoteMPCommonIntoCacheChain(); // BIOP_MP_COMMON now exists on disk - splice it into the shared cache chain (Global -> MPCommon -> Warm) before content pipelines run
+            BaseDeltaHandler.BuildBasePostMPCommonDeltaTargets(); // LE3 basegame packages we modify that need a reference to BIOP_MP_COMMON
 
             // Content pipelines will use the milan ME3 cache
             MilanShared.EnsureTFCsAvailable();
@@ -807,6 +787,7 @@ namespace ProjectMilan
         weaponsBuild:
             RunPipeline(ECheckpointStage.Weapons, ShouldRunWeaponsPipeline, SFXWeapons.RunPipeline, "Weapons"); // Builds DLC weapon packages
             RunPipeline(ECheckpointStage.HeavyWeapons, true, HeavyWeaponsPipeline.RunPipeline, "HeavyWeapons"); // Installs the prebuilt heavy weapon packages and registers their consumable classes
+            RunPipeline(ECheckpointStage.Gear, true, GearPipeline.RunPipeline, "Gear"); // Compiles our new gear into SFXMilanGear; the store registration in NonStartup adds its cards and config
 
             // This pipeline must come after weapons as it depends on Collector SMG.
             if (Settings.RunMP4EnemiesPipeline && !ShouldRunWeaponsPipeline)
@@ -829,6 +810,7 @@ namespace ProjectMilan
 
         assetFixes:
             RunPipeline(ECheckpointStage.AssetFixes, Settings.RunAssetFixPipeline, AssetFixPipeline.RunPipeline, "AssetFix");
+            RunPipeline(true, GlobalFunctionOverridePipeline.RunPipeline, "GlobalFunctionOverrides");
 
             // Finalize the dynamic TLK range: every stage that could call AssignTLK (Kits through
             // Redemption, including Rejection/Redemption running in-process) has now either run, or

@@ -82,6 +82,37 @@ public enum MilanPlayerVariable
     Pack_SaveMassEffect = 753,
     Banner_MassEffectModding = 754,
     Banner_ME3Tweaks = 755,
+    Banner_FrostKnight = 756,
+    Banner_GethPlatform = 757,
+    Banner_HeavyWeaponsGuy = 758,
+    Banner_HereComesHavoc = 759,
+    Banner_Mastermind = 760,
+    Banner_Paragade = 761,
+    Banner_Paragon = 762,
+    Banner_Renegade = 763,
+    Banner_SpaceHamster = 764,
+    Banner_ProudOfYou = 765,
+    Banner_Cheeseburger = 766,
+    Banner_FrontierDivision = 767,
+    Banner_SoleSurvivor = 768,
+
+    // Promo banner packs ownership variables (claimed)
+    PromoPack_Jedore = 769,
+    PromoPack_ME1Randomizer = 770,
+    PromoPack_LE2Randomizer = 771,
+    PromoPack_Pinnacle = 772,
+
+    // Promo banner packs unlock variables (available)
+    PromoUnlock_Jedore = 773,
+    PromoUnlock_ME1Randomizer = 774,
+    PromoUnlock_LE2Randomizer = 775,
+    PromoUnlock_Pinnacle = 776,
+
+    // Promo banner ownership (ownership of card)
+    PromoBanner_Jedore = 777,
+    PromoBanner_ME1Randomizer = 778,
+    PromoBanner_LE2Randomizer = 779,
+    PromoBanner_Pinnacle = 780,
 
     // Heavy weapon unlock cards
     HeavyUnlock_CobraHidden = 800,
@@ -91,10 +122,23 @@ public enum MilanPlayerVariable
     HeavyUnlock_BlackstarHidden = 804,
     HeavyUnlock_Cain = 805,
     HeavyUnlock_CainHidden = 806,
+    HeavyUnlock_GrenadeLauncher = 807,
+    HeavyUnlock_GrenadeLauncherHidden = 808,
+    HeavyUnlock_Firestorm = 809,
+    HeavyUnlock_FirestormHidden = 810,
+
+    // New gear cards (GearPipeline)
+    Card_GearRegen = 820,
+
+    // Class promotion reward points balance
+    Card_PromotionPoint = 821,
+
+    // Last patch notes version shown
+    LastPatchNotesSeen = 822,
 }
 
 /// <summary>
-/// Store pack nIDs (StoreInfoArray) Milan adds. Vanilla nIDs go up to 657; Milan nIDs start at 700.
+/// Store pack nIDs (StoreInfoArray) Milan adds. Vanilla nIDs go up to 657. Milan nIDs start at 700.
 /// </summary>
 public enum MilanStorePackId
 {
@@ -109,6 +153,14 @@ public enum MilanStorePackId
     SpectreShipment = 708,
     SpectreShipmentEquipment = 709,
     SaveMassEffect = 710,
+    Promo_Jedore = 711,
+    Promo_ME1Randomizer = 712,
+    Promo_LE2Randomizer = 713,
+    Promo_Pinnacle = 714,
+    /// <summary>
+    /// Pack ID for class promotion. This gets consumed as soon as it's awarded to you
+    /// </summary>
+    ClassPromotion = 715,
 }
 
 /// <summary>
@@ -158,6 +210,34 @@ public enum MilanBannerId
     DA_Trespasser = 256,
     SaveMassEffect = 257,
     MassEffectModding = 258,
+    AllianceMastery = 259, // Challenge reward, not a store card. Registered by OnlineContentRegistration; MergedConfig BioGame.xml Rewards uses 259 too
+
+    // Banner pack 1 (community art)
+    FrostKnight = 260,
+    GethPlatform = 261,
+    HeavyWeaponsGuy = 262,
+    HereComesHavoc = 263,
+    Mastermind = 264,
+    Paragade = 265,
+    Paragon = 266,
+    Renegade = 267,
+    SpaceHamster = 268,
+    ProudOfYou = 269,
+
+    // Internal only
+    Cheeseburger = 270,
+
+    SyntheticMastery = 271, // Challenge reward
+
+    // Banner pack 1 (community art), continued
+    FrontierDivision = 272,
+    SoleSurvivor = 273,
+
+    // Promo banners IDs
+    Promo_Jedore = 274,
+    Promo_ME1Randomizer = 275,
+    Promo_LE2Randomizer = 276,
+    Promo_Pinnacle = 277,
 }
 
 /// <summary>
@@ -175,6 +255,10 @@ public enum MilanHeavyWeaponId
     BlackstarHidden = 6,
     Cain = 7,
     CainHidden = 8,
+    GrenadeLauncher = 9,
+    GrenadeLauncherHidden = 10,
+    Firestorm = 11,
+    FirestormHidden = 12,
 }
 
 public static class MilanIds

@@ -1,9 +1,35 @@
+using LegendaryExplorerCore.Packages;
+using ProjectMilanCore;
 using ProjectMilanCore.Config.Store;
+using ProjectMilanCore.Utility;
 
 namespace ProjectMilan.Pipelines.Store
 {
     public static partial class StoreCards
     {
+        internal const string PromotionPointCard = "MPPromotionPoint";
+
+        private static readonly LocalizedString PromotionPointName = new() {
+            [MELocalization.INT] = "Promotion Point",
+            [MELocalization.JPN] = "昇進ポイント",
+            [MELocalization.POL] = "Punkt awansu",
+            [MELocalization.FRA] = "Point de promotion",
+            [MELocalization.RUS] = "Балл Продвижения",
+            [MELocalization.DEU] = "Beförderungspunkt",
+            [MELocalization.ESN] = "Punto de promoción",
+            [MELocalization.ITA] = "Punti Promozione",
+        };
+        private static readonly LocalizedString PromotionPointDescription = new() {
+            [MELocalization.INT] = "A point for promoting teams to the front lines. What could it be for...?",
+            [MELocalization.JPN] = "部隊を昇進させて前線へ送ると得られるポイント。何に使えるのだろう...？",
+            [MELocalization.POL] = "Punkt za awansowanie drużyn i wysłanie ich na front. Do czego może to służyć...?",
+            [MELocalization.FRA] = "Un point pour promouvoir les équipes au front. À quoi cela peut-il bien servir... ?",
+            [MELocalization.RUS] = "Балл за продвижение команд к линиям фронта. Для чего же он нужен?..",
+            [MELocalization.DEU] = "Ein Punkt für die Beförderung von Teams an die Front. Wozu der wohl gut sein mag...?",
+            [MELocalization.ESN] = "Un punto de promoción por ascender a los equipos a las primeras líneas. ¿Para qué podría servir...?",
+            [MELocalization.ITA] = "Un punto ottenuto per aver promosso squadre in prima linea. A cosa potrà mai servire...?",
+        };
+
         /// <summary>
         /// Equipment, capacity upgrades, respec and credits.
         /// </summary>
@@ -13,6 +39,17 @@ namespace ProjectMilan.Pipelines.Store
             {
                 UniqueName = "MPCredits", Kind = ReinforcementKind.Credits, Rarity = CardRarity.Rare,
                 GUIName = 720016, GUIDescription = 720018, GUIType = "bonus", GUITextureRef = "GUI_MPImages.Cards.Credits",
+                // Awards PVIncrementBonus credits
+                Pools = [new(StorePools.PromotionCredits) { PVIncrementBonus = 250_000 }],
+            },
+            // Class promotion reward
+            new()
+            {
+                UniqueName = PromotionPointCard, Kind = ReinforcementKind.PermanentUpgrade, Rarity = CardRarity.Rare,
+                GUIName = MilanPipelinesShared.AssignTLK(PromotionPointName), GUIDescription = MilanPipelinesShared.AssignTLK(PromotionPointDescription),
+                GUIType = "bonus", GUITextureRef = "Cards.PromotionPoint",
+                PlayerVariableIds = [(int)MilanPlayerVariable.Card_PromotionPoint], // Stores how many you have
+                Pools = [new(StorePools.PromotionPoint)],
             },
             new()
             {

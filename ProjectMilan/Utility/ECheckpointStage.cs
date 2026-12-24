@@ -34,6 +34,16 @@
         NonStartup = 20,
         /// <summary>Branded EntryMenu package and resident logo mip chain; no rehydration required.</summary>
         EntryMenu = 25,
+
+        /// <summary>
+        /// Replaces the random load screen tips
+        /// </summary>
+        LoadScreenHints = 27,
+
+        /// <summary>
+        /// Our credits for SFXGUI_Credits_Milan
+        /// </summary>
+        Credits = 28,
         Kits = 30,
         Weapons = 40,
 
@@ -42,6 +52,11 @@
         /// to rehydrate.
         /// </summary>
         HeavyWeapons = 45,
+
+        /// <summary>
+        /// Compiles our new gear
+        /// </summary>
+        Gear = 47,
         MP4Enemies = 50,
         Levels = 60,
         MenuScenes = 65,

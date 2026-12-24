@@ -1,6 +1,10 @@
 ﻿// MILAN CHANGE
 // 09/21/2026 - Mgamerz
 // Add a new member to MPEnemyInfo native struct IsRandomOption
+// 11/25/2026 - Mgamerz
+// MPEnemyInfo is no longer native
+// 12/19/2026 - Mgamerz
+// Add MPEnemyInfo.IsHidden
 Class SFXOnlineGameSettings extends OnlineGameSettings
     native
     config(Game);
@@ -12,7 +16,9 @@ struct native MPChallengeInfo
     var stringref Name;
     var stringref AllCapsName;
 };
-struct native MPEnemyInfo 
+// MILAN CHANGE - 11/25/2026 - Mgamerz
+// Strip native flag
+struct MPEnemyInfo
 {
     var string Image;
     var string WaveClass;
@@ -22,6 +28,9 @@ struct native MPEnemyInfo
     // MILAN CHANGE
     // This struct appears unused in native and is config defined
     var bool IsRandomOption;
+    // END MILAN CHANGE
+    // MILAN CHANGE - 12/19/2026 - Mgamerz
+    var bool IsHidden;
     // END MILAN CHANGE
 };
 struct native MPPrivacyInfo 

@@ -32,6 +32,11 @@
 			<!-- Milan uses id 34-->
 			<Property name="dlc_mod_projectmilan" type="0">34</Property>
 		</Section>
+		<Section name="engine.player">
+			<!-- MILAN CHANGE 10000->30000 bytes/s as we replicate more -->
+			<Property name="configuredinternetspeed" type="0">30000</Property>
+			<Property name="configuredlanspeed" type="0">30000</Property>
+		</Section>
 		<Section name="engine.startuppackages">
 			<Property name="dlcstartuppackage">
 				<Value type="3">GuidCache_DLC_MOD_ProjectMilan</Value>
@@ -40,6 +45,9 @@
 		<Section name="ipdrv.tcpnetdriver">
 			<!-- MILAN CHANGE 50->10s for dropping connections -->
 			<Property name="connectiontimeout" type="0">10.0</Property>
+			<!-- MILAN CHANGE 15000/10000->30000 bytes/s per client -->
+			<Property name="maxclientrate" type="0">30000</Property>
+			<Property name="maxinternetclientrate" type="0">30000</Property>
 		</Section>
 		<Section name="sfxgame.biotiermanager">
 			<Property name="tierdetails">
@@ -1164,6 +1172,9 @@
 				<Value type="3">SFXOperation_ObjectiveData_Retrieve_Variation13</Value>
 				<Value type="3">SFXOperation_ObjectiveData_Retrieve_Variation14</Value>
 				<Value type="3">SFXOperation_ObjectiveData_Retrieve_Variation15</Value>
+				<Value type="3">SFXOperation_ObjectiveData_Retrieve_Variation16</Value>
+				<Value type="3">SFXOperation_ObjectiveData_Retrieve_Variation17</Value>
+				<Value type="3">SFXOperation_ObjectiveData_Retrieve_Variation18</Value>
 				<Value type="3">SFXGameContentDLC_Shared.SFXWeaponMod_AssaultRifleMelee</Value>
 				<Value type="3">SFXGameContentDLC_Shared.SFXWeaponMod_AssaultRifleSuperPen</Value>
 				<Value type="3">SFXGameContentDLC_Shared.SFXWeaponMod_AssaultRifleSuperScope</Value>
@@ -1393,6 +1404,28 @@
 				<Value type="3">RECKONINGMASTERY_13_PROGRESS</Value>
 				<Value type="3">RECKONINGMASTERY_14</Value>
 				<Value type="3">RECKONINGMASTERY_14_PROGRESS</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026: Alliance Mastery -->
+				<Value type="3">ALLIANCEMASTERY</Value>
+				<Value type="3">ALLIANCEMASTERY_PROGRESS</Value>
+				<Value type="3">ALLIANCEMASTERY_1</Value>
+				<Value type="3">ALLIANCEMASTERY_1_PROGRESS</Value>
+				<Value type="3">ALLIANCEMASTERY_2</Value>
+				<Value type="3">ALLIANCEMASTERY_2_PROGRESS</Value>
+				<Value type="3">ALLIANCEMASTERY_3</Value>
+				<Value type="3">ALLIANCEMASTERY_3_PROGRESS</Value>
+				<Value type="3">ALLIANCEMASTERY_4</Value>
+				<Value type="3">ALLIANCEMASTERY_4_PROGRESS</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery -->
+				<Value type="3">SYNTHETICMASTERY</Value>
+				<Value type="3">SYNTHETICMASTERY_PROGRESS</Value>
+				<Value type="3">SYNTHETICMASTERY_1</Value>
+				<Value type="3">SYNTHETICMASTERY_1_PROGRESS</Value>
+				<Value type="3">SYNTHETICMASTERY_2</Value>
+				<Value type="3">SYNTHETICMASTERY_2_PROGRESS</Value>
+				<Value type="3">SYNTHETICMASTERY_3</Value>
+				<Value type="3">SYNTHETICMASTERY_3_PROGRESS</Value>
+				<!-- END MILAN -->
 				<Value type="3">OUTSIDERMASTERY_1</Value>
 				<Value type="3">OUTSIDERMASTERY_1_PROGRESS</Value>
 				<Value type="3">OUTSIDERMASTERY_2</Value>

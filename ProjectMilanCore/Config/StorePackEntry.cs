@@ -48,6 +48,11 @@ namespace ProjectMilanCore.Config
         public int CreditCost { get; set; }
 
         /// <summary>
+        /// Never listed in the store
+        /// </summary>
+        public bool Unlisted { get; set; }
+
+        /// <summary>
         /// How many times one player can buy this pack. Null for unlimited. Requires <see cref="PlayerVariableId"/>,
         /// as the purchase count is stored in a per-player variable.
         /// </summary>

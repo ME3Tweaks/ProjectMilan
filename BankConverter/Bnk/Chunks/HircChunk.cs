@@ -9,6 +9,11 @@ public sealed class HircConversionStats
     public Dictionary<byte, int> Skipped = new();
     public List<string> Errors = new();
 
+    /// <summary>
+    /// Number of objects intentionally dropped by <see cref="Hirc.ContainerChildRemovals"/>
+    /// </summary>
+    public int Removed;
+
     /// <summary>Number of PrefetchStreaming source replacements truncated to a header+margin fragment
     /// (see PrefetchBuilder) instead of embedded in full.</summary>
     public int PrefetchFragmentsBuilt;
@@ -55,12 +60,12 @@ public static class HircChunk
             {
                 switch (type)
                 {
-                    case 0x02: // Sound
+                    case HircType.Sound:
                         r.U32(); // Id
                         var src = Hirc.BankSourceData.ReadV56(r);
                         result[src.SourceId] = src.StreamType;
                         break;
-                    case 0x0B: // MusicTrack
+                    case HircType.MusicTrack:
                         var track = Hirc.MusicTrack.ReadV56(r);
                         foreach (var s in track.Sources) result[s.SourceId] = s.StreamType;
                         break;
@@ -131,12 +136,50 @@ public static class HircChunk
 
         var convertedObjects = new List<byte[]>();
 
+        var addedObjects = new List<byte[]>();
+        var addedAttenuationIds = new HashSet<uint>();
+        void AddAttenuationFor(uint nodeId)
+        {
+            if (AttenuationOverrides.For(nodeId) is { } attenuation && addedAttenuationIds.Add(attenuation.Id))
+            {
+                var body = attenuation.WriteV134();
+                var obj = new BankWriter();
+                obj.U8(HircType.Attenuation);
+                obj.U32((uint)body.Length);
+                obj.Bytes(body);
+                addedObjects.Add(obj.ToArray());
+            }
+        }
+        byte[] ConvertSwitch(SwitchContainer sw)
+        {
+            AddAttenuationFor(sw.Id);
+            return sw.WriteV134(remapBusId, IsFxSupported);
+        }
+        var removedThisObject = false;
+        byte[] ConvertRanSeq(RandomSequenceContainer c)
+        {
+            AddAttenuationFor(c.Id);
+            ContainerChildRemovals.Apply(c);
+            return c.WriteV134(remapBusId, IsFxSupported);
+        }
+        byte[]? ConvertSound(Sound s)
+        {
+            if (ContainerChildRemovals.IsRemovedSound(s))
+            {
+                removedThisObject = true;
+                return null;
+            }
+            AddAttenuationFor(s.Id);
+            return s.WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported);
+        }
+
         for (var i = 0; i < count; i++)
         {
             var type = r.U8();
             var sectionSize = r.U32();
             var bodyStart = r.Position;
             var bodyEnd = bodyStart + (int)sectionSize;
+            removedThisObject = false;
 
             try
             {
@@ -150,18 +193,18 @@ public static class HircChunk
 
                 byte[]? body = type switch
                 {
-                    0x01 => AkState.ReadV56(r).WriteV134(),
-                    0x02 => Sound.ReadV56(r).WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported),
-                    0x03 => AkAction.ReadV56(r).WriteV134(remapBusId),
-                    0x04 => Event.ReadV56(r).WriteV134(),
-                    0x05 => RandomSequenceContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x06 => SwitchContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x07 => ActorMixer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x08 => Bus.ReadV56(r).WriteV134(remapBusId),
-                    0x09 => LayerContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x0A => MusicSegment.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
-                    0x0B => MusicTrack.ReadV56(r).WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported),
-                    0x0E => Attenuation.ReadV56(r).WriteV134(),
+                    HircType.State => AkState.ReadV56(r).WriteV134(),
+                    HircType.Sound => ConvertSound(Sound.ReadV56(r)),
+                    HircType.Action => AkAction.ReadV56(r).WriteV134(remapBusId),
+                    HircType.Event => Event.ReadV56(r).WriteV134(),
+                    HircType.RandomSequenceContainer => ConvertRanSeq(RandomSequenceContainer.ReadV56(r)),
+                    HircType.SwitchContainer => ConvertSwitch(SwitchContainer.ReadV56(r)),
+                    HircType.ActorMixer => ActorMixer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    HircType.Bus => Bus.ReadV56(r).WriteV134(remapBusId),
+                    HircType.LayerContainer => LayerContainer.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    HircType.MusicSegment => MusicSegment.ReadV56(r).WriteV134(remapBusId, IsFxSupported),
+                    HircType.MusicTrack => MusicTrack.ReadV56(r).WriteV134(remapBusId, sourceSizeOverride, isFullyEmbedded, IsFxSupported),
+                    HircType.Attenuation => Attenuation.ReadV56(r).WriteV134(),
                     0x12 => ConvertFxOrNull(FxBase.ReadV56(r)),
                     0x13 => ConvertFxOrNull(FxBase.ReadV56(r)),
                     _ => null,
@@ -175,6 +218,10 @@ public static class HircChunk
                     obj.Bytes(body);
                     convertedObjects.Add(obj.ToArray());
                     stats.Converted[type] = stats.Converted.GetValueOrDefault(type) + 1;
+                }
+                else if (removedThisObject)
+                {
+                    stats.Removed++;
                 }
                 else
                 {
@@ -191,7 +238,11 @@ public static class HircChunk
         }
 
         var w = new BankWriter();
-        w.U32((uint)convertedObjects.Count);
+        w.U32((uint)(addedObjects.Count + convertedObjects.Count));
+        foreach (var obj in addedObjects)
+        {
+            w.Bytes(obj);
+        }
         foreach (var obj in convertedObjects) w.Bytes(obj);
         return w.ToArray();
     }

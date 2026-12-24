@@ -42,6 +42,10 @@
 			<Property name="dropoffzonespawntag" type="0">ExtractionPoint</Property>
 			<Property name="mindistancetodropoffzone" type="0">2500.0f</Property>
 			<Property name="numdropoffsrequired" type="0">2</Property>
+			<!-- MILAN CHANGE - 11/29/2026 - Mgamerz - Pickups prefer points further from drop off -->
+			<Property name="pickupdistancebias" type="0">2.0f</Property>
+			<Property name="pickupdistancebiaspertier" type="0">1.0f</Property>
+			<Property name="pickupspreadbias" type="0">0.0f</Property>
 			<Property name="objectivesrequired">
 				<Value type="3">(ObjectiveType=RetrieveDropOffDLC, MinimumObjectivesRequired=1, MaximumObjectivesAllowed=1)</Value>
 				<Value type="3">(ObjectiveType=RetrievePickupDLC1, MinimumObjectivesRequired=1, MaximumObjectivesAllowed=1)</Value>
@@ -495,12 +499,10 @@
 				<Value type="3">(Index=60,Name=DLC_CIT1,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_10,XboxAchievementID=164,XboxAvatarAwardID=,PS3TrophyID=60,Title=813081,Incomplete=813082,Complete=813082,NotificationText=,MPNotificationText=,PointValue=25,Icon="DLC_MPImages.Medals.60_priority_target",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="3">(Index=61,Name=DLC_CIT2,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_11,XboxAchievementID=165,XboxAvatarAwardID=,PS3TrophyID=61,Title=813083,Incomplete=813084,Complete=813084,NotificationText=,MPNotificationText=,PointValue=25,Icon="DLC_MPImages.Medals.61_high_society",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="3">(Index=62,Name=DLC_CIT3,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_12,XboxAchievementID=166,XboxAvatarAwardID=,PS3TrophyID=62,Title=813085,Incomplete=813086,Complete=813086,NotificationText=,MPNotificationText=,PointValue=25,Icon="DLC_MPImages.Medals.62_team_player",IsMultiplayerOnly=FALSE)</Value>
-				<Value type="3">(Index=63,Name=DLC_CIT4,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_13,XboxAchievementID=167,XboxAvatarAwardID=,PS3TrophyID=63,Title=813087,Incomplete=813088,Complete=813088,NotificationText=,MPNotificationText=,PointValue=50,Icon="DLC_MPImages.Medals.63_last_resort",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="3">(Index=64,Name=DLC_CIT5,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_14,XboxAchievementID=168,XboxAvatarAwardID=,PS3TrophyID=64,Title=813089,Incomplete=813090,Complete=813090,NotificationText=,MPNotificationText=,PointValue=10,Icon="DLC_MPImages.Medals.64_perfect_host",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="3">(Index=65,Name=DLC_CIT6,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_15,XboxAchievementID=169,XboxAvatarAwardID=,PS3TrophyID=65,Title=813091,Incomplete=813092,Complete=813092,NotificationText=,MPNotificationText=,PointValue=15,Icon="DLC_MPImages.Medals.65_king_castle",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="3">(Index=66,Name=DLC_CIT7,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_16,XboxAchievementID=170,XboxAvatarAwardID=,PS3TrophyID=66,Title=813093,Incomplete=813094,Complete=813094,NotificationText=,MPNotificationText=,PointValue=25,Icon="DLC_MPImages.Medals.66_technical_issues",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="3">(Index=67,Name=DLC_CIT8,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_17,XboxAchievementID=171,XboxAvatarAwardID=,PS3TrophyID=67,Title=813095,Incomplete=813096,Complete=813096,NotificationText=,MPNotificationText=,PointValue=25,Icon="DLC_MPImages.Medals.67_simulated_hero",IsMultiplayerOnly=FALSE)</Value>
-				<Value type="3">(Index=68,Name=DLC_CIT9,Parent=none,LinkedAchievementID=ACHIEVEMENT_DLC_18,XboxAchievementID=172,XboxAvatarAwardID=,PS3TrophyID=68,Title=814351,Incomplete=814352,Complete=814352,NotificationText=,MPNotificationText=,PointValue=50,Icon="DLC_MPImages.Medals.68_one_and_only",IsMultiplayerOnly=FALSE)</Value>
 				<Value type="4">(Index=104,Name=SQUADELITE,Title=770340,Incomplete=770691,Complete=770691,PointValue=130,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SQUADELITE,GrinderAccomplishmentName=MASSEFFECT_GOLD_PROGRESS,bRepeatableChallenge=TRUE)</Value>
 				<Value type="3">(Index=104,Name=SQUADELITE,Title=770340,Incomplete=770691,Complete=770691,PointValue=200,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SQUADELITE,GrinderAccomplishmentName=MASSEFFECT_GOLD_PROGRESS,bRepeatableChallenge=FALSE)</Value>
 				<Value type="3">(Index=610,Name=COLLECTORSNIPERRIFLE2,Title=770462,Incomplete=770822,Complete=770822,PointValue=10,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SNIPERRIFLEMASTERY,GrinderAccomplishmentName=SNIPERRIFLEMASTERY_GOLD_PROGRESS,bRepeatableChallenge=TRUE)</Value>
@@ -582,6 +584,19 @@
 				<Value type="3">(Index=702,Name=RECKONINGMASTERY_13,Title=814575,Incomplete=814582,Complete=814582,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=RECKONINGMASTERY_1GROUP,GrinderAccomplishmentName=RECKONINGMASTERY_1GROUP_PROGRESS,bRepeatableChallenge=TRUE)</Value>
 				<Value type="3">(Index=697,Name=RECKONINGMASTERY_8,Title=814570,Incomplete=814577,Complete=814577,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=RECKONINGMASTERY_1GROUP,GrinderAccomplishmentName=RECKONINGMASTERY_1GROUP_PROGRESS,bRepeatableChallenge=TRUE)</Value>
 				<Value type="3">(Index=703,Name=RECKONINGMASTERY_14,Title=814576,Incomplete=814583,Complete=814583,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=RECKONINGMASTERY_1GROUP,GrinderAccomplishmentName=RECKONINGMASTERY_1GROUP_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026 - Alliance Mastery (675)  -->
+				<Value type="3">(Index=675,Name=ALLIANCEMASTERY,Title=814513,Incomplete=814514,Complete=814514,PointValue=200,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=ALLIANCEMASTERY,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=689,Name=ALLIANCEMASTERY_1,Title=814551,Incomplete=814557,Complete=814557,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=ALLIANCEMASTERY,GrinderAccomplishmentName=ALLIANCEMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=676,Name=ALLIANCEMASTERY_2,Title=814516,Incomplete=814517,Complete=814517,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=ALLIANCEMASTERY,GrinderAccomplishmentName=ALLIANCEMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=677,Name=ALLIANCEMASTERY_3,Title=814518,Incomplete=814519,Complete=814519,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=ALLIANCEMASTERY,GrinderAccomplishmentName=ALLIANCEMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=678,Name=ALLIANCEMASTERY_4,Title=814520,Incomplete=814521,Complete=814521,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=ALLIANCEMASTERY,GrinderAccomplishmentName=ALLIANCEMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery (671)  -->
+				<Value type="3">(Index=671,Name=SYNTHETICMASTERY,Title=814503,Incomplete=814504,Complete=814504,PointValue=200,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SYNTHETICMASTERY,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=672,Name=SYNTHETICMASTERY_1,Title=814506,Incomplete=814507,Complete=814507,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SYNTHETICMASTERY,GrinderAccomplishmentName=SYNTHETICMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=673,Name=SYNTHETICMASTERY_2,Title=814508,Incomplete=814509,Complete=814509,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SYNTHETICMASTERY,GrinderAccomplishmentName=SYNTHETICMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<Value type="3">(Index=674,Name=SYNTHETICMASTERY_3,Title=814510,Incomplete=814511,Complete=814511,PointValue=20,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=SYNTHETICMASTERY,GrinderAccomplishmentName=SYNTHETICMASTERY_PROGRESS,bRepeatableChallenge=TRUE)</Value>
+				<!-- END MILAN -->
 				<Value type="3">(Index=600,Name=WEEKLY1GROUP,Title=774519,PointValue=10,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=WEEKLY1GROUP,GrinderAccomplishmentName=WEEKEND_PROGRESS,bRepeatableChallenge=FALSE)</Value>
 				<Value type="3">(Index=601,Name=WEEKLY1,Title=796076,Incomplete=796077,Complete=796077,PointValue=0,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=WEEKLY1GROUP,GrinderAccomplishmentName=WEEKLY1GROUP_PROGRESS,bRepeatableChallenge=FALSE)</Value>
 				<Value type="3">(Index=602,Name=WEEKLY2GROUP,Title=774519,PointValue=10,Icon="GUI_MPImages_SMP.ChallengeNotifi",IsMultiplayerOnly=TRUE,ChallengeGroupName=WEEKLY2GROUP,GrinderAccomplishmentName=WEEKEND_PROGRESS,bRepeatableChallenge=FALSE)</Value>
@@ -1005,6 +1020,19 @@
 				<Value type="3">(Index=702,Name=RECKONINGMASTERY_13_PROGRESS)</Value>
 				<Value type="3">(Index=697,Name=RECKONINGMASTERY_8_PROGRESS)</Value>
 				<Value type="3">(Index=703,Name=RECKONINGMASTERY_14_PROGRESS)</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026 - Alliance Mastery (675)  -->
+				<Value type="3">(Index=675,Name=ALLIANCEMASTERY_PROGRESS)</Value>
+				<Value type="3">(Index=689,Name=ALLIANCEMASTERY_1_PROGRESS)</Value>
+				<Value type="3">(Index=676,Name=ALLIANCEMASTERY_2_PROGRESS)</Value>
+				<Value type="3">(Index=677,Name=ALLIANCEMASTERY_3_PROGRESS)</Value>
+				<Value type="3">(Index=678,Name=ALLIANCEMASTERY_4_PROGRESS)</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery (671)  -->
+				<Value type="3">(Index=671,Name=SYNTHETICMASTERY_PROGRESS)</Value>
+				<Value type="3">(Index=672,Name=SYNTHETICMASTERY_1_PROGRESS)</Value>
+				<Value type="3">(Index=673,Name=SYNTHETICMASTERY_2_PROGRESS)</Value>
+				<Value type="3">(Index=674,Name=SYNTHETICMASTERY_3_PROGRESS)</Value>
+				<!-- END MILAN -->
 				<Value type="3">(Index=600,Name=WEEKLY1GROUP_PROGRESS)</Value>
 				<Value type="3">(Index=601,Name=WEEKLY1_PROGRESS)</Value>
 				<Value type="3">(Index=602,Name=WEEKLY2GROUP_PROGRESS)</Value>
@@ -1581,6 +1609,67 @@
 				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=RECKONINGMASTERY_13_PROGRESS,DamageSource=788082)</Value>
 				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=RECKONINGMASTERY_8_PROGRESS,DamageSource=793101)</Value>
 				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=RECKONINGMASTERY_14_PROGRESS,DamageSource=793182)</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026 - Alliance Mastery (675)  -->
+				<Value type="3">(ChallengeType=CET_None,AccomplishmentProgressName=ALLIANCEMASTERY_PROGRESS)</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_1_PROGRESS,PlayerKit="InfiltratorFembot")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="AdeptHumanMale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="AdeptHumanFemale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="SoldierHumanMale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="SoldierHumanFemale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="EngineerHumanMale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="EngineerHumanFemale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="SentinelHumanMale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="SentinelHumanFemale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="InfiltratorHumanMale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="InfiltratorHumanFemale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="VanguardHumanMale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="VanguardHumanFemale")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="AdeptN7")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="SoldierN7")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="EngineerN7")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="SentinelN7")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="InfiltratorN7")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,PlayerKit="VanguardN7")</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=744335)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=573098)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=573100)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=650898)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=573102)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=744389)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,DamageSource=573104)</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPNov")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPSlum")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPOcean")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPHosp")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPRoad")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPNov3")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPNov2")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPSlum2")</Value>
+				<!-- Eventual hazard map variants -->
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPOcean2")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPHosp2")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,MapName="BioP_MPRoad2")</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery (671)  -->
+				<Value type="3">(ChallengeType=CET_None,AccomplishmentProgressName=SYNTHETICMASTERY_PROGRESS)</Value>
+				<!-- Geth Waves Completed on every playable geth kit -->
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_1_PROGRESS,PlayerKit="SoldierGeth")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_1_PROGRESS,PlayerKit="EngineerGeth")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_1_PROGRESS,PlayerKit="InfiltratorGeth")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_1_PROGRESS,PlayerKit="SoldierGethDestroyer")</Value>
+				<!-- Geth Weapon Use on Geth Pulse Rifle, Geth Plasma Shotgun, Geth Plasma SMG, Geth Spitfire, Javelin -->
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=SYNTHETICMASTERY_2_PROGRESS,DamageSource=546169)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=SYNTHETICMASTERY_2_PROGRESS,DamageSource=560869)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=SYNTHETICMASTERY_2_PROGRESS,DamageSource=728037)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=SYNTHETICMASTERY_2_PROGRESS,DamageSource=814438)</Value>
+				<Value type="3">(ChallengeType=CET_DamageScore,AccomplishmentProgressName=SYNTHETICMASTERY_2_PROGRESS,DamageSource=551047)</Value>
+				<!-- Attican Traverse Defense (Dagger, Hydra) and their hazard variants, matching the MP5 string -->
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_3_PROGRESS,MapName="BioP_MPDish")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_3_PROGRESS,MapName="BioP_MPGeth")</Value>
+				<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_3_PROGRESS,MapName="BioP_MPDish2")</Value>
+				<!-- Eventual hazard map variant -->
+				<!--<Value type="3">(ChallengeType=CET_WavesCompleted,AccomplishmentProgressName=SYNTHETICMASTERY_3_PROGRESS,MapName="BioP_MPGeth2")</Value>-->
+				<!-- END MILAN -->
 				<Value type="3">(ChallengeType=CET_None,AccomplishmentProgressName=WEEKLY1GROUP_PROGRESS, EventStartTime=1350072000, EventEndTime=1350907200)</Value>
 				<Value type="3">(ChallengeType=CET_None,AccomplishmentProgressName=WEEKLY2GROUP_PROGRESS,EventStartTime=1350845952,EventEndTime=1351537280)</Value>
 				<Value type="3">(ChallengeType=CET_None,AccomplishmentProgressName=WEEKLY3GROUP_PROGRESS,EventStartTime=1351493888,EventEndTime=1352141952)</Value>
@@ -2038,6 +2127,19 @@
 				<Value type="3">(AccomplishmentName=RECKONINGMASTERY_13,AccomplishmentProgressName=RECKONINGMASTERY_13_PROGRESS,Goal=200000,Interval=50000,Title=814575,Description=814582)</Value>
 				<Value type="3">(AccomplishmentName=RECKONINGMASTERY_8,AccomplishmentProgressName=RECKONINGMASTERY_8_PROGRESS,Goal=200000,Interval=50000,Title=814570,Description=814577)</Value>
 				<Value type="3">(AccomplishmentName=RECKONINGMASTERY_14,AccomplishmentProgressName=RECKONINGMASTERY_14_PROGRESS,Goal=200000,Interval=50000,Title=814576,Description=814583)</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026 - Alliance Mastery (675). Using shipped strings that were unused in MP5 -->
+				<Value type="3">(AccomplishmentName=ALLIANCEMASTERY,AccomplishmentProgressName=ALLIANCEMASTERY_PROGRESS,Goal=4,Interval=1,Title=814513,Description=814514)</Value>
+				<Value type="3">(AccomplishmentName=ALLIANCEMASTERY_1,AccomplishmentProgressName=ALLIANCEMASTERY_1_PROGRESS,Goal=200,Interval=50,Title=814551,Description=814557)</Value>
+				<Value type="3">(AccomplishmentName=ALLIANCEMASTERY_2,AccomplishmentProgressName=ALLIANCEMASTERY_2_PROGRESS,Goal=500,Interval=125,Title=814516,Description=814517)</Value>
+				<Value type="3">(AccomplishmentName=ALLIANCEMASTERY_3,AccomplishmentProgressName=ALLIANCEMASTERY_3_PROGRESS,Goal=500000,Interval=125000,Title=814518,Description=814519)</Value>
+				<Value type="3">(AccomplishmentName=ALLIANCEMASTERY_4,AccomplishmentProgressName=ALLIANCEMASTERY_4_PROGRESS,Goal=200,Interval=50,Title=814520,Description=814521)</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery (671). Using shipped strings that were unused in MP5 -->
+				<Value type="3">(AccomplishmentName=SYNTHETICMASTERY,AccomplishmentProgressName=SYNTHETICMASTERY_PROGRESS,Goal=3,Interval=1,Title=814503,Description=814504)</Value>
+				<Value type="3">(AccomplishmentName=SYNTHETICMASTERY_1,AccomplishmentProgressName=SYNTHETICMASTERY_1_PROGRESS,Goal=200,Interval=50,Title=814506,Description=814507)</Value>
+				<Value type="3">(AccomplishmentName=SYNTHETICMASTERY_2,AccomplishmentProgressName=SYNTHETICMASTERY_2_PROGRESS,Goal=500000,Interval=125000,Title=814508,Description=814509)</Value>
+				<Value type="3">(AccomplishmentName=SYNTHETICMASTERY_3,AccomplishmentProgressName=SYNTHETICMASTERY_3_PROGRESS,Goal=200,Interval=50,Title=814510,Description=814511)</Value>
+				<!-- END MILAN -->
 				<Value type="3">(AccomplishmentName=WEEKLY1GROUP,AccomplishmentProgressName=WEEKLY1GROUP_PROGRESS,Goal=1,Interval=1,Title=774519,Description=770839)</Value>
 				<Value type="3">(AccomplishmentName=WEEKLY1,AccomplishmentProgressName=WEEKLY1_PROGRESS,Goal=1,Interval=0,Title=796076,Description=796077)</Value>
 				<Value type="3">(AccomplishmentName=WEEKLY2GROUP,AccomplishmentProgressName=WEEKLY2GROUP_PROGRESS,Goal=1,Interval=1,Title=774519,Description=770839)</Value>
@@ -2132,6 +2234,12 @@
 				<Value type="3">(RewardIDGranted=127,AccomplishmentName=BIOTICMASTERY)</Value>
 				<Value type="3">(RewardIDGranted=128,AccomplishmentName=TECHMASTERY)</Value>
 				<Value type="3">(RewardIDGranted=206, AccomplishmentName=RECKONINGMASTERY_1GROUP); GRANT A BANNER</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026 - Alliance Mastery (675) -->
+				<Value type="3">(RewardIDGranted=259, AccomplishmentName=ALLIANCEMASTERY)</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery (671): Geth Prime banner -->
+				<Value type="3">(RewardIDGranted=271, AccomplishmentName=SYNTHETICMASTERY)</Value>
+				<!-- END MILAN -->
 				<Value type="3">(AccomplishmentName=WEEKLY1GROUP, EntitlementIDGranted=1500101, bUseNucleusCheck=TRUE )</Value>
 				<Value type="3">(AccomplishmentName=WEEKLY2GROUP, EntitlementIDGranted=1500102, bUseNucleusCheck=TRUE )</Value>
 				<Value type="3">(AccomplishmentName=WEEKLY3GROUP, EntitlementIDGranted=1500104, bUseNucleusCheck=TRUE )</Value>
@@ -2453,6 +2561,8 @@
 				<Value type="3">(ClassName="conmp5dlctest",ID=663)</Value>
 				<Value type="3">(ClassName="collectible20",ID=670)</Value>
 				<!-- Milan IDs (start at 700)-->
+				<!-- Patch notes version seen -->
+				<Value type="3">(ClassName="LastPatchNotesSeen",ID=822)</Value>
 				<!-- Chakram Launcher-->
 				<!-- Weapon Stabilizer Gear -->
 			</Property>
@@ -2736,6 +2846,15 @@
 		<Section name="sfxgamecontent.sfxprojectile_powercustomaction_proximitymine">
 			<Property name="bignoremultiplayerwaveendcleanup" type="0">true</Property>
 		</Section>
+		<!-- MILAN CHANGE - 11/27/2026 - Mgamerz - Regeneration Module gear. Keep in line with GearPipeline tokens -->
+		<Section name="sfxgamecontent_milan.sfxgameeffect_matchconsumable_gear_regen">
+			<Property name="pulseinterval[0]" type="0">3.5f</Property>
+			<Property name="pulseinterval[1]" type="0">3.0f</Property>
+			<Property name="pulseinterval[2]" type="0">2.5f</Property>
+			<Property name="pulseinterval[3]" type="0">2.0f</Property>
+			<Property name="pulseinterval[4]" type="0">1.5f</Property>
+		</Section>
+		<!-- END MILAN CHANGE -->
 		<!-- MILAN CHANGE - Mgamerz - Add overlay choice options -->
 		<Section name="sfxgamecontent_milanbase.sfxgui_option_milanchoice">
 			<Property name="choices">
@@ -2743,6 +2862,22 @@
 				<Value type="3">(OptionId=OPTION_Milan_2,SettingId=4,BitOffset=2,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=Bloodlust,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
 				<Value type="3">(OptionId=OPTION_Milan_3,SettingId=4,BitOffset=4,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=RepairMatrix,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
 				<Value type="3">(OptionId=OPTION_Milan_4,SettingId=4,BitOffset=6,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=KroganRage,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_5,SettingId=4,BitOffset=8,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=AdrenalineRush,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_6,SettingId=4,BitOffset=10,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=Marksman,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_7,SettingId=4,BitOffset=12,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=StimulantPack,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_9,SettingId=4,BitOffset=14,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=DevastatorMode,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<Value type="3">(OptionId=OPTION_Milan_10,SettingId=4,BitOffset=16,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=ScreenOverlays,Overlay=BioticFocus,Values=((Label=163193,Story=49875824,Value=0),(Label=49875823,Story=49875825,Value=1),(Label=163205,Story=49875826,Value=2)))</Value>
+				<!-- MILAN CHANGE - 11/26/2026 - Mgamerz - GUI visibility toggles -->
+				<Value type="3">(OptionId=OPTION_MilanGUI_1,SettingId=9,BitOffset=0,BitCount=2,DefaultValue=0,DefaultChoice=0,ChangeHook=GUIVisibility,Values=((Label=653225,Story=49876002,Value=0),(Label=653223,Story=49876002,Value=1)))</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Credit multiplier -->
+				<Value type="3">(OptionId=OPTION_Milan_8,SettingId=20,BitOffset=0,BitCount=4,DefaultValue=0,DefaultChoice=0,Values=((Label=49876008,Story=49876007,Value=0),(Label=49876009,Story=49876007,Value=1),(Label=49876010,Story=49876007,Value=2),(Label=49876011,Story=49876007,Value=3),(Label=49876012,Story=49876007,Value=4),(Label=49876013,Story=49876007,Value=5),(Label=49876014,Story=49876007,Value=6),(Label=49876015,Story=49876007,Value=7),(Label=49876016,Story=49876007,Value=8),(Label=49876017,Story=49876007,Value=9)))</Value>
+			</Property>
+		</Section>
+		<!-- END MILAN CHANGE -->
+		<!-- MILAN CHANGE - 11/26/2026 - Mgamerz - GUI visibility defaults -->
+		<Section name="sfxgamecontent_milanbase.milanguivisibility">
+			<Property name="defaults">
+				<Value type="3">(Element=GUIElement_NearestTeammate,bDefaultVisible=true)</Value>
 			</Property>
 		</Section>
 		<!-- END MILAN CHANGE -->
@@ -2752,6 +2887,11 @@
 				<Value type="3">(Overlay=Bloodlust,ProfileIndex=1,DefaultLevel=0,bAllowNone=true)</Value>
 				<Value type="3">(Overlay=RepairMatrix,ProfileIndex=2,DefaultLevel=0,bAllowNone=true)</Value>
 				<Value type="3">(Overlay=KroganRage,ProfileIndex=3,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=AdrenalineRush,ProfileIndex=4,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=Marksman,ProfileIndex=5,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=StimulantPack,ProfileIndex=6,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=DevastatorMode,ProfileIndex=7,DefaultLevel=0,bAllowNone=true)</Value>
+				<Value type="3">(Overlay=BioticFocus,ProfileIndex=8,DefaultLevel=0,bAllowNone=true)</Value>
 			</Property>
 			<Property name="targets">
 				<Value type="3">(Overlay=GethVision,Type=OTT_DistributionOutput,ObjectPath="BioVFX_DLC_MP1_Geth.Particles.GethVision_Gui.ParticleModuleColorOverLife_0.DistributionFloatParticleParameter_2310",Field=MaxOutput,Normal=20.0,Reduced=7.0,Off=0.0)</Value>
@@ -2764,8 +2904,20 @@
 				<Value type="3">(Overlay=GethVision,Type=OTT_ScalarParameter,ObjectPath="BioVFX_DLC_MP1_Geth.Materials.Geth_Vision_post_Mat_INST",Field=Milan_SceneAdd,Normal=1.0,Reduced=0.5,Off=0.0)</Value>
 				<Value type="3">(Overlay=GethVision,Type=OTT_ScalarParameter,ObjectPath="BioVFX_MP5_Gear.Materials.Geth_Vision_post_Mat_MP5",Field=Milan_Aberration,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
 				<Value type="3">(Overlay=GethVision,Type=OTT_ScalarParameter,ObjectPath="BioVFX_MP5_Gear.Materials.Geth_Vision_post_Mat_MP5",Field=Milan_SceneAdd,Normal=1.0,Reduced=0.5,Off=0.0)</Value>
-				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Strength,Normal=1.0,Reduced=1.0,Off=0.0)</Value>
-				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Gain,Normal=5.0,Reduced=1.5,Off=5.0)</Value>
+				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Strength,Normal=1.0,Reduced=0.35,Off=0.0)</Value>
+				<Value type="3">(Overlay=KroganRage,Type=OTT_ScalarParameter,ObjectPath="BioVFX_C_KroganBerserk.FrameBuffer.KroganBerserk_FB_INST",Field=Milan_Gain,Normal=5.0,Reduced=5.0,Off=5.0)</Value>
+				<!-- Adrenaline Rush, Marksman and Stimulant Pack all use curves -->
+				<Value type="3">(Overlay=AdrenalineRush,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Adrenaline.VCFX.AdrenalineRush_VCFX.RvrCEffectModuleFramebuffer_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=AdrenalineRush,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Adrenaline.VCFX.AdrenalineRush_VCFX.RvrCEffectModuleFramebuffer_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=Marksman,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Marksmen.VCFX.Marksmen_FB_VCFX.RvrCEffectModuleParameters_0",Field=Color_Burn,Normal=1.0,Reduced=0.25,Off=0.0)</Value>
+				<Value type="3">(Overlay=Marksman,Type=OTT_EffectCurve,ObjectPath="BioVFX_C_Marksmen.VCFX.Marksmen_FB_VCFX.RvrCEffectModuleParameters_1",Field=Color_Burn,Normal=1.0,Reduced=0.25,Off=0.0)</Value>
+				<Value type="3">(Overlay=StimulantPack,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP4_Tur_SP.VCFX.StimulantPack_VCFX.RvrCEffectModuleFramebuffer_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=StimulantPack,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP4_Tur_SP.VCFX.StimulantPack_VCFX.RvrCEffectModuleFramebuffer_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=DevastatorMode,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP3_Soldier.VCFX.Devastator_Mode_VCFX.RvrCEffectModuleFramebuffer_1",Field=Alpha,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=DevastatorMode,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP3_Soldier.VCFX.DevastatorMode_FB_VCFX.RvrCEffectModuleParameters_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=DevastatorMode,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP3_Soldier.VCFX.DevastatorMode_FB_VCFX.RvrCEffectModuleParameters_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=BioticFocus,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP5_Vanguard.VCFX.BioticFocus_Mode_Particle_VCFX.RvrCEffectModuleParameters_0",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
+				<Value type="3">(Overlay=BioticFocus,Type=OTT_EffectCurve,ObjectPath="BioVFX_MP5_Vanguard.VCFX.BioticFocus_Mode_Particle_VCFX.RvrCEffectModuleParameters_1",Field=Intensity,Normal=1.0,Reduced=0.3,Off=0.0)</Value>
 			</Property>
 		</Section>
 		<!-- MILAN CHANGE - Mgamerz - Kills by these damage types ragdoll pawns that normally can't be -->
@@ -4143,6 +4295,8 @@
 			<Property name="armorweakness" type="0">(BaseValue=0.25f,Formula=BonusIsHardValue)</Property>
 			<Property name="detonationparameters" type="0">(BlockedByObjects=false,ImpactPlaceables=true,ConeAngle=150,HitDirectionOffset=(Pitch=5000))</Property>
 			<Property name="display_fireimpactdamage" type="0">0.75f</Property>
+			<!-- MILAN CHANGE - 12/05/2026 - Mgamerz - Cryo Shield must set this or it leaks crust effects as they never expire  -->
+			<Property name="effectduration" type="0">(BaseValue=5.f)</Property>
 			<Property name="evolve_armorreduction" type="0">0.5f</Property>
 			<Property name="evolve_cryoduration" type="0">5.f</Property>
 			<Property name="evolve_customspreebonus" type="0">0.f</Property>
@@ -6543,6 +6697,8 @@
 			<Property name="weightcapacitybonus" type="0">(BaseValue=0.15f,Formula=BonusIsHardValue)</Property>
 		</Section>
 		<Section name="sfxgamempcontent.sfxprimp">
+			<!-- MILAN CHANGE - 12/21/2026 - Mgamerz - support points for giving an ally one full bar of shields (value here is bronze, 3 allies on Gold = 200) -->
+			<Property name="supportscoreperally" type="0">41.67f</Property>
 			<Property name="emblemlist">
 				<!-- Online challenge banners (ChallengeBanners.*) are registered at build time by NonStartup (OnlineContentRegistration.cs) -->
 				<Value type="3">(ID=104, BackgroundResource="GUI_MPImages_SMP.Challenge.SqadMstr", srTitle=778533)</Value>
@@ -6743,6 +6899,7 @@
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation8",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cra_Crate02_M.Crate02_M",GameName=733610,Scale=0.75f,MeshVOLine=7,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation9",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cra_Crate02_M.Crate02_M",GameName=733610,Scale=0.75f,MeshVOLine=8,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation11",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cra_Crate02_M.Crate02_M",GameName=733611,Scale=0.75f,MeshVOLine=10,TipText=6)</Value>
+				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation16",SpawnLocation=EObjectiveLocation_Table,MeshPath="BioApl_Uti_Computer02.Computer02",GameName=733608,MeshVOLine=3,TipText=6)</Value>
 			</Property>
 			<Property name="objectivetype" type="0">RetrievePickupDLC1</Property>
 			<Property name="requiredspawntags" type="0">Disarm</Property>
@@ -6757,6 +6914,8 @@
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation13",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Cbt_GethMine01.GethMine01",GameName=733615,MeshVOLine=12,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation14",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Ind_ReaperProto.ReaperProto",GameName=733607,MeshVOLine=13,TipText=6)</Value>
 				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation15",SpawnLocation=EObjectiveLocation_Floor,MeshPath="BioApl_Ind_ReaperProto.ReaperProto",GameName=733607,MeshVOLine=14,TipText=6)</Value>
+				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation17",SpawnLocation=EObjectiveLocation_Table,MeshPath="BioApl_Uti_Computer02.Computer02",GameName=733612,MeshVOLine=2,TipText=6)</Value>
+				<Value type="3">(UniqueString="SFXOperation_ObjectiveData_Retrieve_Variation18",SpawnLocation=EObjectiveLocation_Table,MeshPath="BioApl_Ind_ReaperProto.ReaperProto",GameName=733607,MeshVOLine=13,TipText=6)</Value>
 			</Property>
 			<Property name="objectivetype" type="0">RetrievePickupDLC2</Property>
 			<Property name="requiredspawntags" type="0">Disarm</Property>

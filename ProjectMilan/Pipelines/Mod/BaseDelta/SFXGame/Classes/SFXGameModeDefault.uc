@@ -222,6 +222,7 @@ public function bool FindPlayerCover_Internal(out CovPosInfo FoundCover, bool bW
 public function SFXCameraMode GetCameraMode(SFXCameraMode OldCameraMode, out int PreserveTarget, out float TransitionTime, out SFXCameraMode_Interpolate Transition)
 {
     local SFXCameraSetup Setup;
+    local SFXCameraMode NewCameraMode;
     
     Setup = CameraSetup;
     if (Outer.Pawn != None && SFXWeapon(Outer.Pawn.Weapon) != None && SFXWeapon(Outer.Pawn.Weapon).CameraSetup != None)
@@ -232,7 +233,15 @@ public function SFXCameraMode GetCameraMode(SFXCameraMode OldCameraMode, out int
             SFXWeapon(Outer.Pawn.Weapon).CameraSetup = new (Self) Setup.@Class (Setup);
         }
     }
-    return Setup.GetCameraMode(Outer, OldCameraMode, PreserveTarget, TransitionTime, Transition);
+    NewCameraMode = Setup.GetCameraMode(Outer, OldCameraMode, PreserveTarget, TransitionTime, Transition);
+    // MILAN CHANGE - 12/07/2026 - Mgamerz
+    // If storm would be resumed keep the same FOV to avoid rapid FOV changes
+    if (NewCameraMode != None && NewCameraMode == Setup.GetCombatCamera() && (OldCameraMode == Setup.CombatStormCam || SFXCameraMode_Interpolate(OldCameraMode) != None && SFXCameraMode_Interpolate(OldCameraMode).To == Setup.CombatStormCam) && IsStormResumePending())
+    {
+        return Setup.CombatStormCam;
+    }
+    // END MILAN CHANGE
+    return NewCameraMode;
 }
 public function bool GetSnapTarget(optional out int TargetSlotIdx, optional out float TargetSlotPct, optional out ECoverDirection TargetDir)
 {
@@ -947,7 +956,9 @@ public exec function TryHeavyMelee()
             {
                 if (Weapon != None)
                 {
-                    if (BioPawn(Outer.Pawn).bStorming == TRUE)
+                    // MILAN CHANGE - 12/07/2026 - Mgamerz
+                    if (CanStormMelee(oPawn))
+                    // END MILAN CHANGE
                     {
                         Outer.StartCustomActionWithSyncPartner(73);
                         return;
@@ -1009,6 +1020,18 @@ public exec function TryMelee()
             if (Weapon != None)
             {
                 Weapon.CancelReload();
+                // MILAN CHANGE - 11/27/2026 - Mgamerz
+                // Give priority to over-cover grab versus melee (biowear pls)
+                if (oPawn.IsInCover() && oPawn.CoverType == ECoverType.CT_MidLevel && oPawn.CoverAction == ECoverAction.CA_Default && oPawn.VerifyCAHasBeenInstanced(62))
+                {
+                    if (oPawn.CustomActions[62].GetVictimPawn() != None)
+                    {
+                        Outer.StartCustomActionWithSyncPartner(62);
+                        Outer.GenerateTutorialEvent(3);
+                        return;
+                    }
+                }
+                // END MILAN CHANGE
                 Outer.StartCustomAction(132, , , 63);
             }
         }
@@ -1043,7 +1066,9 @@ public exec function TryMelee()
                         return;
                     }
                 }
-                if (oPawn.bStorming == TRUE)
+                // MILAN CHANGE - 12/07/2026 - Mgamerz
+                if (CanStormMelee(oPawn))
+                // END MILAN CHANGE
                 {
                     Outer.StartCustomActionWithSyncPartner(73);
                     Outer.GenerateTutorialEvent(4);
@@ -1275,6 +1300,48 @@ public function TurnStormOff()
 {
     Outer.bWantsToStorm = 0;
 }
+// MILAN CHANGE - 12/07/2026 - Mgamerz
+// Checks for storm input on split omni key or controller as well as 
+public final function bool CanStormMelee(BioPawn oPawn)
+{
+    if (oPawn == None)
+    {
+        return FALSE;
+    }
+    if (oPawn.bStorming)
+    {
+        // Already running
+        return TRUE;
+    }
+    // Melee pressed right after a charged shot (set by MeleePressAction)
+    if (IsTimerActive('StormMeleeGrace'))
+    {
+        return TRUE;
+    }
+    // Not currently marked storming
+    return IsStormResumePending();
+}
+// Charged shot ended storm and it will resume: grace window, sprint + forward held
+public final function bool IsStormResumePending()
+{
+    local BioPlayerInput Input;
+    
+    // Resume pending but native storm cooldown not over yet
+    if (!IsTimerActive('ResumeStormIfSprintHeld') && !(int(Outer.bWantsToStorm) == 1 && Outer.bStormCoolingDown))
+    {
+        // No grace window
+        return FALSE;
+    }
+    Input = BioPlayerInput(Outer.PlayerInput);
+    if (Input == None || Input.MoveStickMag <= 0.800000012 || Input.RawJoyUp <= 0.707000017)
+    {
+        // Not moving forward
+        return FALSE;
+    }
+    // Finally, are you holding sprint?
+    return Input.IsAliasKeyHeld("PC_Sprint") || Input.IsAliasKeyHeld("Shared_Action");
+}
+// END MILAN CHANGE
 public exec function UseAbility(int Ability)
 {
     local SFXGUIInteraction oGUI;

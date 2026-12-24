@@ -240,7 +240,24 @@ private function AS_ControllerFaceButton(string button)
 public final function ConfirmButtonPressed()
 {
     local ECharacterNameResult eResult;
-    
+    local string CleanName;
+
+    // MILAN CHANGE - Mgamerz - 11/21/2026
+    // Sanitize user names
+    CleanName = Class'SFXPRIMP'.static.SanitizeCharacterName(SelectedCharacterName);
+    // MILAN CHANGE - 12/03/2026 - Mgamerz
+    // Allow blank names to be saved to fix regression against 1.0.36
+    if (CleanName == "")
+    {
+        CleanName = " ";
+    }
+    // END MILAN CHANGE
+    if (CleanName != SelectedCharacterName)
+    {
+        SelectedCharacterName = CleanName;
+        AS_RefreshCharacterName(SelectedCharacterName);
+    }
+    // END MILAN CHANGE
     if (SelectedCharacterName == GetUIString(srDefaultPlaceholderName))
     {
         eResult = ECharacterNameResult.ECharacterNameResult_NotUnique;
@@ -298,17 +315,17 @@ public final function KeyboardNameEntryComplete(bool bOK, const string sName)
     
     if (bOK)
     {
-        if (sName == "")
+        // MILAN CHANGE - 12/03/2026 - Mgamerz
+        // Allow blank names to be saved to fix regression against 1.0.36
+        CharacterName = Class'SFXPRIMP'.static.SanitizeCharacterName(Repl(sName, ";", "", FALSE));
+        if (CharacterName == "")
         {
-            Keyboard.DisplayKeyboard(srNameTitle, $0, 0, nMaxNameLength, SelectedCharacterName);
+            CharacterName = " ";
         }
-        else
-        {
-            CharacterName = Repl(sName, ";", "", FALSE);
-            SetCharacterName(CharacterName);
-            AS_RefreshCharacterName(CharacterName);
-            Keyboard = None;
-        }
+        SetCharacterName(CharacterName);
+        AS_RefreshCharacterName(CharacterName);
+        Keyboard = None;
+        // END MILAN CHANGE
     }
 }
 public function bool IsInDeployFlow()

@@ -3,8 +3,8 @@
   "SourceFile": "BioP_MPArmaxSpin.pcc",
   "KillZ": -9000,
   "Sublevels": [
-    "BioD_CitSim_SpinCycle",
-    "BioSnd_CitSim"
+    "BioD_CitSim_Layout006 -> BioD_MPArmaxSpin",
+    "BioSnd_CitSim -> BioSnd_MPArmax"
   ],
   "StartLocations": [
     {
@@ -64,6 +64,7 @@
     {
       "PackageName": "BioD_CitSim_SpinCycle",
       "SourceFile": "BioD_CitSim_Layout006.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [
         {
           "Tag": "FLOOR: ExtractionPoint; SupplyDrop; DropOff",
@@ -738,14 +739,17 @@
             }
           }
         }
-      ]
+      ],
+      "PickupContainers": []
     },
     {
       "PackageName": "BioSnd_CitSim",
       "SourceFile": "BioSnd_CitSim.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": {

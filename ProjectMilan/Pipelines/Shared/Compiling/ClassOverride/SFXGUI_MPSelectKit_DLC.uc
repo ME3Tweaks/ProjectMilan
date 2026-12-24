@@ -23,6 +23,15 @@ var config array<KitDescriptionData> KitDescriptions;
 // to control mouse visibility
 var transient bool bIsPromotionEventActive;
 // END MILAN
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Class promotion rewards
+var config string PromotionRewardPack;
+var config stringref srPromotionSaveFailed;
+var config stringref srPromotionRetry;
+var transient bool bPromotionRewardsPending;
+var transient bool bPromotionRewardsSaved;
+var transient bool bPromotionAnimationDone;
+// END MILAN CHANGE
 
 // Functions
 // MILAN CHANGE DropTheSquid 12/12/2023
@@ -42,11 +51,87 @@ public function PromotionEventActive(bool active)
     {
         SetMouseVisible(false);
     }
-    else 
+    else
     {
         SetMouseVisible(!bUsingGamepad);
-    }     
+        // MILAN CHANGE - 11/28/2026 - Mgamerz
+        bPromotionAnimationDone = TRUE;
+        TryOpenPromotionReveal();
+        // END MILAN CHANGE
+    }
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Awards the promotion pack
+public function bool OnClassPromoted()
+{
+    local SFXLocalPlayer LP;
+    local SFXGAWReinforcementManager GAWManager;
+
+    bPromotionRewardsPending = FALSE;
+    bPromotionRewardsSaved = FALSE;
+    bPromotionAnimationDone = FALSE;
+    LP = SFXLocalPlayer(GetPC().Player);
+    if (LP != None)
+    {
+        GAWManager = SFXGAWReinforcementManager(LP.GAWReinforcementManager);
+    }
+    if (GAWManager == None || PromotionRewardPack == "")
+    {
+        WarnInternal("Class promotion: no reinforcement manager or reward pack, no rewards given");
+        return FALSE;
+    }
+    if (GAWManager.AwardPackForReveal(PromotionRewardPack) <= 0)
+    {
+        WarnInternal("Class promotion: pack" @ PromotionRewardPack @ "awarded no cards");
+        return FALSE;
+    }
+    bPromotionRewardsPending = TRUE;
+    MPSaveManager.SaveRecords(FALSE, OnPromotionRewardsSaved);
+    return TRUE;
+}
+public function OnPromotionRewardsSaved(int nResult)
+{
+    local BioMessageBoxOptionalParams stParams;
+
+    if (nResult == 0)
+    {
+        bPromotionRewardsSaved = TRUE;
+        TryOpenPromotionReveal();
+        return;
+    }
+    WarnInternal("Class promotion: saving rewards failed, SaveRecords result:" @ nResult);
+    stParams.bModal = TRUE;
+    stParams.srAText = srPromotionRetry;
+    stParams.srBText = srCancel;
+    GetSFXUIController().QueueNamedMessageBoxEx('PromotionSaveFailed', 3, GetUIString(srPromotionSaveFailed, TRUE), stParams, PromotionSaveFailedCallback, 0, GetPC());
+}
+public function PromotionSaveFailedCallback(bool bAPressed, int nContext)
+{
+    if (bAPressed)
+    {
+        MPSaveManager.SaveRecords(FALSE, OnPromotionRewardsSaved);
+        return;
+    }
+    bPromotionRewardsSaved = TRUE;
+    TryOpenPromotionReveal();
+}
+public function TryOpenPromotionReveal()
+{
+    if (!bPromotionRewardsPending)
+    {
+        bPromotionAnimationDone = FALSE;
+        return;
+    }
+    if (!bPromotionRewardsSaved || !bPromotionAnimationDone)
+    {
+        return;
+    }
+    bPromotionRewardsPending = FALSE;
+    bPromotionRewardsSaved = FALSE;
+    bPromotionAnimationDone = FALSE;
+    GetLobbyFlow().ShowPromotionRevealScreen();
+}
+// END MILAN CHANGE
 // added to set the mouse visibility on start according to the UI mode
 public event function OnStart()
 {

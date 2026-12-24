@@ -97,6 +97,11 @@ namespace ProjectMilanCore.Config.Store
         /// </summary>
         public int? GUIDescription { get; init; }
 
+        /// <summary>
+        /// TLK String ID of the direct buy store description, if it differs from the GUIDescription
+        /// </summary>
+        public int? DirectBuyDescription { get; init; }
+
         public CardGUICategory? GUICategory { get; init; }
 
         /// <summary>
@@ -165,5 +170,11 @@ namespace ProjectMilanCore.Config.Store
     /// <summary>
     /// A named pool of cards that pack slots draw from. Cards join a pool through <see cref="StoreCard.Pools"/>.
     /// </summary>
-    public sealed record StorePool(string Name);
+    public sealed record StorePool(string Name)
+    {
+        /// <summary>
+        /// Cards in this pool are never sold in Direct Buy
+        /// </summary>
+        public bool ExcludeFromDirectBuy { get; init; }
+    }
 }

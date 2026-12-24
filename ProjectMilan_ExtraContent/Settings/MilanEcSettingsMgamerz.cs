@@ -67,5 +67,11 @@ namespace ProjectMilan_ExtraContent.Settings
 
         // Set when you want to work on the mod folder without it deleting it every time
         public bool DontDeleteModFolder { get; set; } = false;
+
+        // Static lighting
+        public bool IsStaticLightingBuild { get; set; } = true;
+        public bool ProductionBuild { get; set; } = false;
+        public string MilanUDKPath { get; set; } = Directory.Exists(@"S:\Milan\UDK") ? @"S:\Milan\UDK" : @"E:\Milan\UDK"; // Desktop, laptop
+        public string UE4LightmassPath { get; set; } // Null: look up the Epic launcher's UE_4.27 install
     }
 }

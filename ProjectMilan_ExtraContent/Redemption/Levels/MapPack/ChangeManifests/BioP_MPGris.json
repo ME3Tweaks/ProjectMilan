@@ -67,20 +67,25 @@
     {
       "PackageName": "BioA_OmgJck_400Atrium",
       "SourceFile": "BioA_OmgJck_400Atrium.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     },
     {
       "PackageName": "Biod_MPGris_GlobalDoors",
       "SourceFile": "biod_omgjck_050global.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     },
     {
       "PackageName": "BioD_OmgJck_400Atrium",
       "SourceFile": "BioD_OmgJck_400Atrium.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [
         {
           "Tag": "SFXOperation_ObjectiveSpawnPoint",
@@ -1539,14 +1544,832 @@
             }
           }
         }
+      ],
+      "PickupContainers": [
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "BioDpl_Int.TREASURE.TR_heatsinks_respawning.TR_heatsinks_respawning_Arc0",
+          "Location": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "bRespawns": true,
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightEnvironment": "BioDpl_Int.TREASURE.TR_heatsinks_respawning.TR_heatsinks_respawning_Arc0.MyLightEnvironment",
+              "MaxDrawDistance": 4000,
+              "CachedMaxDrawDistance": 4000,
+              "bAcceptsStaticDecals": false,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            },
+            "LightEnvironment": {
+              "ClassName": "DynamicLightEnvironmentComponent"
+            },
+            "Tag": "heatsinks_respawning",
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightEnvironment": "BioDpl_Int.TREASURE.TR_heatsinks_respawning.TR_heatsinks_respawning_Arc0.MyLightEnvironment",
+              "MaxDrawDistance": 4000,
+              "CachedMaxDrawDistance": 4000,
+              "bAcceptsStaticDecals": false,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "BioDpl_Int.TREASURE.TR_heatsinks.TR_heatsinks_Arc0",
+          "Location": {
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightEnvironment": "BioDpl_Int.TREASURE.TR_heatsinks.TR_heatsinks_Arc0.MyLightEnvironment",
+              "MaxDrawDistance": 4000,
+              "CachedMaxDrawDistance": 4000,
+              "bAcceptsStaticDecals": false,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            },
+            "LightEnvironment": {
+              "ClassName": "DynamicLightEnvironmentComponent"
+            },
+            "Tag": "heatsinks",
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightEnvironment": "BioDpl_Int.TREASURE.TR_heatsinks.TR_heatsinks_Arc0.MyLightEnvironment",
+              "MaxDrawDistance": 4000,
+              "CachedMaxDrawDistance": 4000,
+              "bAcceptsStaticDecals": false,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_0",
+          "Location": {
+            "X": 11282,
+            "Y": -31331,
+            "Z": -857
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "RespawnTime": 3,
+            "bRespawns": true
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_1",
+          "Location": {
+            "X": 11296,
+            "Y": -31331,
+            "Z": -857
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_10",
+          "Location": {
+            "X": 5630,
+            "Y": -29840,
+            "Z": -540
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_11",
+          "Location": {
+            "X": 5662,
+            "Y": -29840,
+            "Z": -540
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 4896,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_12",
+          "Location": {
+            "X": 5677,
+            "Y": -29840,
+            "Z": -540
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 4896,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_13",
+          "Location": {
+            "X": -14310,
+            "Y": -26160,
+            "Z": 30
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_14",
+          "Location": {
+            "X": -14321,
+            "Y": -26100,
+            "Z": 30
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 3648,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_2",
+          "Location": {
+            "X": 11743,
+            "Y": -33547,
+            "Z": -184
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_3",
+          "Location": {
+            "X": 10874,
+            "Y": -33639,
+            "Z": -655
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 3936,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "bRespawns": true,
+            "RespawnTime": 5
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_4",
+          "Location": {
+            "X": 10903,
+            "Y": -33625,
+            "Z": -653
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "bRespawns": true,
+            "RespawnTime": 5
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_6",
+          "Location": {
+            "X": 9298,
+            "Y": -30230,
+            "Z": -880
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_7",
+          "Location": {
+            "X": 9750,
+            "Y": -31020,
+            "Z": -880
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_8",
+          "Location": {
+            "X": 8560,
+            "Y": -29800,
+            "Z": -880
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            },
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null
+            }
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_0",
+          "Location": {
+            "X": 7336,
+            "Y": -32119,
+            "Z": -357
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            },
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            },
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_1",
+          "Location": {
+            "X": 5596,
+            "Y": -29818,
+            "Z": -540
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            },
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Dynamic": true
+              }
+            },
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_2",
+          "Location": {
+            "X": 11010,
+            "Y": -33635,
+            "Z": -680
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Unnamed_1": true
+              }
+            },
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Unnamed_1": true
+              }
+            },
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_3",
+          "Location": {
+            "X": 11011,
+            "Y": -33623,
+            "Z": -680
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Unnamed_1": true
+              }
+            },
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": {
+              "ClassName": "StaticMeshComponent",
+              "ReplacementPrimitive": null,
+              "LightingChannels": {
+                "bInitialized": true,
+                "Unnamed_1": true
+              }
+            },
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_4",
+          "Location": {
+            "X": 11761,
+            "Y": -33526,
+            "Z": -180
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": "TheWorld.PersistentLevel.SFXGrenadeContainer_0.StaticMeshComponent_177",
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXGrenadeContainer_0.StaticMeshComponent_177",
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_5",
+          "Location": {
+            "X": 11893,
+            "Y": -33569,
+            "Z": -157
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_15",
+          "Location": {
+            "X": 13878,
+            "Y": -29524,
+            "Z": -567
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_16",
+          "Location": {
+            "X": 13893,
+            "Y": -29522,
+            "Z": -567
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_6",
+          "Location": {
+            "X": 13888,
+            "Y": -29544,
+            "Z": -567
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_17",
+          "Location": {
+            "X": 11940,
+            "Y": -33569,
+            "Z": -157
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 20207,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_18",
+          "Location": {
+            "X": 11934,
+            "Y": -33554,
+            "Z": -157
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 20207,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_7",
+          "Location": {
+            "X": 11287,
+            "Y": -31368,
+            "Z": -858
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_19",
+          "Location": {
+            "X": 7355,
+            "Y": -32158,
+            "Z": -357
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 39686,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_20",
+          "Location": {
+            "X": 7365,
+            "Y": -32140,
+            "Z": -357
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 39686,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXGrenadeContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXGrenadeContainer_8",
+          "Location": {
+            "X": 8921,
+            "Y": -30022,
+            "Z": -857
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 0,
+            "Roll": 0
+          },
+          "Properties": {
+            "GrenadeMesh": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "Tag": "SFXGrenadeContainer",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXGrenadeContainer_3.StaticMeshComponent_175",
+            "bRespawns": true,
+            "RespawnTime": 20
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_21",
+          "Location": {
+            "X": 8945,
+            "Y": -30071,
+            "Z": -857
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 39504,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        },
+        {
+          "ClassName": "SFXAmmoContainer",
+          "ObjectName": "TheWorld.PersistentLevel.SFXAmmoContainer_22",
+          "Location": {
+            "X": 8957,
+            "Y": -30061,
+            "Z": -857
+          },
+          "Rotation": {
+            "Pitch": 0,
+            "Yaw": 39504,
+            "Roll": 0
+          },
+          "Properties": {
+            "AmmoMesh": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "CollisionComponent": "TheWorld.PersistentLevel.SFXAmmoContainer_8.StaticMeshComponent_200",
+            "bRespawns": true,
+            "RespawnTime": 3
+          }
+        }
       ]
     },
     {
       "PackageName": "BioSnd_MPGris",
       "SourceFile": "BioSnd_OmgJck.pcc",
+      "StreamedBy": null,
       "ObjectiveSpawnPoints": [],
       "TriggerVolumes": [],
-      "EnemySpawnPoints": []
+      "EnemySpawnPoints": [],
+      "PickupContainers": []
     }
   ],
   "DisplayInfo": {

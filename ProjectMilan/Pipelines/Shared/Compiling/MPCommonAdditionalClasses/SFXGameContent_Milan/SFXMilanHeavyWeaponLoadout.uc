@@ -69,12 +69,12 @@ private static final function ApplyNoneBonuses(SFXPawn_PlayerMP PlayerPawn, bool
     {
         if (Manager.GetFirstEffectOfTypeAndCategory(Class'SFXGameEffect_MovementSpeedBonus', BonusCategory) == None)
         {
-            Manager.CreateAndApplyEffect(Class'SFXGameEffect_MovementSpeedBonus', BonusCategory, 0.0, EDurationType.DurationType_Permanent, 0.05, PlayerPawn.Controller);
+            Manager.CreateAndApplyEffect(Class'SFXGameEffect_MovementSpeedBonus', BonusCategory, 0.0, EDurationType.DurationType_Permanent, Class'SFXMilanHeavyWeaponCatalog'.default.NoWeaponMovementBonus, PlayerPawn.Controller);
         }
         AmmoEffect = SFXGameEffect_PassiveMaxAmmoBonus(Manager.GetFirstEffectOfTypeAndCategory(Class'SFXGameEffect_PassiveMaxAmmoBonus', BonusCategory));
         if (AmmoEffect == None)
         {
-            AmmoEffect = SFXGameEffect_PassiveMaxAmmoBonus(Manager.CreateAndApplyEffect(Class'SFXGameEffect_PassiveMaxAmmoBonus', BonusCategory, 0.0, EDurationType.DurationType_Permanent, 0.10, PlayerPawn.Controller));
+            AmmoEffect = SFXGameEffect_PassiveMaxAmmoBonus(Manager.CreateAndApplyEffect(Class'SFXGameEffect_PassiveMaxAmmoBonus', BonusCategory, 0.0, EDurationType.DurationType_Permanent, Class'SFXMilanHeavyWeaponCatalog'.default.NoWeaponAmmoBonus, PlayerPawn.Controller));
         }
         foreach PlayerPawn.InvManager.InventoryActors(Class'SFXWeapon', Weapon)
         {

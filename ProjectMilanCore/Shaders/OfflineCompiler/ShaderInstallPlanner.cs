@@ -6,7 +6,7 @@ using LegendaryExplorerCore.Shaders;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 
@@ -115,6 +115,9 @@ public sealed class ShaderInstallPlannerOptions
     /// <summary>The game's own copy of a material, when the game has an object at the same memory path; null when the
     /// mod introduces it. Null treats every material in the mod's packages as the mod's alone.</summary>
     public Func<ExportEntry, VanillaMaterialInfo?>? VanillaMaterial { get; init; }
+    /// <summary>Whether the game ships the instance as the mod has it, with the textures (instanced full path) decoding as
+    /// given. Consulted for an instance that needs a parent variant it cannot get; null treats every instance as the mod's.</summary>
+    public Func<ExportEntry, IReadOnlyList<(string Texture, TextureCompilationMetadata Metadata)>, bool>? ShippedByGame { get; init; }
     /// <summary>Optional package-phase timings and lookup counters; does not affect planning decisions.</summary>
     public ShaderPlanningDiagnostics? Diagnostics { get; init; }
     /// <summary>Whether the material's decooked graph differs from what its resource ID was derived from, so any shader
@@ -160,6 +163,8 @@ public sealed class ShaderInstallPlanner(ShaderInstallPlannerOptions options)
         public string ClassName = "Material";
         public string SourcePackagePath = "";
         public string? Hash, FullHash;
+        public string? GraphlessHash; // the first copy's hash without its expression graph
+        public bool FirstCopyHoldsGraph;
         public bool HasGraph = true; // false: no decooked graph and not authored empty, so it cannot be compiled
         public bool EmptyByDesign; // shipped empty, or authored empty with no decooked graph: compiled as authored
         public readonly Dictionary<string, Guid> CopyIds = new(StringComparer.Ordinal); // package -> that copy's resource ID
@@ -324,12 +329,18 @@ public sealed class ShaderInstallPlanner(ShaderInstallPlannerOptions options)
             if (record.Hash == null)
             {
                 (record.Hash, record.FullHash) = (hash, fullHash);
+                (record.GraphlessHash, record.FirstCopyHoldsGraph) = (CopyHash(material, "", true, withoutGraph: true), MaterialChain.HoldsCompleteGraph(material));
                 var graph = ResolveForGraph(material);
                 record.HasGraph = graph != null;
                 // The material itself is also its graph when the context compiles output graphs in place (OutputMaterialsWithOwnGraphs)
                 record.EmptyByDesign = graph != null && ReferenceEquals(graph, material)
                     && material.GetProperty<ArrayProperty<ObjectProperty>>("Expressions") is not { Count: > 0 };
             }
+            // A level ported with a donor that kept the authored graph (Pinnacle Station's terrain shader donors) next to the
+            // cooked copy: one material, compiled from one graph source and given one resource ID either way
+            else if (hash != record.Hash && record.FirstCopyHoldsGraph != MaterialChain.HoldsCompleteGraph(material) &&
+                     CopyHash(material, "", true, withoutGraph: true) == record.GraphlessHash)
+                reports.Add($"copies of {identity} differ only in whether their expression graph was stripped (seen in {string.Join(", ", record.Packages)})");
             else CompareCopies(identity, record.Packages, record.Hash, record.FullHash!, hash, fullHash);
         }
         return record;
@@ -341,9 +352,7 @@ public sealed class ShaderInstallPlanner(ShaderInstallPlannerOptions options)
         string identity = Identity(instance);
         bool permutation = instance.GetProperty<BoolProperty>("bHasStaticPermutationResource")?.Value == true;
         var stored = permutation ? ObjectBinary.From<MaterialInstance>(instance).SM3StaticParameterSet : null;
-        // The stored base ID is left out: every key is re-based on the live base ID.
-        string key = ShaderInstallPlan.DescribeKey(stored);
-        key = stored == null ? key : key[(key.IndexOf('|') + 1)..];
+        string key = InstanceKey(stored);
         string hash = CopyHash(instance, key, true), fullHash = CopyHash(instance, key, false);
         if (instances.TryGetValue(identity, out var existing))
         {
@@ -431,7 +440,13 @@ public sealed class ShaderInstallPlanner(ShaderInstallPlannerOptions options)
         {
             var swaps = candidates.Select(f => new VariantSamplerSwap(f.ExpressionPath, f.ParameterName, f.EffectiveMetadata!))
                 .OrderBy(s => s.Parameter, StringComparer.OrdinalIgnoreCase).ToList();
-            if (ChangesHlsl(chain[^1], swaps)) record.OwnedVariant = swaps;
+            if (!ChangesHlsl(chain[^1], swaps)) return;
+            // An effects user cannot be cloned, so there is no variant; the game draws its own unchanged copy this way too
+            // (the Black Widow's BC5 normal under the weapon effects user).
+            if (underEffectsUser && options.ShippedByGame?.Invoke(instance, candidates.Select(f => (f.EffectiveTexture ?? "", f.EffectiveMetadata!)).ToList()) == true)
+                reports.Add($"{identity}: {string.Join(", ", candidates.Select(f => f.ParameterName).Distinct())} decode unlike its base's defaults, " +
+                    "as in the game's own copy; left as shipped");
+            else record.OwnedVariant = swaps;
         }
     }
 
@@ -503,7 +518,8 @@ public sealed class ShaderInstallPlanner(ShaderInstallPlannerOptions options)
             var source = materials[baseIdentity];
             if (owner.Chain.Any(effectsUsers.Contains))
             {
-                errors.Add($"{owner.Identity}: needs a parent variant, but its chain passes through an effects material user, which cannot be cloned");
+                errors.Add($"{owner.Identity}: needs a parent variant ({string.Join(", ", owner.OwnedVariant!.Select(s => $"{s.Parameter} decodes as {Describe(s.Metadata)}").Distinct())}), " +
+                    "but its chain passes through an effects material user, which cannot be cloned");
                 continue;
             }
             // Several sampler nodes can share one parameter; they decode the same effective texture.
@@ -686,37 +702,50 @@ public sealed class ShaderInstallPlanner(ShaderInstallPlannerOptions options)
         else if (fullHash != otherFullHash) reports.Add($"copies of {identity} differ only in scalar/vector parameter values (seen in {string.Join(", ", packages)})");
     }
 
-    private static string CopyHash(ExportEntry export, string binaryIdentity, bool shaderRelevantOnly) =>
-        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(CopyFingerprint(export, binaryIdentity, shaderRelevantOnly))));
+    /// <summary>An instance's stored static set as compared between copies, without its base ID: every key is re-based on the
+    /// live base ID.</summary>
+    public static string InstanceKey(ExportEntry instance) => InstanceKey(
+        instance.GetProperty<BoolProperty>("bHasStaticPermutationResource")?.Value == true ? ObjectBinary.From<MaterialInstance>(instance).SM3StaticParameterSet : null);
+
+    private static string InstanceKey(StaticParameterSet? stored)
+    {
+        string key = ShaderInstallPlan.DescribeKey(stored);
+        return stored == null ? key : key[(key.IndexOf('|') + 1)..];
+    }
+
+    private static string CopyHash(ExportEntry export, string binaryIdentity, bool shaderRelevantOnly, bool withoutGraph = false) =>
+        Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(CopyFingerprint(export, binaryIdentity, shaderRelevantOnly, withoutGraph))));
 
     /// <summary>
     /// Package-independent fingerprint: object references become paths; usage flags are merged, not compared; lighting and
     /// object GUIDs are ignored. <paramref name="shaderRelevantOnly"/> also leaves out scalar and vector parameter values,
-    /// which are runtime uniforms and change no shader or resource.
+    /// which are runtime uniforms and change no shader or resource. <paramref name="withoutGraph"/> leaves out a material's
+    /// expressions and its inputs' connections.
     /// </summary>
-    public static string CopyFingerprint(ExportEntry export, string binaryIdentity, bool shaderRelevantOnly = false)
+    public static string CopyFingerprint(ExportEntry export, string binaryIdentity, bool shaderRelevantOnly = false, bool withoutGraph = false)
     {
         var sb = new StringBuilder(export.ClassName).Append('|').Append(binaryIdentity).Append('|');
         Append(export.GetProperties().Where(p => !shaderRelevantOnly || p.Name.Name is not ("ScalarParameterValues" or "VectorParameterValues")),
-            export.FileRef, sb);
+            export.FileRef, sb, withoutGraph);
         return sb.ToString();
 
-        static void Append(IEnumerable<Property> properties, IMEPackage package, StringBuilder sb)
+        static void Append(IEnumerable<Property> properties, IMEPackage package, StringBuilder sb, bool withoutGraph)
         {
             foreach (var p in properties)
             {
                 if (p.Name.Name?.StartsWith("bUsed", StringComparison.Ordinal) == true) continue;
+                if (withoutGraph && p.Name.Name is "Expressions" or "Expression") continue;
                 // Regenerated per copy; no effect on shaders or rendering (m_Guid feeds effects bookkeeping that cooking strips).
                 if (p.Name.Name is "LightingGuid" or "ParentLightingGuid" or "m_Guid") continue;
                 sb.Append(p.Name.Instanced).Append('[').Append(p.StaticArrayIndex).Append("]=");
                 switch (p)
                 {
                     case ObjectProperty o: sb.Append(o.Value == 0 ? "null" : package.GetEntry(o.Value)?.InstancedFullPath.ToLowerInvariant() ?? "?"); break;
-                    case StructProperty s: sb.Append('{'); Append(s.Properties, package, sb); sb.Append('}'); break;
+                    case StructProperty s: sb.Append('{'); Append(s.Properties, package, sb, withoutGraph); sb.Append('}'); break;
                     // LE2 cooking nulls stripped expressions in place where LE3 removes them; the empty slots change nothing
                     case ArrayProperty<ObjectProperty> { Name.Name: "Expressions" } a:
-                        sb.Append('('); Append(a.Where(o => o.Value != 0), package, sb); sb.Append(')'); break;
-                    case ArrayPropertyBase a: sb.Append('('); Append(a.Properties, package, sb); sb.Append(')'); break;
+                        sb.Append('('); Append(a.Where(o => o.Value != 0), package, sb, withoutGraph); sb.Append(')'); break;
+                    case ArrayPropertyBase a: sb.Append('('); Append(a.Properties, package, sb, withoutGraph); sb.Append(')'); break;
                     case IntProperty i: sb.Append(i.Value); break;
                     case FloatProperty f: sb.Append(f.Value.ToString("R", System.Globalization.CultureInfo.InvariantCulture)); break;
                     case BoolProperty b: sb.Append(b.Value); break;

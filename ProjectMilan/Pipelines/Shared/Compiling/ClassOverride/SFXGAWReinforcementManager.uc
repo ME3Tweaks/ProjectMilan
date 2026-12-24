@@ -165,6 +165,13 @@ private final function RefreshMilanAchievementPacks()
         {
             continue;
         }
+        // MILAN CHANGE - 11/23/2026 - Mgamerz
+        // Entitlement packs unlock variable is only set externally
+        if (AchPack.AchievementId <= 0)
+        {
+            continue;
+        }
+        // END MILAN CHANGE
         StoreInfoIdx = StoreInfoArray.Find('PackName', AchPack.PackName);
         if (StoreInfoIdx >= 0 && StoreInfoArray[StoreInfoIdx].PerPlayerMax > 0 && Engine.GetPlayerVariable(Name(AchPack.PackName)) >= StoreInfoArray[StoreInfoIdx].PerPlayerMax)
         {
@@ -425,6 +432,17 @@ public final function PurchaseItemWithCredits(int ItemId, delegate<SFXSaveManage
         MPSaveManager.SaveRecords(FALSE, OnPurchaseItemWithCreditsFinished);
     }
 }
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Load the last awarded cards list with stuff we're going to award the player
+public final function int AwardPackForReveal(string PackName)
+{
+    LastAwardedCards.Length = 0;
+    AwardedCards.Length = 0;
+    GiveCardPack(PackName);
+    UpdateLastAwardedCards();
+    return LastAwardedCards.Length;
+}
+// END MILAN CHANGE
 public function ReloadPlayerSettingsComplete(byte LocalUserNum, bool bWasSuccessful)
 {
     local string refreshedBaseKey;
@@ -476,6 +494,25 @@ public final function StartConsumptionFlow(bool bRefreshSave)
 }
 public delegate function int StoreItemSort(StoreGUIData Entry_A, StoreGUIData Entry_B)
 {
+    // MILAN CHANGE - 11/25/2026 - Mgamerz
+    // Sort packs by free first
+    local bool bFreeA;
+    local bool bFreeB;
+
+    bFreeA = Entry_A.EPurchaseType == EPurchaseType.EPurchaseType_Free;
+    bFreeB = Entry_B.EPurchaseType == EPurchaseType.EPurchaseType_Free;
+    if (bFreeA != bFreeB)
+    {
+        if (bFreeB)
+        {
+            return -1;
+        }
+        else
+        {
+            return 1;
+        }
+    }
+    // END MILAN CHANGE
     if (Entry_A.nID > Entry_B.nID)
     {
         return -1;

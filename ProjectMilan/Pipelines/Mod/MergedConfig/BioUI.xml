@@ -14,6 +14,8 @@
 			<Property name="listentries">
 				<Value type="1">null</Value>
 				<Value type="2">(ListID="RootList",Label=506692,FncOnSelect="StartMultiplayerFlow", FncActiveConditional="")</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Patch notes -->
+				<Value type="2">(ListID="RootList",Label=49876018,FncOnSelect="ShowMilanPatchNotes")</Value>
 				<Value type="2">(ListID="RootList",Label=126265,FncOnSelect="ShowOptions")</Value>
 				<Value type="2">(ListID="RootList",Label=134503,FncOnSelect="ShowCredits")</Value>
 				<Value type="2">(ListID="RootList",Label=817895,FncOnSelect="ExitGame", FncActiveConditional="CanShowExitGame")</Value>
@@ -31,18 +33,19 @@
 				<Value type="3">(label=163249, story=163250, options=(OPTION_Resolution, OPTION_WindowMode, OPTION_MonitorSelection, OPTION_DynShadows, OPTION_MotionBlur, OPTION_VerticalSync, OPTION_CappedFramerate, OPTION_FilmGrain, OPTION_AntiAliasing, OPTION_AmbientOcclusion) )</Value>
 				<!-- MELE "Calibration" menu -->
 				<Value type="3">(label=817923, story=817949, options=(OPTION_Gamma, OPTION_HDREnabled, OPTION_HDRContrast, OPTION_HDRBrightness) )</Value>
-				<Value type="3">(label=163117, story=163118, options=(OPTION_MPAutoLvlUp, OPTION_Subtitles, OPTION_Hints, OPTION_ActionUIHints, OPTION_MilanFOV, OPTION_MilanFOVZoom, OPTION_CONTENT_1))</Value>
+				<Value type="3">(label=163117, story=163118, options=(OPTION_MPAutoLvlUp, OPTION_Subtitles, OPTION_Hints, OPTION_ActionUIHints, OPTION_MilanFOV, OPTION_MilanFOVZoom, OPTION_MilanGUI_1, OPTION_CONTENT_1))</Value>
 				<!-- OPTION_AAT_* are added by Aim Assist Tweaks -->
 				<!-- OPTION_InvertYAxis and OPTION_MouseInvert do the same thing (likely also have the same BioSFHandler) -->
 				<Value type="3">(label=49875680, story=49875681, options=(OPTION_InvertYAxis, OPTION_ControllerSensitivity, OPTION_StickConfig, OPTION_TriggerConfig, OPTION_AAT_ZoomSnap, OPTION_AAT_Adhesion, OPTION_AAT_Friction) )</Value>
-				<Value type="3">(label=293550, story=49875683, options=(OPTION_MouseInvert, OPTION_MouseSmooth, OPTION_MouseSensitivity) )</Value>
+				<Value type="3">(label=49875682, story=49875683, options=(OPTION_MouseInvert, OPTION_MouseSmooth, OPTION_MouseSensitivity) )</Value>
 				<Value type="3">(label=282879, story=282880, options=(OPTION_ControlBindings) )</Value>
 
 				<!-- Disabled VOIP related settings -->
 				<Value type="3">(label=163265, story=163266, options=(OPTION_MusicVolume, OPTION_SFXVolume, OPTION_DlgVolume, OPTION_AudioDynamicRange<!--, OPTION_MPVoiceChatMode, OPTION_MPVoiceContinueOnLostFocus, OPTION_MPVoiceChatInputDevice, OPTION_MPVoiceChatOutputDevice-->) )</Value>
 				<!-- MILAN CHANGE - Mgamerz - 2026-10-26 - Screen effects accessibilty menu -->
-				<Value type="3">(label=49875812, story=49875813, options=())</Value>
-				<Value type="3">(label=49875814, story=49875815, options=(OPTION_Milan_1, OPTION_Milan_2, OPTION_Milan_3, OPTION_Milan_4))</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/30/2026 - Credit multiplier -->
+				<Value type="3">(label=49875812, story=49875813, options=(OPTION_Milan_8))</Value>
+				<Value type="3">(label=49875814, story=49875815, options=(OPTION_Milan_1, OPTION_Milan_2, OPTION_Milan_3, OPTION_Milan_4, OPTION_Milan_5, OPTION_Milan_6, OPTION_Milan_7, OPTION_Milan_9, OPTION_Milan_10))</Value>
 				<!-- END MILAN CHANGE -->
 
 				<!-- Telemetry option removed due to telemetry being stripped by Milan build -->
@@ -52,7 +55,11 @@
 			<!-- MILAN CHANGE Mgamerz 10/10/2026: the Multiplayer Settings page is built by the MP options handler -->
 			<Property name="gamepopulatedoptionpages" type="3">(id=OPTION_MilanNetConfig, PopulationFunc="BuildMilanNetConfigPage")</Property>
 			<!-- Using the UClass attribute, we can point properties to new option handlers -->
-			<Property name="radiogroupoptions" type="3">(id=OPTION_AAT_ZoomSnap, label=49875626, story=49875627, defaultVal=0, UClass="AATGUI.AATGUI_Option_ZoomSnap")</Property>
+			<Property name="radiogroupoptions">
+				<Value type="3">(id=OPTION_AAT_ZoomSnap, label=49875626, story=49875627, defaultVal=0, UClass="AATGUI.AATGUI_Option_ZoomSnap")</Value>
+				<!-- MILAN CHANGE - 11/26/2026 - Mgamerz - GUI visibility - Nearest downed -->
+				<Value type="3">(id=OPTION_MilanGUI_1, label=49876001, story=49876002, defaultVal=0, value0=(label=653225,story=0,value=0), value1=(label=653223,story=0,value=1), UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+			</Property>
 			<Property name="textslideroptions">
 				<Value type="3">(id=OPTION_AAT_Adhesion, label=49875630, story=49875631, defaultVal=10, UClass="AATGUI.AATGUI_Option_Adhesion")</Value>
 				<Value type="3">(id=OPTION_AAT_Friction, label=49875632, story=49875633, defaultVal=10, UClass="AATGUI.AATGUI_Option_Friction")</Value>
@@ -63,7 +70,14 @@
 				<Value type="3">(id=OPTION_Milan_2, label=49875818, story=49875819, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<Value type="3">(id=OPTION_Milan_3, label=814233, story=49875820, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 				<Value type="3">(id=OPTION_Milan_4, label=49875821, story=49875822, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
-				<!-- END MILAN CHANGE -->
+				<!-- Mgamerz - 11/24/2026 - Add additional effects Adrenaline Rush, Marksman, Stimulant Pack -->
+				<Value type="3">(id=OPTION_Milan_5, label=505301, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<Value type="3">(id=OPTION_Milan_6, label=572088, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<Value type="3">(id=OPTION_Milan_7, label=766365, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<Value type="3">(id=OPTION_Milan_9, label=740218, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<Value type="3">(id=OPTION_Milan_10, label=794248, story=49875831, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Credit multiplier -->
+				<Value type="3">(id=OPTION_Milan_8, label=49876006, story=49876007, defaultVal=0, UClass="SFXGameContent_MilanBase.SFXGUI_Option_MilanChoice")</Value>
 			</Property>
 			<!-- <Property name="optionpages">
 				<Value type="1">null</Value>
@@ -207,9 +221,16 @@
 				<!-- MILAN CHANGE - Mgamerz - 2026-10-21: Banner selector UI -->
 				<Value type="3">(Tag=MilanBannerSelect,\tZOrder=275,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanBannerSelect",\tGFxResource="GUI_SF_MilanBannerSelect.LoadSave", bRequiresScaling=true)</Value>
 				<!-- MILAN CHANGE - Mgamerz - 11/16/2026 Direct Buy Store UI-->
-				<Value type="3">(Tag=MPDirectBuyStore,\tZOrder=163,\tMovieClass="SFXGameContent_Milan.SFXGUI_MPDirectBuyStore",\tGFxResource="GUI_SF_Store.Store", bRequiresScaling=true)</Value>
+				<Value type="3">(Tag=MPDirectBuyStore,\tZOrder=34,\tMovieClass="SFXGameContent_Milan.SFXGUI_MPDirectBuyStore",\tGFxResource="GUI_SF_Store.Store", bRequiresScaling=true)</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/18/2026 - Downed closest teammate UI -->
+				<Value type="3">(Tag=MilanDownedDistance,\tZOrder=33,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanDownedDistance",\tGFxResource="GUI_DesignUI_Counter_Milan.DesignUI_Counter")</Value>
 				<!-- MILAN CHANGE - Mgamerz - 11/17/2026 Text entry box - custom instance so another dialog can go over the top of it -->
 				<Value type="3">(Tag=MilanTextEntry,\tZOrder=365,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanTextEntryBox",\tGFxResource="GUI_SF_MessageBox_Milan.MessageBox")</Value>
+				<!-- MILAN CHANGE - 11/29/2026 - Mgamerz - Credits subclass and movie that show our credits ahead of the original -->
+				<Value type="4">(Tag=Credits,\t\tZOrder=300,\tMovieClass="SFXGame.SFXGUI_Credits",\t\t\tGFxResource="GUI_SF_Credits.Credits")</Value>
+				<Value type="3">(Tag=Credits,\t\tZOrder=300,\tMovieClass="SFXGameContent_Milan.SFXGUI_Credits_Milan",\t\t\tGFxResource="GUI_SF_Credits_Milan.Credits")</Value>
+				<!-- MILAN CHANGE - 11/30/2026 - Mgamerz - Custom patch notes screen based on the original -->
+				<Value type="3">(Tag=MilanPatchNotes,\tZOrder=366,\tMovieClass="SFXGameContent_Milan.SFXGUI_MilanPatchNotes",\tGFxResource="GUI_SF_MilanPatchNotes.MPPromotion")</Value>
 				<!-- END MILAN -->
 			</Property>
 		</Section>
@@ -395,6 +416,18 @@
 				<Value type="3">(AccomplishmentIndex=687, Parent=123)</Value>
 				<Value type="3">(AccomplishmentIndex=688, Parent=124)</Value>
 				<Value type="3">(AccomplishmentIndex=689, Parent=675)</Value>
+				<!-- MILAN CHANGE - Mgamerz - 11/19/2026: Alliance Mastery (675) -->
+				<Value type="3">(AccomplishmentIndex=675)</Value>
+				<Value type="3">(AccomplishmentIndex=676, Parent=675)</Value>
+				<Value type="3">(AccomplishmentIndex=677, Parent=675)</Value>
+				<Value type="3">(AccomplishmentIndex=678, Parent=675)</Value>
+				<!-- END MILAN -->
+				<!-- MILAN CHANGE - Mgamerz - 11/21/2026 - Synthetic Mastery (671) -->
+				<Value type="3">(AccomplishmentIndex=671)</Value>
+				<Value type="3">(AccomplishmentIndex=672, Parent=671)</Value>
+				<Value type="3">(AccomplishmentIndex=673, Parent=671)</Value>
+				<Value type="3">(AccomplishmentIndex=674, Parent=671)</Value>
+				<!-- END MILAN -->
 				<Value type="3">(AccomplishmentIndex=580,Parent=121)</Value>
 				<Value type="3">(AccomplishmentIndex=588,Parent=122)</Value>
 				<Value type="3">(AccomplishmentIndex=593,Parent=121)</Value>

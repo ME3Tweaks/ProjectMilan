@@ -65,6 +65,66 @@ var config float RapidHoldWindow;
 var config float StrikeForgiveTime;
 var config array<float> PickupLockoutLadder;
 
+// MILAN CHANGE - 11/21/2026 - Mgamerz
+// Players can run with the pizza, but it makes the player a high priority target
+// which significantly increases danger of doing it
+var config float CarrierSprintPriorityScale;
+var config int PriorityBasePlayerCount;
+var config float CarrierSprintSoundCheckFrequency;
+var transient SFXGameEffect CarrierPriorityEffect;
+var transient SFXPawn_Player CarrierLoopPawn;
+var transient bool bCarrierLoopStarted;
+// Custom beep-loop events that cut out the drop/pickup noise
+var WwiseEvent CarrierSprintLoopStartSound;
+var WwiseEvent CarrierSprintLoopStopSound;
+// END MILAN CHANGE
+
+// MILAN CHANGE - 11/22/2026 - Mgamerz
+// Sprinting while having object causes nearby enemies to enter berserk mode
+struct CarrierBerserkEntry
+{
+    var SFXAI_Core AI;
+    var Pawn Target;
+    var float ExpireTime;
+    var SFXAI_NativeBase.EAICombatMood OldMood;
+    var bool bOldAvoidDangerLinks;
+    var bool bSetPreferredTarget;
+};
+
+var config float CarrierAwarenessFrequency;
+var config float CarrierAwarenessRadius;
+var config float CarrierBerserkRadius;
+var config float CarrierBerserkDuration;
+var transient array<CarrierBerserkEntry> CarrierBerserkers;
+// END MILAN CHANGE
+
+// MILAN CHANGE - 11/27/2026 - Mgamerz
+// Ignore pickup requests for this amount of time
+var config float DropRequestGraceTime;
+// END MILAN CHANGE
+
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Objective rally - bring enemies to more important map areas
+struct ObjectiveRallyEntry
+{
+    var SFXAI_Core AI;
+    var float Time;
+};
+var config float CarrierSprintHeatTime;
+var config float ObjectiveRallyFrequency;
+var config float ObjectiveRallyShareSprint;
+var config int ObjectiveRallyMaxSprint;
+var config float ObjectiveRallyShareLight;
+var config int ObjectiveRallyMaxLight;
+var config float ObjectiveRallyMinDistance;
+var config float ObjectiveRallyEngagedDistance;
+var config float ObjectiveRallyStopOffset;
+var config float ObjectiveRallyCooldown;
+var transient array<ObjectiveRallyEntry> ObjectiveRallyCooldowns;
+var transient float LastCarrierSprintTime;
+var transient bool bDropOffZoneActive;
+// END MILAN CHANGE
+
 public function int FindDropPenalty(SFXPawn_Player Player, bool bCreate)
 {
     local int i;
@@ -142,6 +202,429 @@ public function RecordVoluntaryDrop()
     DropPenalties[i].LockoutUntil = Now + FMax(0.0, PickupLockoutLadder[DropPenalties[i].Count - 1]);
 }
 // END MILAN CHANGE
+
+// MILAN CHANGE - 11/21/2026 - Mgamerz
+// Carrier priority defaults to 0 (no change), applied as a mulitplier for target rating
+// Changes according to this algorithm:
+// Running: +4
+// Player count: Every player over 4 adds 1 regardless of running (e.g. 8 player run has 8x multiplier, 8 player walk has 4x)
+public function float GetCarrierPriorityValue(bool bSprinting)
+{
+    local int Extra;
+
+    if (SFXGRI(WorldInfo.GRI) != None)
+    {
+        Extra = Max(0, SFXGRI(WorldInfo.GRI).NumPlayersInGame() - PriorityBasePlayerCount);
+    }
+    if (bSprinting)
+    {
+        return float(Extra) + CarrierSprintPriorityScale;
+    }
+    if (Extra > 0)
+    {
+        return float(Extra + 1);
+    }
+    return 0.0;
+}
+
+// Changes the effect level
+public function UpdateCarrierPriority()
+{
+    local SFXModule_GameEffectManager Manager;
+    local float DesiredValue;
+
+    if (Role != ENetRole.ROLE_Authority || PickedUpBy == None || PickedUpBy.bDeleteMe)
+    {
+        return;
+    }
+    Manager = PickedUpBy.GetModule(Class'SFXModule_GameEffectManager');
+    if (Manager == None)
+    {
+        return;
+    }
+    DesiredValue = GetCarrierPriorityValue(PickedUpBy.bStorming);
+    if (DesiredValue <= 1.0)
+    {
+        if (CarrierPriorityEffect != None)
+        {
+            Manager.RemoveEffectsByTypeAndCategory(Class'SFXGameEffect_PriorityTarget', 'MilanObjectivePriority');
+            CarrierPriorityEffect = None;
+        }
+        return;
+    }
+    if (CarrierPriorityEffect != None && Manager.GameEffects.Find(CarrierPriorityEffect) != -1)
+    {
+        CarrierPriorityEffect.EffectValue = DesiredValue;
+        return;
+    }
+    CarrierPriorityEffect = Manager.CreateAndApplyEffect(Class'SFXGameEffect_PriorityTarget', 'MilanObjectivePriority', 0.0, 2, DesiredValue, PickedUpBy.Controller);
+}
+
+// Turns on/off beep sound when running
+public simulated function UpdateCarrierSprintSound()
+{
+    if (PickedUpBy == None || PickedUpBy.bDeleteMe)
+    {
+        StopCarrierSprintSound();
+        return;
+    }
+    if (PickedUpBy.bStorming)
+    {
+        if (!bCarrierLoopStarted)
+        {
+            bCarrierLoopStarted = TRUE;
+            CarrierLoopPawn = PickedUpBy;
+            CarrierLoopPawn.PlaySound(CarrierSprintLoopStartSound, TRUE);
+        }
+    }
+    else if (bCarrierLoopStarted)
+    {
+        StopCarrierSprintSound();
+    }
+}
+public simulated function StopCarrierSprintSound()
+{
+    if (bCarrierLoopStarted && CarrierLoopPawn != None && !CarrierLoopPawn.bDeleteMe)
+    {
+        CarrierLoopPawn.PlaySound(CarrierSprintLoopStopSound, TRUE);
+    }
+    bCarrierLoopStarted = FALSE;
+    CarrierLoopPawn = None;
+}
+// END MILAN CHANGE
+
+// MILAN CHANGE - 11/22/2026 - Mgamerz
+// Server only: Pizza run - nearby enemies are notified of location and close enemies go berserk
+public function UpdateCarrierAwareness()
+{
+    local SFXGame Game;
+    local SFXAI_Core AI;
+    local float DistSq;
+
+    if (Role != ENetRole.ROLE_Authority)
+    {
+        return;
+    }
+    ExpireCarrierBerserkers(FALSE);
+    if (PickedUpBy == None || PickedUpBy.bDeleteMe || !PickedUpBy.bStorming)
+    {
+        return;
+    }
+    Game = SFXGame(WorldInfo.Game);
+    if (Game == None || Game.PerceptionManager == None)
+    {
+        return;
+    }
+    foreach WorldInfo.AllControllers(Class'SFXAI_Core', AI)
+    {
+        if (AI.MyBP == None || AI.MyBP.IsDead() || !AI.MyBP.IsHostile(PickedUpBy))
+        {
+            continue;
+        }
+        DistSq = VSizeSq(AI.MyBP.Location - PickedUpBy.Location);
+        if (DistSq > CarrierAwarenessRadius * CarrierAwarenessRadius)
+        {
+            continue;
+        }
+        // Parameter '2' helps suppress target reverting to other nearby enemies
+        Game.PerceptionManager.NoticeEnemy(AI, PickedUpBy, 2, TRUE, 'MilanCarrierBeep');
+        if (DistSq <= CarrierBerserkRadius * CarrierBerserkRadius)
+        {
+            StartCarrierBerserk(AI);
+        }
+    }
+}
+
+public function StartCarrierBerserk(SFXAI_Core AI)
+{
+    local CarrierBerserkEntry Entry;
+    local int idx;
+
+    idx = CarrierBerserkers.Find('AI', AI);
+    if (idx != -1)
+    {
+        CarrierBerserkers[idx].ExpireTime = WorldInfo.GameTimeSeconds + CarrierBerserkDuration;
+        return;
+    }
+
+    if (AI.BerserkCommand == None || AI.CombatMood == EAICombatMood.AI_Berserk)
+    {
+        return;
+    }
+    Entry.AI = AI;
+    Entry.Target = PickedUpBy;
+    Entry.ExpireTime = WorldInfo.GameTimeSeconds + CarrierBerserkDuration;
+    Entry.OldMood = AI.CombatMood;
+    Entry.bOldAvoidDangerLinks = AI.m_bAvoidDangerLinks;
+
+    if (!AI.SetCombatMood(EAICombatMood.AI_Berserk))
+    {
+        return;
+    }
+
+    if (AI.PreferredTarget == None)
+    {
+        AI.SetPreferredTarget(PickedUpBy);
+        Entry.bSetPreferredTarget = TRUE;
+    }
+    CarrierBerserkers.AddItem(Entry);
+    AI.SelectTarget();
+}
+
+// Failsafe to make it so enemies stop going berserk
+public function ExpireCarrierBerserkers(bool bAll)
+{
+    local int i;
+
+    for (i = CarrierBerserkers.Length - 1; i >= 0; i--)
+    {
+        if (bAll || WorldInfo.GameTimeSeconds >= CarrierBerserkers[i].ExpireTime)
+        {
+            EndCarrierBerserk(i);
+        }
+    }
+}
+
+public function EndCarrierBerserk(int idx)
+{
+    local SFXAI_Core AI;
+
+    AI = CarrierBerserkers[idx].AI;
+    if (AI != None && !AI.bDeleteMe && AI.MyBP != None && !AI.MyBP.IsDead())
+    {
+        if (CarrierBerserkers[idx].bSetPreferredTarget && AI.PreferredTarget == CarrierBerserkers[idx].Target)
+        {
+            AI.SetPreferredTarget(None);
+        }
+
+        if (AI.CombatMood == EAICombatMood.AI_Berserk)
+        {
+            AI.CombatMood = CarrierBerserkers[idx].OldMood;
+            AI.m_bAvoidDangerLinks = CarrierBerserkers[idx].bOldAvoidDangerLinks;
+            AI.BeginDefaultCommand("MilanCarrierBerserkEnd", TRUE);
+        }
+    }
+    CarrierBerserkers.Remove(idx, 1);
+}
+// END MILAN CHANGE
+// MILAN CHANGE - 11/28/2026 - Mgamerz
+// Objective rally and drop-off combat zone
+public function bool IsCarrierSprintHot()
+{
+    return PickedUpBy != None && !PickedUpBy.bDeleteMe && LastCarrierSprintTime >= 0.0 && WorldInfo.GameTimeSeconds - LastCarrierSprintTime <= CarrierSprintHeatTime;
+}
+// Attempts to get the combat zone for an an actor. BioWare did a pretty poor job defining these so there's a lot of 
+// them that are just going to be null
+public function SFXCombatZone GetObjectiveCombatZone(Actor ObjectiveActor)
+{
+    local int idx;
+    
+    if (RetrieveWave == None || ObjectiveActor == None)
+    {
+        return None;
+    }
+    for (idx = 0; idx < RetrieveWave.ObjectiveSpawnPointData.Length; idx++)
+    {
+        if (RetrieveWave.ObjectiveSpawnPointData[idx].ObjectiveActor == ObjectiveActor)
+        {
+            return RetrieveWave.ObjectiveSpawnPointData[idx].CombatZone;
+        }
+    }
+    return None;
+}
+// Multi-objective - is another one already using dropoff zone?
+public function bool IsDropOffZoneHeldByOther()
+{
+    local Actor oActor;
+    local SFXObjective_Retrieve_PickupObject_DLC OtherPickup;
+    
+    foreach RetrieveWave.ObjectiveActors(oActor, )
+    {
+        OtherPickup = SFXObjective_Retrieve_PickupObject_DLC(oActor);
+        if (OtherPickup != None && OtherPickup != Self && OtherPickup.bDropOffZoneActive)
+        {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+// If sprinting, draw enemies to the drop off zone to get in their way
+public function UpdateDropOffZone()
+{
+    if (Role != ENetRole.ROLE_Authority)
+    {
+        return;
+    }
+    if (PickedUpBy != None && !PickedUpBy.bDeleteMe && PickedUpBy.bStorming)
+    {
+        LastCarrierSprintTime = WorldInfo.GameTimeSeconds;
+    }
+    SetDropOffZoneActive(IsCarrierSprintHot());
+}
+public function SetDropOffZoneActive(bool bActive)
+{
+    local SFXObjective_Retrieve_DropOffLocation_DLC DropOff;
+    
+    if (bDropOffZoneActive == bActive || RetrieveWave == None)
+    {
+        return;
+    }
+    bDropOffZoneActive = bActive;
+    DropOff = GetDropOffActor();
+    if (DropOff == None || GetObjectiveCombatZone(DropOff) == None || IsDropOffZoneHeldByOther())
+    {
+        return;
+    }
+    if (bActive)
+    {
+        RetrieveWave.ActivateObjectiveCombatZone(DropOff);
+    }
+    else
+    {
+        RetrieveWave.DeactivateObjectiveCombatZone(DropOff);
+    }
+}
+// Pushes some idle enemies toward the object or the drop off area
+public function UpdateObjectiveRally()
+{
+    local Actor Goal;
+    local SFXCombatZone GoalZone;
+    local SFXAI_Core AI;
+    local SFXPawn_Player Player;
+    local array<Object.Vector> PlayerLocations;
+    local array<SFXAI_Core> Candidates;
+    local Object.Vector PlayerLocation;
+    local GameAICommand ActiveCmd;
+    local SFXObjective_Retrieve_PickupObject_DLC.ObjectiveRallyEntry Entry;
+    local bool bEngaged;
+    local float Share;
+    local int MaxPushes;
+    local int NumPushes;
+    local int idx;
+    
+    if (Role != ENetRole.ROLE_Authority)
+    {
+        return;
+    }
+    if (!bActivated || RetrieveWave == None)
+    {
+        ClearTimer('UpdateObjectiveRally');
+        return;
+    }
+    if (PickedUpBy != None && !PickedUpBy.bDeleteMe)
+    {
+        Goal = GetDropOffActor();
+        if (bDropOffZoneActive)
+        {
+            GoalZone = GetObjectiveCombatZone(Goal);
+        }
+    }
+    else
+    {
+        Goal = Self;
+        GoalZone = GetObjectiveCombatZone(Self);
+        if (GoalZone != None && !GoalZone.Encompasses(Self))
+        {
+            GoalZone = None;
+        }
+    }
+    if (Goal == None)
+    {
+        return;
+    }
+    for (idx = ObjectiveRallyCooldowns.Length - 1; idx >= 0; idx--)
+    {
+        if (ObjectiveRallyCooldowns[idx].AI == None || ObjectiveRallyCooldowns[idx].AI.bDeleteMe || WorldInfo.GameTimeSeconds - ObjectiveRallyCooldowns[idx].Time >= ObjectiveRallyCooldown)
+        {
+            ObjectiveRallyCooldowns.Remove(idx, 1);
+        }
+    }
+    foreach WorldInfo.AllPawns(Class'SFXPawn_Player', Player)
+    {
+        if (!Player.IsDead())
+        {
+            PlayerLocations.AddItem(Player.Location);
+        }
+    }
+    foreach WorldInfo.AllControllers(Class'SFXAI_Core', AI)
+    {
+        if (AI.MyBP == None || AI.MyBP.IsDead() || int(AI.MyBP.GetTeamNum()) != 1 || AI.CombatMood == EAICombatMood.AI_Berserk)
+        {
+            continue;
+        }
+        // Use only Cover AI or you'll get fun things like moving webs and turrets. As amusing as it was
+        // (and collector web moving into the way was actually quite convenient for this purpose), I don't think
+        // players would find it that fun
+        // We could make higher tier enemies move here if it's just not strong enough
+        if (!AI.IsA('SFXAI_Cover'))
+        {
+            continue;
+        }
+        if (CarrierBerserkers.Find('AI', AI) != -1 || ObjectiveRallyCooldowns.Find('AI', AI) != -1)
+        {
+            continue;
+        }
+        // Ignore commands already in progress
+        ActiveCmd = AI.GetActiveCommand();
+        if (ActiveCmd != None && (ActiveCmd.IsA('SFXAICmd_Base_Melee') || ActiveCmd.IsA('SFXAICmd_MoveToMeleeRange') || ActiveCmd.IsA('SFXAICmd_Berserk') || ActiveCmd.IsA('SFXAICmd_MoveToGoal')))
+        {
+            continue;
+        }
+        if (VSizeSq(AI.MyBP.Location - Goal.Location) <= ObjectiveRallyMinDistance * ObjectiveRallyMinDistance)
+        {
+            continue;
+        }
+        if (GoalZone != None && GoalZone.Encompasses(AI.MyBP))
+        {
+            continue;
+        }
+        // Leave enemies that are already fighting someone
+        bEngaged = FALSE;
+        foreach PlayerLocations(PlayerLocation, )
+        {
+            if (VSizeSq(AI.MyBP.Location - PlayerLocation) <= ObjectiveRallyEngagedDistance * ObjectiveRallyEngagedDistance)
+            {
+                bEngaged = TRUE;
+                break;
+            }
+        }
+        if (!bEngaged)
+        {
+            Candidates.AddItem(AI);
+        }
+    }
+    if (Candidates.Length == 0)
+    {
+        return;
+    }
+    if (IsCarrierSprintHot())
+    {
+        // Carrier is sprinting
+        // Force more enemies to rally
+        Share = ObjectiveRallyShareSprint;
+        MaxPushes = ObjectiveRallyMaxSprint;
+    }
+    else
+    {
+        // Carrier not sprinting
+        // Give them some breathing room
+        Share = ObjectiveRallyShareLight;
+        MaxPushes = ObjectiveRallyMaxLight;
+    }
+    for (MaxPushes = Min(MaxPushes, Max(1, int(float(Candidates.Length) * Share + 0.99000001))); NumPushes < MaxPushes && Candidates.Length > 0; NumPushes++)
+    {
+        idx = Rand(Candidates.Length);
+        AI = Candidates[idx];
+        Candidates.Remove(idx, 1);
+        if (Class'SFXAICmd_MoveToGoal'.static.MoveToGoal(AI, Goal, ObjectiveRallyStopOffset, TRUE))
+        {
+            Entry.AI = AI;
+            Entry.Time = WorldInfo.GameTimeSeconds;
+            ObjectiveRallyCooldowns.AddItem(Entry);
+        }
+    }
+}
+// END MILAN CHANGE
 public event simulated function Destroyed()
 {
     RemovePickupObject();
@@ -173,6 +656,9 @@ public simulated function Deactivate()
     local SFXSimpleUseModule UseModule;
     
     Super.Deactivate();
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    ClearTimer('UpdateObjectiveRally');
+    // END MILAN CHANGE
     SetHidden(TRUE);
     UseModule = GetModule(Class'SFXSimpleUseModule');
     if (UseModule != None)
@@ -284,6 +770,13 @@ public simulated function RestoreDroppedPickup(vector DropLocation)
     }
     RemovePickupObject();
     SetLocation(DropLocation);
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    // Restore combat zone only if you dropped object in the original zone it spawned in
+    if (Role == ENetRole.ROLE_Authority && GetObjectiveCombatZone(Self) != None && GetObjectiveCombatZone(Self).Encompasses(Self))
+    {
+        RetrieveWave.ActivateObjectiveCombatZone(Self);
+    }
+    // END MILAN CHANGE
     ObjectiveModule = GetModule(Class'SFXModule_MarkerObjective');
     ObjectiveModule.Activate();
     SetHidden(FALSE);
@@ -418,32 +911,68 @@ public simulated function PickUpObject(SFXPawn_Player Player)
     }
     HideWeapons();
     SetTimer(0.5, TRUE, 'HideWeapons', );
+    // MILAN CHANGE - 11/22/2026 - Mgamerz
+    // Sprint beep runs on all clients, effect only matters to authority
+    SetTimer(CarrierSprintSoundCheckFrequency, TRUE, 'UpdateCarrierSprintSound', );
+    if (Role == ENetRole.ROLE_Authority)
+    {
+        UpdateCarrierPriority();
+        SetTimer(CarrierAwarenessFrequency, TRUE, 'UpdateCarrierAwareness', );
+        // MILAN CHANGE - 11/28/2026 - Mgamerz
+        LastCarrierSprintTime = -1.0;
+        // END MILAN CHANGE
+    }
+    // END MILAN CHANGE
 }
 public simulated function RemovePickupObject()
 {
     local SFXModule_GameEffectManager Manager;
     local SFXModule_MarkerPlayer PlayerMarkerModule;
+    local SFXModule_MarkerObjective ObjectiveModule;
     
     ClearTimer('CheckForDrop');
     ClearTimer('HideWeapons');
+    // MILAN CHANGE - 11/22/2026 - Mgamerz
+    ClearTimer('UpdateCarrierSprintSound');
+    StopCarrierSprintSound();
+    ClearTimer('UpdateCarrierAwareness');
+    if (Role == ENetRole.ROLE_Authority)
+    {
+        ExpireCarrierBerserkers(TRUE);
+        // MILAN CHANGE - 11/28/2026 - Mgamerz
+        SetDropOffZoneActive(FALSE);
+        LastCarrierSprintTime = -1.0;
+        // END MILAN CHANGE
+    }
+    // END MILAN CHANGE
     if (PickedUpBy == None || PickedUpBy.bDeleteMe)
     {
         CarriedPickupMesh = None;
         CarrierMarker = None;
         PickedUpBy = None;
+        // MILAN CHANGE - 11/22/2026 - Mgamerz
+        CarrierPriorityEffect = None;
+        // END MILAN CHANGE
         return;
     }
     Manager = PickedUpBy.GetModule(Class'SFXModule_GameEffectManager');
     if (Manager != None)
     {
         Manager.RemoveEffectsByTypeAndCategory(Class'SFXGameEffect_MovementSpeedBonus', Name);
+        // MILAN CHANGE - 11/22/2026 - Mgamerz
+        Manager.RemoveEffectsByTypeAndCategory(Class'SFXGameEffect_PriorityTarget', 'MilanObjectivePriority');
+        // END MILAN CHANGE
     }
-    if (CarrierMarker != None)
+    // MILAN CHANGE - 11/22/2026 - Mgamerz
+    CarrierPriorityEffect = None;
+    // END MILAN CHANGE
+    while (PickedUpBy.GetModule(Class'SFXModule_MarkerObjective') != None)
     {
-        CarrierMarker.Deactivate();
-        PickedUpBy.RemoveSFXModule(CarrierMarker);
-        CarrierMarker = None;
+        ObjectiveModule = PickedUpBy.GetModule(Class'SFXModule_MarkerObjective');
+        ObjectiveModule.Deactivate();
+        PickedUpBy.RemoveSFXModule(ObjectiveModule);
     }
+        CarrierMarker = None;
     if (PickedUpBy.GetModule(Class'SFXModule_MarkerPlayer') == None)
     {
         PlayerMarkerModule = new (PickedUpBy) Class'SFXModule_MarkerPlayer';
@@ -468,6 +997,7 @@ public simulated function CheckForDrop()
     local BioCustomAction oCustomAction;
     local int idx;
     local bool bDropObject;
+    local SFXPlayerControllerMP CarrierPC;
     
     if (Role != ENetRole.ROLE_Authority)
     {
@@ -478,11 +1008,10 @@ public simulated function CheckForDrop()
         DropObject(FALSE);
         return;
     }
-    if (PickedUpBy.bStorming)
-    {
-        bDropObject = TRUE;
-    }
-    else if (PickedUpBy.bIsStealthed && WorldInfo.GameTimeSeconds - PickedUpTimestamp > IgnoreStealthFlagTime)
+    // MILAN CHANGE - 11/22/2026 - Mgamerz
+    // Sprinting no longer drops the object (code removed)
+    // END MILAN CHANGE
+    if (PickedUpBy.bIsStealthed && WorldInfo.GameTimeSeconds - PickedUpTimestamp > IgnoreStealthFlagTime)
     {
         bDropObject = TRUE;
     }
@@ -497,6 +1026,17 @@ public simulated function CheckForDrop()
             }
         }
     }
+    // MILAN CHANGE - 11/27/2026 - Mgamerz
+    // Carrier drop
+    if (!bDropObject)
+    {
+        CarrierPC = SFXPlayerControllerMP(PickedUpBy.Controller);
+        if (CarrierPC != None && CarrierPC.DropRequestTime > PickedUpTimestamp + DropRequestGraceTime)
+        {
+            bDropObject = TRUE;
+        }
+    }
+    // END MILAN CHANGE
     if (bDropObject)
     {
         // MILAN CHANGE - Mgamerz - 2026-10-08
@@ -509,6 +1049,12 @@ public simulated function CheckForDrop()
     else
     {
         UpdateLastValidDropLocation(PickedUpBy.Location);
+        // MILAN CHANGE - 11/22/2026 - Mgamerz
+        UpdateCarrierPriority();
+        // END MILAN CHANGE
+        // MILAN CHANGE - 11/28/2026 - Mgamerz
+        UpdateDropOffZone();
+        // END MILAN CHANGE
     }
     // END MILAN CHANGE
 }
@@ -570,6 +1116,12 @@ public simulated function ActivateObjective()
     local SFXOperation_ObjectiveMeshInfo MeshInfo;
     
     Super.ActivateObjective();
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    if (Role == ENetRole.ROLE_Authority)
+    {
+        SetTimer(ObjectiveRallyFrequency, TRUE, 'UpdateObjectiveRally', );
+    }
+    // END MILAN CHANGE
     SetHidden(FALSE);
     UseModule = GetModule(Class'SFXSimpleUseModule');
     if (UseModule != None)
@@ -684,6 +1236,31 @@ defaultproperties
     RapidHoldWindow = 4.0
     StrikeForgiveTime = 8.0
     PickupLockoutLadder = (0.0, 1.5, 2.5, 3.2)
+    // END MILAN CHANGE
+    // MILAN CHANGE - 11/22/2026 - Mgamerz
+    CarrierSprintPriorityScale = 4.0
+    PriorityBasePlayerCount = 4
+    CarrierSprintSoundCheckFrequency = 0.1
+    CarrierSprintLoopStartSound = WwiseEvent'Wwise_GUI_DLC_MP2.Play_gui_milan_retrieve_carrier_beep'
+    CarrierSprintLoopStopSound = WwiseEvent'Wwise_GUI_DLC_MP2.Stop_gui_milan_retrieve_carrier_beep'
+    CarrierAwarenessFrequency = 0.5
+    CarrierAwarenessRadius = 5000.0
+    CarrierBerserkRadius = 2000.0
+    DropRequestGraceTime = 0.5
+    CarrierBerserkDuration = 8.0
+    // END MILAN CHANGE
+    // MILAN CHANGE - 11/28/2026 - Mgamerz
+    CarrierSprintHeatTime = 6.0
+    ObjectiveRallyFrequency = 4.0
+    ObjectiveRallyShareSprint = 0.349999994
+    ObjectiveRallyMaxSprint = 3
+    ObjectiveRallyShareLight = 0.100000001
+    ObjectiveRallyMaxLight = 1
+    ObjectiveRallyMinDistance = 2000.0
+    ObjectiveRallyEngagedDistance = 1200.0
+    ObjectiveRallyStopOffset = 600.0
+    ObjectiveRallyCooldown = 12.0
+    LastCarrierSprintTime = -1.0
     // END MILAN CHANGE
     AttachSocketName = 'Socket_07'
     PickupMeshComp = PickupMeshComp0

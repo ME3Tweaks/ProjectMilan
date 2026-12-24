@@ -9,6 +9,12 @@ namespace ProjectMilan.Pipelines.TLK
     {
         private const string LOG_CATEGORY = "MILAN-TLK";
 
+        // DLCs in mount order we source from
+        private static readonly string[] ME3TLKDLCs =
+        [
+            "DLC_CON_MP1", "DLC_CON_MP2", "DLC_CON_MP3", "DLC_UPD_Patch01", "DLC_CON_MP4", "DLC_CON_MP5"
+        ];
+
         public static void RunPipeline()
         {
             InternalRunPipeline();
@@ -29,10 +35,10 @@ namespace ProjectMilan.Pipelines.TLK
                 var milanStringIds = tlkF.StringRefs.Select(f => f.StringID).ToHashSet();
                 MilanLog.Information($"Building TLK {Path.GetFileName(tlk)}", customPrefix: LOG_CATEGORY);
 
-                for (int i = 1; i <= 5; i++)
+                foreach (var dlcName in ME3TLKDLCs)
                 {
-                    var dlcTlkS = MilanShared.GetME3SFARFile($"DLC_CON_MP{i}_{loc}.tlk", true);
-                    var dlcTlk = new ME2ME3TalkFile(dlcTlkS, $"DLC_CON_MP{i}");
+                    var dlcTlkS = MilanShared.GetME3SFARFile($"{dlcName}_{loc}.tlk", true);
+                    var dlcTlk = new ME2ME3TalkFile(dlcTlkS, dlcName);
 
                     foreach (var f in dlcTlk.StringRefs.Where(f => !milanStringIds.Contains(f.StringID)))
                     {

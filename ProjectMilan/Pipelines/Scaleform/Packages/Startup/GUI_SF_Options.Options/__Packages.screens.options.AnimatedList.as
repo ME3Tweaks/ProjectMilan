@@ -79,6 +79,9 @@ class screens.options.AnimatedList extends com.bioware.masseffect.controls.Focus
          if(_loc3_ > this.NUM_VISIBLE - 1)
          {
             _loc2_.menuTweenAnimateAlpha = false;
+            // MILAN CHANGE - 12/19/2026 - Mgamerz
+            // Fix hidden rows still accepting mouse hover
+            _loc2_.enabled = false;
          }
          _loc3_ = _loc3_ + 1;
       }

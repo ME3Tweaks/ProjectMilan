@@ -8,6 +8,7 @@ public event function OnStart()
     local ISFXOnlineComponentGame oOnlineGame;
     local SFXGUIInteraction oMgr;
     local BioSFHandler_MainMenu oMainMenu;
+    local BioSFHandler_MessageBox oVersionBox;
 
     Super.OnStart();
     DLCBeginMountingAttempts = 0;
@@ -30,4 +31,12 @@ public event function OnStart()
             oOnlineGame.LeaveGame();
         }
     }
+    // MILAN CHANGE - 11/30/2026 - Mgamerz
+    // Close the game if MilanHost is missing or too old
+    if (!Class'MilanHostVersion'.static.IsSupported())
+    {
+        oVersionBox = Class'MilanHostVersion'.static.ShowError(GetPC());
+        oVersionBox.SetInputDelegate(OnMilanHostVersionErrorClosed);
+    }
+    // END MILAN CHANGE
 }

@@ -65,11 +65,26 @@ struct PowerDisplayInfo
     var string PowerName;
     var int PowerIconIndex;
 };
-struct LobbyOnlineImageRequest 
+struct LobbyOnlineImageRequest
 {
     var SFXOnlineImageRequest request;
     var bool RecentlyRequested;
 };
+// MILAN CHANGE - 11/24/2026 - Mgamerz
+// GAW data
+struct MilanGalaxyZoneGUIData
+{
+    var int ZoneID;
+    var int Readiness;
+    var string MissionsText;
+};
+struct MilanGalaxyGUIData
+{
+    var bool bAvailable;
+    var string SubtitleText;
+    var array<MilanGalaxyZoneGUIData> Zones;
+};
+// END MILAN CHANGE
 const VOIP_REMOTE_HEADSETOK = 16;
 const VOICE_CHAT_ICON_UPDATE_FREQUENCY = 0.5;
 
@@ -115,6 +130,27 @@ var config stringref srJoinCodeAccept;
 var config stringref srJoinCodeInvalid;
 var config stringref srJoinCodeUnavailable;
 // END MILAN CHANGE
+// MILAN CHANGE - 11/26/2026 - Mgamerz
+// Joining UX while MilanHost attempts to join a game via invite
+var config stringref srJoiningGame;
+var transient BioSFHandler_MessageBox m_oJoinCodeMsgBox;
+// END MILAN CHANGE
+// MILAN CHANGE - 11/23/2026 - Mgamerz
+// Temporary matchmaking settings dialog until we have better UI
+var config stringref srMatchmakingSettings;      // Button text
+var config stringref srMatchmakingExpandedOffBody; // String for when it's off currently
+var config stringref srMatchmakingExpandedOnBody;  // String for when it's on currently
+var config stringref srIncludeExpandedLobbies; // Button A
+var config stringref srClassicLobbiesOnly;     // Button B
+// END MILAN CHANGE
+// MILAN CHANGE - 11/24/2026 - Mgamerz
+// Version, GAW text
+var config stringref srLobbyVersion;
+var config stringref srGalaxyCombatants;
+var config stringref srGalaxyMissions;
+var int GalaxyStatsRevision;
+var float GalaxyStatsPollTime;
+// END MILAN CHANGE
 
 public final function int GetPrivacy()
 {
@@ -122,6 +158,8 @@ public final function int GetPrivacy()
 }
 public event function OnStart()
 {
+    local BioSFHandler_MessageBox oVersionBox;
+
     Super(SFXGUIMovie).OnStart();
     SetGameMode(TRUE, 24); // MILAN Patched: GameMode Enum Index
     // MILAN Change DropTheSquid 10/31/2026
@@ -142,7 +180,31 @@ public event function OnStart()
     GetLobbyFlow().RefreshLobbyStatusBars();
     GAWAssetHandler = Class'SFXGAWAssetsHandler'.static.GetGAWHandler();
     //GAWAssetHandler.RequestGAWRatings(OnGAWRequestFinished); // MILAN Patched: Remove Galaxy At War calls
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    GalaxyStatsRevision = Class'MilanNetConfigBridge'.static.RequestGalaxyStats();
+    GalaxyStatsPollTime = 0.0;
+    // END MILAN CHANGE
+    // MILAN CHANGE - 12/04/2026 - Mgamerz
+    // Close the game if MilanHost is missing or too old
+    if (!Class'MilanHostVersion'.static.IsSupported())
+    {
+        oVersionBox = Class'MilanHostVersion'.static.ShowError(GetPC());
+        oVersionBox.SetInputDelegate(OnMilanHostVersionErrorClosed);
+    }
+    // MILAN CHANGE - 12/19/2026 - Mgamerz - Show message box if joining is in progress
+    else if (Class'MilanNetConfigBridge'.static.IsJoiningByCode())
+    {
+        ShowJoinCodeMsgBox();
+    }
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 12/04/2026 - Mgamerz
+// Kill game on any button press
+public function OnMilanHostVersionErrorClosed(bool bAPressed, int nContext)
+{
+    GetPC().ConsoleCommand("ReturnToLauncher");
+}
+// END MILAN CHANGE
 public final function QuickMatch()
 {
     if (!CheckIfSignedInFailSafe())
@@ -242,7 +304,155 @@ public event function Update(float fDeltaT)
         RefreshAllCustomIcons();
         ElapsedTime = 0.0;
     }
+    // MILAN CHANGE - 11/24/2026 - Mgamerz
+    // Poll MilanHost for new Galaxy at War data
+    GalaxyStatsPollTime += fDeltaT;
+    if (GalaxyStatsPollTime >= 1.0)
+    {
+        PollGalaxyStats();
+    }
+    // END MILAN CHANGE
 }
+// MILAN CHANGE - 11/24/2026 - Mgamerz
+// Lobby version text and GAW text
+public final function PollGalaxyStats()
+{
+    local int Revision;
+
+    GalaxyStatsPollTime = 0.0;
+    Revision = Class'MilanNetConfigBridge'.static.RequestGalaxyStats();
+    if (Revision != GalaxyStatsRevision)
+    {
+        // Data updated
+        GalaxyStatsRevision = Revision;
+        AS_OnGalaxyStatsUpdated();
+    }
+}
+
+public final function AS_OnGalaxyStatsUpdated()
+{
+    ActionScriptVoid("screen.OnGalaxyStatsUpdated");
+}
+
+// Gets the text to show under the Multiplayer title of the MP Main Menu
+public final function string GetLobbyVersionText()
+{
+    local string Version;
+    local string VersionText;
+
+    Version = Class'MilanNetConfigBridge'.static.GetModVersion();
+    if (Version == "")
+    {
+        return "";
+    }
+    SetCustomToken(0, Version);
+    VersionText = GetUIString(srLobbyVersion, TRUE);
+    ClearCustomTokens();
+    return VersionText;
+}
+
+// Fetches the galaxy stats shown for GAW
+public final function MilanGalaxyGUIData GetGalaxyStats()
+{
+    local MilanGalaxyGUIData Data;
+    local MilanGalaxyZoneGUIData ZoneData;
+    local array<MPMapInfo> MapList;
+    local int ZoneLobbies[5];
+    local int ZonePlayers[5];
+    local int ZoneMaps[5];
+    local int TotalPlayers;
+    local int SectorPlayers;
+    local int TotalMaps;
+    local int FullPopulation;
+    local int MapIdx;
+    local int SettingsIdx;
+    local int Zone;
+    local int Count;
+    local float Base;
+    local float Fair;
+    local float Share;
+    local float Deficit;
+    local float Red;
+
+    TotalPlayers = Class'MilanNetConfigBridge'.static.GetGalaxyPlayers();
+    if (TotalPlayers < 0)
+    {
+        // Matchmaker off or not connected
+        return Data;
+    }
+
+    MapList = GetMapList();
+    for (MapIdx = 0; MapIdx < MapList.Length; ++MapIdx)
+    {
+        if (MapList[MapIdx].Id <= 0)
+        {
+            // Invalid map ID (local dev)
+            continue;
+        }
+        SettingsIdx = Class'SFXPRIMP'.default.MapSettings.Find('MapName', MapList[MapIdx].PackageName);
+        if (SettingsIdx < 0)
+        {
+            // We don't know about this map
+            continue;
+        }
+        Zone = int(Class'SFXPRIMP'.default.MapSettings[SettingsIdx].ZoneID);
+        if (Zone < 0 || Zone >= 5)
+        {
+            // Somehow the galaxy has another zone
+            continue;
+        }
+
+        // Increment counts for statistical calculation
+        ZoneMaps[Zone] += 1;
+        TotalMaps += 1;
+        Count = Class'MilanNetConfigBridge'.static.GetGalaxyMapLobbies(MapList[MapIdx].Id);
+        if (Count > 0)
+        {
+            ZoneLobbies[Zone] += Count;
+        }
+        Count = Class'MilanNetConfigBridge'.static.GetGalaxyMapPlayers(MapList[MapIdx].Id);
+        if (Count > 0)
+        {
+            ZonePlayers[Zone] += Count;
+            SectorPlayers += Count;
+        }
+    }
+
+    FullPopulation = Class'MilanNetConfigBridge'.static.GetGalaxyFullPopulation();
+    if (FullPopulation > 0)
+    {
+        // Static tint based on population server says is 'good'
+        Base = Class'MilanNetConfigBridge'.static.GetGalaxyMaxBaseTint() * (1.0 - FMin(1.0, float(TotalPlayers) / float(FullPopulation)));
+    }
+    for (Zone = 0; Zone < 5; ++Zone)
+    {
+        ZoneData.ZoneID = Zone;
+        ZoneData.Readiness = 100;
+        if (FullPopulation > 0 && TotalMaps > 0 && ZoneMaps[Zone] > 0)
+        {
+            // Tinting algorithm:
+            // 'Fair' is the the sector's fraction of maps
+            // Redness scales with how far the zone's player share falls short of the 'good' count that sector would have if server evenly was 
+            Fair = float(ZoneMaps[Zone]) / float(TotalMaps);
+            Share = SectorPlayers > 0 ? float(ZonePlayers[Zone]) / float(SectorPlayers) : Fair;
+            Deficit = FClamp(1.0 - Share / Fair, 0.0, 1.0);
+            Red = Base + (1.0 - Base) * Deficit;
+            ZoneData.Readiness = Round(100.0 - 50.0 * Red);
+        }
+        SetCustomToken(0, string(ZoneLobbies[Zone]));
+        ZoneData.MissionsText = GetUIString(srGalaxyMissions, TRUE);
+        ClearCustomTokens();
+        Data.Zones.AddItem(ZoneData);
+    }
+
+    // Set UI data
+    SetCustomToken(0, string(TotalPlayers));
+    Data.SubtitleText = GetUIString(srGalaxyCombatants, TRUE);
+    ClearCustomTokens();
+    Data.bAvailable = TRUE;
+    return Data;
+}
+// END MILAN CHANGE
 public event function OnClose()
 {
     CleanupUIWorldPawn();
@@ -1491,7 +1701,7 @@ public final function JoinMatch()
         ShowJoinCodeError(srJoinCodeUnavailable);
         return;
     }
-    Box = Class'SFXGUI_MilanTextEntryBoxBase'.static.ShowTextEntry(GetPC(), GetUIString(srJoinCodePrompt), GetUIString(srJoinCodeAccept), GetUIString(srCancel), OnJoinCodeEntered, "", Class'MilanNetConfigBridge'.const.MAX_JOIN_CODE_LENGTH, srJoinCodeTitle);
+    Box = Class'SFXGUI_MilanTextEntryBoxBase'.static.ShowTextEntry(GetPC(), GetUIString(srJoinCodePrompt), GetUIString(srJoinCodeAccept), GetUIString(srCancel), OnJoinCodeEntered, "", Class'MilanNetConfigBridge'.const.MAX_JOIN_CODE_LENGTH, srJoinCodeTitle, , TRUE);
     if (Box != None)
     {
         // Pasting a join link puts just its code in the field
@@ -1553,7 +1763,61 @@ public final function OnJoinCodeEntered(bool bAccepted, string sCode)
     {
         ShowJoinCodeError(srJoinCodeUnavailable);
     }
+    else
+    {
+        ShowJoinCodeMsgBox();
+    }
 }
+// MILAN CHANGE - 11/26/2026 - Mgamerz
+// Joining UX while MilanHost attempts to join a game via invite
+private final function ShowJoinCodeMsgBox()
+{
+    local BioMessageBoxOptionalParams messageParams;
+
+    // Hide existing join box (if any)
+    HideJoinCodeMsgBox();
+    if (GetPC() == None)
+    {
+        return;
+    }
+    m_oJoinCodeMsgBox = GetSFXUIController().CreateMessageBox(GetPC());
+    if (m_oJoinCodeMsgBox == None)
+    {
+        return;
+    }
+    messageParams.bModal = TRUE;
+    messageParams.srBText = srCancel;
+    m_oJoinCodeMsgBox.SetInputDelegate(JoinCodeMsgBoxInputDelegate);
+    m_oJoinCodeMsgBox.DisplayMessageBox(srJoiningGame, messageParams);
+    GetPC().SetTimer(0.25, TRUE, 'PollJoinCode', Self);
+}
+public final function PollJoinCode()
+{
+    if (!Class'MilanNetConfigBridge'.static.IsJoiningByCode())
+    {
+        // If MilanHost stops reporting joining hide this modal
+        HideJoinCodeMsgBox();
+    }
+}
+public final function JoinCodeMsgBoxInputDelegate(bool bAPressed, int nContext)
+{
+    m_oJoinCodeMsgBox = None;
+    HideJoinCodeMsgBox();
+    Class'MilanNetConfigBridge'.static.CancelJoinByCode();
+}
+private final function HideJoinCodeMsgBox()
+{
+    if (GetPC() != None)
+    {
+        GetPC().ClearTimer('PollJoinCode', Self);
+    }
+    if (m_oJoinCodeMsgBox != None)
+    {
+        m_oJoinCodeMsgBox.HideMessageBox(TRUE);
+        m_oJoinCodeMsgBox = None;
+    }
+}
+// END MILAN CHANGE
 
 private final function ShowJoinCodeError(stringref srMessage)
 {
@@ -1567,7 +1831,50 @@ private final function ShowJoinCodeError(stringref srMessage)
         messageBox.DisplayMessageBox(srMessage, messageParams);
     }
 }
+
+// MILAN CHANGE - 11/23/2026 - Mgamerz
+// Temporary matchmaking settings dialog
+// REMOVE THIS LATER
+public final function ShowMatchmakingSettings()
+{
+    local BioSFHandler_MessageBox messageBox;
+    local BioMessageBoxOptionalParams Params;
+
+    messageBox = GetSFXUIController().CreateMessageBox(GetPC());
+    if (messageBox == None)
+    {
+        return;
+    }
+    messageBox.SetInputDelegate(MatchmakingSettingsInputDelegate);
+    Params.srAText = srIncludeExpandedLobbies;
+    Params.srBText = srClassicLobbiesOnly;
+    if (Class'MilanMatchmakingPrefs'.static.GetExpandedLobbies())
+    {
+        messageBox.DisplayMessageBox(srMatchmakingExpandedOnBody, Params);
+    }
+    else
+    {
+        messageBox.DisplayMessageBox(srMatchmakingExpandedOffBody, Params);
+    }
+}
+
+public final function MatchmakingSettingsInputDelegate(bool bAPressed, int nContext)
+{
+    local SFXPlayerControllerMP PC;
+
+    if (bAPressed == Class'MilanMatchmakingPrefs'.static.GetExpandedLobbies())
+    {
+        // Settings not changed
+        return;
+    }
+    PC = SFXPlayerControllerMP(GetPC());
+    if (PC != None && Class'MilanMatchmakingPrefs'.static.SetExpandedLobbies(bAPressed))
+    {
+        PC.SaveProfile();
+    }
+}
 // END MILAN CHANGE
+
 private final function bool IsChallengeSystemEnabled()
 {
     return SFXEngine(Class'Engine'.static.GetEngine()).AccomplishmentManager.bChallengeSystemEnabled;
@@ -1606,6 +1913,18 @@ defaultproperties
     srJoinCodeAccept = $49875988
     srJoinCodeInvalid = $49875989
     srJoinCodeUnavailable = $49875990
+    srJoiningGame = $633386
+    // MILAN CHANGE - 11/23/2026 - Mgamerz - Matchmaking settings strings
+    srMatchmakingSettings = $49875993
+    srMatchmakingExpandedOffBody = $49875994
+    srMatchmakingExpandedOnBody = $49875995
+    srIncludeExpandedLobbies = $49875996
+    srClassicLobbiesOnly = $49875997
+    // END MILAN CHANGE
+    // MILAN CHANGE - 11/24/2026 - Mgamerz - Lobby version and Galaxy at War strings
+    srLobbyVersion = $49875998
+    srGalaxyCombatants = $49875999
+    srGalaxyMissions = $49876000
     // END MILAN CHANGE
     MaxOnlineImages = 20
     m_UIWorldMPPawnInitialRotation = {Pitch = 0, Yaw = 29000, Roll = 0}

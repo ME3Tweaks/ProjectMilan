@@ -3,7 +3,7 @@ using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.Shaders;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.ObjectInfo;
-using static LegendaryExplorerCore.Shaders.LE3MaterialShaderCompiler;
+using static LegendaryExplorerCore.Shaders.MaterialShaderCompiler;
 
 namespace ProjectMilanCore.Shaders.OfflineCompiler;
 
@@ -27,7 +27,7 @@ public delegate IEnumerable<string> TextureDonorLocator(IEntry entry);
 
 /// <summary>
 /// Request-scoped metadata provider. Exports are read from their already loaded properties; imports are
-/// looked up in donor packages through <see cref="LE3TextureMetadataReader"/>, which reads only the
+/// looked up in donor packages through <see cref="TextureMetadataReader"/>, which reads only the
 /// package tables and texture properties, never mips, bulk data or TFCs. Results are cached per
 /// reference. Not thread-safe. Dispose to close the donor readers.
 /// </summary>
@@ -37,7 +37,7 @@ public sealed class PackageTextureMetadataProvider(TextureDonorLocator? donorLoc
     : ITextureCompilationMetadataProvider, IDisposable
 {
     private readonly Dictionary<IEntry, TextureCompilationMetadata?> cache = new(ReferenceEqualityComparer.Instance);
-    private readonly Dictionary<string, LE3TextureMetadataReader?> readers = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, TextureMetadataReader?> readers = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<TextureMetadataResolution> resolutions = [];
     private bool disposed;
 
@@ -117,13 +117,13 @@ public sealed class PackageTextureMetadataProvider(TextureDonorLocator? donorLoc
         return fallback?.Invoke() ?? Fail(import, null, tried.Count == 0 ? "No donor candidates." : "Not found in donors: " + string.Join("; ", tried));
     }
 
-    private LE3TextureMetadataReader? GetReader(string path, List<string> tried)
+    private TextureMetadataReader? GetReader(string path, List<string> tried)
     {
         if (readers.TryGetValue(path, out var existing)) return existing;
-        LE3TextureMetadataReader? reader = null;
+        TextureMetadataReader? reader = null;
         try
         {
-            if (File.Exists(path)) reader = LE3TextureMetadataReader.Open(path);
+            if (File.Exists(path)) reader = TextureMetadataReader.Open(path);
             else tried.Add($"{Path.GetFileName(path)}: file missing");
         }
         catch (Exception ex)
