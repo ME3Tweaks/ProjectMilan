@@ -4,29 +4,37 @@ using LegendaryExplorerCore.Packages;
 using LegendaryExplorerCore.Packages.CloningImportingAndRelinking;
 using LegendaryExplorerCore.Unreal;
 using LegendaryExplorerCore.Unreal.BinaryConverters;
-using System.Diagnostics;
 
 namespace ProjectMilan.Pipelines.HeavyWeapons;
 
 /// <summary>
-/// Makes heavy weapon meshes cloak with the owning pawn
+/// Gives heavy weapon meshes additional effects materials
 /// </summary>
-internal static class HeavyWeaponCloakMaterials
+internal static class HeavyWeaponMaterials
 {
     private const string LOG_CATEGORY = "MILAN-HeavyWeapons";
 
-    private static readonly NameReference StealthTag = new NameReference("Stealth", 3);
+    /// <summary>
+    /// Effect tags and the donor material for each
+    /// </summary>
+    private static readonly (NameReference Tag, string MaterialName)[] Effects =
+    [
+        (new NameReference("Stealth"), "CombinedEffect_Stealth"),
+        (new NameReference("Stealth", 3), "CombinedEffect_Stealth_2"),
+        (new NameReference("Decoy"), "CombinedEffect_Decoy"),
+        (new NameReference("Masked"), "CombinedEffect_Masked"),
+    ];
 
     /// <summary>
-    /// File we pull the material donor from
+    /// Donor that has the correct effects
     /// </summary>
     private const string DonorFile = "SFXWeapon_Heavy_Cain.pcc";
-    private const string DonorPath = "EffectsMaterials.Users.WPN_ALL_MASTER_MAT_1a_USER.CombinedEffect_Stealth_2";
+    private const string DonorUserPath = "EffectsMaterials.Users.WPN_ALL_MASTER_MAT_1a_USER";
 
     /// <summary>
     /// Donor parameter map for textures
     /// </summary>
-    private static readonly (string StealthParameter, string[] SourceParameters)[] TextureParameters =
+    private static readonly (string EffectParameter, string[] SourceParameters)[] TextureParameters =
     [
         ("WPN_ALL_Diff_Stack", ["Diffuse_Map", "Diffuse"]),
         ("WPN_ALL_Spec_Stack", ["Specular_Map", "Specular"]),
@@ -34,7 +42,7 @@ internal static class HeavyWeaponCloakMaterials
     ];
 
     /// <summary>
-    /// Adds a Stealth_2 entry to every effects user under the package's skeletal mesh materials that lacks one
+    /// Adds missing effect materials to the RvrEffectsMaiteralUser for the passed in weapon package
     /// </summary>
     internal static void Apply(IMEPackage package)
     {
@@ -53,33 +61,39 @@ internal static class HeavyWeaponCloakMaterials
             {
                 var multiplexor = user.GetProperty<ObjectProperty>("m_pMultiplexor")?.ResolveToEntry(package) as ExportEntry;
                 var parents = multiplexor.GetProperty<ArrayProperty<StructProperty>>("m_lstParents");
-                if (parents == null || parents.Count == 0)
+
+                var missing = Effects.Where(effect => !parents.Any(x => x.GetProp<NameProperty>("m_nmTag") is NameProperty tag && tag.Value == effect.Tag)).ToList();
+                if (missing.Count == 0)
                 {
-                    throw new InvalidOperationException($"{package.FileNameNoExtension}: multiplexor {multiplexor.InstancedFullPath} has no entries");
-                }
-                if (parents.Any(x => x.GetProp<NameProperty>("m_nmTag") is NameProperty tag && tag.Value == StealthTag))
-                {
+                    // No effect materials are missing
                     continue;
                 }
 
+
                 if (donorPackage == null)
                 {
+                    // Load donor
                     MELoadedFiles.TryGetHighestMountedFile(MEGame.LE3, DonorFile, out var donorFilePath);
                     donorPackage = MEPackageHandler.OpenMEPackage(donorFilePath, forceLoadFromDisk: true);
                 }
-                var stealthMaterial = PortStealthMaterial(donorPackage, package, user);
 
-                var entry = parents[0].DeepClone();
-                entry.Properties.AddOrReplaceProp(new ObjectProperty(stealthMaterial.UIndex, "m_pMaterial"));
-                entry.Properties.AddOrReplaceProp(new NameProperty(StealthTag, "m_nmTag"));
-                parents.Add(entry);
+                // Clone effects
+                foreach (var (tag, materialName) in missing)
+                {
+                    var material = PortEffectMaterial(donorPackage, package, user, materialName);
+                    var entry = parents[0].DeepClone();
+                    entry.Properties.AddOrReplaceProp(new ObjectProperty(material.UIndex, "m_pMaterial"));
+                    entry.Properties.AddOrReplaceProp(new NameProperty(tag, "m_nmTag"));
+                    parents.Add(entry);
+                    MilanLog.Information($"{package.FileNameNoExtension}: added {tag.Instanced} effect to {user.InstancedFullPath}", customPrefix: LOG_CATEGORY);
+                }
                 multiplexor.WriteProperty(parents);
 
+                // and then set the parameters
                 foreach (var instance in instances.Where(x => x.GetProperty<ObjectProperty>("Parent")?.Value == user.UIndex))
                 {
-                    AddStealthTextureParameters(instance);
+                    AddEffectTextureParameters(instance);
                 }
-                MilanLog.Information($"{package.FileNameNoExtension}: added stealth parameter to {user.InstancedFullPath}", customPrefix: LOG_CATEGORY);
             }
         }
         finally
@@ -107,45 +121,46 @@ internal static class HeavyWeaponCloakMaterials
         return instances.Values.ToList();
     }
 
-    private static ExportEntry PortStealthMaterial(IMEPackage donorPackage, IMEPackage package, ExportEntry user)
+    private static ExportEntry PortEffectMaterial(IMEPackage donorPackage, IMEPackage package, ExportEntry user, string materialName)
     {
-        if (package.FindExport($"{user.InstancedFullPath}.CombinedEffect_Stealth_2") is ExportEntry existing)
+        if (package.FindExport($"{user.InstancedFullPath}.{materialName}") is ExportEntry existing)
         {
             return existing;
         }
-        var donor = donorPackage.FindExport(DonorPath);
+        var donorPath = $"{DonorUserPath}.{materialName}";
+        var donor = donorPackage.FindExport(donorPath);
         var results = EntryImporter.ImportAndRelinkEntries(EntryImporter.PortingOption.CloneAllDependencies, donor, package, user, true, new RelinkerOptionsPackage(), out var ported);
         if (results.Count > 0)
         {
-            throw new InvalidOperationException($"{package.FileNameNoExtension} porting {DonorPath} failed: {string.Join("\n", results.Select(x => x.Message))}");
+            throw new InvalidOperationException($"{package.FileNameNoExtension} porting {donorPath} failed: {string.Join("\n", results.Select(x => x.Message))}");
         }
         return (ExportEntry)ported;
     }
 
     /// <summary>
-    /// Adds the stealth texture parameters to the given instance
+    /// Adds the effect materials' texture parameters to the given instance
     /// </summary>
     /// <param name="instance"></param>
-    private static void AddStealthTextureParameters(ExportEntry instance)
+    private static void AddEffectTextureParameters(ExportEntry instance)
     {
         var parameters = instance.GetProperty<ArrayProperty<StructProperty>>("TextureParameterValues") ?? new ArrayProperty<StructProperty>("TextureParameterValues");
-        foreach (var (stealthParameter, sourceParameters) in TextureParameters)
+        foreach (var (effectParameter, sourceParameters) in TextureParameters)
         {
-            if (parameters.Any(x => ParameterName(x) == stealthParameter))
+            if (parameters.Any(x => ParameterName(x) == effectParameter))
             {
                 continue;
             }
-            var source = sourceParameters
-                .Select(name => parameters.FirstOrDefault(x => ParameterName(x) == name))
-                .FirstOrDefault(x => x != null);
+            var source = sourceParameters.Select(name => parameters.FirstOrDefault(x => ParameterName(x) == name)).FirstOrDefault(x => x != null);
             if (source == null)
             {
-                Debugger.Break();
+                // Blackstorm's NORM is BC5, which we can't sample with the shaders used by it (for now)
+                MilanLog.Information($"{instance.FileRef.FileNameNoExtension}: {instance.InstancedFullPath} uses the default {effectParameter}", customPrefix: LOG_CATEGORY);
+                continue;
             }
 
-            // Add new stealth parameters
+            // Add new effect parameters
             var copy = source.DeepClone();
-            copy.Properties.AddOrReplaceProp(new NameProperty(stealthParameter, "ParameterName"));
+            copy.Properties.AddOrReplaceProp(new NameProperty(effectParameter, "ParameterName"));
             copy.Properties.AddOrReplaceProp(CommonStructs.GuidProp(Guid.Empty, "ExpressionGUID"));
             parameters.Add(copy);
         }
